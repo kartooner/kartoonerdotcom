@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.5-77';
+const BUILD = '1.5-78';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -933,7 +933,8 @@ function onMotion(e) {
     const s = flipsGravity ? -1 : 1, x = g.x * s, y = g.y * s;
     if (Math.hypot(x, y) < 2.5) return;                  // lying flat: no clear "down" on the screen, keep the last
     const turn = ((screen.orientation?.angle ?? window.orientation ?? 0) * Math.PI) / 180;   // the page turned with the phone
-    tiltTarget = Math.atan2(-x, y) - turn;               // 0 upright, + the right side lower, ±π upside down
+    const t = Math.atan2(-x, y) - turn;                  // 0 upright, + the right side lower, ±π upside down
+    if (Number.isFinite(t)) tiltTarget = t;
 }
 function setTilt(on) {
     tiltOn = on;
@@ -1642,10 +1643,22 @@ const atPoint = { x: 0, y: 0 };
 // A drop far from every prop can't reach one for a few steps, so it skips asking (a drop moves
 // at most about 0.1 a step; a spinning prop's tip a little more). Saves most of the lookups.
 const propSkip = new Uint8Array(512);
+// Rapier's point lookup crashes outright (a WebAssembly "unreachable" trap, and the physics world
+// is unusable after it) when it's given a point that isn't a plain finite number, so this never
+// asks with one. Between something being removed and the next physics step, Rapier's lookup tree
+// can still hold the removed thing, so then an answer only counts if that prop still exists.
+// If a lookup fails anyway, the water stops checking props for the rest of the run rather than
+// taking the game down.
+let propLookupBroken = false;
+const ON_BOARD = (x, y) => Number.isFinite(x) && Number.isFinite(y) && x > -2 && x < W + 2 && y < 2 && y > -H - 2;
 function propSolid(x, y, i = -1) {
+    if (propLookupBroken || !ON_BOARD(x, y)) return null;
     if (i >= 0 && propSkip[i] > 0) { propSkip[i]--; return null; }
     atPoint.x = x; atPoint.y = y;
-    const hit = sim.world.projectPoint(atPoint, false, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS, PROP_QUERY);
+    let hit;
+    try { hit = sim.world.projectPoint(atPoint, false, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS, PROP_QUERY); }
+    catch (err) { propLookupBroken = true; console.warn('Water: prop lookup failed, ignoring props from now on', err); return null; }
+    if (hit && sim.queryStale && !sim.world.getCollider(hit.collider.handle)) hit = null;   // just removed: not there any more
     if (!hit) { if (i >= 0) propSkip[i] = 20; return null; }
     const px = hit.point.x, py = hit.point.y, dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
     if (!hit.isInside && d > 0.04) {
@@ -1751,6 +1764,7 @@ function updateWater(dt) {
     const lean = tiltOn && !calmMotion.matches ? tiltTarget : 0;
     const turnBy = ((lean - tilt + Math.PI * 3) % (Math.PI * 2)) - Math.PI;   // the short way round
     tilt += turnBy * Math.min(1, dt * 1.8);
+    if (!Number.isFinite(tilt)) tilt = 0;           // a bad reading never sticks: back to level
     if (tilt > Math.PI) tilt -= Math.PI * 2; else if (tilt < -Math.PI) tilt += Math.PI * 2;
     water.setTilt(tilt);
     water.update(dt, solid, balls, moved || Math.abs(turnBy) > 0.01);

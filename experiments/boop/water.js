@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { W, H, BALL_R } from './sim.js';
 
-globalThis.boopBuilds = [...(globalThis.boopBuilds || []), '1.5-77'];
+globalThis.boopBuilds = [...(globalThis.boopBuilds || []), '1.5-78'];
 
 const R = 0.13;                // how close a drop gets to the floor
 const RW = 0.05;               // ...and to the side walls (close, so a mushroom growing off a wall doesn't wedge drops)
@@ -84,7 +84,8 @@ export class WaterSim {
         }
         this.relax(dt);
         this.slosh();
-        for (let i = 0; i < n; i++) {
+        this.dropBad();
+        for (let i = 0; i < this.n; i++) {
             if (x[i] < RW) x[i] = RW; else if (x[i] > W - RW) x[i] = W - RW;
             if (y[i] < -H + R) y[i] = -H + R; else if (y[i] > -R) y[i] = -R;
             let hit = solid(x[i], y[i], i);
@@ -108,6 +109,7 @@ export class WaterSim {
             if (sp > MAX_SPEED * MAX_SPEED) { const k = MAX_SPEED / Math.sqrt(sp); nvx *= k; nvy *= k; }
             vx[i] = nvx; vy[i] = nvy;
         }
+        this.dropBad();
         // Drops that fall back into a still pool become part of it.
         if (this.surface) {
             for (let i = this.n - 1; i >= 0; i--) {
@@ -115,6 +117,17 @@ export class WaterSim {
                 const last = --this.n;
                 x[i] = x[last]; y[i] = y[last]; vx[i] = vx[last]; vy[i] = vy[last]; this.size[i] = this.size[last];
             }
+        }
+    }
+    // A drop whose position or speed isn't a plain number (NaN or infinite, from anywhere) would
+    // spread to its neighbours and crash the physics engine's lookups, so it's quietly removed.
+    // Clamping can't catch it: every comparison with NaN is false.
+    dropBad() {
+        const { x, y, vx, vy, size } = this;
+        for (let i = this.n - 1; i >= 0; i--) {
+            if (Number.isFinite(x[i]) && Number.isFinite(y[i]) && Number.isFinite(vx[i]) && Number.isFinite(vy[i])) continue;
+            const last = --this.n;
+            x[i] = x[last]; y[i] = y[last]; vx[i] = vx[last]; vy[i] = vy[last]; size[i] = size[last];
         }
     }
     // Balls going through: drops in the way are shoved aside and carried along a bit, so a ball
@@ -416,7 +429,7 @@ export function makeWater(scene, renderer) {
         surfaceAt: (x) => colTop[Math.max(0, Math.min(COLS - 1, Math.floor(x / COL_W)))] || null,
         flowAt: (x) => colFlow[Math.max(0, Math.min(COLS - 1, Math.floor(x / COL_W)))],
         // Tip the water: t radians, + leans down to the right (the phone tipped that way).
-        setTilt(t) { if (Math.abs(t - tiltWas) > 0.003) sim.calm = 0; tiltWas = t; sim.gx = GRAVITY * Math.sin(t); sim.gy = -GRAVITY * Math.cos(t); },
+        setTilt(t) { if (!Number.isFinite(t)) t = 0; if (Math.abs(t - tiltWas) > 0.003) sim.calm = 0; tiltWas = t; sim.gx = GRAVITY * Math.sin(t); sim.gy = -GRAVITY * Math.cos(t); },
         // Shift the drawing (the golf stage's water rides in with its zone as it slides up).
         setOffset(y) { offset = y; },
         // balls: [{ x, y, vx, vy }], the ones on the board right now. wake: something nearby moved
