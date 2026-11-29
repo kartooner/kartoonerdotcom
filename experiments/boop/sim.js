@@ -2,7 +2,7 @@
 // plays the shot ahead, so the dotted line always matches what the real shot will do.
 
 import { SHAPES, SHAPE_VARIANTS, zoneSpec, STYLES, MIN_PICKUP_GAP, propGap, pickRecipe, MUSHROOM_FROM } from './zones.js';
-(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.5-77');   // build stamp: game.js checks every file matches
+(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.5-78');   // build stamp: game.js checks every file matches
 export { zoneSpec };
 
 export const W = 9;                 // field width in cells
@@ -232,6 +232,7 @@ const BALL_FILTER = G.BLOCK | G.WALL | G.PICKUP | G.LOOSE | G.PROP | G.JELLO;
 // Bigger numbers look a bit bulkier, and a block shrinks a little as it wears down, but never
 // below about 85%: the last blocks of a zone shouldn't turn into slivers.
 export function blockScale(hp, hp0) {
+    hp0 = Math.max(1, hp0 || 1);                // never divide by zero (or log it)
     const bulk = 0.9 + 0.1 * Math.min(1, Math.log(hp0) / Math.log(60));
     return bulk * (0.94 + 0.06 * Math.max(0, hp) / hp0);
 }
@@ -240,6 +241,12 @@ export class Sim {
     constructor(R, world, s) {
         this.R = R;
         this.world = world;
+        // Rapier's lookup tree only catches up with removals on the next step; until then, lookups
+        // can still meet the removed thing. queryStale says "something went; not stepped yet".
+        this.queryStale = true;
+        const removeBody = world.removeRigidBody.bind(world), removeCollider = world.removeCollider.bind(world);
+        world.removeRigidBody = (b) => { this.queryStale = true; return removeBody(b); };
+        world.removeCollider = (c, wake) => { this.queryStale = true; return removeCollider(c, wake); };
         this.s = s;                         // plain data: safe to structuredClone
         this.queue = new R.EventQueue(true);
         this.events = [];                   // read and cleared by the renderer
@@ -2108,6 +2115,7 @@ export class Sim {
             ball.pv = [v.x, v.y];               // velocity going into this step, to measure impacts
         }
         world.step(this.queue);
+        this.queryStale = false;
         s.step += 1;
 
         const contacts = [];
