@@ -2,7 +2,7 @@
 // plays the shot ahead, so the dotted line always matches what the real shot will do.
 
 import { SHAPES, SHAPE_VARIANTS, zoneSpec, STYLES, MIN_PICKUP_GAP, propGap, pickRecipe, MUSHROOM_FROM } from './zones.js';
-(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.5-78');   // build stamp: game.js checks every file matches
+(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.5-79');   // build stamp: game.js checks every file matches
 export { zoneSpec };
 
 export const W = 9;                 // field width in cells
@@ -292,6 +292,42 @@ export class Sim {
         // can't be broken, so that zone could never be cleared): take them away.
         if (sim.s.bonus?.kind !== 'tower') for (const id in sim.s.blocks) if (sim.s.blocks[id].tower) sim.removeBlock(sim.s.blocks[id], false);
         return sim;
+    }
+
+    // Keep moving blocks and props between the side walls. Nailed blocks and props don't collide
+    // with the walls (so a block or a vine set right against one doesn't jitter), which meant a
+    // shove or a swing could carry one out through the side. After each step, anything poking
+    // past a wall is moved back in and stops heading out.
+    keepInside() {
+        const { world, s } = this;
+        for (const id in s.blocks) {
+            const b = s.blocks[id], body = world.getRigidBody(b.body);
+            if (!body || body.isFixed()) continue;
+            const t = body.translation(), a = body.rotation(), c = Math.cos(a), sn = Math.sin(a), k = b.scale;
+            const reach = 0.5 * k * (Math.abs(c) + Math.abs(sn));      // a turned cell's half-width
+            let lo = Infinity, hi = -Infinity;
+            for (const [x, y] of b.cells) {
+                const wx = t.x + (x * c - y * sn) * k;
+                if (wx - reach < lo) lo = wx - reach;
+                if (wx + reach > hi) hi = wx + reach;
+            }
+            const shift = lo < -0.02 ? -lo : hi > W + 0.02 ? W - hi : 0;
+            if (shift) this.nudgeIn(body, shift);
+        }
+        for (const id in s.props) {
+            for (const h of s.props[id].bodies ?? []) {
+                const body = world.getRigidBody(h);
+                if (!body || body.isFixed()) continue;
+                const x = body.translation().x;
+                const shift = x < 0 ? -x : x > W ? W - x : 0;
+                if (shift) this.nudgeIn(body, shift);
+            }
+        }
+    }
+    nudgeIn(body, shift) {
+        const t = body.translation(), v = body.linvel();
+        body.setTranslation({ x: t.x + shift, y: t.y }, true);
+        if (v.x * shift < 0) body.setLinvel({ x: 0, y: v.y }, true);     // it was heading out: stop that
     }
 
     free() {
@@ -2116,6 +2152,7 @@ export class Sim {
         }
         world.step(this.queue);
         this.queryStale = false;
+        this.keepInside();
         s.step += 1;
 
         const contacts = [];

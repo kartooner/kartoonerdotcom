@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.5-78';
+const BUILD = '1.5-79';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -401,6 +401,13 @@ function buildBlockView(b) {
         bomb = makeBombParts(b.id);
         group.add(bomb.group);
     }
+    // Each block draws in a slab of layers of its own (the block, then its number, jar, star or
+    // bomb parts, in their usual order), so a block in front covers everything of the one behind
+    // it, its number included. Jelly blocks are the bottom slabs: they're see-through, and read
+    // right behind a solid block. Everything stays between the water (0.5) and the crumbs,
+    // leaves and props drawn over the blocks (2 and up).
+    const layer = 1 + (b.jello ? 0 : 0.4) + (b.id % 400) * 0.001;
+    group.traverse((o) => { if (o.isMesh) o.renderOrder = layer + (o.renderOrder || 0) * 0.0001; });
     scene.add(group);
     const v = { group, mesh, label, nailWob: {}, hp: -1, punch: 0, jello: b.jello, neutral: b.neutral, bomb, star, big: b.cells.length >= 5 || (b.jar && b.cells.length === 4), trail: [], cells: b.cells, jar: b.jar };
     if (b.jar) v.jarMesh = group.children.find((o) => o.userData.jarMat);
