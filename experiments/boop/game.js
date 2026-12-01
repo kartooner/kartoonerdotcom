@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.5-79';
+const BUILD = '1.5-80';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -521,14 +521,32 @@ function updateBlockView(v, b, frameDt) {
     }
 }
 
+// Props (windmills, mushrooms, vines, hoops...) and +1 rings draw just above every block (blocks
+// take 1.0-1.8, see buildBlockView), keeping their own order among their parts: a mushroom growing
+// off a block shows its whole stalk, and a ring a block slides over stays on top, label and all.
+// Still under crumbs (4) and floaters (5).
+const PROP_LAYER = 1.85;
+function liftOverBlocks(obj) {
+    obj.traverse((o) => { if (o.isMesh || o.isLine) o.renderOrder = PROP_LAYER + (o.renderOrder || 1) * 0.02; });
+}
+const PICKUP_INK = 0x2b2622;
+const pickupDisc = new THREE.CircleGeometry(0.235, 28);
+const pickupDiscMat = mat(0xffffff, { transparent: true, depthWrite: false });
+pickupDisc.userData.keep = pickupDiscMat.userData.keep = true;
 function buildPickupView(pk) {
     const group = new THREE.Group();
-    const ring = makeSketch({ kind: SHAPE.RING, size: [0.25], ring: 0.045, edge: 0, role: 'line', inkFill: true, wob: 0.35, seed: pk.id * 3.1, margin: 0.12 });
-    const label = makeLabel('+1', theme.text, 'hand');
+    // Dark ink on a white middle in both themes (the dark theme's light ink would vanish on it).
+    const ring = makeSketch({ kind: SHAPE.RING, size: [0.25], ring: 0.045, edge: 0, role: 'edge', inkFill: true, wob: 0.35, seed: pk.id * 3.1, margin: 0.12 });
+    const label = makeLabel('+1', PICKUP_INK, 'hand');
     group.userData.label = label;
     label.scale.setScalar(0.46);
     label.position.z = 0.1;
-    group.add(ring, label);
+    // A white middle, so the ring reads as a solid token over blocks, water and field alike.
+    const disc = new THREE.Mesh(pickupDisc, pickupDiscMat);
+    disc.position.z = -0.01;
+    disc.renderOrder = 0.5;                  // under the ring and its label (see liftOverBlocks)
+    group.add(disc, ring, label);
+    liftOverBlocks(group);
     scene.add(group);
     pickupViews.set(pk.id, group);
     return group;
@@ -555,6 +573,7 @@ const { buildVineLink, makeBombParts, GOLF_WATER } = propArt;
 const animateBomb = (...a) => { if (propArt.animateBomb(...a)) animating = true; };
 function buildPropView(pr) {
     const v = propArt.buildPropView(pr);
+    liftOverBlocks(v.group);
     scene.add(v.group);
     propViews.set(pr.id, v);
     if (water && pr.kind === 'golf' && pr.water) {
@@ -572,7 +591,7 @@ function syncVine(v, pr) {
     const draw = (l, fade) => {
         live.add(l.body);
         let g = v.links.get(l.body);
-        if (!g) { g = buildVineLink(v.group, pr.id * 7 + l.lid, pr.len); v.links.set(l.body, g); }
+        if (!g) { g = buildVineLink(v.group, pr.id * 7 + l.lid, pr.len); liftOverBlocks(g); v.links.set(l.body, g); }
         const body = sim.world.getRigidBody(l.body);
         const p = body.translation();
         // Keep drawing only while a link visibly moves (a vine tied to a nailed block can
@@ -2114,7 +2133,6 @@ function applyTheme(name) {
         if (v.jello) { v.label.userData.color = theme.jelloText; drawLabel(v.label, String(v.hp)); }
     }
     for (const v of propViews.values()) propArt.retint(v, name);
-    for (const g of pickupViews.values()) { g.userData.label.userData.color = theme.text; drawLabel(g.userData.label, '+1'); }
     const next = name === 'dark' ? 'light' : 'dark';
     themeButton.setAttribute('aria-label', `Switch to ${next} mode`);
     $('theme-switch').setAttribute('aria-checked', String(name === 'dark'));
