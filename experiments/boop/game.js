@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.5-79';
+const BUILD = '1.5-80';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -521,6 +521,14 @@ function updateBlockView(v, b, frameDt) {
     }
 }
 
+// Props (windmills, mushrooms, vines, hoops...) and +1 rings draw just above every block (blocks
+// take 1.0-1.8, see buildBlockView), keeping their own order among their parts: a mushroom growing
+// off a block shows its whole stalk, and a ring a block slides over stays on top, label and all.
+// Still under crumbs (4) and floaters (5).
+const PROP_LAYER = 1.85;
+function liftOverBlocks(obj) {
+    obj.traverse((o) => { if (o.isMesh || o.isLine) o.renderOrder = PROP_LAYER + (o.renderOrder || 1) * 0.02; });
+}
 function buildPickupView(pk) {
     const group = new THREE.Group();
     const ring = makeSketch({ kind: SHAPE.RING, size: [0.25], ring: 0.045, edge: 0, role: 'line', inkFill: true, wob: 0.35, seed: pk.id * 3.1, margin: 0.12 });
@@ -529,6 +537,7 @@ function buildPickupView(pk) {
     label.scale.setScalar(0.46);
     label.position.z = 0.1;
     group.add(ring, label);
+    liftOverBlocks(group);
     scene.add(group);
     pickupViews.set(pk.id, group);
     return group;
@@ -555,6 +564,7 @@ const { buildVineLink, makeBombParts, GOLF_WATER } = propArt;
 const animateBomb = (...a) => { if (propArt.animateBomb(...a)) animating = true; };
 function buildPropView(pr) {
     const v = propArt.buildPropView(pr);
+    liftOverBlocks(v.group);
     scene.add(v.group);
     propViews.set(pr.id, v);
     if (water && pr.kind === 'golf' && pr.water) {
@@ -572,7 +582,7 @@ function syncVine(v, pr) {
     const draw = (l, fade) => {
         live.add(l.body);
         let g = v.links.get(l.body);
-        if (!g) { g = buildVineLink(v.group, pr.id * 7 + l.lid, pr.len); v.links.set(l.body, g); }
+        if (!g) { g = buildVineLink(v.group, pr.id * 7 + l.lid, pr.len); liftOverBlocks(g); v.links.set(l.body, g); }
         const body = sim.world.getRigidBody(l.body);
         const p = body.translation();
         // Keep drawing only while a link visibly moves (a vine tied to a nailed block can
