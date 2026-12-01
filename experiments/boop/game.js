@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-82';
+const BUILD = '1.6-83';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -60,17 +60,20 @@ const hud = {
 // Some browsers can't hand out WebGL (hardware acceleration off, GPU blocked, too many tabs using it).
 // Try once more without antialiasing; if that fails too, say so plainly instead of a blank screen.
 function makeRenderer() {
-    for (const antialias of [true, false]) {
-        try { return new THREE.WebGLRenderer({ antialias }); } catch { /* try the next option */ }
-    }
+    // No multisampling: every shape smooths its own edges in its shader, so it changes almost
+    // nothing on screen (0.007% of pixels), and saves a lot of GPU memory traffic on every frame.
+    try { return new THREE.WebGLRenderer({ antialias: false }); } catch { /* falls through to the message below */ }
     globalThis.boopNoWebGL?.();
     throw new Error('Boop: no WebGL');
 }
 const renderer = makeRenderer();
+const PERF = /[?&]perf=1/.test(location.search);              // test link: see drawScene
+const PERF_DPR = Number(new URLSearchParams(location.search).get('dpr')) || 0;
 // Resolution steps down if frames run slow (the hand-drawn block shader runs on every pixel).
 const PIXEL_RATIOS = [2, 1.5, 1].filter((r) => r <= Math.max(1, window.devicePixelRatio));
 let pixelStep = 0;
 renderer.setPixelRatio(PIXEL_RATIOS[0]);
+if (PERF_DPR) renderer.setPixelRatio(PERF_DPR);
 
 $('stage').appendChild(renderer.domElement);
 
@@ -207,7 +210,51 @@ const fieldMat = makeFieldMaterial(H);   // field colour plus faint crayon hatch
 const fieldMesh = new THREE.Mesh(unitSquare, fieldMat);
 fieldMesh.scale.set(W, H, 1);
 fieldMesh.position.set(W / 2, -H / 2, -1);
-scene.add(fieldMesh);
+// The field's shader (paper colour plus crayon hatching, with noise for every pixel) only changes
+// when the zone's tint, the theme or the screen does, so it's drawn once into a picture at the
+// screen's own pixel density, and the board shows that picture. Same look, a fraction of the work.
+// The picture reaches a little past the field, so the hand-drawn frame goes in it too, and still
+// water (the golf pool, a jar's pool) once it's settled (see drawScene).
+const fieldScene = new THREE.Scene();
+fieldScene.add(fieldMesh);
+const BAKE_PAD = 0.35;
+const fieldCam = new THREE.OrthographicCamera(-BAKE_PAD, W + BAKE_PAD, BAKE_PAD, -H - BAKE_PAD, -10, 10);
+const fieldRT = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
+fieldRT.texture.colorSpace = THREE.SRGBColorSpace;
+const fieldShow = new THREE.Mesh(unitSquare, new THREE.MeshBasicMaterial({ map: fieldRT.texture }));
+fieldShow.scale.set(W + BAKE_PAD * 2, H + BAKE_PAD * 2, 1);
+fieldShow.position.set(W / 2, -H / 2, -1);
+fieldShow.material.userData.keep = true;
+scene.add(fieldShow);
+let fieldKey = '';
+const fieldBuf = new THREE.Vector2(), bakeClear = new THREE.Color();
+// Returns whether the water went into the picture (then it isn't drawn live this frame).
+function bakeField() {
+    const u = fieldMat.uniforms;
+    renderer.getDrawingBufferSize(fieldBuf);
+    const pxPerCell = fieldBuf.y / (camera.top - camera.bottom);
+    const w = Math.max(1, Math.round((W + BAKE_PAD * 2) * pxPerCell)), h = Math.max(1, Math.round((H + BAKE_PAD * 2) * pxPerCell));
+    // Balls draw before the water, so one under it shows through tinted (the golf pool): the
+    // water goes in only with no ball about.
+    const wm = water.mesh, wet = water.still() && !sim?.s.balls.length && !fadingBalls.length && !bobbing.length;
+    const key = `${u.uField.value.getHex()}|${u.uHatch.value.getHex()}|${u.uStrength.value}|${u.uBonus.value}|${w}x${h}|${theme.paper}|${boardFrame.material.uniforms.uInk.value.getHex()}`
+        + (wet ? `|w${water.version()}|${wm.position.x},${wm.position.y},${wm.scale.x},${wm.scale.y}` : '');
+    if (key === fieldKey) return wet;
+    fieldKey = key;
+    if (fieldRT.width !== w || fieldRT.height !== h) fieldRT.setSize(w, h);
+    const was = renderer.getRenderTarget(), clearWas = renderer.getClearColor(bakeClear).getHex(), alphaWas = renderer.getClearAlpha();
+    renderer.setRenderTarget(fieldRT);
+    renderer.setClearColor(theme.paper, 1);   // past the field's edge it's the page, like the screen behind
+    renderer.clear();
+    fieldScene.add(boardFrame);
+    if (wet) fieldScene.add(wm);
+    renderer.render(fieldScene, fieldCam);
+    scene.add(boardFrame);
+    if (wet) scene.add(wm);
+    renderer.setRenderTarget(was);
+    renderer.setClearColor(clearWas, alphaWas);
+    return wet;
+}
 
 // A hand-drawn frame around the playfield, so it reads as a board someone sketched.
 const boardFrame = makeSketch({ kind: SHAPE.BOX, size: [W / 2 + 0.05, H / 2 + 0.05], round: 0.06, edge: 0.09,
@@ -454,10 +501,11 @@ function updateNails(v, b, frameDt) {
 
 function updateBlockView(v, b, frameDt) {
     if (v.star) {   // twinkles whenever the board is drawn (still with Reduce Motion: 2.0 is between sheen sweeps)
+        if (!calmMotion.matches) idleMotion = true;
         const t = calmMotion.matches ? 2 : performance.now() / 1000;
         v.mesh.material.uniforms.uTime.value = t % 1000; v.star.scale.setScalar(calmMotion.matches ? 1 : 1 + 0.25 * Math.sin(t * 5)); v.star.rotation.z = t * 0.6;
     }
-    if (v.bomb) animateBomb(v.bomb, b.lit, frameDt, v.group);
+    if (v.bomb) { animateBomb(v.bomb, b.lit, frameDt, v.group); idleMotion = true; }   // its spark flickers
     const u = v.mesh.material.uniforms;
     let nailMoving = false;
     for (const id in v.nailWob) if (v.nailWob[id] < 0.5) { nailMoving = true; break; }
@@ -702,7 +750,7 @@ function syncView(frameDt) {
         const v = propViews.get(pr.id) ?? buildPropView(pr);
         if (v.vine) { syncVine(v, pr); continue; }
         if (v.body == null) v.group.position.y = pr.y + zoneOffset;   // a mushroom follows its body (below)
-        if (v.bomb) animateBomb(v.bomb, pr.lit, frameDt, v.group);
+        if (v.bomb) { animateBomb(v.bomb, pr.lit, frameDt, v.group); idleMotion = true; }   // its spark flickers
         if (v.swishT != null) {
             // A swish: the net drops and stretches with the ball, sways, and springs back.
             v.swishT += frameDt;
@@ -1015,6 +1063,7 @@ let guideAngle = null;
 // The shot always fires at the angle the guide on screen was drawn for, even if the
 // guide is a frame behind your finger.
 let guideCost = 0;
+let guideChangedAt = 0;          // when the guide last moved (a finger held still stops redrawing)
 let lastContacts = [];
 let lastGuideAt = -Infinity;
 let guideX = null;
@@ -1028,6 +1077,7 @@ function drawGuide(angle) {
     lastGuideAt = now;
     const t0 = now;
     guideAngle = angle;
+    guideChangedAt = now;
     guideX = launchAt().x;
     // On the slow, floaty bonus stages the guide shows the whole arc, up to the first thing it hits.
     const arcs = arcShots(sim.s.bonus?.kind);
@@ -1081,7 +1131,7 @@ function drawGuide(angle) {
 // The guide draws faint while the aim is moving and inks in once you hold steady, so you can
 // feel when it's settled.
 const GUIDE_FAINT = 0.38, GUIDE_FULL = 0.9, STEADY_AFTER = 0.12;
-let steadyFor = 0, inkAngle = null, inkX = null;
+let steadyFor = 0, inkAngle = null, inkX = null, guideInked = false;
 function inkGuide(dt) {
     const a = aimTarget, x = launchAt().x;
     if (inkAngle === null || Math.abs(a - inkAngle) > 0.0015 || Math.abs(x - inkX) > 0.002 || grabbing) steadyFor = 0;
@@ -1089,6 +1139,7 @@ function inkGuide(dt) {
     inkAngle = a; inkX = x;
     const want = steadyFor > STEADY_AFTER ? GUIDE_FULL : GUIDE_FAINT;
     const op = dots.material.opacity;
+    guideInked = Math.abs(op - want) <= 0.005 && want !== GUIDE_FAINT;
     if (Math.abs(op - want) > 0.005) {
         dots.material.opacity = op + (want - op) * (1 - Math.exp(-dt * 14));
         animating = true;
@@ -2041,7 +2092,7 @@ function watchFrameRate(rawDt) {
     timedFrames += 1;
     if (rawDt > pace * 1.6) slowFrames += 1;
     if (timedFrames < 60) return;
-    if (slowFrames >= 15 && pixelStep < PIXEL_RATIOS.length - 1) {
+    if (slowFrames >= 15 && pixelStep < PIXEL_RATIOS.length - 1 && !PERF_DPR) {
         pixelStep += 1;
         renderer.setPixelRatio(PIXEL_RATIOS[pixelStep]);
         fitCamera();
@@ -2049,7 +2100,7 @@ function watchFrameRate(rawDt) {
     slowFrames = 0;
     timedFrames = 0;
 }
-let lastRender = -Infinity, lastInput = 0, animating = false;
+let lastRender = -Infinity, lastInput = 0, animating = false, idleMotion = false;
 
 // Frame pacing: a steady rate feels smoother than a wandering one. We aim for 60; if this
 // device can't hold it, we settle at 30 and try 60 again later. The physics has its own
@@ -2070,8 +2121,38 @@ function pace(now, workMs) {
     if (paceWindows <= -4) { targetFps = 60; paceWindows = 0; }         // ~8 easy seconds: try 60 again
     paceFrames = paceMissed = paceWork = 0;
 }
-for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel']) {
+for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'resize']) {
     window.addEventListener(type, () => { lastInput = performance.now(); }, { passive: true, capture: true });
+}
+// Test link: ?perf=1 shows a small readout (draws a second, the game's JavaScript per frame,
+// and how long each draw takes the GPU, timed by waiting for it to finish, so only in this mode).
+// &dpr=2 holds the resolution there, so runs compare fairly.
+const perf = { frames: 0, draws: 0, jsMs: 0, drawMs: 0, t0: performance.now(), last: null };
+let perfEl = null;
+const perfPx = new Uint8Array(4);
+function drawScene() {
+    const wet = bakeField();
+    if (wet) water.mesh.visible = false;          // it's in the background picture
+    if (!PERF) { renderer.render(scene, camera); if (wet) water.mesh.visible = true; return; }
+    const t = performance.now();
+    renderer.render(scene, camera);
+    if (wet) water.mesh.visible = true;
+    const gl = renderer.getContext();
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, perfPx);   // waits for the GPU to finish the frame
+    perf.drawMs += performance.now() - t;
+    perf.draws += 1;
+}
+function perfFrame(now, jsMs) {
+    perf.frames += 1; perf.jsMs += jsMs;
+    if (now - perf.t0 < 1000) return;
+    const secs = (now - perf.t0) / 1000;
+    perf.last = { drawsPerSec: +(perf.draws / secs).toFixed(1), jsMsPerFrame: +(perf.jsMs / Math.max(1, perf.frames)).toFixed(2),
+        drawMs: +(perf.drawMs / Math.max(1, perf.draws)).toFixed(2), gpuMsPerSec: +(perf.drawMs / secs).toFixed(1),
+        dpr: renderer.getPixelRatio(), targetFps, calls: renderer.info.render.calls, phase };
+    perf.frames = perf.draws = perf.jsMs = perf.drawMs = 0; perf.t0 = now;
+    if (!perfEl) { perfEl = document.createElement('pre'); perfEl.style.cssText = 'position:fixed;left:4px;bottom:44px;z-index:50;margin:0;padding:4px 6px;font:11px/1.3 ui-monospace,monospace;background:#000a;color:#fff;border-radius:4px;pointer-events:none'; document.body.appendChild(perfEl); }
+    const l = perf.last;
+    perfEl.textContent = `${l.drawsPerSec} draws/s · GPU ${l.drawMs} ms/draw (${l.gpuMsPerSec} ms/s)\nJS ${l.jsMsPerFrame} ms/frame · ${l.calls} calls · ${l.dpr}x · ${l.targetFps} fps`;
 }
 function frame(now) {
     // Skip screen refreshes that come sooner than the target rate.
@@ -2093,6 +2174,7 @@ function frame(now) {
         }
         if (noteShown) placeNote();
         animating = false;          // set by syncView if anything on the board is still moving
+        idleMotion = jarMats.size > 0 && !calmMotion.matches;   // ...and idleMotion if something on it gently moves by itself (a jar sloshing)
         syncView(dt);
         if (water) updateWater(dt);
         crumbs.update(dt);
@@ -2100,14 +2182,19 @@ function frame(now) {
     // Short shake when a tumbling block lands hard.
     shake = Math.max(0, shake - frameDt * 0.6);
     camera.position.set((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, 0);
-    // Don't redraw a picture that hasn't changed (it's mostly about battery): twice a second
-    // behind a menu, ten times a second while you're thinking about a shot, and every frame
-    // the moment anything moves or you touch the board.
+    // Don't redraw a picture that hasn't changed (it's mostly about battery). Every frame the moment
+    // anything moves or you touch the board. While you think about a shot (or hold your finger
+    // still), ten times a second if something gently moves by itself (a gold block's twinkle, a
+    // bomb's spark, a jar sloshing), otherwise once a second just in case. Behind a menu, once a
+    // second. Input, resizing and theme changes count as touching the board.
     const still = sim && paused() && phase !== 'descend';
-    const idle = sim && !still && phase === 'aim' && !aiming && !keyAim && !worldSettling && !animating && shake === 0
+    const holding = (aiming || keyAim) && now - guideChangedAt > 250 && guideInked;
+    const idle = sim && !still && phase === 'aim' && (!(aiming || keyAim) || holding) && !worldSettling && !animating && shake === 0
         && now - lastInput > 400 && !crumbs.active();   // (while aiming the world only steps when worldSettling)
-    const every = still ? 500 : idle ? 100 : 0;
-    if (now - lastRender >= every) { renderer.render(scene, camera); lastRender = now; }
+    const every = still ? 1000 : idle ? (idleMotion ? 100 : 1000) : 0;
+    const jsMs = performance.now() - workStart;
+    if (now - lastRender >= every) { drawScene(); lastRender = now; }
+    if (PERF) perfFrame(now, jsMs);
     if (!document.hidden && rawDt < 0.5 && now > settleUntil) pace(now, performance.now() - workStart);
     requestAnimationFrame(frame);
 }
@@ -2524,6 +2611,7 @@ window.__boop = {
     get pixelRatio() { return renderer.getPixelRatio(); },
     get soundOn() { return audio.on; },
     get targetFps() { return targetFps; },
+    get perf() { return perf.last; },
     get guide() { return { angle: guideAngle, contacts: lastContacts, cost: guideCost }; },
     // Why the board isn't idling (each should be false/0 for it to drop to ~10 fps).
     get idleBlockers() { return { aiming, keyAim, worldSettling, animating, shake, crumbs: crumbs.active(), unsettled: !sim.settled() }; },
