@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="1.6-81">
+<html lang="en" data-build="1.6-82">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -461,7 +461,8 @@
         #over .promo, #over #btn-plooka { display: none; }
         #over.free-end .promo { display: block; margin: 18px auto 28px; max-width: 30ch; font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
         #over.free-end #btn-plooka { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-        #over.free-end .best, #over.free-end #btn-over-menu { display: none; }
+        #over.free-end .best, #over.free-end #btn-over-menu, #over.free-end .say { display: none; }
+        #over.free-end .over-buddy { margin-top: auto; }   /* the bubble (hidden here) is what centres the screen otherwise */
         #over .best.new { color: var(--accent); font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-size: 1.375rem; font-weight: normal; }
         #menu .menu-links .feedback, #over .menu-links .feedback { margin: 0; }
         #over .result { text-wrap: balance; }
@@ -785,7 +786,7 @@
             <p class="result" id="over-result"></p>
             <p class="stats" id="over-stats"></p>
             <p class="best" id="over-best"></p>
-            <p class="promo" id="over-promo">Want to keep digging? <b>Plooka!</b> goes on past depth 40, where the zones start to flood, and it's made for iPhone and iPad. Coming soon.</p>
+            <p class="promo" id="over-promo">Want to play more? <b>Plooka!</b> is the iPhone and iPad version of this game, with even more to dig into. Coming soon.</p>
             <div class="actions">
                 <a class="btn btn-primary" id="btn-plooka" href="/games/plooka/">About Plooka!</a>
                 <button class="btn btn-primary" id="btn-again" type="button">Play again</button>
@@ -904,39 +905,39 @@
             "imports": {
                 "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
                 "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier2d-compat@0.19.3/rapier.mjs",
-                "./sim.js": "./sim.js?v=1.6-81",
-                "./zones.js": "./zones.js?v=1.6-81",
-                "./blockshader.js": "./blockshader.js?v=1.6-81",
-                "./sketch.js": "./sketch.js?v=1.6-81",
-                "./balls.js": "./balls.js?v=1.6-81",
-                "./labels.js": "./labels.js?v=1.6-81",
-                "./audio.js": "./audio.js?v=1.6-81",
-                "./theme.js": "./theme.js?v=1.6-81",
-                "./crumbs.js": "./crumbs.js?v=1.6-81",
-                "./buddy.js": "./buddy.js?v=1.6-81",
-                "./season.js": "./season.js?v=1.6-81",
-                "./leaves.js": "./leaves.js?v=1.6-81",
-                "./water.js": "./water.js?v=1.6-81",
-                "./props.js": "./props.js?v=1.6-81"
+                "./sim.js": "./sim.js?v=1.6-82",
+                "./zones.js": "./zones.js?v=1.6-82",
+                "./blockshader.js": "./blockshader.js?v=1.6-82",
+                "./sketch.js": "./sketch.js?v=1.6-82",
+                "./balls.js": "./balls.js?v=1.6-82",
+                "./labels.js": "./labels.js?v=1.6-82",
+                "./audio.js": "./audio.js?v=1.6-82",
+                "./theme.js": "./theme.js?v=1.6-82",
+                "./crumbs.js": "./crumbs.js?v=1.6-82",
+                "./buddy.js": "./buddy.js?v=1.6-82",
+                "./season.js": "./season.js?v=1.6-82",
+                "./leaves.js": "./leaves.js?v=1.6-82",
+                "./water.js": "./water.js?v=1.6-82",
+                "./props.js": "./props.js?v=1.6-82"
             }
         }
     </script>
     <!-- Fetch every module at once instead of one after another. -->
-    <link rel="modulepreload" href="./game.js?v=1.6-81">
-    <link rel="modulepreload" href="./sim.js?v=1.6-81">
-    <link rel="modulepreload" href="./zones.js?v=1.6-81">
-    <link rel="modulepreload" href="./blockshader.js?v=1.6-81">
-    <link rel="modulepreload" href="./sketch.js?v=1.6-81">
-    <link rel="modulepreload" href="./balls.js?v=1.6-81">
-    <link rel="modulepreload" href="./labels.js?v=1.6-81">
-    <link rel="modulepreload" href="./audio.js?v=1.6-81">
-    <link rel="modulepreload" href="./theme.js?v=1.6-81">
-    <link rel="modulepreload" href="./buddy.js?v=1.6-81">
-    <link rel="modulepreload" href="./crumbs.js?v=1.6-81">
-    <link rel="modulepreload" href="./season.js?v=1.6-81">
-    <link rel="modulepreload" href="./leaves.js?v=1.6-81">
-    <link rel="modulepreload" href="./water.js?v=1.6-81">
-    <link rel="modulepreload" href="./props.js?v=1.6-81">
+    <link rel="modulepreload" href="./game.js?v=1.6-82">
+    <link rel="modulepreload" href="./sim.js?v=1.6-82">
+    <link rel="modulepreload" href="./zones.js?v=1.6-82">
+    <link rel="modulepreload" href="./blockshader.js?v=1.6-82">
+    <link rel="modulepreload" href="./sketch.js?v=1.6-82">
+    <link rel="modulepreload" href="./balls.js?v=1.6-82">
+    <link rel="modulepreload" href="./labels.js?v=1.6-82">
+    <link rel="modulepreload" href="./audio.js?v=1.6-82">
+    <link rel="modulepreload" href="./theme.js?v=1.6-82">
+    <link rel="modulepreload" href="./buddy.js?v=1.6-82">
+    <link rel="modulepreload" href="./crumbs.js?v=1.6-82">
+    <link rel="modulepreload" href="./season.js?v=1.6-82">
+    <link rel="modulepreload" href="./leaves.js?v=1.6-82">
+    <link rel="modulepreload" href="./water.js?v=1.6-82">
+    <link rel="modulepreload" href="./props.js?v=1.6-82">
     <!-- If the game can't start (say, a cache served a mix of old and new files just after an
          update), show a plain message with a Reload button instead of a page that won't respond. -->
     <!-- A phone on its side leaves the board too small to play (Safari's bars take the height),
@@ -985,6 +986,6 @@
             };
         })();
     </script>
-    <script type="module" src="./game.js?v=1.6-81"></script>
+    <script type="module" src="./game.js?v=1.6-82"></script>
 </body>
 </html>

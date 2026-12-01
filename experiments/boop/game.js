@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-81';
+const BUILD = '1.6-82';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -1559,10 +1559,9 @@ function freeEnd() {
     audio.clear();
     phase = 'over';
     overMode(true);
-    $('over-result').textContent = `You reached the bottom of the free dig: all ${FREE_DEPTH} zones.`;
+    $('over-result').textContent = "That's the bottom of the free dig.";
     showStats($('over-stats'), runStats().slice(0, 2));
     $('over-best').textContent = '';
-    $('over-say').textContent = 'We made it all the way down! There\'s more below, though.';
     showScreen('over');
 }
 
@@ -2201,9 +2200,9 @@ const ICON = {
 const WHATS_NEW = [
     {
         version: '1.6',
-        line: "New in 1.6: the free dig goes 40 zones deep. Plooka!, coming soon to iPhone and iPad, keeps going.",
+        line: 'New in 1.6: the free dig is 40 zones deep.',
         items: [
-            { icon: 'summary', title: 'A 40-zone dig', text: "Boop on the web is the free dig: clear depth 40 and you've reached the bottom. Plooka!, coming soon to iPhone and iPad, keeps going from there, with flooded zones further down." },
+            { icon: 'summary', title: 'A 40-zone dig', text: "Clear depth 40 and you've reached the bottom. Plooka! keeps digging, coming soon to iPhone and iPad." },
         ],
     },
     {
