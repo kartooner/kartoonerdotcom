@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.5-80';
+const BUILD = '1.6-81';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -1543,7 +1543,31 @@ let stepAlpha = 1;
 function readBest() { try { return Number(localStorage.getItem('boop-best-depth')) || 0; } catch { return 0; } }
 function writeBest(d) { try { localStorage.setItem('boop-best-depth', String(d)); } catch { /* storage blocked */ } }
 
+// Boop on the web is the free dig: 40 zones. Clearing the 40th ends the run with a screen that
+// says so and points to Plooka!, the paid game, which keeps going (and floods past 41).
+const FREE_DEPTH = 40;
+function overMode(free) {
+    $('over').classList.toggle('free-end', free);
+    $('over-title').textContent = free ? 'You made it!' : 'Out of shots';
+    $('btn-again').textContent = free ? 'Start a new dig' : 'Play again';
+    $('btn-again').classList.toggle('btn-primary', !free);
+}
+function freeEnd() {
+    const d = sim.s.depth, before = readBest(), best = TEST_STAGE ? before : Math.max(before, d);
+    if (!TEST_STAGE) writeBest(best);
+    clearSave();
+    audio.clear();
+    phase = 'over';
+    overMode(true);
+    $('over-result').textContent = `You reached the bottom of the free dig: all ${FREE_DEPTH} zones.`;
+    showStats($('over-stats'), runStats().slice(0, 2));
+    $('over-best').textContent = '';
+    $('over-say').textContent = 'We made it all the way down! There\'s more below, though.';
+    showScreen('over');
+}
+
 function gameOver() {
+    overMode(false);
     const d = sim.s.depth, before = readBest(), best = TEST_STAGE ? before : Math.max(before, d);
     if (!TEST_STAGE) writeBest(best);
     clearSave();
@@ -1582,6 +1606,7 @@ function zoneCleared() {
 // over, so "New best!" shows once per run. Relaxed runs just get the milestones.)
 const DEPTH_MARKS = new Set([25, 40, 50, 80]);
 function depthMark(d) {
+    if (d === FREE_DEPTH) return 'Last zone of the free dig!';
     const best = relaxed ? 0 : readBest();
     if (d > LAP && (d - 1) % LAP === 0) return `Lap ${(d - 1) / LAP + 1}!`;
     if (best >= 5 && d === best + 1) return 'New best!';
@@ -1600,6 +1625,8 @@ function showBanner(text) {
 
 const TIDY_EVERY = 5;           // zones between tidy-ups (see tidyUp)
 function startZone() {
+    // The free dig ends once depth 40 is cleared (and skips the stage that would follow it).
+    if (sim.s.depth >= FREE_DEPTH && !TEST_STAGE) { freeEnd(); return; }
     if (runStarted) audio.clear();
     sim.genZone();
     if (water) { water.drain(); addJar(); }
@@ -2172,6 +2199,13 @@ const ICON = {
     shapes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h7v7H6.5v6H3z"/><path d="M13 9h8v4h-4v7h-4z"/></svg>',
 };
 const WHATS_NEW = [
+    {
+        version: '1.6',
+        line: "New in 1.6: the free dig goes 40 zones deep. Plooka!, coming soon to iPhone and iPad, keeps going.",
+        items: [
+            { icon: 'summary', title: 'A 40-zone dig', text: "Boop on the web is the free dig: clear depth 40 and you've reached the bottom. Plooka!, coming soon to iPhone and iPad, keeps going from there, with flooded zones further down." },
+        ],
+    },
     {
         version: '1.5',
         line: 'New in 1.5: Relaxed mode, for a laid-back game or a little player.',
