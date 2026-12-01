@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { W, H, BALL_R } from './sim.js';
 
-globalThis.boopBuilds = [...(globalThis.boopBuilds || []), '1.6-82'];
+globalThis.boopBuilds = [...(globalThis.boopBuilds || []), '1.6-83'];
 
 const R = 0.13;                // how close a drop gets to the floor
 const RW = 0.05;               // ...and to the side walls (close, so a mushroom growing off a wall doesn't wedge drops)
@@ -401,8 +401,15 @@ export function makeWater(scene, renderer) {
         if (surfaceTop != null && surfaceTop < -H + BAND + 0.05) { surfaceTop = null; colTop.fill(0); }
     }
     let fade = 0, draining = false, drawn = false, offset = 0, tiltWas = 0;
+    let version = 0;                    // goes up whenever the water's picture changes (see still)
     return {
         sim,
+        mesh: blob,
+        // Still: a pool (or drops) that won't change until something moves it, so the game can
+        // draw it once into the board's background instead of every frame. version says when
+        // its picture last changed (its place and size are checked separately).
+        still: () => blob.visible && drawn && !draining && fade === 1 && (sim.calm >= 30 || !sim.n),
+        version: () => version,
         spill(...a) { sim.calm = 0; fade = 1; draining = false; return sim.spill(...a); },
         // Off it goes: the zone's done. The blob thins out and is gone in about half a second.
         drain() { if (sim.n || sim.pour.length || pool.top != null) draining = true; },
@@ -410,6 +417,7 @@ export function makeWater(scene, renderer) {
         active: () => sim.n > 0 || sim.pour.length > 0 || pool.top != null,
         // Still water up to y (null: none).
         setPool(y) {
+            version++;
             pool.top = y;
             sim.surface = y == null ? null : surfaceAt;
             poolMesh.visible = y != null;
@@ -418,6 +426,7 @@ export function makeWater(scene, renderer) {
         },
         moving: () => draining || (sim.n > 0 && (sim.pour.length > 0 || sim.balls.length > 0 || sim.calm < 30)),
         setColors(fill, deep, ink) {
+            version++;
             const u = blob.material.uniforms;
             u.uFill.value.setHex(fill); u.uDeep.value.setHex(deep); u.uInk.value.setHex(ink);
         },
@@ -475,6 +484,7 @@ export function makeWater(scene, renderer) {
             renderer.clear();
             renderer.render(dotScene, cam);
             renderer.setRenderTarget(was);
+            version++;
             renderer.setClearColor(clearWas, alphaWas);
         },
     };

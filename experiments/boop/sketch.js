@@ -1,7 +1,7 @@
 // Hand-drawn simple shapes: the board frame, props, +1 rings, the launcher. Same trick as
 // the block shader: the edge gets a slow bend and fine grain so it looks drawn, not machined.
 import * as THREE from 'three';
-(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-82');   // build stamp: game.js checks every file matches
+(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-83');   // build stamp: game.js checks every file matches
 
 export const SHAPE = { BOX: 0, CIRCLE: 1, RING: 2, CAP: 3 };
 
@@ -48,12 +48,21 @@ void main() {
         vec2 q = p / uSize;
         d = max((length(q) - 1.0) * min(uSize.x, uSize.y), -p.y);
     }
+    // The wobble moves the edge by 0.045 at most, so away from the edge it can't change anything:
+    // well outside nothing is drawn, and inside an outline-only shape (the board frame is one big
+    // quad) nothing is drawn either, so those pixels stop here. Inside a filled shape it's all
+    // fill, so the noise is skipped. Only pixels near the edge work it out.
+    float reach = 0.045 * uWob + fwidth(d) * 2.0 + 0.01, band = uEdge + 0.01 * uWob + reach + 0.06;   // + room, so where the noise stops, the fill is already solid
+    if (d > reach || (uFilled < 0.5 && d < -band)) discard;
     vec2 q = p + uSeed;
-    d += ((noise(q * 2.6) - 0.5) * 0.06 + (noise(q * 19.0) - 0.5) * 0.03) * uWob;
+    float edgeW = uEdge;
+    if (d > -band) {
+        d += ((noise(q * 2.6) - 0.5) * 0.06 + (noise(q * 19.0) - 0.5) * 0.03) * uWob;
+        edgeW += (noise(q * 31.0) - 0.5) * 0.02 * uWob;
+    }
 
     float aa = fwidth(d);
     float inside = 1.0 - smoothstep(-aa, aa, d);
-    float edgeW = uEdge + (noise(q * 31.0) - 0.5) * 0.02 * uWob;
     float fillMask = 1.0 - smoothstep(-aa, aa, d + edgeW);
     // Outline-only shapes keep just the band along the edge.
     float a = mix(inside - fillMask, inside, uFilled);

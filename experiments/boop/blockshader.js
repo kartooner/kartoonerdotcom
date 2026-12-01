@@ -2,7 +2,7 @@
 // so there are no seams. It wobbles the edge so it looks hand-drawn, and each number tier gets
 // its own pattern so you can tell them apart without relying on colour.
 import * as THREE from 'three';
-(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-82');   // build stamp: game.js checks every file matches
+(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-83');   // build stamp: game.js checks every file matches
 
 // Tiers by the number on the block. Each has a colour AND a pattern.
 // Number colour is chosen for contrast (all pass 3:1 for large bold text, most pass 4.5:1).
@@ -108,14 +108,23 @@ void main() {
     float pokeDist = length(p - uPoke.xy);
     d -= uJello * uPoke.z * 0.11 * exp(-pokeDist * pokeDist / 0.18);
     float dSmooth = d * uK;                 // the shape before the hand-drawn wobble, for lighting
+    // Away from the edge the hand-drawn wobble can't change anything (it moves the edge by
+    // 0.05 at most): well outside, nothing gets drawn, so it stops here; well inside, it's all
+    // fill. So the noise is only worked out near the edge, where it shows. (Jelly keeps the full
+    // path: its shine reads how the shape changes from pixel to pixel.)
+    if (dSmooth > 0.09 && uJello < 0.5) discard;
     // Hand-drawn edge: a slow bend plus fine crayon grain.
     vec2 q = p + uSeed;
-    float wob = (noise(q * 2.6) - 0.5) * 0.07 + (noise(q * 19.0) - 0.5) * 0.035;
+    float wob = 0.0;
+    float edgeW = mix(0.065, 0.045, uJello);
+    if (dSmooth > -0.25 || uJello > 0.5) {      // (-0.25: where the noise stops, the fill is already solid)
+        wob = (noise(q * 2.6) - 0.5) * 0.07 + (noise(q * 19.0) - 0.5) * 0.035;
+        edgeW += (noise(q * 31.0) - 0.5) * 0.02;
+    }
     d = (d + wob) * uK;
 
     float aa = fwidth(d);
     float inside = 1.0 - smoothstep(-aa, aa, d);
-    float edgeW = mix(0.065, 0.045, uJello) + (noise(q * 31.0) - 0.5) * 0.02;
     float fillMask = 1.0 - smoothstep(-aa, aa, d + edgeW);
 
     vec3 fill = uFill;
@@ -217,6 +226,7 @@ void main() {
         if (i >= uNails) break;
         vec4 nl = uNail[i];
         vec2 dp = vP - nl.xy;
+        if (dot(dp, dp) > 0.04) continue;    // nowhere near this nail (its head is 0.14 across at most)
         float c = cos(nl.w), sn = sin(nl.w);
         dp = vec2(c * dp.x + sn * dp.y, -sn * dp.x + c * dp.y) / vec2(1.0 + nl.z * 0.25, 1.0 - nl.z * 0.25);
         float a = atan(dp.y, dp.x);

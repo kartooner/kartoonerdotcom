@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="1.6-82">
+<html lang="en" data-build="1.6-83">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -160,6 +160,7 @@
             border-radius: 4px;
             filter: url(#sketchy);           /* a hand-drawn bar, like the board's frame */
             pointer-events: none;
+            will-change: transform;          /* its own layer: the filtered frame is drawn once, not on every hit */
         }
         #progress .track {
             position: absolute;
@@ -171,6 +172,7 @@
         #progress-fill {
             height: 100%;
             background: var(--accent);
+            will-change: transform;          /* slides on its own layer, so nothing around it repaints */
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.25s ease-out;
@@ -905,39 +907,39 @@
             "imports": {
                 "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
                 "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier2d-compat@0.19.3/rapier.mjs",
-                "./sim.js": "./sim.js?v=1.6-82",
-                "./zones.js": "./zones.js?v=1.6-82",
-                "./blockshader.js": "./blockshader.js?v=1.6-82",
-                "./sketch.js": "./sketch.js?v=1.6-82",
-                "./balls.js": "./balls.js?v=1.6-82",
-                "./labels.js": "./labels.js?v=1.6-82",
-                "./audio.js": "./audio.js?v=1.6-82",
-                "./theme.js": "./theme.js?v=1.6-82",
-                "./crumbs.js": "./crumbs.js?v=1.6-82",
-                "./buddy.js": "./buddy.js?v=1.6-82",
-                "./season.js": "./season.js?v=1.6-82",
-                "./leaves.js": "./leaves.js?v=1.6-82",
-                "./water.js": "./water.js?v=1.6-82",
-                "./props.js": "./props.js?v=1.6-82"
+                "./sim.js": "./sim.js?v=1.6-83",
+                "./zones.js": "./zones.js?v=1.6-83",
+                "./blockshader.js": "./blockshader.js?v=1.6-83",
+                "./sketch.js": "./sketch.js?v=1.6-83",
+                "./balls.js": "./balls.js?v=1.6-83",
+                "./labels.js": "./labels.js?v=1.6-83",
+                "./audio.js": "./audio.js?v=1.6-83",
+                "./theme.js": "./theme.js?v=1.6-83",
+                "./crumbs.js": "./crumbs.js?v=1.6-83",
+                "./buddy.js": "./buddy.js?v=1.6-83",
+                "./season.js": "./season.js?v=1.6-83",
+                "./leaves.js": "./leaves.js?v=1.6-83",
+                "./water.js": "./water.js?v=1.6-83",
+                "./props.js": "./props.js?v=1.6-83"
             }
         }
     </script>
     <!-- Fetch every module at once instead of one after another. -->
-    <link rel="modulepreload" href="./game.js?v=1.6-82">
-    <link rel="modulepreload" href="./sim.js?v=1.6-82">
-    <link rel="modulepreload" href="./zones.js?v=1.6-82">
-    <link rel="modulepreload" href="./blockshader.js?v=1.6-82">
-    <link rel="modulepreload" href="./sketch.js?v=1.6-82">
-    <link rel="modulepreload" href="./balls.js?v=1.6-82">
-    <link rel="modulepreload" href="./labels.js?v=1.6-82">
-    <link rel="modulepreload" href="./audio.js?v=1.6-82">
-    <link rel="modulepreload" href="./theme.js?v=1.6-82">
-    <link rel="modulepreload" href="./buddy.js?v=1.6-82">
-    <link rel="modulepreload" href="./crumbs.js?v=1.6-82">
-    <link rel="modulepreload" href="./season.js?v=1.6-82">
-    <link rel="modulepreload" href="./leaves.js?v=1.6-82">
-    <link rel="modulepreload" href="./water.js?v=1.6-82">
-    <link rel="modulepreload" href="./props.js?v=1.6-82">
+    <link rel="modulepreload" href="./game.js?v=1.6-83">
+    <link rel="modulepreload" href="./sim.js?v=1.6-83">
+    <link rel="modulepreload" href="./zones.js?v=1.6-83">
+    <link rel="modulepreload" href="./blockshader.js?v=1.6-83">
+    <link rel="modulepreload" href="./sketch.js?v=1.6-83">
+    <link rel="modulepreload" href="./balls.js?v=1.6-83">
+    <link rel="modulepreload" href="./labels.js?v=1.6-83">
+    <link rel="modulepreload" href="./audio.js?v=1.6-83">
+    <link rel="modulepreload" href="./theme.js?v=1.6-83">
+    <link rel="modulepreload" href="./buddy.js?v=1.6-83">
+    <link rel="modulepreload" href="./crumbs.js?v=1.6-83">
+    <link rel="modulepreload" href="./season.js?v=1.6-83">
+    <link rel="modulepreload" href="./leaves.js?v=1.6-83">
+    <link rel="modulepreload" href="./water.js?v=1.6-83">
+    <link rel="modulepreload" href="./props.js?v=1.6-83">
     <!-- If the game can't start (say, a cache served a mix of old and new files just after an
          update), show a plain message with a Reload button instead of a page that won't respond. -->
     <!-- A phone on its side leaves the board too small to play (Safari's bars take the height),
@@ -986,6 +988,6 @@
             };
         })();
     </script>
-    <script type="module" src="./game.js?v=1.6-82"></script>
+    <script type="module" src="./game.js?v=1.6-83"></script>
 </body>
 </html>
