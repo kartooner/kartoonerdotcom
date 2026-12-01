@@ -432,6 +432,9 @@
         #menu:has(.tagline.state) .mascot { width: 56px; height: 61px; }
         /* With a screen open, the numbers along the top don't show through behind it. */
         body:has(.screen:not([hidden])) :is(#hud, #note, #buddy, #tipshade) { visibility: hidden; }
+        /* ...except sideways on a wide screen, where they sit in their own column beside the board:
+           the start and pause screen keep them showing, dimmed behind the overlay like the board. */
+        body.wide:has(#menu:not([hidden])) #hud { visibility: visible; }
         /* Which mode Play starts or continues, when it's Relaxed. */
         #menu .mode-label { margin: -22px 0 16px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
         /* Game over: same centred layout as the start screen. */
