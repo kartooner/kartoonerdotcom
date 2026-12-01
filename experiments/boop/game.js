@@ -529,14 +529,23 @@ const PROP_LAYER = 1.85;
 function liftOverBlocks(obj) {
     obj.traverse((o) => { if (o.isMesh || o.isLine) o.renderOrder = PROP_LAYER + (o.renderOrder || 1) * 0.02; });
 }
+const PICKUP_INK = 0x2b2622;
+const pickupDisc = new THREE.CircleGeometry(0.235, 28);
+const pickupDiscMat = mat(0xffffff, { transparent: true, depthWrite: false });
+pickupDisc.userData.keep = pickupDiscMat.userData.keep = true;
 function buildPickupView(pk) {
     const group = new THREE.Group();
-    const ring = makeSketch({ kind: SHAPE.RING, size: [0.25], ring: 0.045, edge: 0, role: 'line', inkFill: true, wob: 0.35, seed: pk.id * 3.1, margin: 0.12 });
-    const label = makeLabel('+1', theme.text, 'hand');
+    // Dark ink on a white middle in both themes (the dark theme's light ink would vanish on it).
+    const ring = makeSketch({ kind: SHAPE.RING, size: [0.25], ring: 0.045, edge: 0, role: 'edge', inkFill: true, wob: 0.35, seed: pk.id * 3.1, margin: 0.12 });
+    const label = makeLabel('+1', PICKUP_INK, 'hand');
     group.userData.label = label;
     label.scale.setScalar(0.46);
     label.position.z = 0.1;
-    group.add(ring, label);
+    // A white middle, so the ring reads as a solid token over blocks, water and field alike.
+    const disc = new THREE.Mesh(pickupDisc, pickupDiscMat);
+    disc.position.z = -0.01;
+    disc.renderOrder = 0.5;                  // under the ring and its label (see liftOverBlocks)
+    group.add(disc, ring, label);
     liftOverBlocks(group);
     scene.add(group);
     pickupViews.set(pk.id, group);
@@ -2124,7 +2133,6 @@ function applyTheme(name) {
         if (v.jello) { v.label.userData.color = theme.jelloText; drawLabel(v.label, String(v.hp)); }
     }
     for (const v of propViews.values()) propArt.retint(v, name);
-    for (const g of pickupViews.values()) { g.userData.label.userData.color = theme.text; drawLabel(g.userData.label, '+1'); }
     const next = name === 'dark' ? 'light' : 'dark';
     themeButton.setAttribute('aria-label', `Switch to ${next} mode`);
     $('theme-switch').setAttribute('aria-checked', String(name === 'dark'));
