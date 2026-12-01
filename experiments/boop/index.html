@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="1.5-80">
+<html lang="en" data-build="1.6-81">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -432,6 +432,9 @@
         #menu:has(.tagline.state) .mascot { width: 56px; height: 61px; }
         /* With a screen open, the numbers along the top don't show through behind it. */
         body:has(.screen:not([hidden])) :is(#hud, #note, #buddy, #tipshade) { visibility: hidden; }
+        /* ...except sideways on a wide screen, where they sit in their own column beside the board:
+           the start and pause screen keep them showing, dimmed behind the overlay like the board. */
+        body.wide:has(#menu:not([hidden])) #hud { visibility: visible; }
         /* Which mode Play starts or continues, when it's Relaxed. */
         #menu .mode-label { margin: -22px 0 16px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
         /* Game over: same centred layout as the start screen. */
@@ -454,6 +457,11 @@
         #over .stats span { display: block; }             /* one stat per line: no dot left hanging at a line's end */
         #over .stats:empty { display: none; }
         #over .best { margin: 0 0 32px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-soft); }
+        /* The free dig's end (depth 40): a short pitch for Plooka! and a link, instead of best depth and Menu. */
+        #over .promo, #over #btn-plooka { display: none; }
+        #over.free-end .promo { display: block; margin: 18px auto 28px; max-width: 30ch; font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+        #over.free-end #btn-plooka { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+        #over.free-end .best, #over.free-end #btn-over-menu { display: none; }
         #over .best.new { color: var(--accent); font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-size: 1.375rem; font-weight: normal; }
         #menu .menu-links .feedback, #over .menu-links .feedback { margin: 0; }
         #over .result { text-wrap: balance; }
@@ -777,7 +785,9 @@
             <p class="result" id="over-result"></p>
             <p class="stats" id="over-stats"></p>
             <p class="best" id="over-best"></p>
+            <p class="promo" id="over-promo">Want to keep digging? <b>Plooka!</b> goes on past depth 40, where the zones start to flood, and it's made for iPhone and iPad. Coming soon.</p>
             <div class="actions">
+                <a class="btn btn-primary" id="btn-plooka" href="/games/plooka/">About Plooka!</a>
                 <button class="btn btn-primary" id="btn-again" type="button">Play again</button>
                 <button class="btn" id="btn-over-menu" type="button">Menu</button>
             </div>
@@ -894,39 +904,39 @@
             "imports": {
                 "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
                 "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier2d-compat@0.19.3/rapier.mjs",
-                "./sim.js": "./sim.js?v=1.5-80",
-                "./zones.js": "./zones.js?v=1.5-80",
-                "./blockshader.js": "./blockshader.js?v=1.5-80",
-                "./sketch.js": "./sketch.js?v=1.5-80",
-                "./balls.js": "./balls.js?v=1.5-80",
-                "./labels.js": "./labels.js?v=1.5-80",
-                "./audio.js": "./audio.js?v=1.5-80",
-                "./theme.js": "./theme.js?v=1.5-80",
-                "./crumbs.js": "./crumbs.js?v=1.5-80",
-                "./buddy.js": "./buddy.js?v=1.5-80",
-                "./season.js": "./season.js?v=1.5-80",
-                "./leaves.js": "./leaves.js?v=1.5-80",
-                "./water.js": "./water.js?v=1.5-80",
-                "./props.js": "./props.js?v=1.5-80"
+                "./sim.js": "./sim.js?v=1.6-81",
+                "./zones.js": "./zones.js?v=1.6-81",
+                "./blockshader.js": "./blockshader.js?v=1.6-81",
+                "./sketch.js": "./sketch.js?v=1.6-81",
+                "./balls.js": "./balls.js?v=1.6-81",
+                "./labels.js": "./labels.js?v=1.6-81",
+                "./audio.js": "./audio.js?v=1.6-81",
+                "./theme.js": "./theme.js?v=1.6-81",
+                "./crumbs.js": "./crumbs.js?v=1.6-81",
+                "./buddy.js": "./buddy.js?v=1.6-81",
+                "./season.js": "./season.js?v=1.6-81",
+                "./leaves.js": "./leaves.js?v=1.6-81",
+                "./water.js": "./water.js?v=1.6-81",
+                "./props.js": "./props.js?v=1.6-81"
             }
         }
     </script>
     <!-- Fetch every module at once instead of one after another. -->
-    <link rel="modulepreload" href="./game.js?v=1.5-80">
-    <link rel="modulepreload" href="./sim.js?v=1.5-80">
-    <link rel="modulepreload" href="./zones.js?v=1.5-80">
-    <link rel="modulepreload" href="./blockshader.js?v=1.5-80">
-    <link rel="modulepreload" href="./sketch.js?v=1.5-80">
-    <link rel="modulepreload" href="./balls.js?v=1.5-80">
-    <link rel="modulepreload" href="./labels.js?v=1.5-80">
-    <link rel="modulepreload" href="./audio.js?v=1.5-80">
-    <link rel="modulepreload" href="./theme.js?v=1.5-80">
-    <link rel="modulepreload" href="./buddy.js?v=1.5-80">
-    <link rel="modulepreload" href="./crumbs.js?v=1.5-80">
-    <link rel="modulepreload" href="./season.js?v=1.5-80">
-    <link rel="modulepreload" href="./leaves.js?v=1.5-80">
-    <link rel="modulepreload" href="./water.js?v=1.5-80">
-    <link rel="modulepreload" href="./props.js?v=1.5-80">
+    <link rel="modulepreload" href="./game.js?v=1.6-81">
+    <link rel="modulepreload" href="./sim.js?v=1.6-81">
+    <link rel="modulepreload" href="./zones.js?v=1.6-81">
+    <link rel="modulepreload" href="./blockshader.js?v=1.6-81">
+    <link rel="modulepreload" href="./sketch.js?v=1.6-81">
+    <link rel="modulepreload" href="./balls.js?v=1.6-81">
+    <link rel="modulepreload" href="./labels.js?v=1.6-81">
+    <link rel="modulepreload" href="./audio.js?v=1.6-81">
+    <link rel="modulepreload" href="./theme.js?v=1.6-81">
+    <link rel="modulepreload" href="./buddy.js?v=1.6-81">
+    <link rel="modulepreload" href="./crumbs.js?v=1.6-81">
+    <link rel="modulepreload" href="./season.js?v=1.6-81">
+    <link rel="modulepreload" href="./leaves.js?v=1.6-81">
+    <link rel="modulepreload" href="./water.js?v=1.6-81">
+    <link rel="modulepreload" href="./props.js?v=1.6-81">
     <!-- If the game can't start (say, a cache served a mix of old and new files just after an
          update), show a plain message with a Reload button instead of a page that won't respond. -->
     <!-- A phone on its side leaves the board too small to play (Safari's bars take the height),
@@ -975,6 +985,6 @@
             };
         })();
     </script>
-    <script type="module" src="./game.js?v=1.5-80"></script>
+    <script type="module" src="./game.js?v=1.6-81"></script>
 </body>
 </html>
