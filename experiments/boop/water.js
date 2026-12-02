@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { W, H, BALL_R } from './sim.js';
 
-globalThis.boopBuilds = [...(globalThis.boopBuilds || []), '1.6-83'];
+globalThis.boopBuilds = [...(globalThis.boopBuilds || []), '1.6-84'];
 
 const R = 0.13;                // how close a drop gets to the floor
 const RW = 0.05;               // ...and to the side walls (close, so a mushroom growing off a wall doesn't wedge drops)
@@ -405,6 +405,17 @@ export function makeWater(scene, renderer) {
     return {
         sim,
         mesh: blob,
+        // Compile the drops' shader ahead (see warmShaders in game.js): into its own picture, with
+        // the still pool showing, since that's how they're drawn (a shader compiled for the screen
+        // wouldn't be the one used).
+        warm: () => {
+            const was = renderer.getRenderTarget(), poolShown = poolMesh.visible;
+            renderer.setRenderTarget(target);
+            poolMesh.visible = true;
+            renderer.compile(dotScene, cam);
+            poolMesh.visible = poolShown;
+            renderer.setRenderTarget(was);
+        },
         // Still: a pool (or drops) that won't change until something moves it, so the game can
         // draw it once into the board's background instead of every frame. version says when
         // its picture last changed (its place and size are checked separately).
