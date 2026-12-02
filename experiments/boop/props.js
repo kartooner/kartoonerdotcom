@@ -6,7 +6,7 @@ import { W, H } from './sim.js';
 import { makeBlockMesh, makeHillMesh, makeNetMesh, NEUTRAL } from './blockshader.js';
 import { makeSketch, SHAPE } from './sketch.js';
 import { COLORS } from './theme.js';
-(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-85');   // build stamp: game.js checks every file matches
+(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-86');   // build stamp: game.js checks every file matches
 
 const mat = (color, opts = {}) => new THREE.MeshBasicMaterial({ color, ...opts });
 
@@ -55,6 +55,16 @@ export function makeProps(ctx) {
         g.add(fill, edge);
         g.position.set(x, y, 0.06);
         return g;
+    }
+    // A pachinko peg a ball has touched: it lights up warm yellow (a thin ink edge round it) and
+    // stays lit for the stage.
+    function lightPegView(peg) {
+        const u = peg.material.uniforms;
+        peg.material.userData.inkFill = false;         // a theme change keeps it lit
+        u.uFill.value.setHex(COLORS.pegLit);
+        u.uEdge.value = 0.03;
+        peg.userData.lit = true;
+        peg.scale.setScalar(1.5);
     }
     const GOLF_ISLAND = { light: 0x6fae6a, dark: 0x67a663 };    // the hill (its zigzag is drawn a shade darker); bright in the dark too, like the blocks
     const GOLF_HOLE_C = { light: 0x2b2622, dark: 0x120f0d };     // ...and its hole
@@ -219,10 +229,26 @@ export function makeProps(ctx) {
         }
         if (pr.kind === 'pachinko') {
             // The pachinko board: small ink nails, thin posts between the pockets, and what each pays.
-            pr.pegs.forEach(([x, y], i) => {
+            v.pegs = pr.pegs.map(([x, y], i) => {
                 const peg = makeSketch({ kind: SHAPE.CIRCLE, size: [0.1], role: 'line', inkFill: true, wob: 0.3, seed: i * 1.7, margin: 0.06 });
                 peg.position.set(x, y, 0);
                 group.add(peg);
+                if (pr.lit?.[i]) lightPegView(peg);
+                return peg;
+            });
+            // Bumpers: bigger and springy, drawn like a pinball bumper (an apricot disc with a white
+            // ring and an ink dot in the middle), so they don't read as balls.
+            v.bumpers = (pr.bumpers ?? []).map(([x, y], i) => {
+                const b = new THREE.Group();
+                const disc = makeSketch({ kind: SHAPE.CIRCLE, size: [0.27], edge: 0.05, wob: 0.6, fill: COLORS.bumper, seed: i * 5.3 + 2, margin: 0.1 });
+                const ring = makeSketch({ kind: SHAPE.RING, size: [0.15], ring: 0.055, edge: 0, wob: 0.5, fill: 0xfff4e0, seed: i * 2.1, margin: 0.06 });
+                const dot = makeSketch({ kind: SHAPE.CIRCLE, size: [0.05], role: 'edge', inkFill: true, wob: 0.3, seed: i * 3.7, margin: 0.04 });
+                ring.position.z = 0.01; dot.position.z = 0.02;
+                ring.renderOrder = 2; dot.renderOrder = 3;
+                b.add(disc, ring, dot);
+                b.position.set(x, y, 0);
+                group.add(b);
+                return b;
             });
             for (let i = 1; i < W; i++) {
                 const post = makeSketch({ kind: SHAPE.BOX, size: [0.05, pr.postH], round: 0.03, role: 'line', inkFill: true, wob: 0.3, seed: i * 2.3, margin: 0.06 });
@@ -230,15 +256,22 @@ export function makeProps(ctx) {
                 group.add(post);
             }
             v.labels = [];
-            pr.pockets.forEach((n, i) => {
-                if (!n) return;
-                const label = ctx.makeLabel(`+${n}`, ctx.theme.text, 'hand');
-                label.userData.text = `+${n}`;
-                label.scale.setScalar(1);
-                label.position.set(i + 0.5, -H + 0.42, 0.1);
-                group.add(label);
-                v.labels.push(label);
-            });
+            v.pocketLabels = (shift) => {
+                // What each pocket pays. After a drop they slide one pocket to the right (shift).
+                for (const l of v.labels) { group.remove(l); l.material.map?.dispose(); l.material.dispose(); }
+                v.labels = [];
+                pr.pockets.forEach((n, i) => {
+                    if (!n) return;
+                    const label = ctx.makeLabel(`+${n}`, ctx.theme.text, 'hand');
+                    label.userData.text = `+${n}`;
+                    label.scale.setScalar(1);
+                    label.position.set(i + 0.5, -H + 0.42, 0.1);
+                    label.userData.slideFrom = shift ? (i === 0 ? W + 0.5 : i - 0.5) : null;   // the last one wraps round from the right
+                    group.add(label);
+                    v.labels.push(label);
+                });
+            };
+            v.pocketLabels(false);
             return v;
         }
         if (pr.kind === 'bomb') {
@@ -305,5 +338,5 @@ export function makeProps(ctx) {
         for (const l of v.labels ?? []) { l.userData.color = ctx.theme.text; ctx.drawLabel(l, l.userData.text); }
     }
 
-    return { buildPropView, buildVineLink, makeBombParts, animateBomb, setTheme, tintBomb, retint, GOLF_WATER };
+    return { buildPropView, buildVineLink, makeBombParts, animateBomb, setTheme, tintBomb, retint, lightPegView, GOLF_WATER };
 }
