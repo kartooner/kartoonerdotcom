@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import RAPIER from 'rapier';
 import { Sim, predict, W, H, DT, LAUNCHER, LAUNCH_EDGE, LAP, MULTISHOT_AT, aimRange, ballFuse, isStage, arcShots, VINE_DEBRIS_STEPS } from './sim.js';
-import { makeBlockMesh, tierFor, JELLO, NEUTRAL, TIERS } from './blockshader.js';
+import { makeBlockMesh, makeHillMesh, makeNetMesh, tierFor, JELLO, NEUTRAL, TIERS } from './blockshader.js';
 import { makeSketch, SHAPE, setSketchInk, forgetSketch, makeFieldMaterial, sketchMats } from './sketch.js';
 import { makeAudio } from './audio.js';
 import { THEMES, COLORS } from './theme.js';
@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-83';
+const BUILD = '1.6-84';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -236,7 +236,8 @@ function bakeField() {
     const w = Math.max(1, Math.round((W + BAKE_PAD * 2) * pxPerCell)), h = Math.max(1, Math.round((H + BAKE_PAD * 2) * pxPerCell));
     // Balls draw before the water, so one under it shows through tinted (the golf pool): the
     // water goes in only with no ball about.
-    const wm = water.mesh, wet = water.still() && !sim?.s.balls.length && !fadingBalls.length && !bobbing.length;
+    // While a zone slides in, the water moves with it every frame: drawn live, not redrawn into the picture each time.
+    const wm = water.mesh, wet = water.still() && phase !== 'descend' && !sim?.s.balls.length && !fadingBalls.length && !bobbing.length;
     const key = `${u.uField.value.getHex()}|${u.uHatch.value.getHex()}|${u.uStrength.value}|${u.uBonus.value}|${w}x${h}|${theme.paper}|${boardFrame.material.uniforms.uInk.value.getHex()}`
         + (wet ? `|w${water.version()}|${wm.position.x},${wm.position.y},${wm.scale.x},${wm.scale.y}` : '');
     if (key === fieldKey) return wet;
@@ -823,7 +824,9 @@ function syncView(frameDt) {
         b.group.position.set(b.x, golfPool.top + Math.sin(b.t * 1.6) * 0.03 + zoneOffset, 0.4);
         b.group.rotation.z = Math.sin(b.t * 1.1) * 0.08;
     }
-    if (bobbing.length && !calmMotion.matches) animating = true;
+    // A gentle bob: like a gold block's twinkle, it keeps the board drawing ten times a second
+    // while you aim, not every frame (the ball stays till the stage is over).
+    if (bobbing.length && !calmMotion.matches) idleMotion = true;
     for (let i = fadingBalls.length - 1; i >= 0; i--) {
         const f = fadingBalls[i];
         f.t += frameDt;
@@ -2199,6 +2202,41 @@ function frame(now) {
     requestAnimationFrame(frame);
 }
 
+// A shader compiles the first time something that uses it is drawn, and on a phone that freezes a
+// frame or two (going into the golf stage was a visible stall). So once the start screen is up,
+// one of every kind of shape the game can show is compiled ahead, in the background where the
+// browser can, and kept: a shader stays compiled while something still uses it.
+const warmKept = [];
+function warmShaders() {
+    try {
+        const warm = new THREE.Scene();
+        const shapes = [
+            makeBlockMesh([[0, 0]], false, 1), makeBlockMesh([[0, 0]], true, 2),
+            makeHillMesh([[0, -1], [1, -0.4], [2, -1]], [1, -0.5, 0.2, 0.1], { x0: 0, x1: 2, bottom: -2, top: 0, fill: 0x6fae6a, ink: 0x2b2622, holeColor: 0x2b2622 }),
+            makeNetMesh(0.4, 0.22, 0.5, 0x2b2622),
+            new THREE.Mesh(new THREE.PlaneGeometry(1, 1), makeJarMaterial()),
+            // The golf flag's kind: a filled shape and an ink outline drawn as a line.
+            new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0, -0.3)])), new THREE.MeshBasicMaterial({ color: 0xff0000, transparent: true, depthWrite: false })),
+            new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.5, 0, 0), new THREE.Vector3(0, -0.3, 0)]), outlineMat),
+        ];
+        shapes.forEach((m, i) => { m.position.set(i, -2, 0); warm.add(m); warmKept.push(m); });
+        const compile = (sc) => (renderer.compileAsync ? renderer.compileAsync(sc, camera) : renderer.compile(sc, camera));
+        compile(warm);
+        const shown = water.mesh.visible;          // the water's own shader too, though no pool is up yet
+        water.mesh.visible = true;
+        compile(scene);
+        // ...and as it's drawn into the background picture once it settles (see bakeField).
+        const was = renderer.getRenderTarget();
+        renderer.setRenderTarget(fieldRT);
+        fieldScene.add(water.mesh, boardFrame);
+        renderer.compile(fieldScene, fieldCam);
+        scene.add(water.mesh, boardFrame);
+        renderer.setRenderTarget(was);
+        water.mesh.visible = shown;
+        water.warm();
+    } catch (err) { console.warn('Boop: warming shaders failed (they compile when first drawn instead)', err); }
+}
+
 // ---------- light / dark ----------
 // Follows the system setting until the player picks one; the pick is remembered.
 
@@ -2596,6 +2634,7 @@ await Promise.all([
 ]).catch(() => {});
 fitCamera();   // the HUD's height is final once its font has loaded
 restart(loadRun());
+setTimeout(warmShaders, 400);    // once the start screen is up
 showScreen('menu', false);
 requestAnimationFrame(frame);
 checkForUpdate();
@@ -2616,7 +2655,7 @@ window.__boop = {
     // Why the board isn't idling (each should be false/0 for it to drop to ~10 fps).
     get idleBlockers() { return { aiming, keyAim, worldSettling, animating, shake, crumbs: crumbs.active(), unsettled: !sim.settled() }; },
     // GPU objects alive and things in the scene, to catch anything left behind.
-    get stats() { let n = 0; scene.traverse(() => { n++; }); return { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, sceneObjects: n, renders: renderer.info.render.frame, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, sketchMats: sketchMats.length }; },
+    get stats() { let n = 0; scene.traverse(() => { n++; }); return { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, sceneObjects: n, programs: renderer.info.programs.length, renders: renderer.info.render.frame, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, sketchMats: sketchMats.length }; },
     toScreen,       // so tests can aim with real pointer input
 };
 checkSideways();   // in case the page opens with the phone already on its side
