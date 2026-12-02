@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-85';
+const BUILD = '1.6-86';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -651,6 +651,14 @@ function syncVine(v, pr) {
     for (const [h, g] of v.links) if (!live.has(h)) { discard(g); v.links.delete(h); }
 }
 
+// Quick pops (a peg lighting, a bumper hit) and slides (pachinko pocket labels): view only.
+const pops = [], slides = [];
+function popScale(obj, base, amt, dur, delay = 0) {
+    if (!obj) return;
+    for (let i = pops.length - 1; i >= 0; i--) if (pops[i].obj === obj) pops.splice(i, 1);
+    if (calmMotion.matches) { obj.scale.setScalar(base); return; }
+    pops.push({ obj, base, amt, dur, t: -delay });
+}
 function addFloater(text, x, y, size = 0.62) {
     const m = makeLabel(text, theme.text, 'hand');
     m.scale.set(size * m.userData.aspect, size, 1);
@@ -841,7 +849,21 @@ function syncView(frameDt) {
         b.ring.material.uniforms.uAlpha.value = b.t < 0 ? 0 : 1 - k;
         if (k >= 1) { discard(b.ring); booms.splice(i, 1); }
     }
-    if (floaters.length || fadingBalls.length || fadingProps.length || booms.length) animating = true;
+    if (floaters.length || fadingBalls.length || fadingProps.length || booms.length || pops.length || slides.length) animating = true;
+    for (let i = pops.length - 1; i >= 0; i--) {
+        const p = pops[i];
+        p.t += frameDt;
+        const k = Math.min(1, Math.max(0, p.t) / p.dur);
+        p.obj.scale.setScalar(p.base * (1 + p.amt * Math.sin(Math.PI * k) * (1 - k * 0.3)));
+        if (k >= 1) { p.obj.scale.setScalar(p.base); pops.splice(i, 1); }
+    }
+    for (let i = slides.length - 1; i >= 0; i--) {
+        const sl = slides[i];
+        sl.t += frameDt;
+        const k = Math.min(1, sl.t / 0.45), e = 1 - (1 - k) ** 3;
+        sl.obj.position.x = sl.from + (sl.to - sl.from) * e;
+        if (k >= 1) slides.splice(i, 1);
+    }
     for (let i = floaters.length - 1; i >= 0; i--) {
         const f = floaters[i];
         f.t += frameDt;
@@ -910,6 +932,22 @@ function consumeEvents() {
         }
         if (leafPiles && (e.t === 'jolt' || e.t === 'hit' || e.t === 'snap' || e.t === 'pop' || (e.t === 'contact' && e.with === 'block'))) leafPiles.knock(e.id);
         if (e.t === 'sunk') addFloater(e.n >= 8 ? 'Hole in one!' : 'In the hole!', e.x, e.y + 2.9, 0.75);
+        // Pachinko: a touched peg lights up with a pop; a bumper pops; a whole row lit flashes
+        // (and pays a shot); after a drop the pockets' payouts slide along.
+        if (e.t === 'peglit' || e.t === 'bump' || e.t === 'rowlit' || e.t === 'pockets') {
+            const pv = propViews.get(e.id), pr = sim.s.props[e.id];
+            if (pv?.pegs && pr) {
+                if (e.t === 'peglit') { propArt.lightPegView(pv.pegs[e.pid]); popScale(pv.pegs[e.pid], 1.5, 0.7, 0.25); }
+                else if (e.t === 'bump') popScale(pv.bumpers[e.bid], 1, 0.35, 0.3);
+                else if (e.t === 'rowlit') {
+                    pr.rows.forEach((r, i) => { if (r === e.row) popScale(pv.pegs[i], 1.5, 0.9, 0.45, (pr.pegs[i][0] / W) * 0.25); });
+                    addFloater('Row lit!', W / 2, e.y + 1.1, 0.7);
+                } else {
+                    pv.pocketLabels(true);
+                    for (const l of pv.labels) if (l.userData.slideFrom != null) slides.push({ obj: l, from: l.userData.slideFrom, to: l.position.x, t: 0 });
+                }
+            }
+        }
         if (e.t === 'swish') {
             addFloater('Swish!', e.x, e.y + 1.4);
             const hv = propViews.get(e.id);
@@ -959,6 +997,8 @@ function playSound(e) {
     else if (e.t === 'boom') audio.boom();
     else if (e.t === 'bomblit') audio.fizz();
     else if (e.t === 'bombtap') audio.tink();
+    else if (e.t === 'bump') audio.tink();
+    else if (e.t === 'rowlit') audio.ring();
     else if (e.t === 'contact' && e.with === 'prop' && sim.s.props[e.id]?.kind === 'mushroom') audio.boing();
 }
 
@@ -1981,6 +2021,7 @@ function restart(saved = null) {
     bobbing.length = 0;
     blockViews.clear(); pickupViews.clear(); propViews.clear(); ballViews.clear();
     crumbs.clear();
+    pops.length = 0; slides.length = 0;
     leafPiles?.clear();
     leafPiles?.setWater(null);
     water?.clear(); waterShapes.clear(); jarIds.clear(); jarMats.clear(); waterTop = null; golfPool = null;

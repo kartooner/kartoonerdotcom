@@ -2,7 +2,7 @@
 // plays the shot ahead, so the dotted line always matches what the real shot will do.
 
 import { SHAPES, SHAPE_VARIANTS, zoneSpec, STYLES, MIN_PICKUP_GAP, propGap, pickRecipe, MUSHROOM_FROM } from './zones.js';
-(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-85');   // build stamp: game.js checks every file matches
+(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-86');   // build stamp: game.js checks every file matches
 export { zoneSpec };
 
 export const W = 9;                 // field width in cells
@@ -170,7 +170,7 @@ const SPECIALS = ['tower', 'golf', 'pachinko', 'hoops'];
 const STAGES = {
     tower: { shots: 4, fewest: 2, cap: 10 },
     golf: { shots: 4, fewest: 2, cap: 8, ball: { speed: 6.5, gravity: 1.0, rest: 0.35, settle: true } },
-    pachinko: { shots: 4, fewest: 2, cap: 12, balls: 5, ball: { speed: 4, gravity: 2.2, rest: 0.45, spread: 0.5 } },
+    pachinko: { shots: 4, fewest: 2, cap: 15, balls: 5, ball: { speed: 4, gravity: 2.2, rest: 0.45, spread: 0.5 } },
     hoops: { shots: 6, fewest: 3, cap: 10, ball: { speed: 6, gravity: 0.9, rest: 0.6, settle: true, life: 8 } },
 };
 // For the game: is this a surprise stage, and does it fly slow arcing shots (the guide shows the whole arc)?
@@ -188,6 +188,7 @@ const HOOP_HALF = 0.55;                 // a basket's half-width
 // Pachinko: a board of nails and pockets along the bottom; each pocket pays what's on it.
 const PACHINKO_POCKETS = [0, 1, 0, 0, 2, 0, 0, 1, 0];   // one per column, left to right (the edges, where the walls steer balls, pay nothing)
 const PEG_R = 0.09;
+const BUMPER_R = 0.24;              // pachinko bumpers: bigger, and springy
 // Seesaws (from depth 13): a bar on one nail in the middle. Hit an end and it rocks, and
 // anything sitting on it slides off. Knock the nail out and it drops like any block.
 const SEESAW_FROM = 13;
@@ -1878,18 +1879,40 @@ export class Sim {
         const { R, world, s } = this;
         const id = s.nextId++;
         const body = world.createRigidBody(R.RigidBodyDesc.fixed());
-        const cols = [], pegs = [];
+        const cols = [], pegs = [], rows = [], bumpers = [];
+        // A spinner in the middle (a windmill: hit it and it spins, swatting the next balls), and
+        // three springy bumpers dotted about; pegs make room for both.
+        const spin = [W / 2, -2.8 - 2.5 * 1.5];      // between the third and fourth rows
+        const spots = [];
+        for (let row = 1; row < 7; row++) {
+            const y = -2.8 - row * 1.5, odd = row % 2 === 1;
+            for (let x = odd ? 1 : 0.5; x < W; x += 1) if (x > 0.6 && x < W - 0.6 && Math.hypot(x - spin[0], y - spin[1]) > 1.6) spots.push([x, y]);
+        }
+        while (bumpers.length < 3 && spots.length) {
+            const [x, y] = spots.splice(Math.floor(this.rand() * spots.length), 1)[0];
+            if (bumpers.some(([bx, by]) => Math.hypot(bx - x, by - y) < 2.4)) continue;
+            bumpers.push([x, y]);
+        }
         for (let row = 0; row < 8; row++) {
             const y = -2.8 - row * 1.5, odd = row % 2 === 1;
             for (let x = odd ? 1 : 0.5; x < W; x += 1) {
                 if (!odd && (x < 0.6 || x > W - 0.6)) continue;      // not right against the walls
+                if (Math.hypot(x - spin[0], y - spin[1]) < 1.05) continue;
+                if (bumpers.some(([bx, by]) => bx === x && by === y)) continue;
                 const c = world.createCollider(R.ColliderDesc.ball(PEG_R).setTranslation(x, y)
                     .setRestitution(0.5).setFriction(0.05)
                     .setCollisionGroups(groups(G.PROP, G.BALL)), body);
-                s.owner[c.handle] = { t: 'peg' };
-                cols.push(c.handle); pegs.push([x, y]);
+                s.owner[c.handle] = { t: 'peg', id, pid: pegs.length };
+                cols.push(c.handle); pegs.push([x, y]); rows.push(row);
             }
         }
+        bumpers.forEach(([x, y], bid) => {
+            const c = world.createCollider(R.ColliderDesc.ball(BUMPER_R).setTranslation(x, y)
+                .setRestitution(1.15).setFriction(0)
+                .setCollisionGroups(groups(G.PROP, G.BALL)), body);
+            s.owner[c.handle] = { t: 'bumper', id, bid };
+            cols.push(c.handle);
+        });
         const POST_H = 0.5;
         for (let i = 1; i < W; i++) {
             const c = world.createCollider(R.ColliderDesc.cuboid(0.05, POST_H).setTranslation(i, -H + POST_H)
@@ -1897,13 +1920,38 @@ export class Sim {
             s.owner[c.handle] = { t: 'peg' };
             cols.push(c.handle);
         }
-        PACHINKO_POCKETS.forEach((n, i) => {
+        const pockets = [...PACHINKO_POCKETS];
+        pockets.forEach((n, i) => {
             const c = world.createCollider(R.ColliderDesc.cuboid(0.4, 0.18).setTranslation(i + 0.5, -H + 0.25).setSensor(true)
                 .setCollisionGroups(groups(G.PICKUP, G.BALL)).setActiveEvents(R.ActiveEvents.COLLISION_EVENTS), body);
             s.owner[c.handle] = { t: 'pocket', n, i };
             cols.push(c.handle);
         });
-        s.props[id] = { id, kind: 'pachinko', x: 0, y: 0, pegs, postH: POST_H, pockets: [...PACHINKO_POCKETS], bodies: [body.handle], cols };
+        // lit: which pegs a ball has touched (they stay lit for the stage). rowPaid: rows lit end to end.
+        s.props[id] = { id, kind: 'pachinko', x: 0, y: 0, pegs, rows, lit: pegs.map(() => 0), rowPaid: [], bumpers, postH: POST_H, pockets,
+            pocketCols: cols.slice(-pockets.length), bodies: [body.handle], cols };
+        this.addWindmill(spin[0], spin[1]);
+    }
+
+    // Pachinko: a peg a ball touches lights up and stays lit. Light every peg in a row and the row
+    // pays a shot (once per row).
+    lightPeg(pr, pid, x, y) {
+        if (pr.lit[pid]) return;
+        pr.lit[pid] = 1;
+        this.events.push({ t: 'peglit', id: pr.id, pid, x, y });
+        const row = pr.rows[pid];
+        if (pr.rowPaid.includes(row) || !pr.rows.every((r, i) => r !== row || pr.lit[i])) return;
+        pr.rowPaid.push(row);
+        const ys = pr.pegs[pid][1];
+        this.events.push({ t: 'rowlit', id: pr.id, row, y: ys });
+        this.gain(1, W / 2, ys + 0.5);
+    }
+    // ...and after each drop, the pockets' payouts slide one pocket to the right (wrapping round),
+    // so where to drop changes from drop to drop.
+    shiftPockets(pr) {
+        pr.pockets.unshift(pr.pockets.pop());
+        pr.pocketCols.forEach((h, i) => { const o = this.s.owner[h]; if (o) o.n = pr.pockets[i]; });
+        this.events.push({ t: 'pockets', id: pr.id });
     }
 
     // A windmill: a free-spinning cross on a pin. Balls set it turning and it swats the next ones.
@@ -2171,6 +2219,16 @@ export class Sim {
         if (s.step % 240 === 0) {
             for (const k in s.cool) if (s.cool[k] < s.step) delete s.cool[k];
         }
+        if (s.bonus?.kind === 'pachinko') {
+            // A drop is over when its last ball is gone (checked last, after this step's balls are
+            // done): the pockets shift for the next one.
+            if (s.balls.length || s.shots?.left > 0) s.bonus.dropLive = true;
+            else if (s.bonus.dropLive) {
+                s.bonus.dropLive = false;
+                const pr = Object.values(s.props).find((x) => x.kind === 'pachinko');
+                if (pr && s.bonus.shots > 0) this.shiftPockets(pr);
+            }
+        }
     }
 
     cooled(key) {
@@ -2243,6 +2301,16 @@ export class Sim {
         if (!started) return;
         if (b.t === 'ball') { this.events.push({ t: 'clack', x: p.x, y: p.y }); return; }
         if (b.t === 'pickup') { this.collectPickup(b.id); return; }
+        if (b.t === 'peg' && b.pid != null) {
+            const pr = s.props[b.id];
+            if (pr) { const [x, y] = pr.pegs[b.pid]; this.lightPeg(pr, b.pid, x, y); }
+            return;
+        }
+        if (b.t === 'bumper') {
+            const pr = s.props[b.id];
+            if (pr && this.cooled(a.body + ':bump' + b.bid)) { const [x, y] = pr.bumpers[b.bid]; this.events.push({ t: 'bump', id: b.id, bid: b.bid, x, y }); }
+            return;
+        }
         if (b.t === 'pocket') {
             this.events.push({ t: 'pocket', n: b.n, i: b.i, x: p.x, y: p.y });
             if (b.n > 0) this.gain(b.n, b.i + 0.5, -H + 1.2);
