@@ -1882,7 +1882,7 @@ export class Sim {
         const cols = [], pegs = [], rows = [], bumpers = [];
         // A spinner in the middle (a windmill: hit it and it spins, swatting the next balls), and
         // three springy bumpers dotted about; pegs make room for both.
-        const spin = [W / 2, -2.8 - 3.5 * 1.5];
+        const spin = [W / 2, -2.8 - 2.5 * 1.5];      // between the third and fourth rows
         const spots = [];
         for (let row = 1; row < 7; row++) {
             const y = -2.8 - row * 1.5, odd = row % 2 === 1;
