@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-84';
+const BUILD = '1.6-85';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -579,22 +579,17 @@ function liftOverBlocks(obj) {
     obj.traverse((o) => { if (o.isMesh || o.isLine) o.renderOrder = PROP_LAYER + (o.renderOrder || 1) * 0.02; });
 }
 const PICKUP_INK = 0x2b2622;
-const pickupDisc = new THREE.CircleGeometry(0.235, 28);
-const pickupDiscMat = mat(0xffffff, { transparent: true, depthWrite: false });
-pickupDisc.userData.keep = pickupDiscMat.userData.keep = true;
 function buildPickupView(pk) {
     const group = new THREE.Group();
-    // Dark ink on a white middle in both themes (the dark theme's light ink would vanish on it).
-    const ring = makeSketch({ kind: SHAPE.RING, size: [0.25], ring: 0.045, edge: 0, role: 'edge', inkFill: true, wob: 0.35, seed: pk.id * 3.1, margin: 0.12 });
+    // Hand-drawn like the blocks: a white token with a wobbly crayon edge, dark ink in both themes
+    // (the dark theme's light ink would vanish on the white), so it reads over blocks, water and
+    // field alike.
+    const token = makeSketch({ kind: SHAPE.CIRCLE, size: [0.27], edge: 0.05, wob: 0.9, fill: 0xffffff, role: 'edge', seed: pk.id * 3.1, margin: 0.12 });
     const label = makeLabel('+1', PICKUP_INK, 'hand');
     group.userData.label = label;
     label.scale.setScalar(0.46);
     label.position.z = 0.1;
-    // A white middle, so the ring reads as a solid token over blocks, water and field alike.
-    const disc = new THREE.Mesh(pickupDisc, pickupDiscMat);
-    disc.position.z = -0.01;
-    disc.renderOrder = 0.5;                  // under the ring and its label (see liftOverBlocks)
-    group.add(disc, ring, label);
+    group.add(token, label);
     liftOverBlocks(group);
     scene.add(group);
     pickupViews.set(pk.id, group);
