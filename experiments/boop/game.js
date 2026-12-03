@@ -1230,12 +1230,12 @@ const TAP_MS = 150;              // shorter than this, without moving, is a tap:
 const TAP_PX = 10;
 let touchDown = null;            // { x, y, t } where and when the finger landed
 // Touch aiming: the first touch aims at the finger; after that, sliding fine-tunes from there.
-// A slow slide turns the aim at a quarter of the rate (fine control, even with the finger close
-// to the launcher, where a few pixels used to swing it a long way); a quick one at the full rate.
+// It works the same as it always did, the launcher following the finger, except that a really
+// slow slide turns the aim a bit less (about two thirds), for the last little nudge.
 // The speed is smoothed over the last few touch events (one event's speed is mostly noise, and
 // flipping between fine and full on it made the aim lurch).
-const FINE_GAIN = 0.4;
-const FINE_SLOW = 0.04, FINE_FAST = 0.22;   // finger speed (px per ms): at or below slow, fine; at or above fast, full
+const FINE_GAIN = 0.65;
+const FINE_SLOW = 0.03, FINE_FAST = 0.12;   // finger speed (px per ms): at or below slow, a bit finer; at or above fast, as before
 const SPEED_SMOOTH_MS = 60;
 const offBoard = (ev) => {
     const r = renderer.domElement.getBoundingClientRect();
