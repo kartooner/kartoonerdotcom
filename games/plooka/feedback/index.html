@@ -72,19 +72,13 @@ header { padding-block: calc(40px + env(safe-area-inset-top, 0px)) 8px; }
 .logo .dot { fill: var(--dot); }
 h1 { margin: 28px 0 6px; font-size: clamp(1.75rem, 6vw, 2.25rem); font-weight: 800; line-height: 1.15; text-wrap: balance; }
 .lede { margin: 0; color: var(--soft); max-width: 44ch; }
+.sig { display: block; margin-top: 6px; color: var(--ink); font-weight: 800; }
 
 /* The form */
 form { margin-top: 28px; display: grid; gap: 26px; }
-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend, label.field { display: block; padding: 0; margin-bottom: 8px; font-weight: 800; }
+label.field { display: block; padding: 0; margin-bottom: 8px; font-weight: 800; }
 .opt { font-weight: 500; color: var(--soft); }
 .hint { margin: -4px 0 8px; font-size: 0.9375rem; color: var(--soft); }
-.kinds { display: flex; flex-wrap: wrap; gap: 10px; }
-.kind { position: relative; }
-.kind input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.kind span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 999px; font-weight: 700; background: var(--card); }
-.kind input:checked + span { background: var(--ink); color: var(--paper); }
-.kind input:focus-visible + span { outline: 3px solid var(--dot); outline-offset: 3px; }
 textarea, input[type="email"] { width: 100%; font: 500 1.0625rem/1.5 var(--font); color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; }
 textarea { min-height: 168px; resize: vertical; }
 textarea::placeholder, input::placeholder { color: var(--soft); opacity: 0.8; }
@@ -160,8 +154,8 @@ footer a { color: var(--soft); }
 
 <main class="wrap">
   <div id="ask">
-    <h1>Send feedback</h1>
-    <p class="lede">It goes straight to Erik, the one person making the game. Bugs, ideas or just a hello, all welcome.</p>
+    <h1>Hey, thanks for playing Plooka!</h1>
+    <p class="lede">I'd love to hear what you think of it. What you liked, what bugged you, anything at all. I read every one. <span class="sig">Erik</span></p>
 
     <form id="fb" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="2821095f-dff0-4448-9247-7df348a55161">
@@ -171,20 +165,9 @@ footer a { color: var(--soft); }
       <input type="hidden" name="device">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-      <fieldset aria-describedby="kind-err">
-        <legend>What's it about?</legend>
-        <div class="kinds">
-          <label class="kind"><input type="radio" name="about" value="Bug" required><span>A bug</span></label>
-          <label class="kind"><input type="radio" name="about" value="Idea"><span>An idea</span></label>
-          <label class="kind"><input type="radio" name="about" value="Hello"><span>Just saying hi</span></label>
-        </div>
-        <p class="err" id="kind-err" role="alert"></p>
-      </fieldset>
-
       <div>
-        <label class="field" for="message" id="message-label">Your message</label>
-        <p class="hint" id="message-hint" hidden>What were you doing just before? The depth helps too.</p>
-        <textarea id="message" name="message" required aria-describedby="message-hint message-err"></textarea>
+        <label class="field" for="message">Your message</label>
+        <textarea id="message" name="message" required aria-describedby="message-err" placeholder="If something went wrong, what were you doing just before?"></textarea>
         <p class="err" id="message-err" role="alert"></p>
       </div>
 
@@ -245,21 +228,9 @@ footer a { color: var(--soft); }
   form.device.value = device;
   document.getElementById('sent-with').textContent = 'Sent along to help with bugs: ' + app + ', ' + device + '.';
 
-  var msg = document.getElementById('message'), label = document.getElementById('message-label'), hint = document.getElementById('message-hint');
-  var email = document.getElementById('email');
-  var PROMPTS = {
-    Bug: ['What happened?', 'e.g. The ball got stuck behind the windmill on depth 14.'],
-    Idea: ['Your idea', 'What would make it more fun?'],
-    Hello: ['Your message', '']
-  };
-  form.addEventListener('change', function (e) {
-    if (e.target.name !== 'about') return;
-    var p = PROMPTS[e.target.value];
-    label.textContent = p[0]; msg.placeholder = p[1];
-    hint.hidden = e.target.value !== 'Bug';
-    setErr('kind-err', '', null);
-  });
 
+  var msg = document.getElementById('message');
+  var email = document.getElementById('email');
   function setErr(id, text, field) {
     document.getElementById(id).textContent = text;
     if (field) field.setAttribute('aria-invalid', text ? 'true' : 'false');
@@ -271,14 +242,11 @@ footer a { color: var(--soft); }
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     problem.hidden = true;
-    var kind = form.querySelector('input[name="about"]:checked');
     var first = null;
-    if (!kind) { setErr('kind-err', "Pick one, so I know what it's about.", null); first = first || form.querySelector('input[name="about"]'); }
     if (!msg.value.trim()) { setErr('message-err', 'Add a few words.', msg); first = first || msg; }
     if (email.value && !email.validity.valid) { setErr('email-err', "That email doesn't look right.", email); first = first || email; }
     if (first) { first.focus(); return; }
 
-    form.subject.value = 'Plooka feedback: ' + kind.value;
     var data = new FormData(form);
     if (!email.value) data.delete('email');
     btn.disabled = true; btn.textContent = 'Sending…';
@@ -298,9 +266,9 @@ footer a { color: var(--soft); }
   });
 
   document.getElementById('again').addEventListener('click', function () {
-    form.reset(); label.textContent = 'Your message'; msg.placeholder = ''; hint.hidden = true;
+    form.reset();
     document.getElementById('thanks').hidden = true; document.getElementById('ask').hidden = false;
-    form.querySelector('input[name="about"]').focus();
+    msg.focus();
   });
 })();
 </script>
