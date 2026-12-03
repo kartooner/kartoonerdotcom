@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-88';
+const BUILD = '1.6-89';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -2591,8 +2591,8 @@ function play() {
     if (phase === 'aim' && !runStarted) {
         // Buddy's whole tour is two tips: this one, and one after your first shot.
         tourTip('intro', finePointer
-            ? "Hi, I'm Boop. Point where you want to aim, then click to shoot. Every hit takes 1 off a block's number. Pop them all and we dig deeper. Oh, and you can drag the launcher, too."
-            : "Hi, I'm Boop. Touch where you want to aim, then let go to shoot. Every hit takes 1 off a block's number. Pop them all and we dig deeper. Oh, and you can drag the launcher, too.", { now: true, stay: true, first: true });
+            ? "Hi, I'm Boop! Point where you want to aim, then click to shoot. You can drag the launcher around, too."
+            : "Hi, I'm Boop! Touch where you want to aim, then let go to shoot. You can drag the launcher around, too.", { now: true, stay: true, first: true });
         // Next in the tour, ahead of the things on the board: what nails mean.
         const basics = { key: 'basics', text: 'See the little nails? They hold blocks in place until you knock them out. And shots run out, so clear zones and grab +1 rings to get more.' };
         if (!relaxed && tipDue(basics) && !tipQueue.some((t) => t.key === 'basics')) tipQueue.unshift(basics);
