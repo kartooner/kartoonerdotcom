@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="1.6-87">
+<html lang="en" data-build="1.6-88">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -68,7 +68,6 @@
             --panel: #fbf6ea;
             --ink: #2b2622;
             --ink-soft: #5c544c;
-            --scrim: rgba(241, 232, 210, 0.9);
             --accent: #a8381c;
         }
         @media (prefers-color-scheme: dark) {
@@ -77,7 +76,6 @@
                 --panel: #221e1a;
                 --ink: #ede4d3;
                 --ink-soft: #b3a998;
-                --scrim: rgba(21, 18, 15, 0.9);
                 --accent: #ff9466;
             }
         }
@@ -86,21 +84,20 @@
             --panel: #221e1a;
             --ink: #ede4d3;
             --ink-soft: #b3a998;
-            --scrim: rgba(21, 18, 15, 0.9);
             --accent: #ff9466;
         }
         /* Fall: warmer paper (see season.js). */
-        :root[data-season="fall"] { --paper: #f0e1c4; --panel: #fbf1de; --scrim: rgba(240, 225, 196, 0.9); }
+        :root[data-season="fall"] { --paper: #f0e1c4; --panel: #fbf1de; }
         @media (prefers-color-scheme: dark) {
-            :root[data-season="fall"]:not([data-theme="light"]) { --paper: #1a1410; --panel: #281e17; --scrim: rgba(26, 20, 16, 0.9); }
+            :root[data-season="fall"]:not([data-theme="light"]) { --paper: #1a1410; --panel: #281e17; }
         }
-        :root[data-season="fall"][data-theme="dark"] { --paper: #1a1410; --panel: #281e17; --scrim: rgba(26, 20, 16, 0.9); }
+        :root[data-season="fall"][data-theme="dark"] { --paper: #1a1410; --panel: #281e17; }
         /* Winter: crisp paper. */
-        :root[data-season="winter"] { --paper: #eceeea; --panel: #fafbf8; --scrim: rgba(236, 238, 234, 0.9); }
+        :root[data-season="winter"] { --paper: #eceeea; --panel: #fafbf8; }
         @media (prefers-color-scheme: dark) {
-            :root[data-season="winter"]:not([data-theme="light"]) { --paper: #10141a; --panel: #182029; --scrim: rgba(16, 20, 26, 0.9); }
+            :root[data-season="winter"]:not([data-theme="light"]) { --paper: #10141a; --panel: #182029; }
         }
-        :root[data-season="winter"][data-theme="dark"] { --paper: #10141a; --panel: #182029; --scrim: rgba(16, 20, 26, 0.9); }
+        :root[data-season="winter"][data-theme="dark"] { --paper: #10141a; --panel: #182029; }
         /* iOS Safari enlarges text when the phone turns sideways; keep it as designed. */
         html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         html, body {
@@ -360,12 +357,12 @@
             background: var(--ink); color: var(--paper, #f1e8d2);
             font-size: 0.8rem; line-height: 1.4; word-break: break-word; cursor: pointer;
         }
-        /* Start screen and how-to: full screens over the game, not pop-ups. */
+        /* Start screen and how-to: full, solid screens over the game, not pop-ups. */
         .screen {
             position: fixed;
             inset: 0;
             z-index: 10;
-            background: var(--scrim);
+            background: var(--paper);
             overflow-y: auto;
             touch-action: pan-y;
             -webkit-user-select: text;
@@ -432,11 +429,9 @@
         /* Paused (or picking a run back up): the title steps down, so the buttons come up. */
         #menu:has(.tagline.state) h1 { font-size: clamp(3rem, 15vw, 4.25rem); }
         #menu:has(.tagline.state) .mascot { width: 56px; height: 61px; }
-        /* With a screen open, the numbers along the top don't show through behind it. */
+        /* With a screen open, nothing of the game shows: the screen is solid, and the numbers
+           (drawn above it) are hidden too. */
         body:has(.screen:not([hidden])) :is(#hud, #note, #buddy, #tipshade) { visibility: hidden; }
-        /* ...except sideways on a wide screen, where they sit in their own column beside the board:
-           the start and pause screen keep them showing, dimmed behind the overlay like the board. */
-        body.wide:has(#menu:not([hidden])) #hud { visibility: visible; }
         /* Which mode Play starts or continues, when it's Relaxed. */
         #menu .mode-label { margin: -22px 0 16px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
         /* Game over: same centred layout as the start screen. */
@@ -603,8 +598,6 @@
         #news h3:first-of-type { margin-top: 20px; }
         .meet .icon { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); border-radius: 8px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
         .meet .icon svg { width: 24px; height: 24px; }
-        /* Reading screens: a more solid backdrop, so the board doesn't show through the text. */
-        #howto, #news { background: color-mix(in srgb, var(--scrim) 40%, var(--paper)); }
         /* Boop's one line on the start screen after a feature update. */
         #menu .say { margin: 36px auto 30px; max-width: 220px; }   /* clear of a holiday hat below */
         #btn-news.fresh { color: var(--ink); }
@@ -907,39 +900,39 @@
             "imports": {
                 "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
                 "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier2d-compat@0.19.3/rapier.mjs",
-                "./sim.js": "./sim.js?v=1.6-87",
-                "./zones.js": "./zones.js?v=1.6-87",
-                "./blockshader.js": "./blockshader.js?v=1.6-87",
-                "./sketch.js": "./sketch.js?v=1.6-87",
-                "./balls.js": "./balls.js?v=1.6-87",
-                "./labels.js": "./labels.js?v=1.6-87",
-                "./audio.js": "./audio.js?v=1.6-87",
-                "./theme.js": "./theme.js?v=1.6-87",
-                "./crumbs.js": "./crumbs.js?v=1.6-87",
-                "./buddy.js": "./buddy.js?v=1.6-87",
-                "./season.js": "./season.js?v=1.6-87",
-                "./leaves.js": "./leaves.js?v=1.6-87",
-                "./water.js": "./water.js?v=1.6-87",
-                "./props.js": "./props.js?v=1.6-87"
+                "./sim.js": "./sim.js?v=1.6-88",
+                "./zones.js": "./zones.js?v=1.6-88",
+                "./blockshader.js": "./blockshader.js?v=1.6-88",
+                "./sketch.js": "./sketch.js?v=1.6-88",
+                "./balls.js": "./balls.js?v=1.6-88",
+                "./labels.js": "./labels.js?v=1.6-88",
+                "./audio.js": "./audio.js?v=1.6-88",
+                "./theme.js": "./theme.js?v=1.6-88",
+                "./crumbs.js": "./crumbs.js?v=1.6-88",
+                "./buddy.js": "./buddy.js?v=1.6-88",
+                "./season.js": "./season.js?v=1.6-88",
+                "./leaves.js": "./leaves.js?v=1.6-88",
+                "./water.js": "./water.js?v=1.6-88",
+                "./props.js": "./props.js?v=1.6-88"
             }
         }
     </script>
     <!-- Fetch every module at once instead of one after another. -->
-    <link rel="modulepreload" href="./game.js?v=1.6-87">
-    <link rel="modulepreload" href="./sim.js?v=1.6-87">
-    <link rel="modulepreload" href="./zones.js?v=1.6-87">
-    <link rel="modulepreload" href="./blockshader.js?v=1.6-87">
-    <link rel="modulepreload" href="./sketch.js?v=1.6-87">
-    <link rel="modulepreload" href="./balls.js?v=1.6-87">
-    <link rel="modulepreload" href="./labels.js?v=1.6-87">
-    <link rel="modulepreload" href="./audio.js?v=1.6-87">
-    <link rel="modulepreload" href="./theme.js?v=1.6-87">
-    <link rel="modulepreload" href="./buddy.js?v=1.6-87">
-    <link rel="modulepreload" href="./crumbs.js?v=1.6-87">
-    <link rel="modulepreload" href="./season.js?v=1.6-87">
-    <link rel="modulepreload" href="./leaves.js?v=1.6-87">
-    <link rel="modulepreload" href="./water.js?v=1.6-87">
-    <link rel="modulepreload" href="./props.js?v=1.6-87">
+    <link rel="modulepreload" href="./game.js?v=1.6-88">
+    <link rel="modulepreload" href="./sim.js?v=1.6-88">
+    <link rel="modulepreload" href="./zones.js?v=1.6-88">
+    <link rel="modulepreload" href="./blockshader.js?v=1.6-88">
+    <link rel="modulepreload" href="./sketch.js?v=1.6-88">
+    <link rel="modulepreload" href="./balls.js?v=1.6-88">
+    <link rel="modulepreload" href="./labels.js?v=1.6-88">
+    <link rel="modulepreload" href="./audio.js?v=1.6-88">
+    <link rel="modulepreload" href="./theme.js?v=1.6-88">
+    <link rel="modulepreload" href="./buddy.js?v=1.6-88">
+    <link rel="modulepreload" href="./crumbs.js?v=1.6-88">
+    <link rel="modulepreload" href="./season.js?v=1.6-88">
+    <link rel="modulepreload" href="./leaves.js?v=1.6-88">
+    <link rel="modulepreload" href="./water.js?v=1.6-88">
+    <link rel="modulepreload" href="./props.js?v=1.6-88">
     <!-- If the game can't start (say, a cache served a mix of old and new files just after an
          update), show a plain message with a Reload button instead of a page that won't respond. -->
     <!-- A phone on its side leaves the board too small to play (Safari's bars take the height),
@@ -988,6 +981,6 @@
             };
         })();
     </script>
-    <script type="module" src="./game.js?v=1.6-87"></script>
+    <script type="module" src="./game.js?v=1.6-88"></script>
 </body>
 </html>
