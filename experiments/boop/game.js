@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-89';
+const BUILD = '1.6-90';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -1217,7 +1217,7 @@ function keyboardAim(dt) {
 // Steadier aiming: the shown angle eases toward the finger and snaps to small
 // steps, so tiny twitches don't make the guide jump around.
 const AIM_EASE = 18;           // higher = follows the finger faster
-const AIM_STEP = 0.0025;       // about 0.15°
+const AIM_STEP = 0.0006;       // about 0.03°: fine enough that a slow turn glides rather than steps
 const shownAngle = () => Math.round(aimAngle / AIM_STEP) * AIM_STEP;
 // Near a wall the aim stops short of flat, so you never fire straight into it. How far it
 // turns each way depends on where the launcher is (aimRange in sim.js).
@@ -1230,10 +1230,13 @@ const TAP_MS = 150;              // shorter than this, without moving, is a tap:
 const TAP_PX = 10;
 let touchDown = null;            // { x, y, t } where and when the finger landed
 // Touch aiming: the first touch aims at the finger; after that, sliding fine-tunes from there.
-// A slow slide turns the aim at a quarter of the rate (fine control, even with the finger close
-// to the launcher, where a few pixels used to swing it a long way); a quick one at the full rate.
-const FINE_GAIN = 0.25;
-const FINE_SLOW = 0.12, FINE_FAST = 0.6;    // finger speed (px per ms): at or below slow, fine; at or above fast, full
+// It works the same as it always did, the launcher following the finger, except that a really
+// slow slide turns the aim a bit less (about two thirds), for the last little nudge.
+// The speed is smoothed over the last few touch events (one event's speed is mostly noise, and
+// flipping between fine and full on it made the aim lurch).
+const FINE_GAIN = 0.65;
+const FINE_SLOW = 0.03, FINE_FAST = 0.12;   // finger speed (px per ms): at or below slow, a bit finer; at or above fast, as before
+const SPEED_SMOOTH_MS = 60;
 const offBoard = (ev) => {
     const r = renderer.domElement.getBoundingClientRect();
     return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
@@ -1442,9 +1445,10 @@ function updateAim(ev) {
     // Fine-tune: turn by how far the finger's direction from the launcher moved, scaled by its speed.
     const abs = angleToward(ev, touchDown.abs ?? aimTarget);
     const dt = Math.max(1, ev.timeStamp - (touchDown.lt ?? ev.timeStamp));
-    const speed = Math.hypot(ev.clientX - (touchDown.lx ?? ev.clientX), ev.clientY - (touchDown.ly ?? ev.clientY)) / dt;
+    const inst = Math.hypot(ev.clientX - (touchDown.lx ?? ev.clientX), ev.clientY - (touchDown.ly ?? ev.clientY)) / dt;
+    const speed = touchDown.v = (touchDown.v ?? inst) + (inst - (touchDown.v ?? inst)) * (1 - Math.exp(-dt / SPEED_SMOOTH_MS));
     const k = Math.min(1, Math.max(0, (speed - FINE_SLOW) / (FINE_FAST - FINE_SLOW)));
-    const gain = FINE_GAIN + (1 - FINE_GAIN) * k * k;
+    const gain = FINE_GAIN + (1 - FINE_GAIN) * k * k * (3 - 2 * k);
     aimTarget = clampAim(aimTarget + (abs - (touchDown.abs ?? abs)) * gain);
     touchDown.abs = abs; touchDown.lx = ev.clientX; touchDown.ly = ev.clientY; touchDown.lt = ev.timeStamp;
 }
