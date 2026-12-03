@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-86';
+const BUILD = '1.6-87';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -1229,6 +1229,11 @@ const clampAim = (a) => { const r = aimRange(launchAt().x); return Math.min(r.ma
 const TAP_MS = 150;              // shorter than this, without moving, is a tap: aim only
 const TAP_PX = 10;
 let touchDown = null;            // { x, y, t } where and when the finger landed
+// Touch aiming: the first touch aims at the finger; after that, sliding fine-tunes from there.
+// A slow slide turns the aim at a quarter of the rate (fine control, even with the finger close
+// to the launcher, where a few pixels used to swing it a long way); a quick one at the full rate.
+const FINE_GAIN = 0.25;
+const FINE_SLOW = 0.12, FINE_FAST = 0.6;    // finger speed (px per ms): at or below slow, fine; at or above fast, full
 const offBoard = (ev) => {
     const r = renderer.domElement.getBoundingClientRect();
     return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
@@ -1348,6 +1353,7 @@ canvas.addEventListener('pointerdown', (ev) => {
         touchDown = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp, moved: false, onL: !fromMove && onLauncher(ev), fromMove };
         if (fromMove) keyAim = true;              // keep the guide as it is until we know
         else aimTarget = aimAngle = angleToward(ev);   // aim right at the finger, straight away
+        touchDown.abs = aimTarget; touchDown.lx = ev.clientX; touchDown.ly = ev.clientY; touchDown.lt = ev.timeStamp;
         hideNote();                             // read it already; don't let it cover the guide
         return;
     }
@@ -1433,7 +1439,14 @@ function updateAim(ev) {
     // Off the board: put the guide away; letting go here doesn't fire. Back on: aiming again.
     if (offBoard(ev)) { if (!aimCancel) { aimCancel = true; hideGuide(); } return; }
     aimCancel = false;
-    aimTarget = angleToward(ev);
+    // Fine-tune: turn by how far the finger's direction from the launcher moved, scaled by its speed.
+    const abs = angleToward(ev, touchDown.abs ?? aimTarget);
+    const dt = Math.max(1, ev.timeStamp - (touchDown.lt ?? ev.timeStamp));
+    const speed = Math.hypot(ev.clientX - (touchDown.lx ?? ev.clientX), ev.clientY - (touchDown.ly ?? ev.clientY)) / dt;
+    const k = Math.min(1, Math.max(0, (speed - FINE_SLOW) / (FINE_FAST - FINE_SLOW)));
+    const gain = FINE_GAIN + (1 - FINE_GAIN) * k * k;
+    aimTarget = clampAim(aimTarget + (abs - (touchDown.abs ?? abs)) * gain);
+    touchDown.abs = abs; touchDown.lx = ev.clientX; touchDown.ly = ev.clientY; touchDown.lt = ev.timeStamp;
 }
 
 function easeAim(frameDt) {
@@ -1777,42 +1790,73 @@ function placeJar(big) {
     }
 }
 // Props (windmills, mushrooms, vines, bombs, hoops, pegs...), for the water: whatever their shape,
-// the physics engine finds the nearest bit of one. A drop inside it, or touching it, goes out
-// to its surface, and a moving prop (a spinning windmill) carries the water along.
-const PROP_QUERY = ((1 << 16) | 64);       // as a ball (1) looking for props (64): see G in sim.js
+// a drop inside one, or touching it, goes out to its surface, and a moving prop (a spinning
+// windmill) carries the water along.
+// Each prop piece is asked about its own shape directly (Rapier's collider.projectPoint), not
+// through the world's lookup index: that index only catches up with changes on the next physics
+// step, and asking it in between (a jar popping mid-shot) could fail outright and break the
+// physics. The pieces are gathered fresh each frame, after the physics has stepped, so none of
+// them can be gone by the time a drop asks.
 const atPoint = { x: 0, y: 0 };
+const PROP_BIT = 64;                         // G.PROP in sim.js
+const pieceReach = new Map();                // collider handle → how far its shape reaches from its centre
+const propPieces = [];                       // this frame's: { c, x, y, reach }
+function shapeReach(sh) {
+    if (sh.radius != null && sh.halfHeight != null) return sh.halfHeight + sh.radius;   // capsule
+    if (sh.radius != null) return sh.radius;
+    if (sh.halfExtents) return Math.hypot(sh.halfExtents.x, sh.halfExtents.y);
+    if (sh.vertices) { let r = 0; for (let k = 0; k < sh.vertices.length; k += 2) r = Math.max(r, Math.hypot(sh.vertices[k], sh.vertices[k + 1])); return r; }
+    return 30;                               // unknown: always ask
+}
+function gatherPropPieces() {
+    propPieces.length = 0;
+    const owner = sim.s.owner;
+    for (const h in owner) {
+        const t = owner[h]?.t;
+        if (t === 'block' || t === 'ball' || t === 'pocket' || t === 'pickup') continue;
+        const c = sim.world.getCollider(+h);
+        if (!c || c.isSensor() || !((c.collisionGroups() >>> 16) & PROP_BIT)) continue;
+        let reach = pieceReach.get(+h);
+        if (reach == null) { reach = shapeReach(c.shape); pieceReach.set(+h, reach); }
+        const p = c.translation();
+        if (Number.isFinite(p.x) && Number.isFinite(p.y)) propPieces.push({ c, x: p.x, y: p.y, reach });
+    }
+    if (pieceReach.size > 2000) pieceReach.clear();
+}
 // A drop far from every prop can't reach one for a few steps, so it skips asking (a drop moves
 // at most about 0.1 a step; a spinning prop's tip a little more). Saves most of the lookups.
 const propSkip = new Uint8Array(512);
-// Rapier's point lookup crashes outright (a WebAssembly "unreachable" trap, and the physics world
-// is unusable after it) when it's given a point that isn't a plain finite number, so this never
-// asks with one. Between something being removed and the next physics step, Rapier's lookup tree
-// can still hold the removed thing, so then an answer only counts if that prop still exists.
 // If a lookup fails anyway, the water stops checking props for the rest of the run rather than
 // taking the game down.
 let propLookupBroken = false;
 const ON_BOARD = (x, y) => Number.isFinite(x) && Number.isFinite(y) && x > -2 && x < W + 2 && y < 2 && y > -H - 2;
 function propSolid(x, y, i = -1) {
-    if (propLookupBroken || !ON_BOARD(x, y)) return null;
+    if (propLookupBroken || !propPieces.length || !ON_BOARD(x, y)) return null;
     if (i >= 0 && propSkip[i] > 0) { propSkip[i]--; return null; }
     atPoint.x = x; atPoint.y = y;
-    let hit;
-    try { hit = sim.world.projectPoint(atPoint, false, RAPIER.QueryFilterFlags.EXCLUDE_SENSORS, PROP_QUERY); }
-    catch (err) { propLookupBroken = true; console.warn('Water: prop lookup failed, ignoring props from now on', err); return null; }
-    if (hit && sim.queryStale && !sim.world.getCollider(hit.collider.handle)) hit = null;   // just removed: not there any more
-    if (!hit) { if (i >= 0) propSkip[i] = 20; return null; }
-    const px = hit.point.x, py = hit.point.y, dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
-    if (!hit.isInside && d > 0.04) {
-        // Far from a prop that's standing still: skip a few steps. A moving one (a windmill, a
-        // swinging bomb) gets checked every step.
-        const body = hit.collider.parent();
+    let best = null, bestD = Infinity, gap = Infinity;
+    try {
+        for (const pc of propPieces) {
+            const dc = Math.hypot(x - pc.x, y - pc.y) - pc.reach;     // how far outside its reach the drop is
+            if (dc > 0.06) { if (dc < gap) gap = dc; continue; }
+            const pr = pc.c.projectPoint(atPoint, false);
+            if (!pr) continue;
+            const d = pr.isInside ? -1 : Math.hypot(x - pr.point.x, y - pr.point.y);
+            if (d < bestD) { bestD = d; best = { pc, point: pr.point, isInside: pr.isInside }; }
+        }
+    } catch (err) { propLookupBroken = true; console.warn('Water: prop lookup failed, ignoring props from now on', err); return null; }
+    if (!best) { if (i >= 0) propSkip[i] = Math.min(20, Math.max(0, Math.floor(gap / 0.16))); return null; }
+    const px = best.point.x, py = best.point.y, dx = x - px, dy = y - py, d = Math.hypot(dx, dy);
+    const body = best.pc.c.parent();
+    if (!best.isInside && d > 0.04) {
+        // Near a prop that's standing still but not touching: skip a few steps. A moving one (a
+        // windmill, a swinging bomb) gets checked every step.
         if (i >= 0 && (!body || body.isFixed())) propSkip[i] = Math.min(20, Math.floor((d - 0.04) / 0.16));
         return null;
     }
     if (d < 1e-6) return null;
-    const s = hit.isInside ? -1 : 1, nx = (dx / d) * s, ny = (dy / d) * s;   // out of the prop
+    const sg = best.isInside ? -1 : 1, nx = (dx / d) * sg, ny = (dy / d) * sg;   // out of the prop
     const out = { x: px + nx * 0.04, y: py + ny * 0.04, slide: null, vx: 0, vy: 0 };
-    const body = hit.collider.parent();
     if (body && !body.isFixed()) {
         const t = body.translation(), v = body.linvel(), w = body.angvel();
         const vx = v.x - w * (out.y - t.y), vy = v.y + w * (out.x - t.x);
@@ -1892,6 +1936,7 @@ function updateWater(dt) {
     });
     const onBlocks = blockSolid(blocks);
     const anyProps = Object.keys(sim.s.props).length > 0;
+    if (anyProps && water.active()) gatherPropPieces(); else propPieces.length = 0;
     let solid = anyProps ? (x, y, i) => onBlocks(x, y) ?? propSolid(x, y, i) : onBlocks;
     if (golfPool) {
         // The golf stage: the hill and the ledges are solid too.
