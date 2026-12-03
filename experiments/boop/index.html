@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="1.6-90">
+<html lang="en" data-build="1.6-91">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -68,6 +68,8 @@
             --panel: #fbf6ea;
             --ink: #2b2622;
             --ink-soft: #5c544c;
+            --rule-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M0 2.7Q18 3.3 36 3.4Q55 2.8 73 3.0Q91 2.5 109 2.1Q127 2.3 145 2.1Q164 1.9 182 2.2Q200 2.8 218 2.8Q236 3.4 255 3.3Q273 2.7 291 2.7Q309 2.2 327 2.3Q345 2.5 364 2.6Q382 2.7 400 2.0' stroke-width='1.5'/%3E%3Cpath d='M0 3.9Q29 4.0 57 4.3Q86 4.5 114 4.3Q143 3.9 171 3.9Q200 3.9 229 3.3Q257 3.6 286 3.5Q314 3.4 343 3.3Q371 3.6 400 3.9' stroke-width='0.9' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+            --rule-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M0 3.5Q18 3.3 36 3.1Q55 2.4 73 1.9Q91 2.0 109 1.7Q127 2.5 145 2.6Q164 3.1 182 2.9Q200 3.1 218 3.2Q236 3.0 255 2.9Q273 2.7 291 2.8Q309 2.2 327 2.4Q345 1.9 364 2.1Q382 2.0 400 2.0' stroke-width='1.5'/%3E%3Cpath d='M0 4.0Q29 3.6 57 4.0Q86 4.0 114 4.2Q143 3.4 171 3.3Q200 3.0 229 3.4Q257 3.3 286 3.3Q314 3.6 343 3.4Q371 3.4 400 4.1' stroke-width='0.9' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
             --accent: #a8381c;
         }
         @media (prefers-color-scheme: dark) {
@@ -574,9 +576,9 @@
         #howto .tags li {
             position: relative; margin: 0; padding: 10px 0 10px 18px;
             font-size: 0.9375rem; line-height: 1.45;
-            border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+            --rule: color-mix(in srgb, var(--ink) 30%, transparent);
         }
-        #howto .tags li:first-child { border-top: 0; padding-top: 2px; }
+        #howto .tags li:first-child { padding-top: 2px; }
         .tags li::before { content: ''; position: absolute; left: 2px; top: calc(10px + 0.55em); width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
         #howto .tags li:first-child::before { top: calc(2px + 0.55em); }
         /* Things you'll meet / What's new: one item per row. A small picture with the title beside
@@ -586,9 +588,9 @@
         #howto .meet li, #news .meet li {
             display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 8px; align-items: center;
             margin: 0; padding: 22px 0;
-            border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+            --rule: color-mix(in srgb, var(--ink) 30%, transparent);
         }
-        #howto .meet li:first-child, #news .meet li:first-child { border-top: 0; padding-top: 6px; }
+        #howto .meet li:first-child, #news .meet li:first-child { padding-top: 6px; }
         .meet img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; }
         /* The text block's parts take the grid's cells: title beside the picture, words below. */
         .meet div { display: contents; }
@@ -672,8 +674,20 @@
         [data-theme="dark"] #theme-toggle .sun { display: block; }
         /* Settings: a plain list of rows, one switch each. */
         #settings h2 { font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-weight: normal; margin: 12px 0 20px; font-size: 2.25rem; }
-        .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1.5px solid var(--ink-soft); }
-        #settings h2 + .setting { border-top: 0; }      /* lines only between rows: none under the heading or above Play */
+        .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; --rule: var(--ink-soft); }
+        #settings h2 + .setting::after { display: none; }      /* lines only between rows: none under the heading or above Play */
+        /* Hand-drawn dividers between rows (Settings, How to play, What's new): a wobbly line and a
+           fainter second pass, like a ruler-less pen. The SVG is a mask, so the line takes each list's
+           own colour (--rule); every other row uses the second drawing, or the first one flipped. */
+        .setting, #howto .tags li, #howto .meet li, #news .meet li { position: relative; }
+        .setting::after, #howto .tags li::after, #howto .meet li::after, #news .meet li::after {
+            content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 6px; pointer-events: none;
+            background: var(--rule);
+            -webkit-mask: var(--rule-a) 0 0 / 100% 100% no-repeat; mask: var(--rule-a) 0 0 / 100% 100% no-repeat;
+        }
+        .setting:nth-of-type(2n)::after, #howto li:nth-child(2n)::after, #news li:nth-child(2n)::after { -webkit-mask-image: var(--rule-b); mask-image: var(--rule-b); }
+        .setting:nth-of-type(3n)::after, #howto li:nth-child(3n)::after, #news li:nth-child(3n)::after { transform: scaleX(-1); }
+        #howto .tags li:first-child::after, #howto .meet li:first-child::after, #news .meet li:first-child::after { display: none; }
         .setting-label { flex: 1; }       /* the words take the row's width; the switch keeps its own */
         .setting-label b { display: block; font-size: 1.0625rem; }
         .setting-label span { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--ink-soft); text-wrap: pretty; }
@@ -900,39 +914,39 @@
             "imports": {
                 "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
                 "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier2d-compat@0.19.3/rapier.mjs",
-                "./sim.js": "./sim.js?v=1.6-90",
-                "./zones.js": "./zones.js?v=1.6-90",
-                "./blockshader.js": "./blockshader.js?v=1.6-90",
-                "./sketch.js": "./sketch.js?v=1.6-90",
-                "./balls.js": "./balls.js?v=1.6-90",
-                "./labels.js": "./labels.js?v=1.6-90",
-                "./audio.js": "./audio.js?v=1.6-90",
-                "./theme.js": "./theme.js?v=1.6-90",
-                "./crumbs.js": "./crumbs.js?v=1.6-90",
-                "./buddy.js": "./buddy.js?v=1.6-90",
-                "./season.js": "./season.js?v=1.6-90",
-                "./leaves.js": "./leaves.js?v=1.6-90",
-                "./water.js": "./water.js?v=1.6-90",
-                "./props.js": "./props.js?v=1.6-90"
+                "./sim.js": "./sim.js?v=1.6-91",
+                "./zones.js": "./zones.js?v=1.6-91",
+                "./blockshader.js": "./blockshader.js?v=1.6-91",
+                "./sketch.js": "./sketch.js?v=1.6-91",
+                "./balls.js": "./balls.js?v=1.6-91",
+                "./labels.js": "./labels.js?v=1.6-91",
+                "./audio.js": "./audio.js?v=1.6-91",
+                "./theme.js": "./theme.js?v=1.6-91",
+                "./crumbs.js": "./crumbs.js?v=1.6-91",
+                "./buddy.js": "./buddy.js?v=1.6-91",
+                "./season.js": "./season.js?v=1.6-91",
+                "./leaves.js": "./leaves.js?v=1.6-91",
+                "./water.js": "./water.js?v=1.6-91",
+                "./props.js": "./props.js?v=1.6-91"
             }
         }
     </script>
     <!-- Fetch every module at once instead of one after another. -->
-    <link rel="modulepreload" href="./game.js?v=1.6-90">
-    <link rel="modulepreload" href="./sim.js?v=1.6-90">
-    <link rel="modulepreload" href="./zones.js?v=1.6-90">
-    <link rel="modulepreload" href="./blockshader.js?v=1.6-90">
-    <link rel="modulepreload" href="./sketch.js?v=1.6-90">
-    <link rel="modulepreload" href="./balls.js?v=1.6-90">
-    <link rel="modulepreload" href="./labels.js?v=1.6-90">
-    <link rel="modulepreload" href="./audio.js?v=1.6-90">
-    <link rel="modulepreload" href="./theme.js?v=1.6-90">
-    <link rel="modulepreload" href="./buddy.js?v=1.6-90">
-    <link rel="modulepreload" href="./crumbs.js?v=1.6-90">
-    <link rel="modulepreload" href="./season.js?v=1.6-90">
-    <link rel="modulepreload" href="./leaves.js?v=1.6-90">
-    <link rel="modulepreload" href="./water.js?v=1.6-90">
-    <link rel="modulepreload" href="./props.js?v=1.6-90">
+    <link rel="modulepreload" href="./game.js?v=1.6-91">
+    <link rel="modulepreload" href="./sim.js?v=1.6-91">
+    <link rel="modulepreload" href="./zones.js?v=1.6-91">
+    <link rel="modulepreload" href="./blockshader.js?v=1.6-91">
+    <link rel="modulepreload" href="./sketch.js?v=1.6-91">
+    <link rel="modulepreload" href="./balls.js?v=1.6-91">
+    <link rel="modulepreload" href="./labels.js?v=1.6-91">
+    <link rel="modulepreload" href="./audio.js?v=1.6-91">
+    <link rel="modulepreload" href="./theme.js?v=1.6-91">
+    <link rel="modulepreload" href="./buddy.js?v=1.6-91">
+    <link rel="modulepreload" href="./crumbs.js?v=1.6-91">
+    <link rel="modulepreload" href="./season.js?v=1.6-91">
+    <link rel="modulepreload" href="./leaves.js?v=1.6-91">
+    <link rel="modulepreload" href="./water.js?v=1.6-91">
+    <link rel="modulepreload" href="./props.js?v=1.6-91">
     <!-- If the game can't start (say, a cache served a mix of old and new files just after an
          update), show a plain message with a Reload button instead of a page that won't respond. -->
     <!-- A phone on its side leaves the board too small to play (Safari's bars take the height),
@@ -981,6 +995,6 @@
             };
         })();
     </script>
-    <script type="module" src="./game.js?v=1.6-90"></script>
+    <script type="module" src="./game.js?v=1.6-91"></script>
 </body>
 </html>
