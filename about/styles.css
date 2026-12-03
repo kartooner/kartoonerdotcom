@@ -93,6 +93,16 @@
     margin-bottom: 0;
 }
 
+/* Erik's signature, traced from pen on paper, signing off the bio. It takes the text colour. */
+.bio-columns-flow .signature {
+    display: block;
+    width: 64px;
+    height: auto;
+    margin-top: var(--space-3);
+    break-inside: avoid;
+    fill: var(--text-color);
+}
+
 @media (max-width: 768px) {
     .author-headshot {
         max-width: 220px;
