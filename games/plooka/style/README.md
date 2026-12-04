@@ -10,7 +10,7 @@ The game is the real source. Its code is in a private repo on GitHub. When somet
 | `tokens.css` | Colors (light and dark), font, shape, as CSS custom properties |
 | `tokens.json` | The same, plus the type scale |
 | `svg/` | Logo, Boop, signature, the six filters, the two divider lines |
-| `js/pen.js` | The pen, copied from the game |
+| `js/pen.js` | The circled outline, copied from the game |
 | `img/props/` | How to play pictures |
 | `img/boards/` | Board captures, 390×720 webp |
 | `img/app-icon.png` | App icon, 512px |
