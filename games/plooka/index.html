@@ -155,8 +155,7 @@ footer a { color: var(--soft); }
 
 /* Between the top and the details: the game's dotted aim line with a ball on it. Just decoration. */
 .guide { margin-top: 8px; }
-.guide svg { display: block; width: 100%; height: clamp(84px, 12vw, 120px); overflow: hidden; }   /* crops the sides on narrow screens so the ball keeps its size */
-@media (max-width: 760px) { .guide { padding-inline: 0; } }   /* on phones the line runs to the screen edges */
+.guide svg { display: block; width: 100%; height: clamp(84px, 12vw, 120px); overflow: hidden; }   /* edge to edge; wide screens show more of the line, the ball keeps its size */
 .guide-line { fill: none; stroke: var(--soft); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 13; opacity: 0.8; }
 .guide-hits circle { fill: var(--dot); }
 .ball { fill: var(--ball); stroke: var(--ball-edge); stroke-width: 3; }
@@ -200,11 +199,11 @@ footer a { color: var(--soft); }
   </div>
 </header>
 
-<div class="wrap guide" aria-hidden="true">
-  <svg viewBox="0 0 1000 120" focusable="false" preserveAspectRatio="xMidYMid slice">
-    <path class="guide-line" d="M24 14 L300 106 L560 18 L812 104 L976 40"/>
-    <g class="guide-hits"><circle cx="300" cy="106" r="5"/><circle cx="560" cy="18" r="5"/><circle cx="812" cy="104" r="5"/></g>
-    <circle class="ball" cx="500" cy="38" r="9"/>
+<div class="guide" aria-hidden="true">
+  <svg viewBox="0 0 2400 120" focusable="false" preserveAspectRatio="xMidYMid slice">
+    <path class="guide-line" d="M-40 18 L250 106 L520 18 L790 104 L1060 22 L1340 106 L1610 20 L1880 104 L2150 18 L2440 104"/>
+    <g class="guide-hits"><circle cx="250" cy="106" r="5"/><circle cx="520" cy="18" r="5"/><circle cx="790" cy="104" r="5"/><circle cx="1060" cy="22" r="5"/><circle cx="1340" cy="106" r="5"/><circle cx="1610" cy="20" r="5"/><circle cx="1880" cy="104" r="5"/><circle cx="2150" cy="18" r="5"/></g>
+    <circle class="ball" cx="1200" cy="64" r="9"/>
   </svg>
 </div>
 
