@@ -4,6 +4,8 @@ Hidden page (`noindex`, not linked): <https://www.kartooner.com/games/plooka/sty
 
 The game is the real source. Its code is in a private repo on GitHub. When something changes there, update it here.
 
+Later, this guide will feed the game manual. So name things the way a player would ("circled outline", not "pen"), and keep the words plain.
+
 | Path | What |
 |---|---|
 | `index.html` | The guide: principles, color, type, HUD, components, sketchy style, board and props, bonus stages, logo, Boop, files |
