@@ -217,8 +217,8 @@ export function makeProps(ctx) {
             rim.position.set(0, 0.1, 0.06);
             v.net = net;
             group.add(net, rim);
-            const label = ctx.makeLabel('+2', ctx.theme.text, 'hand');
-            label.userData.text = '+2';
+            const label = ctx.makeLabel('+1', ctx.theme.text, 'hand');
+            label.userData.text = '+1';
             label.scale.setScalar(0.8);
             label.position.set(0, -0.72, 0.1);
             v.labels = [label];

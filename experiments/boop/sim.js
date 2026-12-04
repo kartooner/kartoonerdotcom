@@ -145,9 +145,10 @@ const BOMB_KNOCK = 4.5;             // ...and anything loose gets shoved away th
 // whatever it held drops.
 const VINE_FROM = 9;
 // Gold blocks (from depth 12): pop one and the next stage is a bonus: three free shots, no
-// depth. Rings, piñata and chain reaction take turns. What it pays is capped; clearing it all adds one.
+// depth. Rings, piñata and chain reaction take turns. No cap on what it pays: each board only has
+// so much on it (so many rings, so many blocks). Clearing it all adds one.
 const GOLD_FROM = 12, GOLD_CHANCE = 0.15;
-const BONUS_SHOTS = 3, BONUS_CAP = 5, BONUS_CLEAR = 1;
+const BONUS_SHOTS = 3, BONUS_CLEAR = 1;
 const BONUS_KINDS = ['rings', 'pinata', 'chain'];
 const num = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][n] ?? String(n);
 const BONUS_NOTES = {
@@ -156,7 +157,7 @@ const BONUS_NOTES = {
     pachinko: (n) => `Ooh, a bonus stage. You get ${num(n)} drops of five balls each. The pockets at the bottom give you shots.`,
     tower: (n) => `A bonus stage. See the towers? Knock them over with ${num(n)} shots. Every block that falls is +1.`,
     golf: (n) => `Is that mini golf? You get ${num(n)} tries. Land on the green and roll it in by the flag. Miss, and splash. Your first try is worth +8, then +6, then +4.`,
-    hoops: (n) => `Hoops? A bonus stage with baskets everywhere. You get ${num(n)} shots. Bounce them off the grey blocks. Every basket is +2.`,
+    hoops: (n) => `Hoops? A bonus stage with baskets everywhere. You get ${num(n)} shots. Bounce them off the grey blocks. Every basket is +1.`,
     pinata: 'A bonus stage. See all the little blocks? You get three free shots, one ball each. Every five you pop is +1.',
     chain: 'A bonus stage full of bombs. You get three free shots, one ball each. Set them off, and every four pops is +1.',
 };
@@ -168,10 +169,10 @@ const SPECIAL_RANDOM_FROM = 45, SPECIAL_EVERY = 5;      // then a random one eve
 const SPECIALS = ['tower', 'golf', 'pachinko', 'hoops'];
 // Tries: plenty the first visit, one fewer each time it comes back, down to `fewest`.
 const STAGES = {
-    tower: { shots: 4, fewest: 2, cap: 10 },
-    golf: { shots: 4, fewest: 2, cap: 8, ball: { speed: 6.5, gravity: 1.0, rest: 0.35, settle: true } },
-    pachinko: { shots: 4, fewest: 2, cap: 15, balls: 5, ball: { speed: 4, gravity: 2.2, rest: 0.45, spread: 0.5 } },
-    hoops: { shots: 6, fewest: 3, cap: 10, ball: { speed: 6, gravity: 0.9, rest: 0.6, settle: true, life: 8 } },
+    tower: { shots: 4, fewest: 2 },
+    golf: { shots: 4, fewest: 2, ball: { speed: 6.5, gravity: 1.0, rest: 0.35, settle: true } },
+    pachinko: { shots: 4, fewest: 2, balls: 5, ball: { speed: 4, gravity: 2.2, rest: 0.45, spread: 0.5 } },
+    hoops: { shots: 6, fewest: 3, ball: { speed: 6, gravity: 0.9, rest: 0.6, settle: true, life: 8 } },
 };
 // For the game: is this a surprise stage, and does it fly slow arcing shots (the guide shows the whole arc)?
 export const isStage = (kind) => !!STAGES[kind];
@@ -346,11 +347,7 @@ export class Sim {
     gain(n, x, y) {
         if (this.s.relaxed) return;               // shots never run out: nothing to add
         const b = this.s.bonus;
-        if (b) {                                   // a bonus stage pays out up to its cap
-            n = Math.min(n, (b.cap ?? BONUS_CAP) - b.gain);
-            if (n <= 0) return;
-            b.gain += n;
-        }
+        if (b) b.gain += n;                        // a bonus stage's running total (no cap: what you see is what you can get)
         this.s.supply += n;
         this.events.push({ t: 'gain', n, x, y });
     }
@@ -819,7 +816,7 @@ export class Sim {
             s.stageVisits[kind] = visits + 1;
             tries = Math.max(st.fewest, st.shots - visits);
         }
-        s.bonus = special ? { kind, shots: tries, tries, gain: 0, pops: 0, cap: STAGES[kind].cap } : { kind, shots: BONUS_SHOTS, gain: 0, pops: 0 };
+        s.bonus = special ? { kind, shots: tries, tries, gain: 0, pops: 0 } : { kind, shots: BONUS_SHOTS, gain: 0, pops: 0 };
         s.par = null; s.zoneShots = 0; s.stretch = false; s.recipe = 'bonus';
         s.note = typeof BONUS_NOTES[kind] === 'function' ? BONUS_NOTES[kind](tries) : BONUS_NOTES[kind];
         s.noteTarget = { kind: 'launcher' };
@@ -916,7 +913,7 @@ export class Sim {
             s.bestUnder = Math.max(s.bestUnder ?? 0, s.par - s.zoneShots);
         }
         if (s.bonus) {
-            // Out of a bonus stage: clearing it all adds one (outside the cap), then say what it paid.
+            // Out of a bonus stage: clearing it all adds one, then say what it paid.
             if (this.blockCount() === 0 && !s.bonus.cleared && !STAGES[s.bonus.kind]) { s.bonus.cleared = true; s.supply += BONUS_CLEAR; s.bonus.gain += BONUS_CLEAR; }
             if (s.bonus.kind === 'golf' && !s.bonus.sunk) { s.supply += GOLF_TRY; s.bonus.gain += GOLF_TRY; }   // a little something for trying
             s.bonusPaid = s.bonus.gain;           // the game shows it as the next zone comes in
@@ -2346,7 +2343,7 @@ export class Sim {
                 ball.hooped.push(b.id);
                 const pr = s.props[b.id], hp = pr ? world.getRigidBody(pr.body).translation() : p;
                 this.events.push({ t: 'swish', id: b.id, x: hp.x, y: hp.y });
-                this.gain(2, hp.x, hp.y + 0.8);
+                this.gain(1, hp.x, hp.y + 0.8);
             }
             return;
         }

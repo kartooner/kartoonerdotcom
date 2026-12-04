@@ -1715,6 +1715,7 @@ function depthMark(d) {
     const best = relaxed ? 0 : readBest();
     if (d > LAP && (d - 1) % LAP === 0) return `Lap ${(d - 1) / LAP + 1}!`;
     if (best >= 5 && d === best + 1) return 'New best!';
+    if (best >= 5 && d === best) return 'Tied your best!';     // one more zone and it's a new best
     if (DEPTH_MARKS.has(d) || (d > LAP && d % 40 === 0)) return `Depth ${d}!`;
     return null;
 }
@@ -1736,11 +1737,15 @@ function startZone() {
     sim.genZone();
     if (water) { water.drain(); addJar(); }
     tintField();
-    if (sim.s.bonusPaid != null) {                       // just out of a bonus stage: what it paid
-        addFloater(sim.s.bonusPaid > 0 ? `Bonus +${sim.s.bonusPaid}` : 'Bonus over', W / 2, -2.2);
+    // Just out of a bonus stage: what it paid, on the pennant, where it's hard to miss (a
+    // floater over the board went by while eyes were still on the last ball).
+    let paid = null;
+    if (sim.s.bonusPaid != null) {
+        if (sim.s.bonusPaid > 0) paid = `+${sim.s.bonusPaid} ${sim.s.bonusPaid === 1 ? 'shot' : 'shots'}!`;
+        else addFloater('Bonus over', W / 2, -2.2);
         sim.s.bonusPaid = null;
     }
-    const mark = sim.s.bonus ? null : depthMark(sim.s.depth);
+    const mark = paid ?? (sim.s.bonus ? null : depthMark(sim.s.depth));
     if (mark) showBanner(mark);
     leafPiles?.seed(sim.s.blocks, sim.s.depth);
     if (sim.s.depth % TIDY_EVERY === 0) tidyUp();
@@ -2371,7 +2376,7 @@ function applyTheme(name) {
     for (const v of propViews.values()) propArt.retint(v, name);
     const next = name === 'dark' ? 'light' : 'dark';
     themeButton.setAttribute('aria-label', `Switch to ${next} mode`);
-    $('theme-switch').setAttribute('aria-checked', String(name === 'dark'));
+    showThemePick();
     guideAngle = null;   // redraw the guide in the new colours
 }
 const currentTheme = () => readThemePick() ?? (systemDark.matches ? 'dark' : 'light');
@@ -2382,7 +2387,28 @@ const flipTheme = () => {
     applyTheme(next);
 };
 themeButton.addEventListener('click', flipTheme);
-$('theme-switch').addEventListener('click', flipTheme);     // Settings: Dark mode
+// Settings: Auto (follow the system), Light or Dark. The moon button on the board picks one too.
+const themeSeg = [...document.querySelectorAll('#theme-seg button')];
+function showThemePick() {
+    const pick = readThemePick() ?? 'auto';
+    for (const b of themeSeg) { const on = b.dataset.pick === pick; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
+}
+function pickTheme(pick) {
+    if (pick === 'auto') { try { localStorage.removeItem('boop-theme'); } catch { /* storage blocked */ } }
+    else writeThemePick(pick);
+    applyTheme(currentTheme());
+}
+themeSeg.forEach((b, i) => {
+    b.addEventListener('click', () => pickTheme(b.dataset.pick));
+    b.addEventListener('keydown', (e) => {          // a radio group: arrows move the pick
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = themeSeg[(i + step + themeSeg.length) % themeSeg.length];
+        pickTheme(next.dataset.pick); next.focus();
+    });
+});
+showThemePick();
 applyTheme(currentTheme());
 
 // ---------- start screen ----------
@@ -2472,9 +2498,11 @@ function showNewsLine() {
     const bubble = fresh && window.innerHeight >= NEWS_BUBBLE_MIN_H;
     // Around a holiday (see season.js), Boop says the greeting instead, on the start screen only.
     const greet = !bubble && !!seasonGreeting && (!runStarted || fromSave) && window.innerHeight >= GREET_MIN_H;
-    $('menu-say-text').textContent = bubble ? WHATS_NEW[0].line : greet ? seasonGreeting : '';
+    // Back to a saved run (and nothing else to say): Boop says hi, so it's clear the run waited.
+    const back = !bubble && !greet && runStarted && fromSave && window.innerHeight >= GREET_MIN_H;
+    $('menu-say-text').textContent = bubble ? WHATS_NEW[0].line : greet ? seasonGreeting : back ? 'Welcome back! Your run is right where you left it.' : '';
     $('btn-news-say').hidden = !bubble;
-    $('menu-say').hidden = !bubble && !greet;
+    $('menu-say').hidden = !bubble && !greet && !back;
 }
 $('news-list').innerHTML = WHATS_NEW.map((r) => `<h3>Version ${r.version}</h3><ul class="meet">${r.items.map((it) =>
     `<li>${it.img ? `<img src="${it.img}" alt="" width="64" height="64">` : `<span class="icon" aria-hidden="true">${ICON[it.icon]}</span>`}<div><b>${it.title}</b><span class="say-more">${it.text}</span></div></li>`).join('')}</ul>`).join('');
