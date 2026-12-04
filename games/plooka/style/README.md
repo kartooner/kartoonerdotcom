@@ -2,7 +2,7 @@
 
 Hidden page (`noindex`, not linked): <https://www.kartooner.com/games/plooka/style/>
 
-The game is the source of truth (plooka repo, `www/`). When something changes there, update it here.
+The game is the real source. Its code is in a private repo on GitHub. When something changes there, update it here.
 
 | Path | What |
 |---|---|
