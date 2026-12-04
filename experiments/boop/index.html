@@ -680,6 +680,13 @@
         /* Groups: a small label, then rows with lines only between them (none under a label). */
         #settings h3.group { margin: 28px 0 0; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.02em; color: var(--ink-soft); }
         #settings h2 + h3.group { margin-top: 0; }
+        /* A line between groups too, so a group with one row (Boop on the web) still reads as its own section. */
+        #settings h3.group:not(h2 + h3) { position: relative; margin-top: 18px; padding-top: 22px; --rule: var(--ink-soft); }
+        #settings h3.group:not(h2 + h3)::before {
+            content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 6px; pointer-events: none;
+            background: var(--rule);
+            -webkit-mask: var(--rule-b) 0 0 / 100% 100% no-repeat; mask: var(--rule-b) 0 0 / 100% 100% no-repeat;
+        }
         #settings h3.group + .setting::after { display: none; }
         #settings h3.group + .setting { padding-top: 8px; }
         /* Theme: three choices in one hand-drawn outline, like the switch (uneven corners, no filter). */
