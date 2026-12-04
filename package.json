@@ -14,8 +14,6 @@
     "list": "node scripts/journal-cms.js list",
     "optimize-images": "node scripts/optimize-images.js",
     "build:images": "node scripts/optimize-images.js && node scripts/build-images.js",
-    "minify:aiadvisor": "node scripts/minify-aiadvisor.js",
-    "bundle:aiadvisor": "webpack --config webpack.config.js",
     "fetch-movies": "node scripts/fetch-movies.js",
     "fetch-medium": "node scripts/fetch-medium.js",
     "test": "playwright test",
@@ -36,15 +34,8 @@
   "license": "MIT",
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",
-    "@babel/core": "^7.28.4",
-    "@babel/preset-env": "^7.28.3",
-    "@babel/preset-react": "^7.27.1",
     "@playwright/test": "^1.58.2",
     "@types/node": "^25.5.0",
-    "babel-loader": "^10.0.0",
-    "sharp": "^0.33.5",
-    "terser": "^5.44.0",
-    "webpack": "^5.102.0",
-    "webpack-cli": "^6.0.1"
+    "sharp": "^0.33.5"
   }
 }
