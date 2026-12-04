@@ -1,0 +1,54 @@
+/* Plooka! design tokens. The same values the game uses (plooka repo: www/index.html,
+   www/theme.js, www/blockshader.js). Change them there first, then here. */
+:root {
+  /* Paper and ink */
+  --paper: #f1e8d2;      /* the page behind everything */
+  --panel: #fbf6ea;      /* the board, bubbles, cards */
+  --ink: #2b2622;        /* text, outlines, primary button */
+  --ink-soft: #5c544c;   /* secondary text, setting dividers */
+  --accent: #a8381c;     /* the ! in the logo, switches on, focus, new best */
+  --hit: #d2492a;        /* a ball's hit flash on the board */
+  --ball: #fffdf7;
+  --guide-end: #a59d92;  /* where the dotted aim line fades to */
+  --boop: #8fc3e3;       /* Boop's body */
+
+  /* Seasons: the paper warms in fall and cools in winter */
+  --paper-fall: #f0e1c4;   --panel-fall: #fbf1de;
+  --paper-winter: #eceeea; --panel-winter: #fafbf8;
+
+  /* Blocks, by how many hits they take (up to and including "max") */
+  --block-2: #9fcb7c;    /* green, dots */
+  --block-4: #8fc3e3;    /* sky, diagonal stripes */
+  --block-6: #6dbcae;    /* teal, plus signs */
+  --block-9: #f2c552;    /* yellow, dashes */
+  --block-14: #f39e62;   /* apricot, crosshatch */
+  --block-24: #e8806a;   /* coral, rings */
+  --block-39: #e094a8;   /* rose, zigzag */
+  --block-max: #9a5e57;  /* brown, vertical stripes; light numbers (#fffaf0) */
+  --block-jelly: #8fd6c4;
+  --block-grey: #cdc4b5;
+
+  /* Props */
+  --mushroom: #e06b4a; --stem: #f3e3c3; --windmill: #f2c14e; --vine: #4f9a45; --leaf: #7cc35a;
+  --bumper: #f39e62; --peg-lit: #f4c542;
+
+  /* Type */
+  --font: 'Manrope', system-ui, sans-serif;   /* everything: 500 body, 600 small labels, 700 labels, 800 display */
+  --display-weight: 800;
+
+  /* Shape */
+  --radius: 10px;        /* buttons and bubbles, before the sketchy filter roughs them up */
+  --outline: 2.5px;      /* button and switch outlines; bubbles use 2px */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15120f; --panel: #221e1a; --ink: #ede4d3; --ink-soft: #b3a998; --accent: #ff9466;
+    --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c;
+    --paper-fall: #1a1410; --panel-fall: #281e17; --paper-winter: #10141a; --panel-winter: #182029;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15120f; --panel: #221e1a; --ink: #ede4d3; --ink-soft: #b3a998; --accent: #ff9466;
+  --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c;
+  --paper-fall: #1a1410; --panel-fall: #281e17; --paper-winter: #10141a; --panel-winter: #182029;
+}

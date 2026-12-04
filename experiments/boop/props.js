@@ -6,7 +6,7 @@ import { W, H } from './sim.js';
 import { makeBlockMesh, makeHillMesh, makeNetMesh, NEUTRAL } from './blockshader.js';
 import { makeSketch, SHAPE } from './sketch.js';
 import { COLORS } from './theme.js';
-(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-91');   // build stamp: game.js checks every file matches
+(globalThis.boopBuilds = globalThis.boopBuilds || []).push('1.6-92');   // build stamp: game.js checks every file matches
 
 const mat = (color, opts = {}) => new THREE.MeshBasicMaterial({ color, ...opts });
 
@@ -217,8 +217,8 @@ export function makeProps(ctx) {
             rim.position.set(0, 0.1, 0.06);
             v.net = net;
             group.add(net, rim);
-            const label = ctx.makeLabel('+2', ctx.theme.text, 'hand');
-            label.userData.text = '+2';
+            const label = ctx.makeLabel('+1', ctx.theme.text, 'hand');
+            label.userData.text = '+1';
             label.scale.setScalar(0.8);
             label.position.set(0, -0.72, 0.1);
             v.labels = [label];
