@@ -1,0 +1,18 @@
+# Plooka! style guide
+
+Hidden page (`noindex`, not linked): <https://www.kartooner.com/games/plooka/style/>
+
+The game is the source of truth (plooka repo, `www/`). When something changes there, update it here.
+
+| Path | What |
+|---|---|
+| `index.html` | The guide: principles, color, type, HUD, components, sketchy style, board and props, bonus stages, logo, Boop, files |
+| `tokens.css` | Colours (light and dark), font, shape, as CSS custom properties |
+| `tokens.json` | The same, plus the type scale |
+| `svg/` | Logo, Boop, signature, the six filters, the two divider lines |
+| `js/pen.js` | The pen, copied from the game |
+| `img/props/` | How to play pictures |
+| `img/boards/` | Board captures, 390×720 webp |
+| `img/app-icon.png` | App icon, 512px |
+
+To refresh board captures: run the game locally, jump to a depth or stage (`S.genBonus('hoops')` etc.), screenshot at 390×720 @3x, save as webp at 390×720.
