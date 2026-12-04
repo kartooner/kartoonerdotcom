@@ -4,9 +4,14 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+# A newer push cancels the older run on the same branch, so stuck runs don't pile up.
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    timeout-minutes: 60
+    # A normal run takes 2-3 minutes; anything past 10 is hung.
+    timeout-minutes: 10
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
