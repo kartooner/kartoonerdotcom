@@ -2,7 +2,9 @@
 
 Hidden page (`noindex`, not linked): <https://www.kartooner.com/games/plooka/style/>
 
-The game is the source of truth (plooka repo, `www/`). When something changes there, update it here.
+The game is the real source. Its code is in a private repo on GitHub. When something changes there, update it here.
+
+Later, this guide will feed the game manual: How to play, plus more context where it helps (block types first: colors, patterns, what the numbers mean, and how blocks toughen with depth). So name things the way a player would ("circled outline", not "pen"; code names like `pen.js` stay), and keep the words plain.
 
 | Path | What |
 |---|---|
@@ -10,7 +12,7 @@ The game is the source of truth (plooka repo, `www/`). When something changes th
 | `tokens.css` | Colors (light and dark), font, shape, as CSS custom properties |
 | `tokens.json` | The same, plus the type scale |
 | `svg/` | Logo, Boop, signature, the six filters, the two divider lines |
-| `js/pen.js` | The pen, copied from the game |
+| `js/pen.js` | The circled outline, copied from the game |
 | `img/props/` | How to play pictures |
 | `img/boards/` | Board captures, 390×720 webp |
 | `img/app-icon.png` | App icon, 512px |
