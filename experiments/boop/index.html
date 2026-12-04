@@ -1007,8 +1007,21 @@
                 el.textContent = 'Something went wrong: ' + msg + ' (tap to hide)';
                 el.hidden = false;
             }
-            addEventListener('error', function (e) { note(e.message || String(e.error || 'unknown error')); });
-            addEventListener('unhandledrejection', function (e) { note(String((e.reason && e.reason.message) || e.reason)); });
+            // Only Boop's own problems. Browsers and their add-ons (Brave on iPad, for one) run
+            // their own scripts in the page; when one of those trips, it isn't Boop's to report.
+            // Boop's own: its .js files in this folder, plus the two libraries it loads (Three.js and
+            // Rapier). Not the page itself: a browser's injected script can report the page's address.
+            var here = location.href.replace(/[^/]*([?#].*)?$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            var mine = new RegExp('(' + here + '[\\w-]+\\.m?js|https://unpkg\\.com/three@|https://cdn\\.jsdelivr\\.net/npm/@dimforge/rapier)');
+            function ours(text) { return typeof text === 'string' && mine.test(text); }
+            addEventListener('error', function (e) {
+                if (!ours(e.filename) && !ours(e.error && e.error.stack)) { console.warn('Not from Boop, not shown:', e.message); return; }
+                note(e.message || String(e.error || 'unknown error'));
+            });
+            addEventListener('unhandledrejection', function (e) {
+                if (!ours(e.reason && e.reason.stack)) { console.warn('Not from Boop, not shown:', e.reason); return; }
+                note(String((e.reason && e.reason.message) || e.reason));
+            });
             document.addEventListener('click', function (e) { if (e.target.id === 'error-note') e.target.hidden = true; });
             self.boopUpdating = function () {
                 if (errors.length && !/out of step/.test(errors.join(' '))) {
