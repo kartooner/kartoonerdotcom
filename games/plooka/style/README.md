@@ -4,7 +4,7 @@ Hidden page (`noindex`, not linked): <https://www.kartooner.com/games/plooka/sty
 
 The game is the real source. Its code is in a private repo on GitHub. When something changes there, update it here.
 
-Later, this guide will feed the game manual. So name things the way a player would ("circled outline", not "pen"), and keep the words plain.
+Later, this guide will feed the game manual: How to play, plus more context where it helps (block types first: colors, patterns, what the numbers mean, and how blocks toughen with depth). So name things the way a player would ("circled outline", not "pen"; code names like `pen.js` stay), and keep the words plain.
 
 | Path | What |
 |---|---|
