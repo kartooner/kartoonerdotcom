@@ -7,7 +7,7 @@ The game is the source of truth (plooka repo, `www/`). When something changes th
 | Path | What |
 |---|---|
 | `index.html` | The guide: principles, color, type, HUD, components, sketchy style, board and props, bonus stages, logo, Boop, files |
-| `tokens.css` | Colours (light and dark), font, shape, as CSS custom properties |
+| `tokens.css` | Colors (light and dark), font, shape, as CSS custom properties |
 | `tokens.json` | The same, plus the type scale |
 | `svg/` | Logo, Boop, signature, the six filters, the two divider lines |
 | `js/pen.js` | The pen, copied from the game |
