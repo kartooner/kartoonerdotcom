@@ -23,7 +23,7 @@
 
         try {
             // Load all categories for this panel
-            const categories = ['starters', 'components', 'testing'];
+            const categories = ['starters', 'testing'];
             const panelTemplates = {};
 
             for (const category of categories) {
