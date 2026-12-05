@@ -146,14 +146,52 @@
     margin-bottom: 0;
 }
 
-/* Erik's signature, traced from pen on paper, signing off the bio. It takes the text colour. */
-.bio-columns-flow .signature {
+/* Erik's signature, traced from pen on paper. It takes the text colour. */
+.signature {
     display: block;
     width: 64px;
     height: auto;
+    fill: var(--text-color);
+}
+
+/* Signing off the bio */
+.bio-columns-flow .signature {
     margin-top: var(--space-3);
     break-inside: avoid;
-    fill: var(--text-color);
+}
+
+/* The signature draws itself, in the order Erik signs, once when it scrolls
+   into view and again on hover (js/signature.js adds the classes). A mask of
+   pen strokes reveals the traced ink. Without JS or with reduced motion it
+   just sits there, fully drawn. */
+.signature #sig-ink path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 28;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.signature.is-waiting .signature-ink,
+.signature.is-drawing .signature-ink {
+    mask: url(#sig-ink);
+}
+
+/* One pen-length dash, parked just before the start of each stroke */
+.signature.is-waiting #sig-ink path,
+.signature.is-drawing #sig-ink path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.05;
+}
+
+.signature.is-drawing #sig-ink path {
+    animation: sig-draw var(--t) cubic-bezier(0.45, 0, 0.55, 1) var(--d) forwards;
+}
+
+@keyframes sig-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 @media (max-width: 768px) {
