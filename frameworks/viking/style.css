@@ -93,7 +93,19 @@ p {
 }
 
 section {
-  padding: 72px 0;
+  padding: 88px 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 24px;
+  }
+  section {
+    padding: 64px 0;
+  }
+  h2 {
+    font-size: 28px;
+  }
 }
 
 section.off-white {
@@ -112,7 +124,7 @@ section.dark {
   color: var(--amber);
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 /* === Badge (hero pill) === */
@@ -196,25 +208,45 @@ section.dark {
   color: var(--body);
   line-height: 1.7;
   max-width: 580px;
-  margin-bottom: 56px;
+  margin: 16px 0 40px;
 }
 
-.section-intro--spaced {
+/* Footnote line under a list (example, foundation, skills) */
+.section-footnote {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
   margin-top: 24px;
+  line-height: 1.6;
+}
+
+.section-footnote a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.section-footnote code {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.section-footnote a:hover {
+  color: var(--heading);
 }
 
 /* === Principles (inside methodology) === */
 .principles {
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid var(--rule-warm);
+  margin-top: 64px;
 }
 
 .principles-heading {
   font-size: 22px;
   font-weight: 800;
   color: var(--heading);
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .principles-grid {
@@ -305,14 +337,15 @@ section.dark {
 
 @media (max-width: 640px) {
   .nav-inner {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+    gap: 20px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
   }
   .nav-links {
     gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
   }
 }
 
@@ -335,13 +368,13 @@ section.dark {
 }
 
 .hero-headline {
-  font-size: 66px;
-  margin-bottom: 22px;
+  font-size: 64px;
+  margin-bottom: 24px;
 }
 
 @media (max-width: 640px) {
   .hero {
-    padding: 48px 0 56px;
+    padding: 48px 0 64px;
   }
   .hero-headline {
     font-size: 38px;
@@ -355,8 +388,19 @@ section.dark {
 .hero-subtext {
   font-size: 17px;
   color: var(--body);
-  max-width: 520px;
-  margin-bottom: 40px;
+  max-width: 540px;
+  margin-bottom: 36px;
+}
+
+.hero-subtext a {
+  color: var(--heading);
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 3px;
+}
+
+.hero-subtext a:hover {
+  color: var(--amber);
 }
 
 .hero-cta {
@@ -378,6 +422,21 @@ section.dark {
   display: inline-flex;
   align-items: center;
   gap: 14px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .install-cmd {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .numbered-item {
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+  }
 }
 
 .copy-btn {
@@ -486,6 +545,10 @@ section.dark {
     padding-left: 0;
     border-left: none;
   }
+  .council-member {
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+  }
 }
 
 .member-number {
@@ -498,7 +561,7 @@ section.dark {
 
 .member-name {
   font-family: var(--font-head);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--heading);
   margin-bottom: 2px;
@@ -523,6 +586,10 @@ section.dark {
   color: #fff;
   max-width: 520px;
   margin-bottom: 16px;
+}
+
+.dark .cta-subtext {
+  color: #9999bb;
 }
 
 .cta-subtext {
@@ -599,7 +666,7 @@ section.dark {
 
 .command-item {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 220px 1fr;
   gap: 24px;
   align-items: start;
   padding: 20px 0;
@@ -621,6 +688,7 @@ section.dark {
   display: inline-block;
   letter-spacing: 0.1px;
   white-space: nowrap;
+  justify-self: start;
 }
 
 .cmd-desc {
@@ -655,30 +723,13 @@ section.dark {
   }
 }
 
-.no-cli-note {
-  font-family: var(--font-body);
-  font-size: 13px;
-  color: var(--quiet);
-  margin-top: 28px;
-  line-height: 1.6;
-}
-
-.no-cli-note a {
-  color: var(--amber);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.no-cli-note a:hover {
-  color: var(--heading);
-}
 
 /* === Canon (UX intellectual foundation) === */
 .canon-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
-  margin-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .canon-item {
@@ -707,7 +758,7 @@ section.dark {
 
 .canon-title {
   font-family: var(--font-head);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--heading);
   margin-bottom: 8px;
@@ -715,28 +766,11 @@ section.dark {
 
 .canon-desc {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.65;
 }
 
-.canon-cta {
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: var(--muted);
-  border-top: 1px solid var(--rule);
-  padding-top: 28px;
-}
-
-.canon-cta a {
-  color: var(--amber);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.canon-cta a:hover {
-  color: var(--heading);
-}
 
 @media (max-width: 640px) {
   .canon-grid {
@@ -747,8 +781,5 @@ section.dark {
     padding-right: 0;
     padding-left: 0;
     border-left: none;
-  }
-  .canon-item:last-child {
-    border-bottom: 1px solid var(--rule);
   }
 }
