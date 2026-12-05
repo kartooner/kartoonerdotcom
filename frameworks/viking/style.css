@@ -345,7 +345,15 @@ section.dark {
     scrollbar-width: none;
   }
   .nav-links {
-    gap: 18px;
+    gap: 20px;
+  }
+  .nav-home-text,
+  .nav-secondary {
+    display: none;
+  }
+  .nav-home {
+    font-size: 18px;
+    padding: 8px 12px 8px 0;
   }
 }
 

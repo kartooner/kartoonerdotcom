@@ -9,18 +9,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-nav">
     <div class="container nav-inner">
-      <a href="/" class="nav-home">← kartooner.com</a>
+      <a href="/" class="nav-home" aria-label="Back to kartooner.com">← <span class="nav-home-text">kartooner.com</span></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#commands">Skills</a>
-        <a href="#example">Example</a>
+        <a href="#example" class="nav-secondary">Example</a>
         <a href="#methodology">Methodology</a>
-        <a href="#council">Council</a>
+        <a href="#council" class="nav-secondary">Council</a>
         <a href="#install" class="nav-cta">Install →</a>
       </nav>
     </div>
