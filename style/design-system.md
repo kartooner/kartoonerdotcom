@@ -152,7 +152,7 @@ Every drawn line on the site is the same 6px stroke (`--hand-rule-a` or `--hand-
 | --- | --- |
 | `.hand-rule`: new work | `--rule-ink` |
 | `.hand-rule.is-b`: the second stroke. `.is-flip` mirrors either | `--rule-ink` |
-| Under the nav, every page | `--rule-nav` |
+| Under the nav, every page. Hidden where the doodle lines or Christmas lights sit right below it | `--rule-nav` |
 | Between sections on the home page | `--rule-accent` |
 | Inside a game card, between picture and text. Turns accent on hover | `--sketch-line` |
 | Between rows of the mobile menu | `--rule-ink` |
