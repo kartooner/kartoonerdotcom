@@ -71,6 +71,17 @@
             pointer-events: none;
         }
 
+        /* Hand-drawn edge around the poster */
+        .credits-poster::after {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            border: 2px solid rgba(var(--accent-rgb), 0.3);
+            border-radius: inherit;
+            filter: url(#sketch-outline);
+            pointer-events: none;
+        }
+
         .poster-title {
             text-align: center;
             font-family: var(--font-secondary);
@@ -121,9 +132,11 @@
             bottom: -0.5rem;
             left: 50%;
             transform: translateX(-50%);
-            width: 30px;
-            height: 2px;
+            width: 40px;
+            height: 6px;
             background: var(--accent-color);
+            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
         }
 
         .credit-list {

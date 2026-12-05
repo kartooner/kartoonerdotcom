@@ -434,9 +434,11 @@ blockquote p.source::before {
 .tag:active {
     display: inline-block;
     padding: 0.375rem 0.875rem;
-    background: var(--accent-color) !important;
+    background: none !important;
     color: var(--bg-color) !important;
     border-radius: 20px;
+    position: relative;
+    isolation: isolate;
     font-size: 0.875rem;
     font-weight: 700;
     text-decoration: none !important;
@@ -448,7 +450,18 @@ blockquote p.source::before {
 .tag:hover,
 .tag:focus {
     transform: translateY(-2px);
-    box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.3);
+}
+
+/* Hand-drawn solid chip */
+.tag::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent-color);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
 }
 
 /* Related Posts Section */
@@ -537,11 +550,23 @@ blockquote p.source::before {
     /* Clear of the nav (6.1rem tall) and its divider */
     top: 7.6rem;
     right: 2rem;
-    background: rgba(var(--accent-rgb), 0.08);
     border-radius: 8px;
-    border-left: 4px solid var(--accent-color);
     z-index: 100;
     max-width: 280px;
+}
+
+/* Rough fill and drawn accent edge (the box itself stays clean for the text) */
+.table-of-contents::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Solid underneath so page text and seasonal decorations don't show through */
+    background: linear-gradient(rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.08)), var(--bg-color);
+    border-left: 4px solid var(--accent-color);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
 }
 
 .toc-toggle {
@@ -707,7 +732,9 @@ blockquote p.source::before {
 /* Responsive: Show dropdown on mobile/tablet at top of content */
 @media (max-width: 1024px) {
     .table-of-contents {
-        position: static;
+        position: relative;
+        top: auto;
+        isolation: isolate;
         max-width: 100%;
         margin: 0 0 2rem 0;
         right: auto;
