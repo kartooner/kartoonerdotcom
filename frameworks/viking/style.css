@@ -354,6 +354,21 @@ section.dark {
   padding: 80px 0 72px;
 }
 
+.hero-mark {
+  display: block;
+  height: 64px;
+  width: auto;
+  fill: var(--heading);
+  margin-bottom: 28px;
+}
+
+@media (max-width: 640px) {
+  .hero-mark {
+    height: 52px;
+    margin-bottom: 24px;
+  }
+}
+
 .hero-brand {
   font-family: var(--font-head);
   font-size: 15px;
