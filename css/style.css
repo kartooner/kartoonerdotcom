@@ -745,10 +745,17 @@ button:focus-visible {
     border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
-/* Pages with the doodle wave lines (home, 404) use those as the divider.
-   Transparent rather than removed so the nav height stays the same. */
-body:has(.doodle-lines) .persistent-nav {
+/* The doodle lines (home, 404) and the Christmas lights (every page in
+   December) sit right under the nav and act as its divider, so the drawn
+   line would double up. Hidden rather than removed: the nav keeps its height. */
+body:has(.doodle-lines) .persistent-nav,
+body:has(.christmas-lights) .persistent-nav {
     border-bottom-color: transparent;
+}
+
+body:has(.doodle-lines) .persistent-nav::after,
+body:has(.christmas-lights) .persistent-nav::after {
+    display: none;
 }
 
 /* Doodle lines for index page */
