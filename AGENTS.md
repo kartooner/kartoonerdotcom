@@ -1,5 +1,7 @@
 # Agent notes for kartooner.com
 
+**Start with [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md)**: the whole picture in one page. This file has the rules and the map of every doc.
+
 A static site served by GitHub Pages. Plain HTML, CSS and a little JavaScript; Node scripts bake partials and build the journal.
 
 ## What's in the repo
@@ -22,10 +24,10 @@ The same rules reach every tool:
 
 | Tool | What it reads |
 | --- | --- |
-| Claude Code | `CLAUDE.md` (imports this file and `docs/CLAUDE.md`) and the skills in `.claude/skills/` |
-| Gemini CLI | `GEMINI.md` (imports this file and `docs/CLAUDE.md`). The skills are Gemini commands in `.gemini/commands/`: `/kartooner-design`, `/kartooner-new-page`, `/kartooner-style-sync`, `/kartooner-design-review`, `/kartooner-ship` |
+| Claude Code | `CLAUDE.md` (imports `HOW-IT-WORKS.md`, this file and `docs/CLAUDE.md`) and the skills in `.claude/skills/` |
+| Gemini CLI | `GEMINI.md` (imports `HOW-IT-WORKS.md`, this file and `docs/CLAUDE.md`). The skills are Gemini commands in `.gemini/commands/`: `/kartooner-design`, `/kartooner-new-page`, `/kartooner-style-sync`, `/kartooner-design-review`, `/kartooner-ship` |
 | Codex, Cursor, Copilot and other agents | This file. Point them at a skill file by path when the task matches |
-| Local models and chat UIs | [`docs/ai-context.md`](docs/ai-context.md): this file, the design system and every skill in one file, rules first. Attach or paste it, plus [`style/tokens.json`](style/tokens.json) for exact values. Under 10k tokens; if the model's window is small, the first sections carry the rules |
+| Local models and chat UIs | [`docs/ai-context.md`](docs/ai-context.md): the overview, this file, the sitemap, the design system and every skill in one file, overview first. Attach or paste it, plus [`style/tokens.json`](style/tokens.json) for exact values. About 10k tokens; with a small window, the first sections (overview and rules) carry the essentials |
 
 When you change this file, the design system or a skill, run `npm run build:ai-context`. CI fails if `docs/ai-context.md` is stale.
 
@@ -56,10 +58,10 @@ Every Markdown file in the repo, and what it's for:
 | File | What it covers |
 | --- | --- |
 | [`SITEMAP.md`](SITEMAP.md) | Every page and folder: what it is, how people reach it, whether it follows the design system |
-| [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) | One-page overview of how the CSS, style guide, AI docs, skills and checks fit together |
+| [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) | Read first: the whole picture in one page (site, pages, design system, AI setup, checks, shipping) |
 | [`AGENTS.md`](AGENTS.md) | This file. Start here |
-| [`CLAUDE.md`](CLAUDE.md) | Loads this file and `docs/CLAUDE.md` for Claude Code |
-| [`GEMINI.md`](GEMINI.md) | Loads this file and `docs/CLAUDE.md` for Gemini CLI |
+| [`CLAUDE.md`](CLAUDE.md) | Loads `HOW-IT-WORKS.md`, this file and `docs/CLAUDE.md` for Claude Code |
+| [`GEMINI.md`](GEMINI.md) | Loads `HOW-IT-WORKS.md`, this file and `docs/CLAUDE.md` for Gemini CLI |
 | [`docs/ai-context.md`](docs/ai-context.md) | Generated one-file bundle for local models and chat UIs |
 | [`docs/CLAUDE.md`](docs/CLAUDE.md) | Working rules: local server on port 8000, sentence case, update build scripts when the nav changes |
 | [`style/design-system.md`](style/design-system.md) | The design system: principles, tokens, hand-drawn kit, components, page skeleton |

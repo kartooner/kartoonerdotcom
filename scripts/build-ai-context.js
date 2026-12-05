@@ -21,6 +21,7 @@ const OUT = path.join(ROOT, 'docs/ai-context.md');
 
 // Order matters: rules first, reference after
 const SOURCES = [
+    'HOW-IT-WORKS.md',
     'AGENTS.md',
     'SITEMAP.md',
     'docs/CLAUDE.md',

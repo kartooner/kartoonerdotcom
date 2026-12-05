@@ -35,7 +35,7 @@ I love tinkering with 3D in the browser. You can find these in the `/experiments
 
 ## 🎨 Design system
 
-The site's design system lives in [`style/`](../style/): [`design-system.md`](../style/design-system.md) for the rules, tokens and components, and [`tokens.json`](../style/tokens.json) for exact values, generated from the CSS with `npm run build:style`. AI agents start at [`AGENTS.md`](../AGENTS.md). How it all fits together: [`HOW-IT-WORKS.md`](../HOW-IT-WORKS.md).
+The site's design system lives in [`style/`](../style/): [`design-system.md`](../style/design-system.md) for the rules, tokens and components, and [`tokens.json`](../style/tokens.json) for exact values, generated from the CSS with `npm run build:style`. AI agents start at [`AGENTS.md`](../AGENTS.md). Start with [`HOW-IT-WORKS.md`](../HOW-IT-WORKS.md): how it all fits together.
 
 ## 💻 Getting Started
 
