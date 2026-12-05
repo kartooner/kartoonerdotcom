@@ -212,6 +212,9 @@ picture {
     /* Hand-drawn ink: neutral pen lines (seasons inherit these) */
     --sketch-ink: rgba(255, 255, 255, 0.28);
     --rule-ink: rgba(255, 255, 255, 0.16);
+    --rule-nav: rgba(255, 255, 255, 0.14);
+    --rule-footer: rgba(255, 255, 255, 0.14);
+    --rule-accent: rgba(var(--accent-rgb), 0.35);
 }
 
 /* Light theme */
@@ -235,6 +238,9 @@ picture {
     /* Hand-drawn ink: neutral pen lines (seasons inherit these) */
     --sketch-ink: rgba(0, 0, 0, 0.3);
     --rule-ink: rgba(0, 0, 0, 0.16);
+    --rule-nav: rgba(0, 0, 0, 0.12);
+    --rule-footer: rgba(0, 0, 0, 0.18);
+    --rule-accent: rgba(var(--accent-rgb), 0.35);
 }
 
 /* Light theme texture adjustment */
@@ -605,8 +611,8 @@ a[target="_blank"]:after {
     vertical-align: middle;
 }
 
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):hover,
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):focus {
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):hover,
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):focus {
     color: var(--accent-color);
     text-decoration: underline;
     background: rgba(var(--accent-rgb), 0.1);
@@ -1885,7 +1891,6 @@ footer {
 }
 
 [data-theme="light"] footer {
-    --hand-rule-color: rgba(0, 0, 0, 0.18);
     background: rgba(0, 0, 0, 0.03);
 }
 
@@ -2989,7 +2994,7 @@ footer::before {
     left: 0;
     right: 0;
     height: 6px;
-    background: var(--hand-rule-color, rgba(var(--accent-rgb), 0.35));
+    background: var(--hand-rule-color, var(--rule-accent));
     -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
     mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
     pointer-events: none;
@@ -3011,13 +3016,12 @@ footer::before {
     mask-image: var(--hand-rule-b);
 }
 
-.persistent-nav,
-footer {
-    --hand-rule-color: rgba(255, 255, 255, 0.14);
+.persistent-nav {
+    --hand-rule-color: var(--rule-nav);
 }
 
-[data-theme="light"] .persistent-nav {
-    --hand-rule-color: rgba(0, 0, 0, 0.12);
+footer {
+    --hand-rule-color: var(--rule-footer);
 }
 
 /* ==========================================
@@ -3073,6 +3077,159 @@ footer {
 }
 
 /* ==========================================
+   Cards: image on top, a drawn line, then the text.
+   .experiment-card (/games) and .book-card (/recommended-books).
+   Both carry .sketch-frame for the pen outline. Documented at /style.
+   ========================================== */
+.experiment-card,
+.book-card {
+    display: block;
+    background: var(--bg-color);
+    border-radius: 6px;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.experiment-card,
+.experiment-card:is(:link, :visited, :hover, :active),
+.book-card,
+.book-card:is(:link, :visited, :hover, :active) {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.experiment-card:focus-visible,
+.book-card:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* Not external-link glyphs: the whole card is the link */
+.experiment-card::after,
+.book-card::after,
+.book-card h2::after,
+.book-card p::after {
+    content: none !important;
+    display: none !important;
+}
+
+.experiment-image,
+.book-image {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* The image loader (js/app.min.js) wraps each image in a div with an inline
+   height: auto; it must fill the box or the image stops short. */
+.experiment-image > div,
+.book-image > div {
+    display: block !important;
+    width: 100%;
+    height: 100% !important;
+}
+
+.experiment-image img,
+.book-image img {
+    width: 100%;
+    height: 100%;
+}
+
+.experiment-image {
+    height: 280px;
+    background: #000;
+}
+
+.experiment-image img {
+    object-fit: cover;
+}
+
+.book-image {
+    height: 400px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-image img {
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.experiment-card .experiment-info,
+.book-card .book-info {
+    position: relative;
+    padding: 1.5rem;
+}
+
+/* Games: a drawn line between picture and text, in the frame's ink */
+.experiment-card .experiment-info::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--sketch-line);
+    -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+    mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+}
+
+.experiment-card:nth-child(2n) .experiment-info::before {
+    -webkit-mask-image: var(--hand-rule-b);
+    mask-image: var(--hand-rule-b);
+}
+
+.experiment-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.experiment-card .experiment-info h2,
+.book-card .book-info h2 {
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--heading-color);
+    margin: 0 0 0.5rem;
+}
+
+.experiment-card .experiment-info p,
+.book-card .book-info p {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Books open a lightbox: the card lifts and the cover grows a little */
+.book-card {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .book-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .book-card:hover .book-image img {
+        transform: scale(1.05);
+    }
+}
+
+@media (max-width: 768px) {
+    .experiment-image {
+        height: 220px;
+    }
+}
+
+/* ==========================================
    Hand-drawn kit: reusable classes for new work.
    Documented at /style. Needs the #sketch-outline filter
    (footer partial) on the page.
@@ -3124,6 +3281,7 @@ button.sketch-frame:hover {
 .sketch-fill {
     position: relative;
     isolation: isolate;
+    padding: var(--space-3) var(--space-4);
 }
 
 .sketch-fill::before {

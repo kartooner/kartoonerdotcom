@@ -273,7 +273,7 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-.book-info h3 {
+.book-entry .book-info h3 {
     font-size: var(--text-2xl);
     font-weight: 600;
     line-height: 1.1;
@@ -282,12 +282,12 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     font-family: var(--font-secondary);
 }
 
-.book-info h3 a {
+.book-entry .book-info h3 a {
     color: var(--heading-color);
     text-decoration: underline;
 }
 
-.book-info h3 a:hover {
+.book-entry .book-info h3 a:hover {
     color: var(--accent-color);
 }
 
@@ -304,7 +304,7 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     letter-spacing: 0.05em;
 }
 
-.book-info>p:not(.book-author) {
+.book-entry .book-info>p:not(.book-author) {
     margin-top: 0;
     font-size: var(--text-sm);
     line-height: 1.6;

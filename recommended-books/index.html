@@ -61,121 +61,18 @@
 
         .books-intro p {
             font-size: 1.1rem;
-            color: var(--text-color-secondary);
+            color: var(--text-color);
             max-width: 600px;
             margin: 0 auto;
             line-height: 1.6;
         }
 
+        /* Cards: .book-card in css/style.css (see /style) */
         .books-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
             margin-bottom: 3rem;
-        }
-
-        .book-card {
-            background: var(--bg-color);
-            border-radius: 6px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        /* Hand-drawn frame: .sketch-frame (css/style.css, see /style) */
-
-        .book-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .book-image {
-            width: 100%;
-            height: 400px;
-            overflow: hidden;
-            background: var(--bg-secondary, #f5f5f5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* The site's image-loading wrapper (a div with an inline height: auto) must fill
-           the box, or tall covers spill past it and get cut off. Same fix as /games. */
-        .book-image > div { display: block !important; width: 100%; height: 100% !important; }
-
-        .book-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-        }
-
-        .book-card:hover .book-image img {
-            transform: scale(1.05);
-        }
-
-        .book-info {
-            padding: 1.5rem;
-        }
-
-        .book-info h2 {
-            font-family: var(--font-main);
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--heading-color);
-            margin: 0 0 0.5rem;
-        }
-
-        .book-info h2::after {
-            content: " ↗";
-            font-size: 0.85em;
-            opacity: 0.6;
-            vertical-align: super;
-        }
-
-        .book-info p {
-            font-size: 0.9rem;
-            color: var(--text-color-secondary);
-            margin: 0;
-            line-height: 1.4;
-        }
-
-        .book-card:hover .book-info p {
-            color: var(--text-color-secondary) !important;
-        }
-
-        .book-card:hover .book-info h2 {
-            color: var(--heading-color) !important;
-        }
-
-        /* Prevent color changes on all child elements */
-        .book-card * {
-            color: inherit !important;
-        }
-
-        .book-card .book-info h2 {
-            color: var(--heading-color) !important;
-        }
-
-        .book-card .book-info p {
-            color: var(--text-color-secondary) !important;
-        }
-
-        /* Remove all link styling and glyphs */
-        .book-card,
-        .book-card:link,
-        .book-card:visited,
-        .book-card:hover,
-        .book-card:active {
-            text-decoration: none !important;
-            color: inherit !important;
-        }
-
-        .book-card::after,
-        .book-card h2::after,
-        .book-card p::after {
-            content: none !important;
-            display: none !important;
         }
 
         /* Lightbox styles */

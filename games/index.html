@@ -58,118 +58,18 @@
 
         .experiments-intro p {
             font-size: 1.1rem;
-            color: var(--text-color-secondary);
+            color: var(--text-color);
             max-width: 600px;
             margin: 0 auto;
             line-height: 1.6;
         }
 
+        /* Cards: .experiment-card in css/style.css (see /style) */
         .experiments-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 2rem;
             margin-bottom: 3rem;
-        }
-
-        .experiment-card {
-            display: block;
-            position: relative;
-            background: var(--bg-color);
-            border: 0;
-            border-radius: 6px;
-            overflow: hidden;
-            transition: border-color 0.15s ease;
-            text-decoration: none;
-        }
-
-        /* Hand-drawn frame: .sketch-frame (css/style.css, see /style) */
-
-        .experiment-card:focus-visible {
-            outline: 2px solid var(--accent-color) !important;
-            outline-offset: 3px;
-        }
-
-        .experiment-image {
-            width: 100%;
-            height: 280px;
-            overflow: hidden;
-            background: #000;
-        }
-
-        /* The site's image-loading wrapper (a div added around each image, with an inline
-           height: auto) must fill the box, or the image stops short and the black shows below. */
-        .experiment-image > div { display: block !important; height: 100% !important; }
-        .experiment-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .experiment-info {
-            position: relative;
-            padding: 1.5rem;
-        }
-
-        /* Hand-drawn line between screenshot and text */
-        .experiment-info::before {
-            content: "";
-            position: absolute;
-            top: -3px;
-            left: 0;
-            right: 0;
-            height: 6px;
-            background: var(--sketch-line);
-            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-        }
-
-        .experiment-card:nth-child(2n) .experiment-info::before {
-            -webkit-mask-image: var(--hand-rule-b);
-            mask-image: var(--hand-rule-b);
-        }
-
-        .experiment-info h2 {
-            font-family: var(--font-main);
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--heading-color) !important;
-            margin: 0 0 0.5rem;
-        }
-
-        .experiment-info p {
-            font-size: 0.9rem;
-            color: var(--text-color-secondary) !important;
-            margin: 0;
-            line-height: 1.4;
-        }
-
-        .experiment-card,
-        .experiment-card:link,
-        .experiment-card:visited,
-        .experiment-card:hover,
-        .experiment-card:active {
-            text-decoration: none !important;
-            color: inherit !important;
-            /* Opt out of the site-wide link hover tint and padding */
-            background-color: var(--bg-color) !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            border-radius: 6px !important;
-        }
-
-        .experiment-card::after {
-            content: none !important;
-            display: none !important;
-        }
-
-        .experiment-tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--accent-color) !important;
-            margin-bottom: 0.5rem;
         }
 
         @media (max-width: 768px) {
@@ -180,10 +80,6 @@
             .experiments-grid {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
-            }
-
-            .experiment-image {
-                height: 220px;
             }
         }
     </style>
