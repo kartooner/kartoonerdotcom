@@ -31,6 +31,7 @@
   /* Props */
   --mushroom: #e06b4a; --stem: #f3e3c3; --windmill: #f2c14e; --vine: #4f9a45; --leaf: #7cc35a;
   --bumper: #f39e62; --peg-lit: #f4c542;
+  --water: #559fc6; --glass: #eef7fa;   /* jars of water and flooded zones */
 
   /* Type */
   --font: 'Manrope', system-ui, sans-serif;   /* everything: 500 body, 600 small labels, 700 labels, 800 display */
@@ -43,12 +44,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #15120f; --panel: #221e1a; --ink: #ede4d3; --ink-soft: #b3a998; --accent: #ff9466;
-    --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c;
+    --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c; --glass: #9db6c1;
     --paper-fall: #1a1410; --panel-fall: #281e17; --paper-winter: #10141a; --panel-winter: #182029;
   }
 }
 :root[data-theme="dark"] {
   --paper: #15120f; --panel: #221e1a; --ink: #ede4d3; --ink-soft: #b3a998; --accent: #ff9466;
-  --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c;
+  --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c; --glass: #9db6c1;
   --paper-fall: #1a1410; --panel-fall: #281e17; --paper-winter: #10141a; --panel-winter: #182029;
 }

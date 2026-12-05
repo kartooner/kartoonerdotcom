@@ -275,6 +275,24 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   .theme-toggle { top: 2px; right: 8px; padding: 8px; box-shadow: -20px 0 12px 2px var(--paper); }
   .theme-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* Drawings: the booklet's props (js/toys.js) */
+.toys { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); align-items: flex-end; margin: var(--s3) 0 var(--s4); }
+.toys figure { display: flex; flex-direction: column; align-items: flex-start; max-width: 150px; }
+.toys figcaption b { display: block; color: var(--ink); font-weight: 700; }
+.toy { position: relative; display: block; width: 46px; height: 46px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.toy svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.toy .part { transform-box: fill-box; }
+.toy .ticks { position: absolute; right: -16px; top: -14px; width: 24px; height: 24px; pointer-events: none; color: var(--ink); }
+.toy.vine { width: 62px; height: 150px; }
+.toy.vine svg { overflow: hidden; }
+.toys .pic { display: block; color: var(--ink); }
+.toys .pic svg { display: block; overflow: visible; }
+.toys .puff svg { width: 58px; height: 58px; }
+.toys .bounce svg { width: 104px; height: 96px; }
+.toys .boops, .toys .mascot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.toys img.boops, .toys .pic:not(.bounce):not(.puff) svg { width: 58px; height: 58px; object-fit: contain; }
+.toy:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 </style>
 </head>
 <body>
@@ -336,6 +354,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <ul aria-labelledby="g-game">
       <li><a href="#board">Board and props</a></li>
       <li><a href="#bonus">Bonus stages</a></li>
+      <li><a href="#drawings">Drawings</a></li>
     </ul>
     <p class="grp" id="g-reference">Reference</p>
     <ul aria-labelledby="g-reference">
@@ -602,7 +621,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   <ul class="meet">
     <li><img src="img/props/block.webp" alt="" width="44" height="44"><b>Blocks</b><span class="from"></span><p>Most are nailed in place. Hit near a nail to knock it out. One nail left and the block swings. None left and it falls. Grey nails never come out.</p></li><li><img src="img/props/windmill.webp" alt="" width="44" height="44"><b>Windmills</b><span class="from"></span><p>Hit one and it spins, then swats the next ball that comes by.</p></li><li><img src="img/props/mushroom.webp" alt="" width="44" height="44"><b>Mushrooms</b><span class="from">From 4</span><p>They grow on walls and blocks. Their caps bounce balls back extra hard.</p></li><li><img src="img/props/ring.webp" alt="" width="44" height="44"><b>+1 rings</b><span class="from"></span><p>Fly a ball through one and you get an extra shot.</p></li><li><img src="img/props/stack.webp" alt="" width="44" height="44"><b>Resting blocks</b><span class="from"></span><p>No nails at all. Knock out what’s holding them up and down they go.</p></li><li><img src="img/props/jelly.webp" alt="" width="44" height="44"><b>Jelly blocks</b><span class="from"></span><p>Balls go right through, just slower. Each pass takes 1 off.</p></li><li><img src="img/props/cup.webp" alt="" width="44" height="44"><b>Cups</b><span class="from">From 2</span><p>Drop a ball in for a +1. It’ll rattle around in there for a bit.</p></li><li><img src="img/props/grey.webp" alt="" width="44" height="44"><b>Grey blocks</b><span class="from">From 7</span><p>You can’t break these, but you can bounce shots off them. Knock their nails out and they crumble.</p></li><li><img src="img/props/vine.webp" alt="" width="44" height="44"><b>Vines</b><span class="from">From 9</span><p>A few hits and they snap. Whatever they’re holding comes down too.</p></li><li><img src="img/props/bomb.webp" alt="" width="44" height="44"><b>Bombs</b><span class="from">From 15</span><p>Hit one twice to light it, and it knocks a chunk off everything nearby.</p></li>
   </ul>
-  <p class="small muted">Not pictured yet: gold blocks (from 12), seesaws (from 13), hanging weights (from 18), jars of water (from 25, rare). Extra balls: 2 per shot from depth 6, 3 from 11, 4 from 16.</p>
+  <p class="small muted">Gold blocks (from 12), hanging bombs (from 18) and water jars (from 25, rare) are under <a href="#drawings">Drawings</a>. Not pictured yet: seesaws (from 13). Extra balls: 2 per shot from depth 6, 3 from 11, 4 from 16.</p>
 </section>
 <section id="bonus">
   <h2>Bonus stages</h2>
@@ -616,6 +635,36 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   <div class="boards">
     <figure><img src="img/boards/rings.webp" alt="Rings bonus stage" loading="lazy" width="390" height="720"><figcaption>Rings</figcaption></figure><figure><img src="img/boards/pinata.webp" alt="Piñata bonus stage" loading="lazy" width="390" height="720"><figcaption>Piñata</figcaption></figure><figure><img src="img/boards/chain.webp" alt="Chain reaction bonus stage" loading="lazy" width="390" height="720"><figcaption>Chain reaction</figcaption></figure><figure><img src="img/boards/pachinko.webp" alt="Pachinko bonus stage" loading="lazy" width="390" height="720"><figcaption>Pachinko</figcaption></figure><figure><img src="img/boards/tower.webp" alt="Tower bonus stage" loading="lazy" width="390" height="720"><figcaption>Tower</figcaption></figure><figure><img src="img/boards/golf.webp" alt="Mini golf bonus stage" loading="lazy" width="390" height="720"><figcaption>Mini golf</figcaption></figure><figure><img src="img/boards/hoops.webp" alt="Hoops bonus stage" loading="lazy" width="390" height="720"><figcaption>Hoops</figcaption></figure>
   </div>
+</section>
+<section id="drawings">
+  <h2>Drawings</h2>
+  <p class="lede">Drawn for the instruction booklet. Same colors, ink and wobble as the board. Tap one: each does its own small thing.</p>
+  <div class="toys">
+    <figure><span class="toy" data-toy="mush" role="button" aria-label="Mushroom. Tap it."></span><figcaption><b>Mushroom</b> Squash, stretch, settle</figcaption></figure>
+    <figure><span class="toy" data-toy="mill" role="button" aria-label="Windmill. Tap it." style="width:54px;height:64px"></span><figcaption><b>Windmill</b> A shove, then it coasts</figcaption></figure>
+    <figure><span class="toy" data-toy="jar" role="button" aria-label="Water jar. Tap it." style="width:58px;height:58px"></span><figcaption><b>Water jar</b> Tips and sloshes</figcaption></figure>
+    <figure><span class="toy" data-toy="cookie" role="button" aria-label="Cookie. Tap to take a bite." style="width:88px;height:98px"></span><figcaption><b>Cookie</b> Three bites, then a new one</figcaption></figure>
+    <figure><span class="toy" data-toy="block" role="button" aria-label="A 3 block. Tap it." style="width:50px;height:46px"></span><figcaption><b>Block</b> Each tap takes 1 off. At 0 it pops</figcaption></figure>
+    <figure class="tall"><span class="toy vine" data-toy="vine" role="button" aria-label="Vine. Tap it."></span><figcaption><b>Vine</b> Sways; leaves follow a beat behind</figcaption></figure>
+  </div>
+  <h3>From the pages</h3>
+  <div class="toys">
+    <figure><img class="boops" src="img/props/hang.webp" alt="" width="58" height="58"><figcaption><b>Hanging bomb</b> A bomb on a vine (page 14)</figcaption></figure>
+    <figure><span class="boops pic"><svg viewBox="0 0 46 46" aria-hidden="true"><g filter="url(#sketchy)" stroke="#2b2622" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="36" height="30" rx="4" fill="var(--block-9)" stroke-width="2.5"/><path d="M11 14 L17 14 M11 19 L13 19" stroke="#fffaf0" stroke-width="2.5"/><path d="M23 16 L25.4 21 L31 21.6 L26.8 25.3 L28 30.6 L23 27.9 L18 30.6 L19.2 25.3 L15 21.6 L20.6 21 Z" fill="#fffaf0" stroke-width="2"/></g></svg></span><figcaption><b>Gold block</b> Page 15</figcaption></figure>
+    <figure><span class="boops pic puff"><svg viewBox="0 0 46 46"><g filter="url(#sketchy)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 30 Q8 30 9 25 Q8 19 14 19 Q15 13 21 14 Q25 9 30 13 Q36 12 36 18 Q41 21 37 26 Q38 32 32 31 Q28 35 23 32 Q17 35 13 30Z" fill="var(--panel)" stroke-width="2.2"/><path d="M27 29.5 l3 -4 M30.5 29 l3 -4 M33.5 27 l2 -3" fill="none" stroke-width="1" opacity=".6"/><g stroke-width="1.6" fill="var(--block-2)"><path d="M2 8 l6 -1 l1 6 l-6 1Z"/><path d="M38 3 l5 2 l-2 5 l-5 -2Z"/><path d="M40 37 l5 1 l-1 5 l-5 -1Z"/><path d="M4 39 l4 -2 l2 4 l-4 2Z"/></g><path d="M10 13 l2.5 2.5 M35 9.5 l-2.5 2.5 M37 35 l-2.5 -2.5 M10 36 l2.5 -2" fill="none" stroke-width="1.6"/></g></svg></span><figcaption><b>Pop</b> A dust puff and a few bits (page 9)</figcaption></figure>
+    <figure><span class="pic bounce"><svg viewBox="0 0 104 96" aria-hidden="true"><g filter="url(#sketchy)" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M7 3 Q6 48 7.5 93"/><path d="M97 3 Q98 50 96.5 93"/></g><g filter="url(#sketchy)"><rect x="54" y="3" width="26" height="12" rx="2" fill="var(--block-4)" stroke="currentColor" stroke-width="2.6"/><path d="M70 13.5 L74 5 M73.5 13.5 L77.5 5 M77 13.5 L79 9" stroke="currentColor" stroke-width="1" opacity=".6" stroke-linecap="round"/></g><path class="guide-line" d="M70 86 L9 61 L95 26 L70 15" style="stroke-dasharray:0 8"/><path d="M9 72 A11 11 0 0 0 19.1 65.3 M9 50 A11 11 0 0 1 19.1 56.7" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="61" r="3.2" fill="var(--accent)"/><circle cx="95" cy="26" r="3.2" fill="var(--accent)"/><circle cx="70" cy="15" r="3.2" fill="var(--accent)"/><circle cx="70" cy="88" r="4.2" fill="currentColor"/><path d="M78 89 L85 92 M76 93.5 L81 95.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#sketchy)"/></svg></span><figcaption><b>Bounce</b> Walls, a block, the dotted line and its hits (page 6)</figcaption></figure>
+    <figure><svg class="mascot" viewBox="0 0 48 52" aria-hidden="true" style="width:48px;height:52px"><g filter="url(#sketchy)"><rect x="8" y="44" width="32" height="4.6" rx="2.3" fill="#2b2622"/><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><path d="M13.5 18.5q3.2 3.4 6.4 0M28.1 18.5q3.2 3.4 6.4 0M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></svg><figcaption><b>Boop</b> Wiggles when tapped</figcaption></figure>
+  </div>
+  <dl class="kv">
+    <dt>Line</dt><dd>Ink <code>#2b2622</code>, 2.2–2.6px, round caps and joins, with <code>#sketchy</code> over the whole drawing. Stays ink in dark mode, like the blocks</dd>
+    <dt>Fill</dt><dd>Tokens only: block colors, <code>--mushroom</code>, <code>--stem</code>, <code>--windmill</code>, <code>--vine</code>, <code>--leaf</code>. <code>--water</code> and <code>--glass</code> for the jar</dd>
+    <dt>Shading</dt><dd>Crayon hatching: short diagonal strokes at 1px, about 60% ink. No blur, no gradients</dd>
+    <dt>Tap a toy</dt><dd>It does what the real thing does. A few motion ticks flick out from its corner (450ms)</dd>
+    <dt>Tap a picture</dt><dd>A boop: stretch to 1.08 × 1.16, squash to 1.1 × 0.92, settle. 380ms, from the bottom. Not on vines</dd>
+    <dt>Tap Boop</dt><dd>A wiggle: 0, −9, 8, −6, 3, 0°, 700ms, from his base</dd>
+    <dt>Reduce Motion</dt><dd>Toys pulse to 1.08 once (220ms). Boops and wiggles don’t play</dd>
+    <dt>Placement</dt><dd>Toys sit on a page’s edge or in a corner, never over text. Mushrooms grow out of an edge, cap outward. One or two per page</dd>
+  </dl>
 </section>
 <section id="files">
   <h2>Files</h2>
@@ -632,7 +681,8 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td><a href="svg/filters.svg"><code>svg/filters.svg</code></a></td><td>The six filters: sketchy, -b, -c, pen-a, -b, -c</td></tr>
       <tr><td><code>svg/divider-a.svg</code>, <code>-b.svg</code></td><td>The two hand-drawn lines (use as masks)</td></tr>
       <tr><td><code>js/pen.js</code></td><td>The circled outline, as in the game</td></tr>
-      <tr><td><code>img/props/</code></td><td>The How to play pictures</td></tr>
+      <tr><td><code>js/toys.js</code></td><td>The booklet’s drawings and their tap animations</td></tr>
+      <tr><td><code>img/props/</code></td><td>The How to play pictures, plus the hanging bomb</td></tr>
       <tr><td><code>img/boards/</code></td><td>Board captures (iPhone, 390×720)</td></tr>
       <tr><td><code>img/app-icon.png</code></td><td>App icon, 512px</td></tr>
     </tbody></table></div>
@@ -645,6 +695,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <caption class="sr" id="cap-8">History</caption>
     <thead><tr><th scope="col">Date</th><th scope="col">Build</th><th scope="col">Change</th></tr></thead>
     <tbody>
+      <tr><td>2026-12-05</td><td>1.0 (16)</td><td>Instruction booklet in the game: How to play ends with “Read the instruction booklet”. Its drawings and tap animations added here under Drawings. Speech bubble tails in the booklet match the game’s</td></tr>
       <tr><td>2026-12-04</td><td>1.0 (16)</td><td>Settings goes two columns on an iPad held sideways. How to play, What’s new and Settings get the aim line under the title and, mid-run, the pause screen’s close X. The hidden developer group is gone.</td></tr>
       <tr><td>2026-12-04</td><td>1.0 (15)</td><td>Style guide started; reworked the same day for spacing, plain words, accessibility, drawn table lines and the site’s theme toggle. Settings grouped into Game, Sound and feel, Look, with lines only between groups (30% ink). Theme became Auto / Light / Dark. Version line moved to the bottom of Settings; Boop’s tips reset moved to the developer group. Logo: the “!” color split moved to 0.67, then back to 0.63 the same day; the accent tip on the stem is on purpose</td></tr>
       <tr><td>2026-12-04</td><td>1.0 (15)</td><td>Bonus stages: no payout caps (the “Max!” and “maxed out” labels are gone); hoops pay +1 per basket. Pennant shows a bonus’s payout and “Tied your best!”. Boop says “Welcome back!” on a saved run</td></tr>
@@ -682,6 +733,19 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   document.getElementById('pen-again').addEventListener('click', draw);
   draw();
 })();
+</script>
+<script src="js/toys.js"></script>
+<script>
+// Drawings: mount the toys; pictures boop and Boop wiggles when tapped (or Enter/Space).
+plookaToys.mount(document.getElementById('drawings'));
+document.querySelectorAll('#drawings .toy').forEach((el) => el.tabIndex = 0);
+document.getElementById('drawings').addEventListener('click', (e) => {
+  const m = e.target.closest('.mascot'); if (m) return plookaToys.wiggle(m);
+  const b = e.target.closest('.boops'); if (b) plookaToys.boop(b);
+});
+document.getElementById('drawings').addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.toy')) { e.preventDefault(); e.target.click(); }
+});
 </script>
 <script src="/js/theme-toggle-loader.js"></script>
 </body>
