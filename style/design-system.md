@@ -235,7 +235,7 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
 | Pumpkin | Pixel pumpkin in place of the footer icon | Fall (October and November) |
 | Joystick | The footer icon the rest of the year | Spring, summer and no season |
 | Arcade Erik | The kid at the arcade cabinet, closing the bio on /about (`.erik-arcade`) | Always |
-| Signature | Erik's signature, traced from pen on paper, signs off the bio on /about. It draws itself in the order Erik signs (the L of the E, its middle, its top, then R, I, K and the dot) once when it scrolls into view, and again on hover. Strokes and timing live in its `#sig-ink` mask; `js/signature.js` runs it | Always. Shows fully drawn with reduced motion |
+| Signature | Erik's signature, traced from pen on paper, signs off the bio on /about. It draws itself in the order Erik signs (the L of the E, its middle, its top, then R, I, K and the dot) once when it scrolls into view, and again on hover or tap. Strokes and timing live in its `#sig-ink` mask; `js/signature.js` runs it | Always. Shows fully drawn with reduced motion |
 | Darkwing Duck | Peeks up from the bottom edge of /contact (bottom right, or bottom center on phones) for a few seconds, then hides | Every 5 to 15 seconds on /contact. Off with reduced motion |
 | Konami code | Switches the whole site to a pixel font (`css/pixelify.css`, in `js/app.min.js`). On a phone, type "konami" in a text field | Any time |
 | Seasonal greeting | The home page's "Hei Der" becomes "God Jul!" at Christmas and "Boo!" around Halloween | December, and October 20 to 31 |

@@ -1,6 +1,6 @@
 /**
  * Erik's signature draws itself: once when it scrolls into view, and again
- * each time it's hovered. The strokes and their timing live in the SVG's
+ * each time it's hovered or tapped. The strokes and their timing live in the SVG's
  * #sig-ink mask; the CSS is in about/styles.css. Nothing happens with
  * reduced motion, so the signature simply shows.
  */
@@ -37,7 +37,11 @@
     }, { rootMargin: '0px 0px -15% 0px', threshold: 1 });
     seen.observe(sig);
 
-    sig.addEventListener('mouseenter', function () {
+    function replay() {
         if (!sig.classList.contains('is-waiting') && !sig.classList.contains('is-drawing')) draw();
-    });
+    }
+
+    // Hover on desktop; a tap on phones, where hover doesn't repeat
+    sig.addEventListener('mouseenter', replay);
+    sig.addEventListener('click', replay);
 })();

@@ -161,7 +161,7 @@
 }
 
 /* The signature draws itself, in the order Erik signs, once when it scrolls
-   into view and again on hover (js/signature.js adds the classes). A mask of
+   into view and again on hover or tap (js/signature.js adds the classes). A mask of
    pen strokes reveals the traced ink. Without JS or with reduced motion it
    just sits there, fully drawn. */
 .signature #sig-ink path {
