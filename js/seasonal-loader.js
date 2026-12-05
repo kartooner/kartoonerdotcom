@@ -209,15 +209,13 @@
     async function addDiscoBall() {
         const addBall = async () => {
             try {
-                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (prefersReducedMotion) return;
-                // three.js is ~600KB, so skip the ball when the visitor has Data Saver on
+                // three.js is ~155KB gzipped, so skip the ball when the visitor has Data Saver on
                 if (navigator.connection && navigator.connection.saveData) return;
                 if (document.querySelector('#discoBallCanvas')) return;
 
-                // jsDelivr's +esm builds resolve both files to the same three.js instance
-                const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.133.1/+esm');
-                const BufferGeometryUtils = await import('https://cdn.jsdelivr.net/npm/three@0.133.1/examples/jsm/utils/BufferGeometryUtils.js/+esm');
+                // Served from the site (three.js r133, MIT), so no third-party request.
+                // If it fails to load, the footer keeps its usual icon.
+                const THREE = await import('/js/vendor/three-r133.min.js');
 
                 const waitForFooter = () => {
                     return new Promise((resolve) => {
@@ -269,19 +267,24 @@
 
                 // The CodePen matcap this used is gone (404), so paint one instead
                 ((texture) => {
-                    const discoBall = createDiscoBall(THREE, BufferGeometryUtils, texture);
+                    const discoBall = createDiscoBall(THREE, texture);
                     scene.add(discoBall);
 
                     let animationFrameId;
                     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+                    // A slight tilt so a still ball (reduced motion) still reads as a sphere of tiles
+                    discoBall.rotation.set(0.35, 0.6, 0);
+
                     const animate = () => {
-                        if (!motionQuery.matches) {
-                            animationFrameId = requestAnimationFrame(animate);
-                            discoBall.rotation.y += 0.005;
-                            discoBall.rotation.x += 0.002;
+                        if (motionQuery.matches) {
                             renderer.render(scene, camera);
+                            return;
                         }
+                        animationFrameId = requestAnimationFrame(animate);
+                        discoBall.rotation.y += 0.005;
+                        discoBall.rotation.x += 0.002;
+                        renderer.render(scene, camera);
                     };
 
                     motionQuery.addEventListener('change', (e) => {
@@ -327,41 +330,43 @@
                     return texture;
                 }
 
-                function createDiscoBall(THREE, BufferGeometryUtils, texture) {
+                function createDiscoBall(THREE, texture) {
                     const dummy = new THREE.Object3D();
                     const mirrorMaterial = new THREE.MeshMatcapMaterial({ matcap: texture });
 
-                    let geometryOriginal = new THREE.IcosahedronGeometry(0.5, 3);
-                    geometryOriginal.deleteAttribute('normal');
-                    geometryOriginal.deleteAttribute('uv');
-                    geometryOriginal = BufferGeometryUtils.mergeVertices(geometryOriginal);
-                    geometryOriginal.computeVertexNormals();
+                    const geometryOriginal = new THREE.IcosahedronGeometry(0.5, 3);
+
+                    // One mirror tile per distinct vertex. The geometry repeats shared
+                    // corners, so drop duplicates; on a sphere the normal is the position.
+                    const raw = geometryOriginal.attributes.position.array;
+                    const seen = new Set();
+                    const tiles = [];
+                    for (let i = 0; i < raw.length; i += 3) {
+                        const key = raw[i].toFixed(4) + ',' + raw[i + 1].toFixed(4) + ',' + raw[i + 2].toFixed(4);
+                        if (seen.has(key)) continue;
+                        seen.add(key);
+                        tiles.push(raw[i], raw[i + 1], raw[i + 2]);
+                    }
 
                     const mirrorSize = 0.11;
                     const mirrorGeometry = new THREE.PlaneGeometry(mirrorSize, mirrorSize);
-                    let instancedMirrorMesh = new THREE.InstancedMesh(
+                    const instancedMirrorMesh = new THREE.InstancedMesh(
                         mirrorGeometry,
                         mirrorMaterial,
-                        geometryOriginal.attributes.position.count
+                        tiles.length / 3
                     );
 
-                    const positions = geometryOriginal.attributes.position.array;
-                    const normals = geometryOriginal.attributes.normal.array;
-                    for (let i = 0; i < positions.length; i += 3) {
-                        dummy.position.set(positions[i], positions[i + 1], positions[i + 2]);
-                        dummy.lookAt(
-                            positions[i] + normals[i],
-                            positions[i + 1] + normals[i + 1],
-                            positions[i + 2] + normals[i + 2]
-                        );
+                    for (let i = 0; i < tiles.length; i += 3) {
+                        // Face each tile straight out from the center
+                        dummy.position.set(tiles[i], tiles[i + 1], tiles[i + 2]);
+                        dummy.lookAt(tiles[i] * 2, tiles[i + 1] * 2, tiles[i + 2] * 2);
                         dummy.updateMatrix();
                         instancedMirrorMesh.setMatrixAt(i / 3, dummy.matrix);
                     }
 
                     const obj = new THREE.Group();
-                    const innerGeometry = geometryOriginal.clone();
                     const ballInnerMaterial = new THREE.MeshBasicMaterial({ color: 0x1a1714 });
-                    const innerMesh = new THREE.Mesh(innerGeometry, ballInnerMaterial);
+                    const innerMesh = new THREE.Mesh(geometryOriginal, ballInnerMaterial);
                     obj.add(innerMesh, instancedMirrorMesh);
 
                     return obj;

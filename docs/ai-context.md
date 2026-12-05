@@ -246,7 +246,7 @@ Both are `noindex` and not linked. Keep it that way.
 | Folder or file | What it holds |
 | --- | --- |
 | `css/` | Site CSS: `style.css` (tokens, base, kit), `seasonal-themes.css`, `entry.css`, and extra font faces (`pixelify.css`, `figtree.css`) |
-| `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, `app.min.js`, Letterboxd and Medium widgets, journal tag filter |
+| `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, `app.min.js`, Letterboxd and Medium widgets, journal tag filter. `js/vendor/` holds three.js (MIT) for the New Year disco ball |
 | `partials/` | Nav, theme toggle, footer. Baked into pages by `npm run build:partials` |
 | `stories/` | Journal entries as text files (format in `stories/README.md`) |
 | `data/` | JSON the pages read: journal index, home page links, Letterboxd and Medium caches with fallbacks |
@@ -300,12 +300,15 @@ It covers the main site pages. The games, `/coded`, `/frameworks/viking` and the
 
 All tokens are CSS custom properties. Reference them with `var(--token)`.
 
-Two tokens are hand-drawn ink and don't change with the season:
+The hand-drawn inks. Only `--rule-accent` changes with the season, because it follows the accent:
 
 | Token | Use |
 | --- | --- |
 | `--sketch-ink` | Neutral pen line for frames (`.sketch-frame`) and outlines |
-| `--rule-ink` | Fainter line for dividers (`.hand-rule`) and row separators |
+| `--rule-ink` | Fainter line for dividers (`.hand-rule`), mobile menu rows and row separators |
+| `--rule-nav` | The line under the nav |
+| `--rule-footer` | The footer's top edge |
+| `--rule-accent` | Section breaks on the home page: the accent at 35% |
 | `--hand-rule-a`, `--hand-rule-b` | The two drawn-line shapes, as SVG masks. Color them with `background` |
 
 For tints of the accent, use `rgba(var(--accent-rgb), <alpha>)`. Common alphas: 0.07 fills, 0.12 chips, 0.3 to 0.45 lines.
@@ -329,6 +332,9 @@ Set on `<html data-theme="dark|light">`. Dark is the default. Seasons override t
 | `--light-gray` | `#d1d5db` | `#374151` |
 | `--sketch-ink` | `rgba(255, 255, 255, 0.28)` | `rgba(0, 0, 0, 0.3)` |
 | `--rule-ink` | `rgba(255, 255, 255, 0.16)` | `rgba(0, 0, 0, 0.16)` |
+| `--rule-nav` | `rgba(255, 255, 255, 0.14)` | `rgba(0, 0, 0, 0.12)` |
+| `--rule-footer` | `rgba(255, 255, 255, 0.14)` | `rgba(0, 0, 0, 0.18)` |
+| `--rule-accent` | `rgba(var(--accent-rgb), 0.35)` | `rgba(var(--accent-rgb), 0.35)` |
 
 ### Seasons
 
@@ -338,7 +344,7 @@ Set by `js/seasonal-loader.js` as `<html data-<season>="true">` (preview any sea
 | --- | --- | --- | --- | --- |
 | Fall (Oct 1 to Nov 30, Halloween Oct 20 to 31) | `#bf4a1a` | `#fff5e6` | `#ff6f3c` | `#1a0a2e` |
 | Christmas (Dec 1 to 31) | `#b54d4d` | `#faf7f2` | `#e18181` | `#2b2d31` |
-| New Year (Jan 1 to 31) | `#B8860B` | `#fffdf7` | `#D4AF37` | `#1a1714` |
+| New Year (Jan 1 to 31) | `#956d09` | `#fffdf7` | `#D4AF37` | `#1a1714` |
 | Spring (Mar 21 to May 31) | `#357a38` | `#f7fef5` | `#7dd87d` | `#1a2e1f` |
 | Summer (Jun 1 to Aug 31) | `#c34500` | `#fffbf5` | `#ffb347` | `#1a2233` |
 
@@ -400,7 +406,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | --- | --- | --- |
 | `.hand-rule` | A drawn horizontal line, 6px tall, in `--rule-ink`. Add `.is-b` for the second stroke and `.is-flip` to mirror it. Recolor with `--hand-rule-color` | Section dividers. Alternate A and B so lines don't repeat |
 | `.sketch-frame` | A 2px pen frame drawn over the element's edge in `--sketch-ink`. On a link or button it turns accent on hover. Override `--sketch-line` to recolor | Cards, image tiles |
-| `.sketch-fill` | A rough tinted fill with a 4px drawn accent edge on the left | Callouts, summaries, asides |
+| `.sketch-fill` | A rough tinted fill with a 4px drawn accent edge on the left, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
 | `.sketch-chip` | A small rough pill: accent text, tinted fill, drawn edge | Labels, statuses, counts |
 
 ```html
@@ -413,6 +419,27 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 
 <span class="sketch-chip">New</span>
 ```
+
+### Dividers
+
+Every drawn line on the site is the same 6px stroke (`--hand-rule-a` or `--hand-rule-b`) in a different ink. Alternate the two strokes so lines next to each other don't repeat. For new work, use `.hand-rule` and recolor it with `--hand-rule-color`.
+
+| Where | Ink |
+| --- | --- |
+| `.hand-rule`: new work | `--rule-ink` |
+| `.hand-rule.is-b`: the second stroke. `.is-flip` mirrors either | `--rule-ink` |
+| Under the nav, every page | `--rule-nav` |
+| Between sections on the home page | `--rule-accent` |
+| Inside a game card, between picture and text. Turns accent on hover | `--sketch-line` |
+| Between rows of the mobile menu | `--rule-ink` |
+| Top edge of the footer, every page. Fill and line share one wobbly path | `--rule-footer`, `--footer-edge-line` |
+
+```html
+<hr class="hand-rule">
+<hr class="hand-rule is-b" style="--hand-rule-color: var(--rule-accent)">
+```
+
+### One-off recipe
 
 How it works, if you need a one-off: put the decoration on a `::before` pseudo-element and apply `filter: url(#sketch-outline)` to it, never to the element itself, so the text stays sharp. For a fill behind content, give the element `position: relative; isolation: isolate` and the pseudo-element `z-index: -1`.
 
@@ -437,7 +464,6 @@ Other drawn pieces already on the site:
 | --- | --- | --- |
 | Wavy current-page underline | Desktop nav, `.nav-links a.current::after` | An SVG squiggle per theme and season |
 | Pen ring | About avatar, `.headshot-sketch` in `about/styles.css` | Plooka's circled outline: an accent line plus a lighter second pass at 45%, filters `pen-a/b/c`. Boils on hover unless reduced motion |
-| Hand-drawn dividers | Nav bottom, home sections, mobile menu rows | Use `.hand-rule` for new ones |
 | Footer edge | Top of the footer, `--footer-edge-line` and `--footer-edge-fill` | The tinted fill and its pen line share one wobbly path, drawn with masks (no filter) so theme switches stay fast |
 
 Don't:
@@ -454,14 +480,40 @@ Don't:
 | Page container | `.container` (wide), `.container-narrow` (forms, reading) | |
 | Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text) |
 | Theme toggle | `partials/theme-toggle.html`, `.theme-toggle` | Fixed top right, saves to `localStorage.theme` |
-| Footer | `partials/footer.html` | Drawn top edge. Also carries the `#sketch-outline` filter |
-| Card grid | `/games` `.experiment-card`, `/recommended-books` `.book-card` | Image on top, drawn line, then tag, title, text. Uses `.sketch-frame` |
-| Work card | Home `.experience-grid .experience` | Rough outline in accent at 45% |
-| Status badge | `.status-badge` | Accent text and tint. Rough on the home page |
-| Tags | `.tag` in `css/entry.css` | Solid accent chip with rough edge. Links to `/journal?tag=` |
-| Callout | `.sketch-fill` | See `/privacy` |
-| Links | Global `a` styles | Underlined. Hover gets accent color and a soft tint. External links get an icon and "(opens in new tab)" |
-| Focus | Global | 3px accent outline, 3px offset. Never remove it |
+| Footer | `partials/footer.html` | Drawn top edge. Carries the `#sketch-outline` filter and the seasonal icon |
+| Cards | `.experiment-card` (/games), `.book-card` (/recommended-books), in `css/style.css` | Both use `.sketch-frame`. Picture on top, then the text. Game cards draw a line between the two and carry a tag; book covers sit on a light panel, and the card lifts a little on hover because it opens a larger view. The page sets the grid |
+| Work card | `.page-home .experience-grid .experience` | Home page only. Rough outline in accent at 45% |
+| Callout | `.sketch-fill` | /privacy |
+| Links | Global `a` styles | Underlined. Hover gets accent color and a soft tint, except on `.sketch-frame` cards, which don't move. External links get an icon and "(opens in new tab)" |
+| Focus | Global | Accent outline with an offset. Never remove it |
+
+### Chips and labels
+
+| Class | Where |
+| --- | --- |
+| `.sketch-chip` | Kit chip. Use it for new labels and statuses |
+| `.status-badge` | Current job on the home page |
+| `.experience-chip` | Icon beside each job on the home page |
+| `.tag` (`css/entry.css`) | Journal entries. Links to `/journal?tag=` |
+| `.category-tag` (`about/styles.css`) | Medium articles on /about |
+| `.experiment-tag` | Label on a game card. Plain text, no chip |
+| `.theme-toggle` | Every page. Rough outline in `--sketch-ink`, accent on hover |
+
+## Flourishes
+
+The small extras: seasonal touches and easter eggs. They keep their own art and colors, aren't part of the kit, and all respect reduced motion. See them on `/style` by picking a season, which reloads the page with `?theme=`.
+
+| Flourish | What and where | When |
+| --- | --- | --- |
+| Doodle lines | Three floating strokes under the nav on the home page and 404 (`.doodle-lines`). Each season recolors them | Always, except Christmas (the lights take their place). Still with reduced motion |
+| Christmas lights | A string of bulbs across the top of every page, drawn by `js/seasonal-loader.js`. Click a bulb to switch it on steady, the burned-out one too | December |
+| Disco ball | A spinning mirror ball in place of the footer icon (three.js, served from `js/vendor/`) | January. Holds still with reduced motion; skipped with Data Saver on |
+| Pumpkin | Pixel pumpkin in place of the footer icon | Fall (October and November) |
+| Joystick | The footer icon the rest of the year | Spring, summer and no season |
+| Arcade Erik | The kid at the arcade cabinet, closing the bio on /about (`.erik-arcade`) | Always |
+| Darkwing Duck | Peeks up from the bottom edge of /contact (bottom right, or bottom center on phones) for a few seconds, then hides | Every 5 to 15 seconds on /contact. Off with reduced motion |
+| Konami code | Switches the whole site to a pixel font (`css/pixelify.css`, in `js/app.min.js`). On a phone, type "konami" in a text field | Any time |
+| Seasonal greeting | The home page's "Hei Der" becomes "God Jul!" at Christmas and "Boo!" around Halloween | December, and October 20 to 31 |
 
 ## Building a new page
 
