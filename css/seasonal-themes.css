@@ -216,6 +216,32 @@
 [data-christmas="true"] .light:nth-child(10n+9) { animation: blink 1.5s infinite 1.05s; }
 [data-christmas="true"] .light:nth-child(10n+10) { animation: blink 1.5s infinite 1.35s; }
 
+/* Bulbs are clickable (the rest of the string ignores the pointer) */
+[data-christmas="true"] .christmas-lights .light {
+    pointer-events: all;
+    cursor: pointer;
+}
+
+[data-christmas="true"] .christmas-lights .glint { pointer-events: none; }
+
+/* Dark mode: lit bulbs glow */
+[data-christmas="true"][data-theme="dark"] .christmas-lights .light:not(.bulb-out) {
+    filter: url(#bulb-glow);
+}
+
+/* Clicked on: steady, full brightness, glowing in either mode */
+[data-christmas="true"] .christmas-lights .light.is-on {
+    animation: none;
+    fill-opacity: 1;
+    filter: url(#bulb-glow);
+}
+
+[data-christmas="true"] .christmas-lights .light.bulb-out.is-on {
+    fill: #f5d76e;
+    fill-opacity: 1;
+    stroke: none;
+}
+
 /* Glint: a small highlight on each bulb's glass */
 [data-christmas="true"] .christmas-lights .glint { fill: #fff; fill-opacity: 0.75; }
 [data-christmas="true"] .christmas-lights .glint-out { fill-opacity: 0.4; }

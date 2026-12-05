@@ -144,7 +144,9 @@
                 `<ellipse class="light bulb-${color}" cx="${fx.toFixed(1)}" cy="${(fy + 10).toFixed(1)}" rx="4" ry="6" ${t}></ellipse>` +
                 `<ellipse class="glint${color === 'out' ? ' glint-out' : ''}" cx="${(fx - 1.4).toFixed(1)}" cy="${(fy + 8).toFixed(1)}" rx="1" ry="1.8" ${t}></ellipse>`;
         });
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMinYMid slice"><g><path class="lightrope" d="${d}"></path>${bulbs}</g></svg>`;
+        const glow = '<defs><filter id="bulb-glow" x="-150%" y="-150%" width="400%" height="400%">' +
+            '<feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMinYMid slice">${glow}<g><path class="lightrope" d="${d}"></path>${bulbs}</g></svg>`;
     }
 
     function addChristmasLights() {
@@ -162,6 +164,12 @@
             } else {
                 document.body.insertBefore(lightsContainer, document.body.firstChild);
             }
+
+            // Easter egg: click a bulb to switch it on steady (fixes the burned-out one too)
+            lightsContainer.addEventListener('click', (event) => {
+                const bulb = event.target.closest('.light');
+                if (bulb) bulb.classList.toggle('is-on');
+            });
 
             // Redraw to the container's real width so the string spans edge to edge
             let lastWidth = 0;
