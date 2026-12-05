@@ -31,6 +31,7 @@ function play(el) {
   } else if (kind === 'mill') {
     // A good shove, then it coasts to a stop.
     const b = el.querySelector('.blades');
+    b.style.transformBox = 'view-box'; b.style.transformOrigin = '24px 20px';   // turn on the hub (Safari otherwise spins it round a corner)
     const a = (b._a || 0) + 540 + Math.random() * 360;
     b.animate([{ transform: `rotate(${b._a || 0}deg)` }, { transform: `rotate(${a}deg)` }], { duration: 1700, easing: 'cubic-bezier(.15,.75,.3,1)', fill: 'forwards' });
     b._a = a % 360;
