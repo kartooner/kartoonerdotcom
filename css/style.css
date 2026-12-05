@@ -985,32 +985,28 @@ body:has(.doodle-lines) .persistent-nav {
         font-weight: 600;
     }
 
-    /* Current page: rough-edged fill instead of a flat box */
+    /* Current page: the desktop's wavy underline, under just the word.
+       The link shrinks to its text so the underline fits it. */
+    .nav-links a.current {
+        width: auto;
+        align-self: center;
+        padding-left: var(--space-base);
+        padding-right: var(--space-base);
+    }
+
+    /* Keep the row divider full panel width on the shrunk link */
     .nav-links a.current::before {
-        display: block;
-        top: 6px;
-        bottom: 6px;
-        left: var(--space-lg);
-        right: var(--space-lg);
-        height: auto;
-        background: rgba(var(--accent-rgb), 0.14);
-        border: 2px solid rgba(var(--accent-rgb), 0.45);
-        border-radius: 3px;
-        -webkit-mask: none;
-        mask: none;
-        filter: url(#sketch-outline);
-        transform: rotate(-0.6deg);
-        z-index: -1;
+        left: calc(50% - 50vw + var(--space-xl));
+        right: calc(50% - 50vw + var(--space-xl));
+        width: auto;
     }
 
-    [data-theme="light"] .nav-links a.current::before {
-        background: rgba(var(--accent-rgb), 0.08);
-        border-color: rgba(var(--accent-rgb), 0.4);
-    }
-
-    /* Adjust current page indicator for mobile */
     .nav-links a.current::after {
-        display: none;
+        display: block;
+        left: calc(var(--space-base) - 4px);
+        right: calc(var(--space-base) - 4px);
+        width: auto;
+        bottom: calc(var(--space-lg) - 22px);
     }
 
     /* Drawn edge along the bottom of the open panel (shadow stays) */
