@@ -1,0 +1,9 @@
+# Mirrors .claude/skills/kartooner-design-review/SKILL.md so Gemini CLI runs the same steps as Claude Code.
+description = "Review a kartooner.com page or change against the design system"
+prompt = """
+Follow these instructions exactly. They are the repo's shared skill for this task.
+
+@{.claude/skills/kartooner-design-review/SKILL.md}
+
+Task: {{args}}
+"""

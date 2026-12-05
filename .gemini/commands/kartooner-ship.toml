@@ -1,0 +1,9 @@
+# Mirrors .claude/skills/kartooner-ship/SKILL.md so Gemini CLI runs the same steps as Claude Code.
+description = "Commit, open a PR, merge and confirm a kartooner.com deploy"
+prompt = """
+Follow these instructions exactly. They are the repo's shared skill for this task.
+
+@{.claude/skills/kartooner-ship/SKILL.md}
+
+Task: {{args}}
+"""

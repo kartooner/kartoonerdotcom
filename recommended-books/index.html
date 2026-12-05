@@ -83,31 +83,7 @@
             text-decoration: none;
         }
 
-        /* Hand-drawn frame over the card edge */
-        .book-card {
-            --sketch-line: rgba(255, 255, 255, 0.28);
-            position: relative;
-        }
-
-        [data-theme="light"] .book-card {
-            --sketch-line: rgba(0, 0, 0, 0.3);
-        }
-
-        .book-card:hover,
-        [data-theme="light"] .book-card:hover {
-            --sketch-line: var(--accent-color);
-        }
-
-        .book-card::before {
-            content: "";
-            position: absolute;
-            inset: 1px;
-            border: 2px solid var(--sketch-line);
-            border-radius: 6px;
-            filter: url(#sketch-outline);
-            pointer-events: none;
-            z-index: 2;
-        }
+        /* Hand-drawn frame: .sketch-frame (css/style.css, see /style) */
 
         .book-card:hover {
             transform: translateY(-4px);
@@ -122,6 +98,10 @@
             align-items: center;
             justify-content: center;
         }
+
+        /* The site's image-loading wrapper (a div with an inline height: auto) must fill
+           the box, or tall covers spill past it and get cut off. Same fix as /games. */
+        .book-image > div { display: block !important; width: 100%; height: 100% !important; }
 
         .book-image img {
             width: 100%;
@@ -331,7 +311,7 @@
             <div class="books-grid">
 
                 <a href="https://www.oreilly.com/library/view/laws-of-ux/9781492055303/" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="Laws of UX"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="Laws of UX"
                     data-description="Psychology-backed principles that help designers create intuitive interfaces.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/laws-of-ux.webp 333w" type="image/webp" sizes="100vw"><img src="/assets/images/books/laws-of-ux.jpg" alt="Laws of UX book cover by Jon Yablonski"
@@ -345,7 +325,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Design-Everyday-Things-Revised-Expanded/dp/0465050654" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="The Design of Everyday Things"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="The Design of Everyday Things"
                     data-description="The foundational text that teaches you to see design everywhere.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/design-everyday-things.webp 322w" type="image/webp" sizes="100vw"><img src="/assets/images/books/design-everyday-things.jpg"
@@ -359,7 +339,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/User-Friendly-Hidden-Rules-Design/dp/0374279756" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="User Friendly"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="User Friendly"
                     data-description="A fascinating history of how design shapes our relationship with technology.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/user-friendly.webp 326w" type="image/webp" sizes="100vw"><img src="/assets/images/books/user-friendly.jpg"
@@ -373,7 +353,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Dont-Make-Think-Revisited-Usability/dp/0321965515" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="Don't Make Me Think"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="Don't Make Me Think"
                     data-description="Timeless web usability principles delivered with humor and common sense.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/dont-make-me-think.webp 311w" type="image/webp" sizes="100vw"><img src="/assets/images/books/dont-make-me-think.jpg" alt="Don't Make Me Think book cover by Steve Krug"
@@ -387,7 +367,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Lean-UX-Designing-Great-Products/dp/1098116305" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="Lean UX"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="Lean UX"
                     data-description="Practical techniques for integrating UX into agile workflows without slowing down.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/lean-ux.webp 316w" type="image/webp" sizes="100vw"><img src="/assets/images/books/lean-ux.jpg" alt="Lean UX book cover by Jeff Gothelf and Josh Seiden"
@@ -401,7 +381,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Paradox-Choice-Why-More-Less/dp/149151423X" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="The Paradox of Choice"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="The Paradox of Choice"
                     data-description="Why offering too many options can paralyze users instead of empowering them.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/paradox-of-choice.webp 312w" type="image/webp" sizes="100vw"><img src="/assets/images/books/paradox-of-choice.jpg"
@@ -415,7 +395,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Creative-Confidence-Unleashing-Potential-Within/dp/038534936X"
-                    target="_blank" rel="noopener noreferrer" class="book-card" data-title="Creative Confidence"
+                    target="_blank" rel="noopener noreferrer" class="book-card sketch-frame" data-title="Creative Confidence"
                     data-description="The Kelley brothers show that creativity is a skill anyone can develop.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/creative-confidence.webp 322w" type="image/webp" sizes="100vw"><img src="/assets/images/books/creative-confidence.jpg"
@@ -429,7 +409,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Build-Better-Products-Successful-User-Centered/dp/1933820586"
-                    target="_blank" rel="noopener noreferrer" class="book-card" data-title="Build Better Products"
+                    target="_blank" rel="noopener noreferrer" class="book-card sketch-frame" data-title="Build Better Products"
                     data-description="A comprehensive guide to modern product design with frameworks you can use immediately.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/build-better-products.webp 333w" type="image/webp" sizes="100vw"><img src="/assets/images/books/build-better-products.jpg"
@@ -443,7 +423,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Defensive-Design-Web-improve-messages/dp/073571410X" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="Defensive Design for the Web"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="Defensive Design for the Web"
                     data-description="37signals teaches you to anticipate errors and build interfaces that help users recover.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/defensive-design.webp 385w" type="image/webp" sizes="100vw"><img src="/assets/images/books/defensive-design.jpg"
@@ -457,7 +437,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Designing-Web-Standards-Jeffrey-Zeldman/dp/0321616952" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="Designing with Web Standards"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="Designing with Web Standards"
                     data-description="Zeldman's classic on semantic HTML, CSS, and building accessible web experiences.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/designing-web-standards-400w.webp 400w, /assets/images/books/designing-web-standards.webp 776w" type="image/webp" sizes="100vw"><img src="/assets/images/books/designing-web-standards.jpg"
@@ -471,7 +451,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/Articulating-Design-Decisions-Communicate-Stakeholders/dp/1491921560"
-                    target="_blank" rel="noopener noreferrer" class="book-card"
+                    target="_blank" rel="noopener noreferrer" class="book-card sketch-frame"
                     data-title="Articulating Design Decisions"
                     data-description="A practical guide to communicating design decisions effectively to stakeholders.">
                     <div class="book-image">
@@ -486,7 +466,7 @@
                 </a>
 
                 <a href="https://www.amazon.com/User-Experience-Team-One-Research/dp/1933820187" target="_blank"
-                    rel="noopener noreferrer" class="book-card" data-title="The User Experience Team of One"
+                    rel="noopener noreferrer" class="book-card sketch-frame" data-title="The User Experience Team of One"
                     data-description="How to do great UX work when you're the only designer.">
                     <div class="book-image">
                         <picture><source srcset="/assets/images/books/ux-team-of-one.webp 334w" type="image/webp" sizes="100vw"><img src="/assets/images/books/ux-team-of-one.jpg"

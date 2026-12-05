@@ -208,6 +208,10 @@ picture {
     --heading-color: #f0f2ff;
     --experience-text-color: #c4d0e0;
     --light-gray: #d1d5db;
+
+    /* Hand-drawn ink: neutral pen lines (seasons inherit these) */
+    --sketch-ink: rgba(255, 255, 255, 0.28);
+    --rule-ink: rgba(255, 255, 255, 0.16);
 }
 
 /* Light theme */
@@ -218,7 +222,7 @@ picture {
 
     /* Theme colors */
     --accent-color: #0052a3;
-    --accent-rgb: 0, 102, 204;
+    --accent-rgb: 0, 82, 163;
     --secondary-color: #4a5568;
     --tertiary-color: #cbd5e0;
 
@@ -227,6 +231,10 @@ picture {
     --heading-color: #1a202c;
     --experience-text-color: #4a5568;
     --light-gray: #374151;
+
+    /* Hand-drawn ink: neutral pen lines (seasons inherit these) */
+    --sketch-ink: rgba(0, 0, 0, 0.3);
+    --rule-ink: rgba(0, 0, 0, 0.16);
 }
 
 /* Light theme texture adjustment */
@@ -623,7 +631,7 @@ a[target="_blank"] svg:not(.icon) {
 
 /* Light theme link adjustments */
 [data-theme="light"] a[target="_blank"]:after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230066cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'%3E%3C/path%3E%3Cpolyline points='15 3 21 3 21 9'%3E%3C/polyline%3E%3Cline x1='10' y1='14' x2='21' y2='3'%3E%3C/line%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230052a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'%3E%3C/path%3E%3Cpolyline points='15 3 21 3 21 9'%3E%3C/polyline%3E%3Cline x1='10' y1='14' x2='21' y2='3'%3E%3C/line%3E%3C/svg%3E");
 }
 
 [data-theme="light"] a[target="_blank"] svg:not(.icon) {
@@ -834,7 +842,7 @@ body:has(.doodle-lines) .persistent-nav {
 
 /* Light theme variation */
 [data-theme="light"] .nav-links a.current::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%230066cc' stroke-width='3' fill='none' opacity='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%230052a3' stroke-width='3' fill='none' opacity='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* ==========================================
@@ -942,11 +950,6 @@ body:has(.doodle-lines) .persistent-nav {
         transition: color 0.2s ease;
         position: relative;
         isolation: isolate;
-        --menu-rule: rgba(255, 255, 255, 0.16);
-    }
-
-    [data-theme="light"] .nav-links a {
-        --menu-rule: rgba(0, 0, 0, 0.16);
     }
 
     /* Hand-drawn row dividers, alternating strokes */
@@ -957,7 +960,7 @@ body:has(.doodle-lines) .persistent-nav {
         right: var(--space-xl);
         bottom: -3px;
         height: 6px;
-        background: var(--menu-rule);
+        background: var(--rule-ink);
         -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
         mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
         pointer-events: none;
@@ -1341,7 +1344,7 @@ header {
 [data-theme="light"] .top-skills-box {
     box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
     border: 1px solid rgba(0, 0, 0, 0.1);
-    background-image: radial-gradient(circle, rgba(0, 102, 204, 0.03), rgba(0, 102, 204, 0.01));
+    background-image: radial-gradient(circle, rgba(0, 82, 163, 0.03), rgba(0, 82, 163, 0.01));
 }
 
 .top-skills-box ul {
@@ -1950,7 +1953,7 @@ footer p {
 }
 
 .webring-links a {
-    --sketch-line: var(--tertiary-color);
+    --sketch-line: var(--sketch-ink);
     color: var(--text-color);
     text-decoration: none;
     padding: 0.5rem 1rem;
@@ -1963,14 +1966,6 @@ footer p {
     --sketch-line: var(--accent-color);
     color: var(--accent-color);
     transform: translateY(-2px);
-}
-
-[data-theme="light"] .webring-links a {
-    --sketch-line: rgba(0, 0, 0, 0.3);
-}
-
-[data-theme="light"] .webring-links a:hover {
-    --sketch-line: var(--accent-color);
 }
 
 /* Hand-drawn outline: a roughened border drawn on ::before (filter lives in the footer partial) */
@@ -3070,13 +3065,99 @@ footer {
 
 .theme-toggle::before {
     inset: -1px;
-    border: 1.5px solid rgba(255, 255, 255, 0.3);
-}
-
-[data-theme="light"] .theme-toggle::before {
-    border-color: rgba(0, 0, 0, 0.28);
+    border: 1.5px solid var(--sketch-ink);
 }
 
 .theme-toggle:hover::before {
     border-color: var(--accent-color);
+}
+
+/* ==========================================
+   Hand-drawn kit: reusable classes for new work.
+   Documented at /style. Needs the #sketch-outline filter
+   (footer partial) on the page.
+   ========================================== */
+
+/* A drawn line. Add .is-b for the second stroke, .is-flip to mirror it. */
+.hand-rule {
+    display: block;
+    height: 6px;
+    border: 0;
+    margin: var(--space-4) 0;
+    background: var(--hand-rule-color, var(--rule-ink));
+    -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+    mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+}
+
+.hand-rule.is-b {
+    -webkit-mask-image: var(--hand-rule-b);
+    mask-image: var(--hand-rule-b);
+}
+
+.hand-rule.is-flip {
+    transform: scaleX(-1);
+}
+
+/* A pen-drawn frame over a box. Links and buttons turn accent on hover. */
+.sketch-frame {
+    --sketch-line: var(--sketch-ink);
+    position: relative;
+}
+
+a.sketch-frame:hover,
+button.sketch-frame:hover {
+    --sketch-line: var(--accent-color);
+}
+
+.sketch-frame::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border: 2px solid var(--sketch-line);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* A rough tinted fill with a drawn accent edge on the left (callouts, asides) */
+.sketch-fill {
+    position: relative;
+    isolation: isolate;
+}
+
+.sketch-fill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(var(--accent-rgb), 0.07);
+    border-left: 4px solid var(--accent-color);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
+}
+
+/* A small rough chip (labels, statuses) */
+.sketch-chip {
+    display: inline-block;
+    position: relative;
+    isolation: isolate;
+    padding: 0.1em 0.6em;
+    border-radius: 99px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.sketch-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(var(--accent-rgb), 0.12);
+    border: 1.5px solid rgba(var(--accent-rgb), 0.45);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
 }
