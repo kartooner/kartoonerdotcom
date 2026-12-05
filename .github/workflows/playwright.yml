@@ -20,6 +20,10 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
+    - name: Check the style guide matches the CSS
+      run: npm run check:style
+    - name: Check the one-file AI context is current
+      run: npm run check:ai-context
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests

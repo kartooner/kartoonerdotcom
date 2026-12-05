@@ -6,6 +6,11 @@
   "scripts": {
     "build": "node scripts/blog.js build",
     "build:partials": "node scripts/build-partials.js",
+    "build:style": "node scripts/build-style-tokens.js",
+    "check:style": "node scripts/build-style-tokens.js --check",
+    "check:pages": "node scripts/check-pages.js",
+    "build:ai-context": "node scripts/build-ai-context.js",
+    "check:ai-context": "node scripts/build-ai-context.js --check",
     "dev": "node scripts/blog.js watch",
     "watch": "node scripts/blog.js watch",
     "serve": "node server.js",

@@ -1,0 +1,72 @@
+# Agent notes for kartooner.com
+
+A static site served by GitHub Pages. Plain HTML, CSS and a little JavaScript; Node scripts bake partials and build the journal.
+
+## Before writing any UI
+
+Read [`style/design-system.md`](style/design-system.md). It has the principles, tokens, hand-drawn kit, components and a page skeleton. Exact token values are in [`style/tokens.json`](style/tokens.json). The visual version is at `/style` (private, not linked).
+
+- Use tokens (`var(--accent-color)`, `var(--space-3)`, ...), never hard-coded colors or sizes.
+- Reuse the hand-drawn kit (`.hand-rule`, `.sketch-frame`, `.sketch-fill`, `.sketch-chip`) before writing new decoration.
+- Everything must work in dark, light and each season (`?theme=christmas` etc.) and at 390px wide.
+- If you add something reusable, put it in `css/style.css` and document it in `style/design-system.md` and `style/index.html`.
+- If you change a token in the CSS, run `npm run build:style`. `npm run check:style` fails when the guide is out of date.
+
+## Using other AI tools
+
+The same rules reach every tool:
+
+| Tool | What it reads |
+| --- | --- |
+| Claude Code | `CLAUDE.md` (imports this file and `docs/CLAUDE.md`) and the skills in `.claude/skills/` |
+| Gemini CLI | `GEMINI.md` (imports this file and `docs/CLAUDE.md`). The skills are Gemini commands in `.gemini/commands/`: `/kartooner-design`, `/kartooner-new-page`, `/kartooner-style-sync`, `/kartooner-design-review`, `/kartooner-ship` |
+| Codex, Cursor, Copilot and other agents | This file. Point them at a skill file by path when the task matches |
+| Local models and chat UIs | [`docs/ai-context.md`](docs/ai-context.md): this file, the design system and every skill in one file, rules first. Attach or paste it, plus [`style/tokens.json`](style/tokens.json) for exact values. Under 10k tokens; if the model's window is small, the first sections carry the rules |
+
+When you change this file, the design system or a skill, run `npm run build:ai-context`. CI fails if `docs/ai-context.md` is stale.
+
+## Skills
+
+Claude Code loads these from [`.claude/skills/`](.claude/skills/) in this repo. Other agents can read them as plain instructions.
+
+| Skill | Use it to |
+| --- | --- |
+| [`kartooner-design`](.claude/skills/kartooner-design/SKILL.md) | Make any UI or CSS change in the site's style |
+| [`kartooner-new-page`](.claude/skills/kartooner-new-page/SKILL.md) | Add a new page or section |
+| [`kartooner-style-sync`](.claude/skills/kartooner-style-sync/SKILL.md) | Keep `/style` and the design system in step with the CSS |
+| [`kartooner-design-review`](.claude/skills/kartooner-design-review/SKILL.md) | Review a page or change against the design system |
+| [`kartooner-ship`](.claude/skills/kartooner-ship/SKILL.md) | Commit, open a PR, merge and confirm the deploy |
+
+## Build
+
+- `npm run build:partials` bakes `partials/` (nav, theme toggle, footer) into every page. Edit the partial, then run it.
+- `npm run build` builds the journal from `/stories`.
+- `npm run build:style` regenerates `style/tokens.json` and the token tables; `npm run check:style` fails if they're stale (CI runs it).
+- `npm run check:pages -- <paths> --seasons=,christmas --widths=1280,390` screenshots pages straight from the repo in each theme, season and width, and flags overflow, console errors and missing files. No server needed.
+- `npm test` runs the Playwright tests (they start `npm run serve` on port 8000).
+
+## Docs map
+
+Every Markdown file in the repo, and what it's for:
+
+| File | What it covers |
+| --- | --- |
+| [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) | One-page overview of how the CSS, style guide, AI docs, skills and checks fit together |
+| [`AGENTS.md`](AGENTS.md) | This file. Start here |
+| [`CLAUDE.md`](CLAUDE.md) | Loads this file and `docs/CLAUDE.md` for Claude Code |
+| [`GEMINI.md`](GEMINI.md) | Loads this file and `docs/CLAUDE.md` for Gemini CLI |
+| [`docs/ai-context.md`](docs/ai-context.md) | Generated one-file bundle for local models and chat UIs |
+| [`docs/CLAUDE.md`](docs/CLAUDE.md) | Working rules: local server on port 8000, sentence case, update build scripts when the nav changes |
+| [`style/design-system.md`](style/design-system.md) | The design system: principles, tokens, hand-drawn kit, components, page skeleton |
+| [`style/README.md`](style/README.md) | What's in `/style` and how it stays in sync |
+| [`.claude/skills/*/SKILL.md`](.claude/skills/) | Skills for design, new pages, style sync, review and shipping (see above). Mirrored as Gemini commands in [`.gemini/commands/`](.gemini/commands/) |
+| [`docs/readme.md`](docs/readme.md) | The project readme (GitHub shows it on the repo page) |
+| [`docs/IMAGE-OPTIMIZATION.md`](docs/IMAGE-OPTIMIZATION.md) | How images are resized and served, `npm run build:images` |
+| [`JOURNAL.md`](JOURNAL.md) | The journal CMS: story format, build, feeds |
+| [`stories/README.md`](stories/README.md) | Story file format for `/stories` |
+| [`assets/images/books/README.md`](assets/images/books/README.md) | Cover images for /recommended-books |
+| [`games/plooka/style/README.md`](games/plooka/style/README.md) | Plooka's own style guide (a separate system from the site's) |
+| [`experiments/boop/ROADMAP.md`](experiments/boop/ROADMAP.md) | Boop! roadmap |
+| [`experiments/lgdesigner/guide.md`](experiments/lgdesigner/guide.md) | LangGraph Designer guide |
+| [`experiments/timesync-demo/conversations.md`](experiments/timesync-demo/conversations.md) | TimeSync demo conversation flows |
+| [`.claude/about-redesign-summary.md`](.claude/about-redesign-summary.md), [`.claude/typography-hierarchy-update.md`](.claude/typography-hierarchy-update.md) | Older notes from past About page work. History, not current rules: the design system wins where they differ |
