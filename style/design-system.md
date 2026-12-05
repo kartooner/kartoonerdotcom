@@ -161,7 +161,8 @@ Other drawn pieces already on the site:
 | --- | --- | --- |
 | Wavy current-page underline | Desktop nav, `.nav-links a.current::after` | An SVG squiggle per theme and season |
 | Pen ring | About avatar, `.headshot-sketch` in `about/styles.css` | Plooka's circled outline: an accent line plus a lighter second pass at 45%, filters `pen-a/b/c`. Boils on hover unless reduced motion |
-| Hand-drawn dividers | Nav bottom, footer top, home sections, mobile menu rows | Use `.hand-rule` for new ones |
+| Hand-drawn dividers | Nav bottom, home sections, mobile menu rows | Use `.hand-rule` for new ones |
+| Footer edge | Top of the footer, `--footer-edge-line` and `--footer-edge-fill` | The tinted fill and its pen line share one wobbly path, drawn with masks (no filter) so theme switches stay fast |
 
 Don't:
 
@@ -177,7 +178,7 @@ Don't:
 | Page container | `.container` (wide), `.container-narrow` (forms, reading) | |
 | Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text) |
 | Theme toggle | `partials/theme-toggle.html`, `.theme-toggle` | Fixed top right, saves to `localStorage.theme` |
-| Footer | `partials/footer.html` | Also carries the `#sketch-outline` filter |
+| Footer | `partials/footer.html` | Drawn top edge. Also carries the `#sketch-outline` filter |
 | Card grid | `/games` `.experiment-card`, `/recommended-books` `.book-card` | Image on top, drawn line, then tag, title, text. Uses `.sketch-frame` |
 | Work card | Home `.experience-grid .experience` | Rough outline in accent at 45% |
 | Status badge | `.status-badge` | Accent text and tint. Rough on the home page |

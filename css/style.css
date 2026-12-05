@@ -3161,3 +3161,42 @@ button.sketch-frame:hover {
     filter: url(#sketch-outline);
     pointer-events: none;
 }
+
+/* ==========================================
+   Footer edge: the tinted fill and its pen line share one wobbly path,
+   so the top of the footer looks drawn. Masks only (no filter), so it's
+   cheap to repaint on theme switches.
+   ========================================== */
+:root {
+    --footer-edge-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 4.0Q8 3.0 16 3.0Q24 5.2 32 5.8Q40 3.4 48 2.6Q56 4.1 64 5.2Q72 5.0 80 4.2Q88 3.0 96 2.5Q104 3.9 112 5.0Q120 2.7 128 2.4Q136 2.4 144 4.6Q152 2.9 160 2.6Q168 3.1 176 2.7Q184 3.5 192 4.6Q200 5.3 208 6.8Q216 5.1 224 2.9Q232 3.1 240 3.5Q248 4.1 256 5.7Q264 7.3 272 7.5Q280 6.9 288 5.4Q296 4.3 304 4.4Q312 6.2 320 7.7Q328 5.2 336 2.5Q344 5.7 352 7.0Q360 6.0 368 3.8Q376 2.9 384 3.0Q392 4.1 400 2.9' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --footer-edge-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 4.0Q8 3.0 16 3.0Q24 5.2 32 5.8Q40 3.4 48 2.6Q56 4.1 64 5.2Q72 5.0 80 4.2Q88 3.0 96 2.5Q104 3.9 112 5.0Q120 2.7 128 2.4Q136 2.4 144 4.6Q152 2.9 160 2.6Q168 3.1 176 2.7Q184 3.5 192 4.6Q200 5.3 208 6.8Q216 5.1 224 2.9Q232 3.1 240 3.5Q248 4.1 256 5.7Q264 7.3 272 7.5Q280 6.9 288 5.4Q296 4.3 304 4.4Q312 6.2 320 7.7Q328 5.2 336 2.5Q344 5.7 352 7.0Q360 6.0 368 3.8Q376 2.9 384 3.0Q392 4.1 400 2.9L400 10L0 10Z'/%3E%3C/svg%3E");
+}
+
+footer {
+    isolation: isolate;
+    --footer-fill: rgba(0, 0, 0, 0.2);
+    background: none;
+}
+
+[data-theme="light"] footer {
+    --footer-fill: rgba(0, 0, 0, 0.03);
+    background: none;
+}
+
+footer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--footer-fill);
+    -webkit-mask: var(--footer-edge-fill) 0 0 / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 10px / 100% calc(100% - 10px) no-repeat;
+    mask: var(--footer-edge-fill) 0 0 / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 10px / 100% calc(100% - 10px) no-repeat;
+    pointer-events: none;
+}
+
+footer::before {
+    top: 0;
+    height: 10px;
+    -webkit-mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat;
+    mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat;
+}
