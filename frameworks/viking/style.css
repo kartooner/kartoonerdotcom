@@ -433,8 +433,24 @@ section.dark {
   flex-wrap: wrap;
 }
 
+/* Sketchy box: the background is drawn by ::before, roughened by the #rough SVG filter */
+.sketch-box {
+  position: relative;
+  isolation: isolate;
+}
+
+.sketch-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sketch-fill);
+  border-radius: 3px;
+  filter: url(#rough);
+}
+
 .install-cmd {
-  background: var(--install-bg);
+  --sketch-fill: var(--install-bg);
   color: #fff;
   font-family: var(--font-head);
   font-size: 13px;
@@ -623,7 +639,7 @@ section.dark {
 }
 
 .cta-install {
-  background: #111122;
+  --sketch-fill: #111122;
   border-radius: 6px;
   padding: 16px 22px;
   display: flex;
@@ -705,7 +721,7 @@ section.dark {
   font-size: 13px;
   font-weight: 600;
   color: var(--heading);
-  background: var(--tag-bg);
+  --sketch-fill: var(--tag-bg);
   padding: 6px 12px;
   border-radius: 4px;
   display: inline-block;

@@ -1923,27 +1923,44 @@ footer p {
 }
 
 .webring-links a {
+    --sketch-line: var(--tertiary-color);
     color: var(--text-color);
     text-decoration: none;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--tertiary-color);
     border-radius: 4px;
     transition: all 0.3s ease;
     font-size: 1rem;
 }
 
 .webring-links a:hover {
+    --sketch-line: var(--accent-color);
     color: var(--accent-color);
-    border-color: var(--accent-color);
     transform: translateY(-2px);
 }
 
 [data-theme="light"] .webring-links a {
-    border-color: rgba(0, 0, 0, 0.2);
+    --sketch-line: rgba(0, 0, 0, 0.3);
 }
 
 [data-theme="light"] .webring-links a:hover {
-    border-color: var(--accent-color);
+    --sketch-line: var(--accent-color);
+}
+
+/* Hand-drawn outline: a roughened border drawn on ::before (filter lives in the footer partial) */
+.page-home .experience-grid .experience,
+.webring-links a {
+    position: relative;
+}
+
+.page-home .experience-grid .experience::before,
+.webring-links a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--sketch-line);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
 }
 
 /* Footer Content */
@@ -2749,15 +2766,14 @@ footer p {
 }
 
 .page-home .experience-grid .experience {
+    --sketch-line: rgba(var(--accent-rgb), 0.45);
     display: flex;
     flex-direction: column;
     gap: 16px;
-    border: 1px solid rgba(var(--accent-rgb), 0.2);
     border-radius: 8px;
     padding: 28px;
     margin-top: 0;
     margin-bottom: 0;
-    box-shadow: 2px 4px 0 rgba(0, 0, 0, 0.04);
 }
 
 /* Top row: icon chip + date range, badge pushed to the far right */

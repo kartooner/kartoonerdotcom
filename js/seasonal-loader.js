@@ -111,6 +111,44 @@
         }
     }
 
+    // Draws a light string exactly `width` px wide. The rope repeats the original
+    // hand-tuned arcs (uneven heights, at the original scale), so it spans any width
+    // without stretching. A bulb hangs from each arc's midpoint and each joint.
+    function buildLightsSvg(width) {
+        const w = Math.max(320, width);
+        const h = 84;
+        const scale = 0.7;
+        const seg = 200 * scale;
+        const anchors = [60, 58, 55, 62, 52, 65].map((y) => y * scale);
+        const controls = [35, 75, 40, 78, 38, 80].map((y) => y * scale);
+        const colors = ['red', 'green', 'blue', 'white', 'gold'];
+        const n = Math.ceil(w / seg);
+        const points = [];
+        let d = `M0,${anchors[0].toFixed(1)}`;
+        for (let i = 0; i < n; i++) {
+            const x0 = i * seg, x1 = x0 + seg;
+            const y0 = anchors[i % anchors.length];
+            const y1 = anchors[(i + 1) % anchors.length];
+            const cy = controls[i % controls.length];
+            d += ` Q${(x0 + seg / 2).toFixed(1)},${cy.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+            points.push([x0 + seg / 2, 0.25 * y0 + 0.5 * cy + 0.25 * y1]);
+            if (x1 < w) points.push([x1, y1]);
+        }
+        const burnedOut = Math.floor(points.length * 0.62);
+        let bulbs = '';
+        points.forEach(([fx, fy], b) => {
+            const tilt = (Math.sin(b * 2.7) * 12).toFixed(1);
+            const t = `transform="rotate(${tilt} ${fx.toFixed(1)} ${fy.toFixed(1)})"`;
+            const color = b === burnedOut ? 'out' : colors[b % colors.length];
+            bulbs += `<rect class="light-fixture" x="${(fx - 2.5).toFixed(1)}" y="${(fy - 1).toFixed(1)}" width="5" height="6" rx="1" ${t}></rect>` +
+                `<ellipse class="light bulb-${color}" cx="${fx.toFixed(1)}" cy="${(fy + 10).toFixed(1)}" rx="4" ry="6" ${t}></ellipse>` +
+                `<ellipse class="glint${color === 'out' ? ' glint-out' : ''}" cx="${(fx - 1.4).toFixed(1)}" cy="${(fy + 8).toFixed(1)}" rx="1" ry="1.8" ${t}></ellipse>`;
+        });
+        const glow = '<defs><filter id="bulb-glow" x="-150%" y="-150%" width="400%" height="400%">' +
+            '<feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMinYMid slice">${glow}<g><path class="lightrope" d="${d}"></path>${bulbs}</g></svg>`;
+    }
+
     function addChristmasLights() {
         const addLights = () => {
             if (document.querySelector('.christmas-lights')) return;
@@ -118,41 +156,34 @@
             const lightsContainer = document.createElement('div');
             lightsContainer.className = 'christmas-lights';
             lightsContainer.setAttribute('aria-hidden', 'true');
-            lightsContainer.innerHTML = `
-                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="100%" height="100%" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid meet">
-                    <g>
-                        <path class="lightrope" d="M0,60 Q100,35 200,58 Q300,75 400,55 Q500,40 600,62 Q700,78 800,52 Q900,38 1000,65 Q1100,80 1200,50"></path>
-                        <circle class="light-fixture" cx="100" cy="35" r="2"></circle>
-                        <ellipse class="light bulb-red" cx="100" cy="41" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="200" cy="58" r="2"></circle>
-                        <ellipse class="light bulb-green" cx="200" cy="64" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="300" cy="75" r="2"></circle>
-                        <ellipse class="light bulb-blue" cx="300" cy="81" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="400" cy="55" r="2"></circle>
-                        <ellipse class="light bulb-white" cx="400" cy="61" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="500" cy="40" r="2"></circle>
-                        <ellipse class="light bulb-gold" cx="500" cy="46" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="600" cy="62" r="2"></circle>
-                        <ellipse class="light bulb-red" cx="600" cy="68" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="700" cy="78" r="2"></circle>
-                        <ellipse class="light bulb-green" cx="700" cy="84" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="800" cy="52" r="2"></circle>
-                        <ellipse class="light bulb-blue" cx="800" cy="58" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="900" cy="38" r="2"></circle>
-                        <ellipse class="light bulb-white" cx="900" cy="44" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="1000" cy="65" r="2"></circle>
-                        <ellipse class="light bulb-gold" cx="1000" cy="71" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="1100" cy="80" r="2"></circle>
-                        <ellipse class="light bulb-red" cx="1100" cy="86" rx="4" ry="6"></ellipse>
-                    </g>
-                </svg>
-            `;
+            lightsContainer.innerHTML = buildLightsSvg(window.innerWidth);
 
             const themeToggle = document.getElementById('theme-toggle');
             if (themeToggle && themeToggle.nextSibling) {
                 themeToggle.parentNode.insertBefore(lightsContainer, themeToggle.nextSibling);
             } else {
                 document.body.insertBefore(lightsContainer, document.body.firstChild);
+            }
+
+            // Easter egg: click a bulb to switch it on steady (fixes the burned-out one too)
+            lightsContainer.addEventListener('click', (event) => {
+                const bulb = event.target.closest('.light');
+                if (bulb) bulb.classList.toggle('is-on');
+            });
+
+            // Redraw to the container's real width so the string spans edge to edge
+            let lastWidth = 0;
+            const redraw = () => {
+                const w = Math.round(lightsContainer.clientWidth);
+                if (!w || w === lastWidth) return;
+                lastWidth = w;
+                lightsContainer.innerHTML = buildLightsSvg(w);
+            };
+            redraw();
+            if ('ResizeObserver' in window) {
+                new ResizeObserver(redraw).observe(lightsContainer);
+            } else {
+                window.addEventListener('resize', redraw);
             }
         };
 

@@ -322,6 +322,15 @@
             </div>
         </div>
 
+        <!-- Hand-drawn outline: used by .sketch-outline boxes via filter: url(#sketch-outline) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="w"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain"/>
+                <feDisplacementMap in="w" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </svg>
     </footer>
     <!-- /partial:footer -->
     <script src="/js/navigation-loader.js"></script>

@@ -33,15 +33,29 @@
     <style>
         /* Using .container-narrow from style.css for consistent width */
 
+        /* Hand-drawn panel: fill drawn on ::before, roughened by #sketch-outline (footer) */
         .contact-form {
-            background: rgba(0, 0, 0, 0.03);
+            --sketch-fill: rgba(0, 0, 0, 0.04);
+            position: relative;
+            isolation: isolate;
             border-radius: 8px;
             padding: var(--space-4);
             margin: var(--space-4) 0;
         }
 
+        .contact-form::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: var(--sketch-fill);
+            border-radius: inherit;
+            filter: url(#sketch-outline);
+            pointer-events: none;
+        }
+
         [data-theme="dark"] .contact-form {
-            background: rgba(255, 255, 255, 0.05);
+            --sketch-fill: rgba(255, 255, 255, 0.05);
         }
 
         .form-group {
@@ -382,6 +396,15 @@
             </div>
         </div>
 
+        <!-- Hand-drawn outline: used by .sketch-outline boxes via filter: url(#sketch-outline) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="w"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain"/>
+                <feDisplacementMap in="w" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </svg>
     </footer>
     <!-- /partial:footer -->
     <script src="/js/navigation-loader.js"></script>
