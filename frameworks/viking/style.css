@@ -339,6 +339,15 @@ section.dark {
   margin-bottom: 22px;
 }
 
+@media (max-width: 640px) {
+  .hero {
+    padding: 48px 0 56px;
+  }
+  .hero-headline {
+    font-size: 38px;
+  }
+}
+
 .hero-headline .accent {
   color: var(--amber);
 }
