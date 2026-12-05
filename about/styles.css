@@ -552,10 +552,23 @@ a.timeline-company:hover {
 .category-tag {
     font-size: var(--text-xs);
     padding: 4px 12px;
-    background: rgba(var(--accent-rgb), 0.1);
-    border: 1px solid rgba(var(--accent-rgb), 0.2);
     border-radius: 12px;
     color: var(--accent-color);
+    position: relative;
+    isolation: isolate;
+}
+
+/* Hand-drawn chip */
+.category-tag::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(var(--accent-rgb), 0.1);
+    border: 1.5px solid rgba(var(--accent-rgb), 0.35);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
 }
 
 .article-loading {

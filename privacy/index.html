@@ -39,7 +39,9 @@
         .privacy { max-width: 42rem; margin: 0 auto; padding-block: var(--space-6) var(--space-8); }
         .privacy h1 { margin-bottom: var(--space-2); }
         .privacy .updated { color: var(--secondary-color); margin-bottom: var(--space-5); }
-        .privacy .short { font-size: var(--text-lg); line-height: var(--leading-relaxed); padding: var(--space-3) var(--space-4); border-left: 4px solid var(--accent-color); margin-bottom: var(--space-6); }
+        .privacy .short { font-size: var(--text-lg); line-height: var(--leading-relaxed); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-6); position: relative; isolation: isolate; }
+        /* Rough fill with a drawn accent edge, like the journal's tags box */
+        .privacy .short::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(var(--accent-rgb), 0.07); border-left: 4px solid var(--accent-color); filter: url(#sketch-outline); pointer-events: none; }
         .privacy h2 { margin-top: var(--space-6); }
         .privacy p, .privacy li { line-height: var(--leading-relaxed); }
         .privacy ul { padding-left: 1.25rem; margin: 0 0 var(--space-3); }

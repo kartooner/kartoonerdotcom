@@ -72,17 +72,36 @@
         }
 
         .experiment-card {
+            --sketch-line: rgba(255, 255, 255, 0.28);
             display: block;
+            position: relative;
             background: var(--bg-color);
-            border: 1px solid var(--tertiary-color);
+            border: 0;
             border-radius: 6px;
             overflow: hidden;
             transition: border-color 0.15s ease;
             text-decoration: none;
         }
 
-        .experiment-card:hover {
-            border-color: var(--accent-color);
+        [data-theme="light"] .experiment-card {
+            --sketch-line: rgba(0, 0, 0, 0.32);
+        }
+
+        .experiment-card:hover,
+        [data-theme="light"] .experiment-card:hover {
+            --sketch-line: var(--accent-color);
+        }
+
+        /* Hand-drawn frame, drawn over the screenshot's edge */
+        .experiment-card::before {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            border: 2px solid var(--sketch-line);
+            border-radius: 6px;
+            filter: url(#sketch-outline);
+            pointer-events: none;
+            z-index: 2;
         }
 
         .experiment-card:focus-visible {
@@ -92,7 +111,6 @@
 
         .experiment-image {
             width: 100%;
-            border-bottom: 1px solid var(--tertiary-color);
             height: 280px;
             overflow: hidden;
             background: #000;
@@ -108,7 +126,26 @@
         }
 
         .experiment-info {
+            position: relative;
             padding: 1.5rem;
+        }
+
+        /* Hand-drawn line between screenshot and text */
+        .experiment-info::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--sketch-line);
+            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+        }
+
+        .experiment-card:nth-child(2n) .experiment-info::before {
+            -webkit-mask-image: var(--hand-rule-b);
+            mask-image: var(--hand-rule-b);
         }
 
         .experiment-info h2 {

@@ -76,17 +76,41 @@
 
         .book-card {
             background: var(--bg-color);
-            border-radius: 12px;
+            border-radius: 6px;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease;
             cursor: pointer;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
             text-decoration: none;
+        }
+
+        /* Hand-drawn frame over the card edge */
+        .book-card {
+            --sketch-line: rgba(255, 255, 255, 0.28);
+            position: relative;
+        }
+
+        [data-theme="light"] .book-card {
+            --sketch-line: rgba(0, 0, 0, 0.3);
+        }
+
+        .book-card:hover,
+        [data-theme="light"] .book-card:hover {
+            --sketch-line: var(--accent-color);
+        }
+
+        .book-card::before {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            border: 2px solid var(--sketch-line);
+            border-radius: 6px;
+            filter: url(#sketch-outline);
+            pointer-events: none;
+            z-index: 2;
         }
 
         .book-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
         }
 
         .book-image {

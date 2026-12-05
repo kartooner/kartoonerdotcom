@@ -3024,3 +3024,59 @@ footer {
 [data-theme="light"] .persistent-nav {
     --hand-rule-color: rgba(0, 0, 0, 0.12);
 }
+
+/* ==========================================
+   Hand-drawn chips: fill and edge drawn on ::before
+   (filter lives in the footer partial)
+   ========================================== */
+.page-home .status-badge,
+.page-home .experience-grid .experience-chip {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    border-color: transparent;
+}
+
+.theme-toggle {
+    isolation: isolate;
+    border-color: transparent;
+}
+
+[data-theme="light"] .theme-toggle {
+    border-color: transparent;
+}
+
+.page-home .status-badge::before,
+.page-home .experience-grid .experience-chip::before,
+.theme-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
+}
+
+.page-home .status-badge::before {
+    background: rgba(var(--accent-rgb), 0.12);
+    border: 1.5px solid rgba(var(--accent-rgb), 0.45);
+}
+
+.page-home .experience-grid .experience-chip::before {
+    background: rgba(var(--accent-rgb), 0.12);
+    border: 1.5px solid rgba(var(--accent-rgb), 0.3);
+}
+
+.theme-toggle::before {
+    inset: -1px;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="light"] .theme-toggle::before {
+    border-color: rgba(0, 0, 0, 0.28);
+}
+
+.theme-toggle:hover::before {
+    border-color: var(--accent-color);
+}

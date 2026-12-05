@@ -181,6 +181,11 @@
     opacity: 1;
 }
 
+/* Entry pages: keep the fixed "Jump to section" box clear of the lights */
+@media (min-width: 1025px) {
+    [data-christmas="true"] .table-of-contents { top: 10rem; }
+}
+
 [data-christmas="true"] .christmas-lights svg { width: 100%; height: 100%; }
 [data-christmas="true"] .lightrope { stroke: #000; stroke-width: 2; fill: none; }
 [data-christmas="true"] .light { fill: #ffffff; }
