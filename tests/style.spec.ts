@@ -55,6 +55,14 @@ test.describe('Style guide', () => {
     }
   });
 
+  test('signature draws itself when scrolled into view, then rests fully drawn', async ({ page }) => {
+    const sig = page.locator('svg.signature');
+    await expect(sig).toHaveClass(/is-waiting/);
+    await sig.scrollIntoViewIfNeeded();
+    await expect(sig).toHaveClass(/is-drawing/);
+    await expect(sig).not.toHaveClass(/is-(drawing|waiting)/, { timeout: 6000 });
+  });
+
   test('renders the real components', async ({ page }) => {
     await expect(page.locator('#cards ~ .sg-cards .experiment-card.sketch-frame')).toHaveCount(2);
     await expect(page.locator('#cards ~ .sg-cards .book-card.sketch-frame')).toHaveCount(2);
