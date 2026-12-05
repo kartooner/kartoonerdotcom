@@ -19,4 +19,5 @@ description: Create a new page or section on kartooner.com (for example /now, /u
    npm run check:pages -- /<slug>/ --seasons=,christmas --widths=1280,390 --full
    ```
    Look at every screenshot.
-7. **Test.** Add a short block to `tests/example.spec.ts` (title, `h1`, skip link) like the other pages have.
+7. **Sitemap.** Add the page to `SITEMAP.md` (where it's linked from, design system or own), then run `npm run build:ai-context`.
+8. **Test.** Add a short block to `tests/example.spec.ts` (title, `h1`, skip link) like the other pages have.

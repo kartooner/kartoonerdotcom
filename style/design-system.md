@@ -2,6 +2,8 @@
 
 The rules, tokens and building blocks for kartooner.com. Use it to build any new page or section so it looks and works like the rest of the site.
 
+It covers the main site pages. The games, `/coded`, `/frameworks/viking` and the experiments keep their own looks; [`SITEMAP.md`](../SITEMAP.md) says which is which.
+
 - **People:** the visual version is at [/style](https://www.kartooner.com/style/). It isn't linked from the site and isn't indexed.
 - **AI agents:** this file is the reference. Read it before writing UI for this repo. Exact token values are in [`tokens.json`](tokens.json).
 - **Source of truth:** the CSS. The token tables below and `tokens.json` are generated from `css/style.css` and `css/seasonal-themes.css` by `npm run build:style`. `npm run check:style` fails if they're out of date. Change the CSS, then rebuild. Never edit the generated parts by hand.

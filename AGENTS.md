@@ -2,6 +2,10 @@
 
 A static site served by GitHub Pages. Plain HTML, CSS and a little JavaScript; Node scripts bake partials and build the journal.
 
+## What's in the repo
+
+Read [`SITEMAP.md`](SITEMAP.md) for the sitemap, navigation and folder map. Short version: the main site pages follow the design system; the games, `/coded`, `/frameworks/viking` and the experiments keep their own looks. Journal entries in `entry/` are generated from `stories/`.
+
 ## Before writing any UI
 
 Read [`style/design-system.md`](style/design-system.md). It has the principles, tokens, hand-drawn kit, components and a page skeleton. Exact token values are in [`style/tokens.json`](style/tokens.json). The visual version is at `/style` (private, not linked).
@@ -51,6 +55,7 @@ Every Markdown file in the repo, and what it's for:
 
 | File | What it covers |
 | --- | --- |
+| [`SITEMAP.md`](SITEMAP.md) | Every page and folder: what it is, how people reach it, whether it follows the design system |
 | [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) | One-page overview of how the CSS, style guide, AI docs, skills and checks fit together |
 | [`AGENTS.md`](AGENTS.md) | This file. Start here |
 | [`CLAUDE.md`](CLAUDE.md) | Loads this file and `docs/CLAUDE.md` for Claude Code |

@@ -22,6 +22,7 @@ css/style.css + css/seasonal-themes.css      ← you change things here
 | [`style/design-system.md`](style/design-system.md) | You and AI | The rules in words: principles, the hand-drawn kit, components, how to build a page. Token tables are generated |
 | [`style/tokens.json`](style/tokens.json) | AI and scripts | Every token value, generated |
 | [`AGENTS.md`](AGENTS.md) | Any AI | The front door: rules, which tool reads what, docs map |
+| [`SITEMAP.md`](SITEMAP.md) | You and AI | Every page and folder, how they're linked, which follow the design system |
 | [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md) | Claude Code, Gemini CLI | Both just load `AGENTS.md` (and `docs/CLAUDE.md`) |
 | [`.claude/skills/`](.claude/skills/) | Claude Code | Step-by-step recipes: design, new page, style sync, review, ship |
 | [`.gemini/commands/`](.gemini/commands/) | Gemini CLI | The same five skills as Gemini commands |
