@@ -985,28 +985,9 @@ body:has(.doodle-lines) .persistent-nav {
         font-weight: 600;
     }
 
-    /* Current page: the desktop's wavy underline, under just the word.
-       The link shrinks to its text so the underline fits it. */
-    .nav-links a.current {
-        width: auto;
-        align-self: center;
-        padding-left: var(--space-base);
-        padding-right: var(--space-base);
-    }
-
-    /* Keep the row divider full panel width on the shrunk link */
-    .nav-links a.current::before {
-        left: calc(50% - 50vw + var(--space-xl));
-        right: calc(50% - 50vw + var(--space-xl));
-        width: auto;
-    }
-
+    /* Current page: accent color and weight only, no underline */
     .nav-links a.current::after {
-        display: block;
-        left: calc(var(--space-base) - 4px);
-        right: calc(var(--space-base) - 4px);
-        width: auto;
-        bottom: calc(var(--space-lg) - 22px);
+        display: none;
     }
 
     /* Drawn edge along the bottom of the open panel (shadow stays) */
