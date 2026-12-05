@@ -969,8 +969,8 @@ body:has(.christmas-lights) .persistent-nav::after {
     .nav-links a::before {
         content: "";
         position: absolute;
-        left: var(--space-xl);
-        right: var(--space-xl);
+        left: 0;
+        right: 0;
         bottom: -3px;
         height: 6px;
         background: var(--rule-ink);

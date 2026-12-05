@@ -1,14 +1,18 @@
 /**
  * Erik's signature draws itself: once when it scrolls into view, and again
  * each time it's hovered or tapped. The strokes and their timing live in the SVG's
- * #sig-ink mask; the CSS is in about/styles.css. Nothing happens with
+ * #sig-ink mask; the CSS is in about/styles.css (and inline on the Plooka
+ * feedback page, which keeps its own styles). Nothing happens with
  * reduced motion, so the signature simply shows.
  */
 (function () {
     'use strict';
 
-    var sig = document.querySelector('svg.signature');
-    if (!sig || !sig.querySelector('#sig-ink')) return;
+    // The signature is whichever SVG holds the #sig-ink stroke mask
+    // (/about, the Plooka feedback page, /style)
+    var mask = document.getElementById('sig-ink');
+    var sig = mask && mask.closest('svg');
+    if (!sig) return;
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
