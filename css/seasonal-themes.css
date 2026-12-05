@@ -200,21 +200,7 @@
 [data-christmas="true"][data-theme="light"] .bulb-white { fill: #7f8c8d; }
 [data-christmas="true"][data-theme="light"] .bulb-gold { fill: #d68910; }
 
-@keyframes blink {
-    0%, 100% { fill-opacity: 1; }
-    50% { fill-opacity: 0.2; }
-}
-
-[data-christmas="true"] .light:nth-child(10n+1) { animation: blink 1.5s infinite 0s; }
-[data-christmas="true"] .light:nth-child(10n+2) { animation: blink 1.5s infinite 0.3s; }
-[data-christmas="true"] .light:nth-child(10n+3) { animation: blink 1.5s infinite 0.6s; }
-[data-christmas="true"] .light:nth-child(10n+4) { animation: blink 1.5s infinite 0.9s; }
-[data-christmas="true"] .light:nth-child(10n+5) { animation: blink 1.5s infinite 1.2s; }
-[data-christmas="true"] .light:nth-child(10n+6) { animation: blink 1.5s infinite 0.15s; }
-[data-christmas="true"] .light:nth-child(10n+7) { animation: blink 1.5s infinite 0.45s; }
-[data-christmas="true"] .light:nth-child(10n+8) { animation: blink 1.5s infinite 0.75s; }
-[data-christmas="true"] .light:nth-child(10n+9) { animation: blink 1.5s infinite 1.05s; }
-[data-christmas="true"] .light:nth-child(10n+10) { animation: blink 1.5s infinite 1.35s; }
+/* Bulbs stay steady (no blinking): a filtered bulb that animates is redrawn every frame */
 
 /* Bulbs are clickable (the rest of the string ignores the pointer) */
 [data-christmas="true"] .christmas-lights .light {
@@ -231,7 +217,6 @@
 
 /* Clicked on: steady, full brightness, glowing in either mode */
 [data-christmas="true"] .christmas-lights .light.is-on {
-    animation: none;
     fill-opacity: 1;
     filter: url(#bulb-glow);
 }
@@ -253,7 +238,6 @@
     stroke: #9a9a9a;
     stroke-opacity: 0.6;
     stroke-width: 1;
-    animation: none;
 }
 
 /* Mobile menu background for Christmas theme */
