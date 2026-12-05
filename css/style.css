@@ -881,7 +881,7 @@ body:has(.doodle-lines) .persistent-nav {
         padding: 0;
         z-index: 999;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        border-radius: 0 0 8px 8px;
+        border-radius: 0;
     }
 
     [data-theme="light"] .nav-links {
@@ -939,46 +939,69 @@ body:has(.doodle-lines) .persistent-nav {
         justify-content: center;
         text-decoration: none;
         color: var(--text-color);
-        transition: all 0.3s ease;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: color 0.2s ease;
+        position: relative;
+        isolation: isolate;
+        --menu-rule: rgba(255, 255, 255, 0.16);
     }
 
-    .nav-links a:last-child {
-        border-bottom: none;
+    [data-theme="light"] .nav-links a {
+        --menu-rule: rgba(0, 0, 0, 0.16);
+    }
+
+    /* Hand-drawn row dividers, alternating strokes */
+    .nav-links a::before {
+        content: "";
+        position: absolute;
+        left: var(--space-xl);
+        right: var(--space-xl);
+        bottom: -3px;
+        height: 6px;
+        background: var(--menu-rule);
+        -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+        mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+        pointer-events: none;
+    }
+
+    .nav-links a:nth-of-type(2n)::before {
+        -webkit-mask-image: var(--hand-rule-b);
+        mask-image: var(--hand-rule-b);
+    }
+
+    .nav-links a:last-child::before {
+        display: none;
     }
 
     .nav-links a:hover,
     .nav-links a:focus,
     .nav-links a:active {
-        background: rgba(255, 255, 255, 0.1);
+        background: none;
         color: var(--accent-color);
     }
 
     .nav-links a.current {
-        background: rgba(var(--accent-rgb), 0.15);
+        background: none;
         color: var(--accent-color);
         font-weight: 600;
     }
 
-    [data-theme="light"] .nav-links a {
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    [data-theme="light"] .nav-links a:hover,
-    [data-theme="light"] .nav-links a:focus,
-    [data-theme="light"] .nav-links a:active {
-        background: rgba(0, 0, 0, 0.05);
-        color: var(--accent-color);
-    }
-
-    [data-theme="light"] .nav-links a.current {
-        background: rgba(var(--accent-rgb), 0.1);
-        color: var(--accent-color);
-    }
-
-    /* Adjust current page indicator for mobile */
+    /* Current page: accent color and weight only, no underline */
     .nav-links a.current::after {
         display: none;
+    }
+
+    /* Drawn edge along the bottom of the open panel (shadow stays) */
+    .nav-links::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 6px;
+        background: rgba(var(--accent-rgb), 0.5);
+        -webkit-mask: var(--hand-rule-b) 0 0 / 100% 100% no-repeat;
+        mask: var(--hand-rule-b) 0 0 / 100% 100% no-repeat;
+        pointer-events: none;
     }
 
 }
