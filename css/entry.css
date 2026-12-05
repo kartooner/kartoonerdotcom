@@ -411,9 +411,7 @@ blockquote p.source::before {
 .tags-section {
     margin: 2rem 0;
     padding: 1.5rem;
-    background: rgba(var(--accent-rgb), 0.05);
     border-radius: 8px;
-    border-left: 3px solid var(--accent-color);
 }
 
 .tags-section h2 {
@@ -473,15 +471,35 @@ blockquote p.source::before {
 
 .related-post-item {
     padding: 1.25rem;
-    background: rgba(var(--accent-rgb), 0.05);
     border-radius: 8px;
-    border-left: 3px solid var(--accent-color);
     transition: all 0.3s ease;
 }
 
 .related-post-item:hover {
-    background: rgba(var(--accent-rgb), 0.08);
+    --sketch-fill: rgba(var(--accent-rgb), 0.09);
     transform: translateX(4px);
+}
+
+/* Hand-drawn panels: tinted fill with an accent edge on the left, drawn on ::before
+   and roughened by #sketch-outline (footer partial) */
+.tags-section,
+.related-post-item {
+    --sketch-fill: rgba(var(--accent-rgb), 0.05);
+    position: relative;
+    isolation: isolate;
+}
+
+.tags-section::before,
+.related-post-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sketch-fill);
+    border-left: 3px solid var(--accent-color);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
 }
 
 .related-post-item h4 {

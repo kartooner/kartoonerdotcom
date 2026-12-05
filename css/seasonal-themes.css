@@ -185,6 +185,8 @@
 [data-christmas="true"] .lightrope { stroke: #000; stroke-width: 2; fill: none; }
 [data-christmas="true"] .light { fill: #ffffff; }
 [data-christmas="true"] .light-fixture { fill: #444; }
+[data-christmas="true"][data-theme="dark"] .lightrope { stroke: #8a8f98; }
+[data-christmas="true"][data-theme="dark"] .light-fixture { fill: #8a8f98; }
 
 [data-christmas="true"] .bulb-red { fill: #e74c3c; }
 [data-christmas="true"] .bulb-green { fill: #2ecc71; }
@@ -213,6 +215,20 @@
 [data-christmas="true"] .light:nth-child(10n+8) { animation: blink 1.5s infinite 0.75s; }
 [data-christmas="true"] .light:nth-child(10n+9) { animation: blink 1.5s infinite 1.05s; }
 [data-christmas="true"] .light:nth-child(10n+10) { animation: blink 1.5s infinite 1.35s; }
+
+/* Glint: a small highlight on each bulb's glass */
+[data-christmas="true"] .christmas-lights .glint { fill: #fff; fill-opacity: 0.75; }
+[data-christmas="true"] .christmas-lights .glint-out { fill-opacity: 0.4; }
+
+/* One burned-out bulb: dull glass, no blink */
+[data-christmas="true"] .christmas-lights .light.bulb-out {
+    fill: #9a9a9a;
+    fill-opacity: 0.35;
+    stroke: #9a9a9a;
+    stroke-opacity: 0.6;
+    stroke-width: 1;
+    animation: none;
+}
 
 /* Mobile menu background for Christmas theme */
 @media (max-width: 768px) {
