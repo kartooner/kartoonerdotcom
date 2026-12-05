@@ -32,7 +32,16 @@
         .sg-toc { position: sticky; top: var(--space-4); align-self: start; font-size: var(--text-sm); }
         .sg-toc ul { list-style: none; margin: 0; padding: 0; }
         .sg-toc li a { display: block; padding: 4px 0; text-decoration: none; color: var(--secondary-color); }
-        .sg-toc li a:hover { color: var(--accent-color); }
+        /* The site's global link hover adds padding and a tint; on block links that
+           changes their height and the list jumps. Keep the side nav steady. */
+        .sg-toc li a:hover,
+        .sg-toc li a:focus {
+            color: var(--accent-color);
+            padding: 4px 0 !important;
+            margin: 0 !important;
+            background: none !important;
+            border-radius: 0 !important;
+        }
         .sg-toc .grp { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--secondary-color); }
         .sg-toc .grp:first-child { margin-top: 0; }
 
