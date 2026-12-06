@@ -1718,6 +1718,19 @@ header {
     color: var(--heading-color);
 }
 
+/* Greeting mark: a small brush-drawn mark above the home greeting.
+   A squiggle by default; each season swaps in its own mark
+   (css/seasonal-themes.css). */
+.greeting-mark {
+    display: block;
+    width: 3.5rem;
+    height: 0.75rem;
+    margin-bottom: var(--space-3);
+    background: var(--accent-color);
+    -webkit-mask: url("/assets/images/marks/squiggle.svg") left center / contain no-repeat;
+    mask: url("/assets/images/marks/squiggle.svg") left center / contain no-repeat;
+}
+
 .currently-reading {
     background: rgba(var(--accent-rgb), 0.08);
     padding: 2rem;
