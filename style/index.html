@@ -44,15 +44,15 @@
             background: none !important;
             border-radius: 0 !important;
         }
-        .sg-toc .grp { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-sm); font-weight: 700; color: var(--heading-color); }
+        .sg-toc .grp { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-sm); font-weight: 700; color: var(--text-color); }
         .sg-toc .grp:first-child { margin-top: 0; }
 
         .sg main { min-width: 0; }
         .sg-head h1 { font-size: var(--text-6xl); color: var(--accent-color); margin-bottom: var(--space-2); }
         .sg .lede { font-size: var(--text-lg); max-width: 60ch; color: var(--text-color); }
         .sg section { padding-top: var(--space-8); }
-        .sg section > h2 { font-size: var(--text-3xl); color: var(--heading-color); margin-bottom: var(--space-2); }
-        .sg section > h3 { font-size: var(--text-xl); color: var(--heading-color); margin: var(--space-6) 0 var(--space-2); }
+        .sg section > h2 { font-size: var(--text-3xl); color: var(--text-color); margin-bottom: var(--space-2); }
+        .sg section > h3 { font-size: var(--text-xl); color: var(--text-color); margin: var(--space-6) 0 var(--space-2); }
         /* Guide prose only, so the examples keep their own type */
         .sg-head p, .sg section > p, .sg section > ul > li, .sg section > ol > li { max-width: 68ch; line-height: var(--leading-relaxed); }
         .sg .muted { color: var(--secondary-color); }
@@ -76,7 +76,7 @@
 
         /* Season picker */
         .sg-controls { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: center; margin-top: var(--space-4); }
-        .sg-controls legend { font-size: var(--text-sm); font-weight: 700; color: var(--heading-color); padding: 0; margin-bottom: var(--space-1); }
+        .sg-controls legend { font-size: var(--text-sm); font-weight: 700; color: var(--text-color); padding: 0; margin-bottom: var(--space-1); }
         .sg-controls fieldset { border: 0; padding: 0; margin: 0; }
         .sg-controls label { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--space-2); min-height: 44px; cursor: pointer; }
         .sg-controls input { accent-color: var(--accent-color); width: 18px; height: 18px; }
@@ -97,7 +97,7 @@
         .sg-pixel { image-rendering: pixelated; width: 20px; height: auto; }
         .sg-hierarchy { display: block; padding: var(--space-4) 0; }
         .sg-hierarchy .page-header h1 { font-size: var(--text-5xl); }
-        .sg-item-title { font-size: var(--text-2xl); color: var(--heading-color); margin: var(--space-3) 0 var(--space-1); }
+        .sg-item-title { font-size: var(--text-2xl); color: var(--text-color); margin: var(--space-3) 0 var(--space-1); }
         .sg-label { font-size: var(--text-sm); color: var(--skills-color); }
         .sg-joystick { width: 40px; }
         .sg-darkwing { width: 64px; height: auto; }
@@ -427,7 +427,7 @@
                         <tbody>
                             <tr><td>Page header</td><td><code>.page-header</code></td><td class="hide-sm">A <code>&lt;header&gt;</code> with the <code>h1</code> and one <code>p</code>. Centered, accent title, muted intro</td></tr>
                             <tr><td>Section heading</td><td><code>.section-heading</code></td><td class="hide-sm">On the <code>h2</code>. Small, bold, accent, with a drawn line under it</td></tr>
-                            <tr><td>Item title</td><td>Set by the component</td><td class="hide-sm">Book, game, project or post names. <code>--heading-color</code>, Cartridge</td></tr>
+                            <tr><td>Item title</td><td>Set by the component</td><td class="hide-sm">Book, game, project or post names. <code>--text-color</code>, Cartridge</td></tr>
                             <tr><td>Label and meta</td><td><code>.experiment-tag</code>, <code>.entry-meta</code>, <code>.sketch-chip</code></td><td class="hide-sm">Small, <code>--skills-color</code>, sentence case. Never all-caps</td></tr>
                         </tbody>
                     </table>
@@ -734,7 +734,7 @@
                 '--accent-rgb': 'The accent as RGB channels, for tints',
                 '--secondary-color': 'Muted text, meta',
                 '--tertiary-color': 'Quiet surfaces',
-                '--heading-color': 'Section headings',
+                '--heading-color': 'Seasonal tint. Not used for text on the main pages: titles, names and buttons use --text-color',
                 '--skills-color': 'Lists on the home page',
                 '--experience-text-color': 'Work card text',
                 '--light-gray': 'Small print',

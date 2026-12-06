@@ -471,7 +471,7 @@ blockquote p.source::before {
 }
 
 .related-post-item h3 a {
-    color: var(--heading-color);
+    color: var(--text-color);
 }
 
 .related-post-excerpt {
@@ -519,7 +519,7 @@ blockquote p.source::before {
     font-family: var(--font-secondary);
     font-size: 1rem;
     font-weight: 700;
-    color: var(--heading-color);
+    color: var(--text-color);
     transition: all 0.2s ease;
 }
 
@@ -608,7 +608,7 @@ blockquote p.source::before {
     font-family: var(--font-secondary);
     font-size: 1rem;
     font-weight: 700;
-    color: var(--heading-color);
+    color: var(--text-color);
     transition: all 0.2s ease;
 }
 
