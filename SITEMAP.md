@@ -12,7 +12,7 @@ Main nav (every site page)        Footer (every site page)
 ├─ About        /about            ├─ Special thanks /thanks
 ├─ Projects     /projects         ├─ Privacy        /privacy
 ├─ Journal      /journal          ├─ RSS            /journal-feed.xml
-├─ Voice Acting /voice-acting     ├─ Social: Bluesky, Threads, LinkedIn, Medium
+├─ Voice acting /voice-acting     ├─ Social: Bluesky, Threads, LinkedIn, Medium
 └─ Contact      /contact          └─ CSS Joy webring (previous, random, next)
 ```
 

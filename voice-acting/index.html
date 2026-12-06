@@ -16,15 +16,15 @@
         })();
     </script>
     <meta name="description"
-        content="Erik Sagen - Voice Acting Portfolio. Listen to voice over work, character voices, and narration samples.">
-    <meta property="og:title" content="Erik Sagen - Voice Acting Portfolio">
+        content="Erik Sagen’s voice work: a demo reel and a campaign he narrated.">
+    <meta property="og:title" content="Voice acting - Erik Sagen">
     <meta property="og:description"
-        content="Voice Acting Portfolio featuring voice over work, character voices, and narration samples">
+        content="A demo reel and a campaign I narrated.">
     <meta property="og:image" content="https://www.kartooner.com/assets/images/erik-social-preview.jpg">
     <meta property="og:url" content="https://www.kartooner.com/voice-acting">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="author" content="Erik Sagen">
-    <title>Voice Acting - Erik Sagen</title>
+    <title>Voice acting - Erik Sagen</title>
     <!-- Resource hints for external domains -->
     <link rel="dns-prefetch" href="https://w.soundcloud.com">
     <link rel="dns-prefetch" href="https://player.vimeo.com">
@@ -41,53 +41,40 @@
     <link rel="stylesheet" id="seasonal-themes" href="/css/seasonal-themes.css">
     <script src="/js/seasonal-loader.js"></script>
     <style>
-        /* Using .container-narrow from style.css for consistent width */
-
-        /* First bio paragraph uses Cartridge Rough font */
-        .voice-acting-intro .intro-text,
-        .voice-acting-intro p:nth-of-type(1) {
-            font-family: var(--font-secondary);
-            font-size: 1.3rem;
-            font-weight: normal;
-            line-height: 1.4;
+        .voice-sample {
+            margin: 0 0 var(--space-6);
         }
 
-        /* Second and third paragraphs use default Manrope font */
-        .voice-acting-intro p:nth-of-type(2),
-        .voice-acting-intro p:nth-of-type(3) {
-            font-size: 1.1rem;
-            line-height: 1.6;
+        .voice-sample > p {
+            margin: 0 0 var(--space-3);
+            color: var(--skills-color);
         }
 
-        .logo {
-            text-align: center;
-            font-family: var(--font-secondary);
-            font-size: clamp(2.5rem, 3.25rem + 4.8vw, 5.516rem);
-            color: var(--accent-color);
-        }
-
-        .soundcloud-grid {
-            display: grid;
-            gap: var(--space-4);
-            /* 32px - consistent 8px grid */
-            margin: var(--space-4) 0;
-            /* 32px - consistent spacing */
-        }
-
+        /* One drawn frame around each player; the facade fills it until clicked */
         .soundcloud-embed,
         .vimeo-embed {
+            position: relative;
+            isolation: isolate;
             border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            background: var(--background-color);
-            border: 1px solid rgba(99, 102, 241, 0.1);
-            transition: all 0.3s ease;
         }
 
-        .voice-sample:hover .soundcloud-embed,
-        .voice-sample:hover .vimeo-embed {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        .soundcloud-embed::after,
+        .vimeo-embed::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1.5px solid var(--sketch-ink);
+            border-radius: inherit;
+            filter: url(#sketch-outline);
+            pointer-events: none;
+        }
+
+        .soundcloud-embed {
+            height: 166px;
+        }
+
+        .vimeo-embed {
+            aspect-ratio: 16 / 9;
         }
 
         .soundcloud-embed iframe,
@@ -95,136 +82,42 @@
             width: 100%;
             border: none;
             display: block;
-        }
-
-        .vimeo-embed {
-            position: relative;
-            padding-bottom: 56.25%;
-            /* 16:9 aspect ratio */
-            height: 0;
-        }
-
-        .vimeo-embed iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* Hand-drawn card: fill and outline drawn on ::before, roughened by #sketch-outline (footer) */
-        .voice-sample {
-            --sketch-fill: rgba(var(--accent-rgb), 0.03);
-            --sketch-line: rgba(var(--accent-rgb), 0.25);
-            position: relative;
-            isolation: isolate;
-            padding: var(--space-4);
-            /* 32px - consistent 8px grid */
-            border-radius: 12px;
-        }
-
-        .voice-sample::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: var(--sketch-fill);
-            border: 2px solid var(--sketch-line);
             border-radius: inherit;
-            filter: url(#sketch-outline);
-            pointer-events: none;
         }
 
-        .voice-sample:hover {
-            --sketch-fill: rgba(var(--accent-rgb), 0.06);
-            --sketch-line: rgba(var(--accent-rgb), 0.4);
-        }
-
-        .voice-sample h2 {
-            margin-bottom: var(--space-2);
-            /* 16px - consistent spacing */
-            color: var(--text-color);
-        }
-
-        .voice-sample p {
-            margin-bottom: var(--space-3);
-            /* 24px - consistent spacing */
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        /* Facade pattern for lazy-loading embeds */
+        /* Facade: a light tint and a play button, so the page loads no player until asked */
         .embed-facade {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
-            background: #000;
+            inset: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .soundcloud-embed .embed-facade {
-            position: relative;
-        }
-
-        .embed-facade::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(100, 255, 218, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
-            z-index: 1;
+            border-radius: inherit;
+            background: rgba(var(--accent-rgb), 0.07);
+            cursor: pointer;
         }
 
         .embed-facade .play-button {
-            position: absolute;
-            z-index: 2;
-            width: 80px;
-            height: 80px;
-            background: var(--accent-color);
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
+            background: var(--accent-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        .embed-facade:hover .play-button {
-            transform: scale(1.1);
-            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
         }
 
         .embed-facade .play-button::after {
-            content: '';
-            width: 0;
-            height: 0;
+            content: "";
             border-style: solid;
-            border-width: 15px 0 15px 26px;
+            border-width: 12px 0 12px 20px;
             border-color: transparent transparent transparent var(--bg-color);
-            margin-left: 5px;
+            margin-left: 4px;
         }
 
-        .embed-facade .embed-title {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            color: white;
-            font-size: 1.2rem;
-            font-weight: 600;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-            z-index: 2;
-        }
-
-        @media (max-width: 768px) {
-            .voice-sample {
-                padding: var(--space-3);
-                /* 24px on mobile */
-            }
+        .embed-facade:hover .play-button,
+        .embed-facade:focus-visible .play-button {
+            background: var(--heading-color);
         }
     </style>
 </head>
@@ -246,7 +139,7 @@
             <a href="/about" data-nav="about">About</a>
             <a href="/projects" data-nav="projects">Projects</a>
             <a href="/journal" data-nav="journal">Journal</a>
-            <a href="/voice-acting" data-nav="voice-acting" class="current" aria-current="page">Voice Acting</a>
+            <a href="/voice-acting" data-nav="voice-acting" class="current" aria-current="page">Voice acting</a>
             <a href="/contact" data-nav="contact">Contact</a>
         </div>
     </nav>
@@ -266,45 +159,39 @@
     <div class="container-narrow">
         <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
 
-            <h1 class="logo animate-fade-in animate-header">Voice Acting</h1>
+            <header class="page-header">
+                <h1>Voice acting</h1>
+                <p>I also do voice work. Here’s a demo reel and a campaign I narrated.</p>
+            </header>
 
-            <div class="voice-acting-intro">
-                <p class="intro-text page-intro">Beyond design, I explore the world of voice acting. Here's a collection
-                    of my voice-over work, character voices, and narration samples.</p>
-            </div>
-
-            <div class="soundcloud-grid">
-                <div class="voice-sample">
-                    <h2>Voice demo</h2>
+            <div class="voice-samples">
+                <section class="voice-sample">
+                    <h2 class="section-heading">Voice demo</h2>
                     <p>A sample of my voice work across different styles.</p>
                     <div class="soundcloud-embed">
                         <div class="embed-facade" data-embed-type="soundcloud"
                             data-embed-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/kartooner/erik-sagen-voice-demo&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
-                            style="height: 166px; background: linear-gradient(135deg, #ff5500 0%, #ff7700 100%);"
-                            role="button" aria-label="Load SoundCloud player for Voice Demo" tabindex="0">
+                            role="button" aria-label="Play the voice demo on SoundCloud" tabindex="0">
                             <span class="play-button" aria-hidden="true"></span>
-                            <div class="embed-title">Erik Sagen Voice Demo</div>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <div class="voice-sample">
-                    <h2>United Way campaign</h2>
+                <section class="voice-sample">
+                    <h2 class="section-heading">United Way campaign</h2>
                     <p>Narrating a delightfully chaotic campaign that actually worked.</p>
                     <div class="vimeo-embed">
                         <div class="embed-facade" data-embed-type="vimeo"
-                            data-embed-url="https://player.vimeo.com/video/250322458?referrer=https%3A%2F%2Fbigpicturefilm.com%2F"
-                            style="background: linear-gradient(135deg, #1ab7ea 0%, #0088cc 100%);" role="button"
-                            aria-label="Load Vimeo player for United Way Campaign" tabindex="0">
+                            data-embed-url="https://player.vimeo.com/video/250322458?referrer=https%3A%2F%2Fbigpicturefilm.com%2F" role="button"
+                            aria-label="Play the United Way campaign on Vimeo" tabindex="0">
                             <span class="play-button" aria-hidden="true"></span>
-                            <div class="embed-title">United Way Campaign</div>
                         </div>
                     </div>
-                </div>
+                </section>
             </div>
 
             <section class="contact-section">
-                <h2>Voice over inquiries</h2>
+                <h2 class="section-heading">Voice-over inquiries</h2>
                 <p>Interested in working together on a voice project? <a href="/contact">Get in touch</a>.</p>
             </section>
 
@@ -315,7 +202,7 @@
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
             <div class="footer-icon">
-                <img src="/assets/images/joystiq-icn.gif" loading="lazy" alt="" class="icon-default" />
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
                 <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 

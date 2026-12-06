@@ -185,7 +185,7 @@ Main nav (every site page)        Footer (every site page)
 ├─ About        /about            ├─ Special thanks /thanks
 ├─ Projects     /projects         ├─ Privacy        /privacy
 ├─ Journal      /journal          ├─ RSS            /journal-feed.xml
-├─ Voice Acting /voice-acting     ├─ Social: Bluesky, Threads, LinkedIn, Medium
+├─ Voice acting /voice-acting     ├─ Social: Bluesky, Threads, LinkedIn, Medium
 └─ Contact      /contact          └─ CSS Joy webring (previous, random, next)
 ```
 
@@ -297,6 +297,18 @@ It covers the main site pages. The games, `/coded`, `/frameworks/viking` and the
 6. **Accessible by default.** WCAG AA contrast, visible focus, 44px touch targets, reduced motion respected, decoration hidden from screen readers.
 7. **Simple tweaks.** Reuse the kit below before inventing something new. If something new is needed, add it to the kit and to this file.
 
+## Voice and tone
+
+Everything on the site sounds like one person talking.
+
+- **Plain and first person.** "I made Viking to help others feel more at home," not "Viking empowers designers."
+- **Short.** One idea a sentence. Cut the warm-up.
+- **Specific over general.** Say what's actually there: "a demo reel and a campaign I narrated," not "a collection of voice-over work, character voices and narration samples."
+- **A little dry, never salesy.** Small jokes are fine ("Ain't happening"). Skip clichés: "labor of love," "explore the world of," "elevate," "seamless," stacked questions like "Have a project? Want to collaborate?"
+- **Durable.** Avoid counts and lists that go stale ("See more games," not "See all five games").
+- **Sentence case** for headings, nav, buttons and labels. Proper names keep their capitals (Plooka!, Paper Plane, United Way).
+- **True.** Don't credit or promise what isn't there.
+
 ## Logo mark
 
 The kartooner crest is the site's logo mark: a gold helm over a four-part shield, Erik's mark since the mid-2000s. Pencil for drawing, smiley for staying positive, question mark for accepting some ambiguity, inkwell to go with the pencil.
@@ -304,9 +316,9 @@ The kartooner crest is the site's logo mark: a gold helm over a four-part shield
 | | |
 | --- | --- |
 | Files | `assets/images/kartooner-crest.png` (transparent, 857×725, 2× for sharp screens) and `.webp`. Serve both in a `<picture>`. Sticker version with a white die-cut border: `kartooner-crest-sticker.png` |
-| Where | Beside the home intro, as the end seal on /thanks, and above the 404 |
+| Where | Beside the home intro, as the end seal on /thanks, above the 404, and as the footer icon on every page (the fall pumpkin and New Year disco ball take its place in season) |
 | As is | Full-color art. It carries its own ink outline. Don't recolor, redraw, frame, shadow or filter it. It doesn't change with theme or season, and it sits straight on the page background |
-| Size | 140px wide at the smallest; below that the quarters blur. Too detailed for a favicon until there's a simplified version |
+| Size | 140px wide at the smallest; below that the quarters blur. The one exception is the footer, where it's a small sign-off at 64px (56px on phones) from `kartooner-crest-160w`. Too detailed for a favicon until there's a simplified version |
 | Alt text | Describe it where it stands alone. Use `alt=""` where the text next to it already says what it is |
 
 ## Tokens
@@ -422,6 +434,8 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | `.sketch-frame` | A 2px pen frame drawn over the element's edge in `--sketch-ink`. On a link or button it turns accent on hover. Override `--sketch-line` to recolor | Cards, image tiles |
 | `.sketch-fill` | A rough tinted fill with a 4px drawn accent edge on the left, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
 | `.sketch-chip` | A small rough pill: accent text, tinted fill, drawn edge | Labels, statuses, counts |
+| `.sketch-button` | A pill with a pen outline, 44px tall. Accent on hover. Add `.is-primary` for a filled accent pill | Every button and button-like link. `.is-primary` only for the one main action on a page, like a form's submit |
+| `.sketch-shadow` | Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art | A figure or object that should stand on the page instead of floating (Arcade Erik on /about) |
 
 ```html
 <hr class="hand-rule">
@@ -432,6 +446,11 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 <p class="sketch-fill">The short version: …</p>
 
 <span class="sketch-chip">New</span>
+
+<a class="sketch-button" href="/games">See more games</a>
+<button class="sketch-button is-primary" type="submit">Send message</button>
+
+<div class="sketch-shadow"><img src="…" alt="…"></div>
 ```
 
 ### Dividers
@@ -489,12 +508,30 @@ Don't:
 
 ## Components
 
+### Page hierarchy
+
+Every main page reads in the same order. Don't skip a level or invent a new one.
+
+| Level | Looks like | Class |
+| --- | --- | --- |
+| Page header | Centered title in the accent color (Cartridge, the `h1` size), then one short intro line in `--skills-color` | `.page-header` (a `<header>` holding the `h1` and one `p`) |
+| Section heading | Small, bold, accent, letter-spaced, with a drawn line under it | `.section-heading` on the `h2` |
+| Item title | A book, game, project or post name. `--heading-color`, weight 500, Cartridge | Set by the component (`.experiment-card h2`, `.project-title`, ...) |
+| Body | `--text-color`, Manrope | Global |
+| Label and meta | Small, `--skills-color`, sentence case. Never all-caps | `.experiment-tag`, `.entry-meta`, `.sketch-chip` |
+
+The home page intro and About bio open with a larger line in Cartridge (`.bio-highlight`, `.about-intro .intro-text`). It uses `--text-color`, not the accent or heading color: it's the start of the story, not a heading.
+
+
 | Component | Class or file | Notes |
 | --- | --- | --- |
 | Page container | `.container` (wide), `.container-narrow` (forms, reading) | |
+| Page header | `.page-header` | Every main page except Home, About, Journal and Projects, which open with their own intro in the same colors |
+| Section heading | `.section-heading` | /thanks, /voice-acting, /privacy, journal entries. /about styles its `h2`s the same way; Home and /projects use the same size and color, with drawn lines between sections instead of under each heading |
+| Buttons | `.sketch-button`, `.sketch-button.is-primary` | /projects, /contact, 404, journal entries ("View all posts") |
 | Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text) |
 | Theme toggle | `partials/theme-toggle.html`, `.theme-toggle` | Fixed top right, saves to `localStorage.theme` |
-| Footer | `partials/footer.html` | Drawn top edge. Carries the `#sketch-outline` filter and the seasonal icon |
+| Footer | `partials/footer.html` | Drawn top edge. Carries the `#sketch-outline` filter and the crest (or the seasonal icon in its place) |
 | Cards | `.experiment-card` (/games), `.book-card` (/recommended-books), in `css/style.css` | Both use `.sketch-frame`. Picture on top, then the text. Game cards draw a line between the two and carry a tag; book covers sit on a light panel, and the card lifts a little on hover because it opens a larger view. The page sets the grid |
 | Work card | `.page-home .experience-grid .experience` | Home page only. Rough outline in accent at 45% |
 | Callout | `.sketch-fill` | /privacy |
@@ -508,9 +545,9 @@ Don't:
 | `.sketch-chip` | Kit chip. Use it for new labels and statuses |
 | `.status-badge` | Current job on the home page |
 | `.experience-chip` | Icon beside each job on the home page |
-| `.tag` (`css/entry.css`) | Journal entries. Links to `/journal?tag=` |
+| `.tag` (`css/entry.css`) | Journal entries. Looks like `.sketch-chip`, sized up to tap. Links to `/journal?tag=` |
 | `.category-tag` (`about/styles.css`) | Medium articles on /about |
-| `.experiment-tag` | Label on a game card. Plain text, no chip |
+| `.experiment-tag` | Label on a game card. Plain text, no chip, sentence case ("Three.js game") |
 | `.theme-toggle` | Every page. Rough outline in `--sketch-ink`, accent on hover |
 
 ## Flourishes
@@ -523,8 +560,8 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
 | Christmas lights | A string of bulbs across the top of every page, drawn by `js/seasonal-loader.js`. Click a bulb to switch it on steady, the burned-out one too | December |
 | Disco ball | A spinning mirror ball in place of the footer icon (three.js, served from `js/vendor/`) | January. Holds still with reduced motion; skipped with Data Saver on |
 | Pumpkin | Pixel pumpkin in place of the footer icon | Fall (October and November) |
-| Joystick | The footer icon the rest of the year | Spring, summer and no season |
-| Arcade Erik | The kid at the arcade cabinet, closing the bio on /about (`.erik-arcade`) | Always |
+| Crest | The logo mark, as the footer icon the rest of the year (`kartooner-crest-160w`) | Spring, summer and no season |
+| Arcade Erik | The kid at the arcade cabinet, closing the bio on /about (`.erik-arcade`), standing on a `.sketch-shadow` | Always |
 | Signature | Erik's signature, traced from pen on paper, signs off the bio on /about and the note on the Plooka feedback page. It draws itself in the order Erik signs (the L of the E, its middle, its top, then R, I, K and the dot) once when it scrolls into view, and again on hover or tap. Strokes and timing live in its `#sig-ink` mask; `js/signature.js` runs it | Always. Shows fully drawn with reduced motion |
 | Darkwing Duck | Peeks up from the bottom edge of /contact (bottom right, or bottom center on phones) for a few seconds, then hides | Every 5 to 15 seconds on /contact. Off with reduced motion |
 | Konami code | Switches the whole site to a pixel font (`css/pixelify.css`, in `js/app.min.js`). On a phone, type "konami" in a text field | Any time |
@@ -576,9 +613,15 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
 
     <div class="container">
         <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
-            <h1>Page title</h1>
-            <p>Intro.</p>
-            <hr class="hand-rule">
+            <header class="page-header">
+                <h1>Page title</h1>
+                <p>One short intro line.</p>
+            </header>
+
+            <section>
+                <h2 class="section-heading">Section</h2>
+                <p>…</p>
+            </section>
         </main>
     </div>
 

@@ -121,6 +121,8 @@ picture {
   --hand-rule-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M0 3.0Q11 3.8 22 3.3Q32 3.5 42 3.3Q54 2.0 66 2.6Q76 3.0 87 3.3Q98 3.2 109 2.8Q122 3.4 135 2.9Q144 3.8 153 3.3Q162 3.3 172 3.2Q185 2.7 198 2.7Q210 2.9 223 3.2Q232 3.5 241 3.5Q255 3.0 268 2.6Q280 2.9 293 3.5Q303 2.8 313 2.5Q324 3.4 334 3.5Q346 3.1 359 3.4Q370 3.5 381 3.5Q391 3.1 400 2.8' stroke-width='1.6'/%3E%3Cpath d='M15 3.8Q34 3.9 53 3.7Q67 3.9 81 3.8Q98 3.5 114 3.7Q131 4.1 147 3.8Q165 3.6 182 3.7Q201 3.3 220 3.7Q237 4.1 254 3.9Q271 3.9 288 4.0Q305 3.5 321 3.6Q337 3.7 352 3.9Q363 3.8 375 3.9' stroke-width='1' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
   /* A drawn line running down, for vertical timelines. Tile it: 6px wide, repeat-y */
   --hand-rule-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 160' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M3 0Q2.1 6.5 3.2 12.9Q3.1 18.7 2.8 24.4Q3.0 30.1 2.3 35.7Q1.9 42.5 2.4 49.3Q3.8 56.1 2.4 62.9Q3.3 69.0 3.7 75.2Q2.7 82.4 3.7 89.7Q3.9 95.3 2.7 101.0Q2.0 106.9 2.7 112.8Q2.2 120.8 3.1 128.7Q2.7 136.1 3.1 143.6Q1.9 149.2 2.5 154.9Q2.8 157.5 3 160' stroke-width='1.6'/%3E%3Cpath d='M2.1 12Q3.2 22.4 2.9 32.9Q3.6 43.3 3.3 53.7Q3.2 63.9 3.0 74.1Q3.5 86.3 2.7 98.4Q2.2 110.8 2.9 123.3Q2.2 131.6 3 140' stroke-width='1' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+  /* Short diagonal pen strokes in an oval: the ground shadow under .sketch-shadow */
+  --hatch-shadow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M8.0 9.6L9.7 6.5M11.5 10.6L14.3 5.5M14.7 11.2L18.0 5.2M17.9 11.3L21.9 4.1M20.8 12.3L25.1 4.5M24.1 12.8L28.8 4.3M27.7 12.8L33.0 3.2M30.5 12.9L35.4 3.9M33.1 12.8L38.2 3.5M35.8 13.2L41.4 3.0M39.2 13.6L45.2 2.7M42.3 13.5L48.4 2.4M45.2 14.2L52.0 1.8M48.6 13.5L54.9 2.1M51.4 13.2L57.2 2.7M54.8 14.3L61.3 2.5M57.8 14.3L64.8 1.6M60.4 14.4L66.8 2.8M63.5 13.7L70.2 1.5M66.1 14.2L72.8 2.1M69.0 13.6L74.8 3.1M72.6 13.2L78.7 2.1M75.4 13.1L80.9 3.2M78.8 13.6L84.5 3.2M81.9 13.6L87.6 3.3M84.6 12.8L90.1 2.7M87.6 12.8L92.7 3.5M91.2 12.6L96.5 3.0M94.7 12.4L99.3 4.0M98.1 11.8L102.5 3.8M101.7 11.5L105.5 4.7M105.1 11.1L108.4 5.0M107.8 10.8L110.6 5.7M110.6 10.0L112.8 6.0' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
     /* Fonts */
     --font-main: "Manrope", sans-serif;
     --font-secondary: "Cartridge Rough", sans-serif;
@@ -613,8 +615,8 @@ a[target="_blank"]:after {
     vertical-align: middle;
 }
 
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):hover,
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):focus {
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):hover,
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):focus {
     color: var(--accent-color);
     text-decoration: underline;
     background: rgba(var(--accent-rgb), 0.1);
@@ -2028,6 +2030,12 @@ footer p {
     opacity: 0.8;
 }
 
+/* The kartooner crest, the site's mark. Seasons can swap it out
+   (the fall pumpkin, the New Year disco ball). */
+.footer-icon .icon-crest {
+    width: 64px;
+}
+
 /* Social Icons */
 .social-icons {
     display: flex;
@@ -2397,6 +2405,10 @@ footer p {
 
     .footer-icon img {
         max-width: 80px;
+    }
+
+    .footer-icon .icon-crest {
+        width: 56px;
     }
 
     .webring {
@@ -2857,8 +2869,6 @@ footer p {
     display: inline-block;
     font-size: 0.65rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--accent-color);
     background: rgba(var(--accent-rgb), 0.12);
     border: 1px solid rgba(var(--accent-rgb), 0.3);
@@ -3193,8 +3203,6 @@ footer {
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--accent-color);
     margin-bottom: 0.5rem;
 }
@@ -3327,6 +3335,154 @@ button.sketch-frame:hover {
     border-radius: inherit;
     filter: url(#sketch-outline);
     pointer-events: none;
+}
+
+/* Page header: every main page opens with this. Centered title in the
+   accent color, then one short intro line in the muted color. */
+.page-header {
+    text-align: center;
+    margin: 0 auto var(--space-6);
+}
+
+.page-header h1 {
+    color: var(--accent-color);
+    margin-bottom: var(--space-3);
+}
+
+.page-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--skills-color);
+}
+
+/* Section heading: the one style for a heading that opens a section
+   of a page (About's "The journey so far", Home's "Leadership").
+   Small, bold, accent, with a drawn line under it. */
+.section-heading {
+    position: relative;
+    display: block;
+    font-family: var(--font-secondary);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: var(--leading-snug);
+    color: var(--accent-color);
+    text-align: left;
+    margin: 0 0 var(--space-4);
+    padding-bottom: var(--space-2);
+}
+
+.section-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 6px;
+    background: rgba(var(--accent-rgb), 0.4);
+    -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+    mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* Ground shadow: a band of short diagonal pen strokes under a drawing,
+   like the shading in the Plooka art, so a figure stands on the page instead of floating.
+   Wrap the image: <div class="sketch-shadow"><img ...></div> */
+.sketch-shadow {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.sketch-shadow > img {
+    display: block;
+}
+
+.sketch-shadow::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: 2px;
+    width: 120%;
+    height: 16px;
+    transform: translateX(-50%);
+    background: var(--skills-color);
+    opacity: 0.55;
+    -webkit-mask: var(--hatch-shadow) center / 100% 100% no-repeat;
+    mask: var(--hatch-shadow) center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* Drawn button: a pill with a pen outline. Use for links and buttons
+   that start an action or lead somewhere new. .is-primary fills it,
+   for the one main action on a page (a form's submit). */
+.sketch-button,
+.sketch-button:is(:link, :visited, :hover, :focus, :active) {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    margin: 0;
+    border: 0;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--heading-color);
+    background: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sketch-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1.5px solid var(--sketch-ink);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
+}
+
+.sketch-button:hover,
+.sketch-button:focus-visible {
+    color: var(--accent-color);
+}
+
+.sketch-button:hover::before,
+.sketch-button:focus-visible::before {
+    border-color: var(--accent-color);
+}
+
+.sketch-button.is-primary,
+.sketch-button.is-primary:is(:link, :visited, :hover, :focus, :active) {
+    color: var(--bg-color);
+}
+
+.sketch-button.is-primary::before {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.sketch-button.is-primary:hover::before,
+.sketch-button.is-primary:focus-visible::before {
+    background: var(--heading-color);
+    border-color: var(--heading-color);
+}
+
+.sketch-button:disabled {
+    opacity: 0.6;
+    cursor: default;
 }
 
 /* ==========================================

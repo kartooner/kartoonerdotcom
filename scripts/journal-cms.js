@@ -591,12 +591,12 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
 
         // Generate "Tagged with" section with clickable tags
         const tagsHtml = entry.tags && entry.tags.length > 0 ? `
-        <div class="tags-section">
-            <h2>${ICONS.tag}Tagged with</h2>
+        <section class="tags-section" aria-labelledby="tags-heading">
+            <h2 class="section-heading" id="tags-heading">Tagged with</h2>
             <div class="tags-list">
                 ${entry.tags.map(tag => `<a href="/journal?tag=${encodeURIComponent(tag)}" class="tag">#${tag}</a>`).join('\n                ')}
             </div>
-        </div>` : '';
+        </section>` : '';
 
         // Find related posts based on shared tags
         const relatedPosts = others
@@ -610,16 +610,16 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
             .slice(0, 3); // Get top 3
 
         const relatedPostsHtml = relatedPosts.length > 0 ? `
-        <div class="related-posts-section">
-            <h3>Related posts</h3>
-            <div class="related-posts-list">
+        <section class="related-posts-section" aria-labelledby="related-heading">
+            <h2 class="section-heading" id="related-heading">Related posts</h2>
+            <ul class="related-posts-list">
                 ${relatedPosts.map(item => `
-                <div class="related-post-item">
-                    <h4><a href="/entry/${item.entry.id}.html">${item.entry.title}</a></h4>
+                <li class="related-post-item">
+                    <h3><a href="/entry/${item.entry.id}.html">${item.entry.title}</a></h3>
                     <p class="related-post-excerpt">${item.entry.excerpt}</p>
-                </div>`).join('\n                ')}
-            </div>
-        </div>` : '';
+                </li>`).join('\n                ')}
+            </ul>
+        </section>` : '';
 
         const template = `<!DOCTYPE html>
 <html lang="en">
@@ -704,7 +704,7 @@ ${relatedPostsHtml}
 ${pagerHtml}
 
         <div class="navigation">
-            <a href="/journal" class="view-all">View all posts</a>
+            <a href="/journal" class="sketch-button">View all posts</a>
         </div>
     </main>
 

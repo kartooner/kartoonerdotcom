@@ -47,22 +47,7 @@
             font-size: clamp(2.5rem, 3.25rem + 4.8vw, 5.516rem) !important;
         }
 
-        .experiments-intro {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
 
-        .experiments-intro h1 {
-            color: var(--accent-color);
-        }
-
-        .experiments-intro p {
-            font-size: 1.1rem;
-            color: var(--text-color);
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
 
         /* Cards: .experiment-card in css/style.css (see /style) */
         .experiments-grid {
@@ -102,7 +87,7 @@
             <a href="/about" data-nav="about">About</a>
             <a href="/projects" data-nav="projects">Projects</a>
             <a href="/journal" data-nav="journal">Journal</a>
-            <a href="/voice-acting" data-nav="voice-acting">Voice Acting</a>
+            <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
             <a href="/contact" data-nav="contact">Contact</a>
         </div>
     </nav>
@@ -122,10 +107,10 @@
     <div class="container">
         <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
 
-            <div class="experiments-intro">
+            <header class="page-header">
                 <h1>Games</h1>
                 <p>Small games I built, mostly to learn something new. Most of them play right here in your browser.</p>
-            </div>
+            </header>
 
             <div class="experiments-grid">
 
@@ -149,7 +134,7 @@
                             loading="lazy" width="1280" height="720"></picture>
                     </div>
                     <div class="experiment-info">
-                        <span class="experiment-tag">Three.js · Game</span>
+                        <span class="experiment-tag">Three.js game</span>
                         <h2>Boop!</h2>
                         <p>A Holedown-inspired game where you bounce balls off hand-drawn blocks and dig as deep as you can. I mostly wanted to see if physics could feel cozy. Hit the bombs twice. Trust me.</p>
                     </div>
@@ -162,7 +147,7 @@
                             loading="lazy" width="1280" height="720"></picture>
                     </div>
                     <div class="experiment-info">
-                        <span class="experiment-tag">Three.js · Game</span>
+                        <span class="experiment-tag">Three.js game</span>
                         <h2>Paper Plane</h2>
                         <p>A Starfox-like game where you pilot a paper airplane, collecting rings and dodging obstacles. You even get powerups. How far can you get?</p>
                     </div>
@@ -175,7 +160,7 @@
                             loading="lazy" width="1280" height="720"></picture>
                     </div>
                     <div class="experiment-info">
-                        <span class="experiment-tag">Three.js · Game</span>
+                        <span class="experiment-tag">Three.js game</span>
                         <h2>Slime Game</h2>
                         <p>A physics-based demo where you control a slime ball through a cave system. This was mainly to see if I could even attempt soft-body physics, but I'm most proud of the adhesion coloring — oh and try to take that box through the squeeze point. Ain't happening.</p>
                     </div>
@@ -188,7 +173,7 @@
                             loading="lazy" width="1280" height="720"></picture>
                     </div>
                     <div class="experiment-info">
-                        <span class="experiment-tag">Three.js · Game</span>
+                        <span class="experiment-tag">Three.js game</span>
                         <h2>Nebula Floaties</h2>
                         <p>Inspired by the early game in Spore, control your little primordial snake and collect little bits of food. That's all. For now.</p>
                     </div>
@@ -203,7 +188,7 @@
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
             <div class="footer-icon">
-                <img src="/assets/images/joystiq-icn.gif" loading="lazy" alt="" class="icon-default" />
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
                 <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
