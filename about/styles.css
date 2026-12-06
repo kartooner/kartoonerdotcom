@@ -715,7 +715,7 @@ a.timeline-company:hover {
     mask-image: var(--hand-rule-b);
 }
 
-/* The kartooner crest: picture beside its key, stacked on narrow screens */
+/* The kartooner crest: picture beside a short note, stacked on narrow screens */
 .crest-section {
     margin-top: var(--space-8);
 }
@@ -733,32 +733,12 @@ a.timeline-company:hover {
     height: auto;
 }
 
-.crest-meanings {
-    margin: 0;
-    display: grid;
-    gap: var(--space-2);
-}
-
-.crest-meanings > div {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: var(--space-2);
-    padding-bottom: var(--space-2);
-    border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
-}
-
-.crest-meanings > div:last-child {
-    border-bottom: 0;
-}
-
-.crest-meanings dt {
-    font-weight: 700;
-    color: var(--accent-color);
-}
-
-.crest-meanings dd {
-    margin: 0;
+.crest-note {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
     color: var(--heading-color);
+    max-width: 32ch;
+    margin: 0;
 }
 
 @media (max-width: 640px) {
@@ -777,8 +757,4 @@ a.timeline-company:hover {
         width: 100%;
     }
 
-    .crest-meanings > div {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
 }
