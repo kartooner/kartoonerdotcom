@@ -2877,6 +2877,7 @@ footer p {
 
     .page-home .intro-crest {
         max-width: 220px;
+        margin-inline: auto;
     }
 
     /* Stack the skills row vertically; the asymmetric split is desktop only */

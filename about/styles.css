@@ -770,6 +770,7 @@ a.timeline-company:hover {
 
     .crest-image {
         max-width: 240px;
+        margin-inline: auto;
     }
 
     .crest-text {
