@@ -904,9 +904,10 @@ function generateJournalHtml(journal) {
     <div id="theme-toggle-placeholder"></div>
 
     <main class="journal-container animate-fade-in animate-main">
-        <h1 class="logo animate-fade-in animate-header">Journal</h1>
-
-        <p class="page-intro journal-intro">Sometimes I like to write things. Pieces of life, half-thoughts, stories I don't want to lose. If you like them, maybe sign up to the <a href="/journal-feed.xml">${ICONS.rss}RSS feed</a>.</p>
+        <header class="page-header journal-intro">
+            <h1>Journal</h1>
+            <p>Sometimes I like to write things. Pieces of life, half-thoughts, stories I don't want to lose. If you like them, maybe sign up to the <a href="/journal-feed.xml">${ICONS.rss}RSS feed</a>.</p>
+        </header>
 
         <div class="journal-archive">${archiveHtml}
         </div>

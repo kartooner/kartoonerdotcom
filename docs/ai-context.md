@@ -526,7 +526,7 @@ The home page intro and About bio open with a larger line in Cartridge (`.bio-hi
 | Component | Class or file | Notes |
 | --- | --- | --- |
 | Page container | `.container` (wide), `.container-narrow` (forms, reading) | |
-| Page header | `.page-header` | Every main page except Home, About, Journal and Projects, which open with their own intro in the same colors |
+| Page header | `.page-header` | Every main page except Home and About, which open with their own intro |
 | Section heading | `.section-heading` | /thanks, /voice-acting, /privacy, journal entries. /about styles its `h2`s the same way; Home and /projects use the same size and color, with drawn lines between sections instead of under each heading |
 | Buttons | `.sketch-button`, `.sketch-button.is-primary` | /projects, /contact, 404, journal entries ("View all posts") |
 | Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text) |
