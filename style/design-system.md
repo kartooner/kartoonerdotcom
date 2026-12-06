@@ -22,7 +22,9 @@ It covers the main site pages. The games, `/coded`, `/frameworks/viking` and the
 
 Everything on the site sounds like one person talking.
 
-- **Plain and first person.** "I made Viking to help others feel more at home," not "Viking empowers designers."
+- **Start with why.** Lead with the reason, then the thing: "When I started doing AI intent-first design, I felt behind. So I made Viking," not "Viking is a council of seven design skills."
+- **Don't over-explain.** Say enough to make someone curious and let the next page do the rest. A teaser gets one paragraph and one clear next step; the details live where they belong (Projects introduces Viking, /frameworks/viking explains it).
+- **Plain and first person.** "So I made Viking," not "Viking empowers designers."
 - **Short.** One idea a sentence. Cut the warm-up.
 - **Specific over general.** Say what's actually there: "a demo reel and a campaign I narrated," not "a collection of voice-over work, character voices and narration samples."
 - **A little dry, never salesy.** Small jokes are fine ("Ain't happening"). Skip clichés: "labor of love," "explore the world of," "elevate," "seamless," stacked questions like "Have a project? Want to collaborate?"

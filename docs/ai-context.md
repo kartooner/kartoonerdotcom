@@ -101,6 +101,7 @@ Read [`SITEMAP.md`](SITEMAP.md) for the sitemap, navigation and folder map. Shor
 
 Read [`style/design-system.md`](style/design-system.md). It has the principles, tokens, hand-drawn kit, components and a page skeleton. Exact token values are in [`style/tokens.json`](style/tokens.json). The visual version is at `/style` (private, not linked).
 
+- Write copy in the site's voice ("Voice and tone" in the design system): start with why, don't over-explain, plain first person, sentence case.
 - Use tokens (`var(--accent-color)`, `var(--space-3)`, ...), never hard-coded colors or sizes.
 - Reuse the hand-drawn kit (`.hand-rule`, `.sketch-frame`, `.sketch-fill`, `.sketch-chip`) before writing new decoration.
 - Everything must work in dark, light and each season (`?theme=christmas` etc.) and at 390px wide.
@@ -301,7 +302,9 @@ It covers the main site pages. The games, `/coded`, `/frameworks/viking` and the
 
 Everything on the site sounds like one person talking.
 
-- **Plain and first person.** "I made Viking to help others feel more at home," not "Viking empowers designers."
+- **Start with why.** Lead with the reason, then the thing: "When I started doing AI intent-first design, I felt behind. So I made Viking," not "Viking is a council of seven design skills."
+- **Don't over-explain.** Say enough to make someone curious and let the next page do the rest. A teaser gets one paragraph and one clear next step; the details live where they belong (Projects introduces Viking, /frameworks/viking explains it).
+- **Plain and first person.** "So I made Viking," not "Viking empowers designers."
 - **Short.** One idea a sentence. Cut the warm-up.
 - **Specific over general.** Say what's actually there: "a demo reel and a campaign I narrated," not "a collection of voice-over work, character voices and narration samples."
 - **A little dry, never salesy.** Small jokes are fine ("Ain't happening"). Skip clichés: "labor of love," "explore the world of," "elevate," "seamless," stacked questions like "Have a project? Want to collaborate?"

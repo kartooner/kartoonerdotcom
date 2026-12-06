@@ -12,6 +12,7 @@ Read [`SITEMAP.md`](SITEMAP.md) for the sitemap, navigation and folder map. Shor
 
 Read [`style/design-system.md`](style/design-system.md). It has the principles, tokens, hand-drawn kit, components and a page skeleton. Exact token values are in [`style/tokens.json`](style/tokens.json). The visual version is at `/style` (private, not linked).
 
+- Write copy in the site's voice ("Voice and tone" in the design system): start with why, don't over-explain, plain first person, sentence case.
 - Use tokens (`var(--accent-color)`, `var(--space-3)`, ...), never hard-coded colors or sizes.
 - Reuse the hand-drawn kit (`.hand-rule`, `.sketch-frame`, `.sketch-fill`, `.sketch-chip`) before writing new decoration.
 - Everything must work in dark, light and each season (`?theme=christmas` etc.) and at 390px wide.
