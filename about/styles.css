@@ -724,7 +724,7 @@ a.timeline-company:hover {
     display: grid;
     grid-template-columns: minmax(0, 280px) 1fr;
     gap: var(--space-6);
-    align-items: center;
+    align-items: start;
 }
 
 .crest-image {
@@ -734,6 +734,7 @@ a.timeline-company:hover {
 }
 
 .crest-note {
+    padding-top: var(--space-4);
     font-size: var(--text-lg);
     line-height: var(--leading-snug);
     color: var(--heading-color);
@@ -755,6 +756,12 @@ a.timeline-company:hover {
 
     .crest-text {
         width: 100%;
+    }
+
+    .crest-note {
+        padding-top: 0;
+        margin-inline: auto;
+        text-align: center;
     }
 
 }
