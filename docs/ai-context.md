@@ -206,7 +206,7 @@ Not in the nav or footer, but linked from pages:
 | `/voice-acting` | `voice-acting/` | Voice demos | Yes |
 | `/contact` | `contact/` | Contact form (Web3Forms) | Yes |
 | `/recommended-books` | `recommended-books/` | Book list with covers from `assets/images/books/` | Yes |
-| `/projects` | `projects/` | Things Erik makes outside of work: Viking under Design tools, then the games. Links to `/frameworks/viking/` and every game | Yes |
+| `/projects` | `projects/` | Things Erik makes outside of work: Viking under Design tools, then the two newest games and a link to `/games`. Links to `/frameworks/viking/` | Yes |
 | `/games` | `games/index.html` | Index of games, links to each one | Yes |
 | `/thanks` | `thanks/` | Credits | Yes |
 | `/privacy` | `privacy/` | What the site and games collect | Yes |
