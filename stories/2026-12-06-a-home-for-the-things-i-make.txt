@@ -22,7 +22,7 @@ It's open source. You can install it with one line, or take only the parts you n
 
 ## The games
 
-Most of my games started as a way to learn something new: physics, Three.js, how to make digging feel cozy. The newest, Plooka!, grew out of Boop! and is on its way to iPhone and iPad. The Projects page shows Plooka! and Paper Plane, and [all of them](/games) are still a click away.
+Most of my games started as a way to learn something new: physics, Three.js, how to make digging feel cozy. The newest, Plooka!, is a cozy block-breaking game on its way to iPhone and iPad. The Projects page shows Plooka! and Paper Plane, and [all of them](/games) are still a click away.
 
 ## What's next
 
