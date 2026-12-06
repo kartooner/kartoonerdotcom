@@ -203,23 +203,72 @@
             margin-top: 2px;
         }
 
-        /* Get started: one strip, install line then the two buttons */
-        .project-start {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: var(--space-2) var(--space-4);
+        /* Get started: install line with a copy button, then the two buttons */
+        .install-label {
+            font-size: var(--text-sm);
+            color: var(--skills-color);
+            margin: 0 0 var(--space-1);
         }
 
-        .project-start code {
+        .install-line {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            margin-bottom: var(--space-3);
+        }
+
+        .install-line code {
             font-size: var(--text-sm);
             color: var(--heading-color);
+            padding: 0.4em 0.7em;
+            background: var(--bg-color);
+            border-radius: 4px;
             white-space: nowrap;
+            min-width: 0;
         }
 
-        .project-start code::before {
-            content: "$ ";
+        .copy-button {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: none;
             color: var(--skills-color);
+            cursor: pointer;
+        }
+
+        .copy-button:hover,
+        .copy-button:focus-visible {
+            color: var(--accent-color);
+            background: rgba(var(--accent-rgb), 0.1);
+        }
+
+        .copy-button svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .copy-button .icon-check,
+        .copy-button.copied .icon-copy {
+            display: none;
+        }
+
+        .copy-button.copied .icon-check {
+            display: block;
+        }
+
+        .copy-button.copied {
+            color: var(--accent-color);
+        }
+
+        .install-line .nowrap {
+            white-space: nowrap;
         }
 
         .project-links {
@@ -389,7 +438,7 @@
                 margin-top: 0;
             }
 
-            .project-start code {
+            .install-line code {
                 white-space: normal;
             }
 
@@ -468,7 +517,15 @@
                             <li><span class="council-name">Thor</span><span class="council-role">Handoff specialist</span></li>
                     </ol>
                     <div class="project-start sketch-fill">
-                        <code>npx skills add kartooner/viking-design</code>
+                        <p class="install-label" id="install-label">Install it with one line:</p>
+                        <div class="install-line">
+                            <code>npx skills add <span class="nowrap">kartooner/viking-design</span></code>
+                            <button type="button" class="copy-button" data-copy="npx skills add kartooner/viking-design" aria-label="Copy install command">
+                                <svg class="icon-copy" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M384 336H192c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16l140.1 0L400 115.9V320c0 8.8-7.2 16-16 16zM192 384H384c35.3 0 64-28.7 64-64V115.9c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1H192c-35.3 0-64 28.7-64 64V320c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64V448c0 35.3 28.7 64 64 64H256c35.3 0 64-28.7 64-64V416H272v32c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192c0-8.8 7.2-16 16-16H96V128H64z"/></svg>
+                                <svg class="icon-check" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg>
+                            </button>
+                            <span class="copy-status sr-only" role="status" aria-live="polite"></span>
+                        </div>
                         <ul class="project-links">
                             <li><a href="/frameworks/viking/" class="projects-button view-all">See how it works</a></li>
                             <li><a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener noreferrer" class="projects-button view-all">Get it on GitHub</a></li>
@@ -505,6 +562,23 @@
                 </div>
             </section>
 
+            <script>
+                /* Copy the install line; the check and "Copied" show for two seconds */
+                document.querySelectorAll('.copy-button').forEach(function (btn) {
+                    var status = btn.parentElement.querySelector('.copy-status');
+                    btn.addEventListener('click', function () {
+                        if (!navigator.clipboard) return;
+                        navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+                            btn.classList.add('copied');
+                            if (status) status.textContent = 'Copied';
+                            setTimeout(function () {
+                                btn.classList.remove('copied');
+                                if (status) status.textContent = '';
+                            }, 2000);
+                        });
+                    });
+                });
+            </script>
         </main>
     </div>
 
