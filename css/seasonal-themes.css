@@ -632,6 +632,6 @@
 }
 
 [data-summer="true"] .greeting-mark {
-    -webkit-mask-image: url("/assets/images/marks/sun.svg");
-    mask-image: url("/assets/images/marks/sun.svg");
+    -webkit-mask-image: url("/assets/images/marks/ice-cream.svg");
+    mask-image: url("/assets/images/marks/ice-cream.svg");
 }
