@@ -144,34 +144,44 @@
             margin: 0 0 var(--space-2);
         }
 
-        /* The council: seven roles in order, joined by a drawn line */
+        /* The council: seven roles in order, joined by a drawn line.
+           Desktop: spread across the column, Thor at the right edge;
+           each role draws the line to the next one. */
         .council {
             list-style: none;
             margin: var(--space-5) 0;
             padding: 0;
-            display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: var(--space-2);
+            display: flex;
             position: relative;
-            counter-reset: council;
         }
 
-        .council::before {
+        .council li {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            padding: var(--space-4) var(--space-2) 0 0;
+        }
+
+        .council li:last-child {
+            flex: 0 0 auto;
+            padding-right: 0;
+        }
+
+        .council li:not(:last-child)::after {
             content: "";
             position: absolute;
             top: 9px;
-            left: 8px;
-            right: calc((100% - 6 * var(--space-2)) / 7 - 8px);
+            left: 16px;
+            right: 0;
             height: 6px;
             background: rgba(var(--accent-rgb), 0.45);
             -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
             mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
         }
 
-        .council li {
-            position: relative;
-            padding-top: var(--space-4);
-            counter-increment: council;
+        .council li:nth-child(2n)::after {
+            -webkit-mask-image: var(--hand-rule-b);
+            mask-image: var(--hand-rule-b);
         }
 
         .council li::before {
@@ -377,14 +387,43 @@
             max-width: 52ch;
         }
 
-        @media (max-width: 900px) {
+
+
+        /* Narrow screens: the council runs down the page like the
+           work timeline on About: line on the left, name over role. */
+        @media (max-width: 1100px) {
             .council {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                row-gap: var(--space-3);
+                flex-direction: column;
+                padding-left: var(--space-5);
             }
 
             .council::before {
+                content: "";
+                position: absolute;
+                top: 18px;
+                bottom: 40px;
+                left: 5px;
+                width: 6px;
+                background: rgba(var(--accent-rgb), 0.45);
+                /* The site's hand-drawn rule, turned on its side */
+                --hand-rule-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 400' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M3.0 0Q3.5 12 3.2 23Q3.7 36 3.2 49Q3.4 58 2.9 67Q3.0 78 3.4 90Q2.7 101 2.7 112Q2.1 123 2.4 135Q3.7 145 3.4 155Q2.9 164 3.3 174Q2.0 185 2.6 197Q2.4 209 2.7 222Q3.2 235 3.4 248Q3.3 261 3.1 274Q3.7 284 3.5 294Q3.3 307 3.5 320Q2.3 330 2.7 340Q3.0 350 2.9 359Q3.1 367 3.3 376Q3.4 386 3.4 397Q3.3 398 3.1 400' stroke-width='1.6'/%3E%3Cpath d='M2.0 17Q2.2 37 2.0 57Q1.8 72 1.7 88Q1.2 107 1.5 126Q1.7 145 1.6 165Q2.4 181 2.1 197Q1.8 214 1.9 232Q2.1 250 2.2 268Q2.0 284 2.2 301Q1.9 316 2.2 331Q2.7 346 2.5 361' stroke-width='1' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+                -webkit-mask: var(--hand-rule-v) 0 0 / 100% 100% no-repeat;
+                mask: var(--hand-rule-v) 0 0 / 100% 100% no-repeat;
+            }
+
+            .council li,
+            .council li:last-child {
+                flex: none;
+                padding: 6px 0;
+            }
+
+            .council li:not(:last-child)::after {
                 display: none;
+            }
+
+            .council li::before {
+                top: 10px;
+                left: calc(-1 * var(--space-5));
             }
         }
 
@@ -401,41 +440,6 @@
                 grid-template-columns: minmax(0, 1fr);
                 gap: var(--space-3);
                 padding: var(--space-5) 0;
-            }
-
-            /* Phones: the council runs down the page, the line on the left */
-            .council {
-                grid-template-columns: minmax(0, 1fr);
-                gap: var(--space-2);
-                padding-left: var(--space-4);
-            }
-
-            .council::before {
-                display: block;
-                top: 8px;
-                bottom: 8px;
-                left: 7px;
-                right: auto;
-                width: 2px;
-                height: auto;
-                -webkit-mask: none;
-                mask: none;
-            }
-
-            .council li {
-                padding-top: 0;
-                display: flex;
-                align-items: baseline;
-                gap: var(--space-2);
-            }
-
-            .council li::before {
-                top: 4px;
-                left: calc(-1 * var(--space-4));
-            }
-
-            .council-role {
-                margin-top: 0;
             }
 
             .install-line code {
