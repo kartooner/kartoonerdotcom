@@ -454,10 +454,6 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     background: var(--accent-color);
 }
 
-.timeline-item.personal::before {
-    border-style: dashed;
-}
-
 .timeline-year {
     font-family: var(--font-secondary);
     font-size: var(--text-base);
@@ -476,12 +472,6 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     color: var(--text-color);
     font-size: var(--text-base);
     font-weight: 600;
-}
-
-.timeline-item.personal .timeline-title {
-    font-weight: 400;
-    font-style: italic;
-    color: var(--text-color);
 }
 
 .timeline-company,
