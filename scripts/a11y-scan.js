@@ -6,6 +6,7 @@ const BASE = 'http://localhost:8000';
 const PAGES = [
     '/',
     '/about/',
+    '/projects/',
     '/journal/',
     '/voice-acting/',
     '/contact/',

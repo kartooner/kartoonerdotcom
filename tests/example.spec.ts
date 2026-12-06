@@ -47,6 +47,34 @@ test.describe('About page', () => {
   });
 });
 
+// --- Projects page ---
+test.describe('Projects page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/projects/');
+  });
+
+  test('has correct title', async ({ page }) => {
+    await expect(page).toHaveTitle(/Projects - Erik Sagen/);
+  });
+
+  test('shows Projects heading', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Projects');
+  });
+
+  test('lists Viking and the games', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Viking', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Games', exact: true })).toBeVisible();
+  });
+
+  test('is in the main nav', async ({ page }) => {
+    await expect(page.locator('.nav-links a[data-nav="projects"]')).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('skip link is present', async ({ page }) => {
+    await expect(page.locator('.skip-link')).toBeAttached();
+  });
+});
+
 // --- Contact page ---
 test.describe('Contact page', () => {
   test.beforeEach(async ({ page }) => {

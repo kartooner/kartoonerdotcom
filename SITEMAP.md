@@ -10,16 +10,16 @@ What kartooner.com holds, how people get to each part, and which folder it lives
 Main nav (every site page)        Footer (every site page)
 ├─ Home         /                 ├─ Games          /games
 ├─ About        /about            ├─ Special thanks /thanks
-├─ Journal      /journal          ├─ Privacy        /privacy
-├─ Voice Acting /voice-acting     ├─ RSS            /journal-feed.xml
-└─ Contact      /contact          ├─ Social: Bluesky, Threads, LinkedIn, Medium
-                                  └─ CSS Joy webring (previous, random, next)
+├─ Projects     /projects         ├─ Privacy        /privacy
+├─ Journal      /journal          ├─ RSS            /journal-feed.xml
+├─ Voice Acting /voice-acting     ├─ Social: Bluesky, Threads, LinkedIn, Medium
+└─ Contact      /contact          └─ CSS Joy webring (previous, random, next)
 ```
 
 Not in the nav or footer, but linked from pages:
 
 - `/recommended-books` from the About page and the Viking page.
-- `/frameworks/viking/` from the home page.
+- `/frameworks/viking/` from the home page and `/projects`.
 - Every game from `/games`.
 
 ## Site pages
@@ -33,6 +33,7 @@ Not in the nav or footer, but linked from pages:
 | `/voice-acting` | `voice-acting/` | Voice demos | Yes |
 | `/contact` | `contact/` | Contact form (Web3Forms) | Yes |
 | `/recommended-books` | `recommended-books/` | Book list with covers from `assets/images/books/` | Yes |
+| `/projects` | `projects/` | Things Erik makes outside of work: Viking under Design tools, then Plooka! and Paper Plane and a link to `/games`. Links to `/frameworks/viking/` | Yes |
 | `/games` | `games/index.html` | Index of games, links to each one | Yes |
 | `/thanks` | `thanks/` | Credits | Yes |
 | `/privacy` | `privacy/` | What the site and games collect | Yes |
