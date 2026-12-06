@@ -49,25 +49,6 @@
             font-size: clamp(2.5rem, 3.25rem + 4.8vw, 5.516rem) !important;
         }
 
-        .projects-intro {
-            text-align: center;
-            margin-bottom: var(--space-10);
-        }
-
-        .projects-intro h1 {
-            color: var(--accent-color);
-            line-height: 1;
-            margin: 0 0 var(--space-2);
-        }
-
-        .projects-intro p {
-            font-size: var(--text-lg);
-            color: var(--text-color);
-            max-width: 60ch;
-            margin: 0 auto;
-            line-height: var(--leading-snug);
-        }
-
         /* Each section: its name in a narrow left column, the work on the right */
         .projects-section {
             display: grid;
@@ -381,10 +362,6 @@
                 font-size: clamp(2.1rem, 5vw + 1rem, 3.15rem) !important;
             }
 
-            .projects-intro {
-                margin-bottom: var(--space-6);
-            }
-
             .projects-section {
                 grid-template-columns: minmax(0, 1fr);
                 gap: var(--space-3);
@@ -446,10 +423,10 @@
     <div class="container">
         <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
 
-            <div class="projects-intro">
+            <header class="page-header">
                 <h1>Projects</h1>
                 <p>Things I make outside of work, from design tools to games.</p>
-            </div>
+            </header>
 
             <section class="projects-section" aria-labelledby="design-tools">
                 <div class="section-label">

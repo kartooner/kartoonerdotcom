@@ -3340,12 +3340,16 @@ button.sketch-frame:hover {
 /* Page header: every main page opens with this. Centered title in the
    accent color, then one short intro line in the muted color. */
 .page-header {
+    /* Override the old global header { display: flex } */
+    display: block;
     text-align: center;
     margin: 0 auto var(--space-6);
 }
 
 .page-header h1 {
+    font-size: clamp(2.5rem, 3.25rem + 4.8vw, 5.516rem);
     color: var(--accent-color);
+    line-height: 1;
     margin-bottom: var(--space-3);
 }
 
