@@ -237,6 +237,45 @@
             margin-top: var(--space-4);
         }
 
+        /* Secondary button: the theme toggle's pen-drawn pill */
+        .projects-button,
+        .projects-button:is(:link, :visited, :hover, :focus, :active) {
+            position: relative;
+            isolation: isolate;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            min-height: 44px;
+            padding: 0 var(--space-3);
+            margin: 0;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--heading-color);
+            background: none;
+            text-decoration: none;
+        }
+
+        .projects-button::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border: 1.5px solid var(--sketch-ink);
+            border-radius: inherit;
+            filter: url(#sketch-outline);
+            pointer-events: none;
+        }
+
+        .projects-button:hover,
+        .projects-button:focus-visible {
+            color: var(--accent-color);
+        }
+
+        .projects-button:hover::before,
+        .projects-button:focus-visible::before {
+            border-color: var(--accent-color);
+        }
+
         @media (max-width: 768px) {
             h1 {
                 font-size: clamp(2.1rem, 5vw + 1rem, 3.15rem) !important;
@@ -347,7 +386,7 @@
                         </div>
                     </li>
                 </ul>
-                <p class="projects-more"><a href="/games" class="view-all">See all games<span aria-hidden="true"> &rarr;</span></a></p>
+                <p class="projects-more"><a href="/games" class="projects-button view-all">See more games<span aria-hidden="true">&rarr;</span></a></p>
             </section>
 
         </main>
