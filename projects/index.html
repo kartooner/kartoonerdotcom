@@ -44,14 +44,14 @@
             max-width: 1200px;
         }
 
-        /* Top: same as /games */
+        /* Top: centered like the site's other pages */
         h1 {
             font-size: clamp(2.5rem, 3.25rem + 4.8vw, 5.516rem) !important;
         }
 
         .projects-intro {
             text-align: center;
-            margin-bottom: var(--space-8);
+            margin-bottom: var(--space-10);
         }
 
         .projects-intro h1 {
@@ -61,18 +61,40 @@
         }
 
         .projects-intro p {
-            font-size: 1.1rem;
+            font-size: var(--text-lg);
             color: var(--text-color);
-            max-width: 600px;
+            max-width: 60ch;
             margin: 0 auto;
-            line-height: 1.6;
+            line-height: var(--leading-snug);
         }
 
+        /* Each section: its name in a narrow left column, the work on the right */
         .projects-section {
-            margin-bottom: var(--space-10);
+            display: grid;
+            grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+            gap: var(--space-6);
+            padding: var(--space-6) 0;
+            position: relative;
         }
 
-        .projects-section > h2 {
+        .projects-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--rule-ink);
+            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+        }
+
+        .projects-section + .projects-section::before {
+            -webkit-mask-image: var(--hand-rule-b);
+            mask-image: var(--hand-rule-b);
+        }
+
+        .section-label h2 {
             font-size: var(--text-lg);
             letter-spacing: 0.05em;
             color: var(--accent-color);
@@ -80,18 +102,14 @@
             margin: 0 0 var(--space-1);
         }
 
-        .projects-section > .hand-rule {
-            margin: 0 0 var(--space-5);
+        .section-label p {
+            font-size: var(--text-sm);
+            color: var(--skills-color);
+            line-height: var(--leading-normal);
+            margin: 0;
         }
 
-        /* Featured project: text beside a "get started" callout */
-        .project-feature {
-            display: grid;
-            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-            gap: var(--space-6);
-            align-items: start;
-        }
-
+        /* Viking */
         .project-kind {
             font-size: var(--text-sm);
             font-weight: 600;
@@ -99,19 +117,17 @@
             margin: 0 0 var(--space-1);
         }
 
-        .project-feature h3 {
-            font-size: var(--text-3xl);
-            color: var(--heading-color);
-            margin: 0 0 var(--space-3);
-        }
-
-        /* Viking's rune mark, in the heading color for every theme and season */
         .project-title {
             display: flex;
             align-items: center;
             gap: var(--space-2);
+            font-size: var(--text-4xl);
+            color: var(--heading-color);
+            line-height: 1;
+            margin: 0 0 var(--space-3);
         }
 
+        /* Viking's rune mark, in the heading color for every theme and season */
         .project-mark {
             flex: none;
             width: 0.84em;
@@ -121,120 +137,98 @@
             mask: url("/assets/images/viking-rune.svg") center / contain no-repeat;
         }
 
-        .project-feature p {
+        .project-body p {
+            font-size: var(--text-base);
             line-height: var(--leading-relaxed);
-            max-width: 60ch;
-        }
-
-        .project-feature .project-pitch {
-            font-size: var(--text-lg);
-            line-height: var(--leading-normal);
-            color: var(--heading-color);
-            margin: 0 0 var(--space-3);
-        }
-
-        .project-start h4 {
-            font-size: var(--text-lg);
-            color: var(--heading-color);
+            max-width: 58ch;
             margin: 0 0 var(--space-2);
         }
 
-        .project-start .project-install {
-            margin: 0 0 var(--space-1);
-            font-size: var(--text-sm);
+        /* The council: seven roles in order, joined by a drawn line */
+        .council {
+            list-style: none;
+            margin: var(--space-5) 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: var(--space-2);
+            position: relative;
+            counter-reset: council;
+        }
+
+        .council::before {
+            content: "";
+            position: absolute;
+            top: 9px;
+            left: 8px;
+            right: calc((100% - 6 * var(--space-2)) / 7 - 8px);
+            height: 6px;
+            background: rgba(var(--accent-rgb), 0.45);
+            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+        }
+
+        .council li {
+            position: relative;
+            padding-top: var(--space-4);
+            counter-increment: council;
+        }
+
+        .council li::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-color);
+            box-sizing: border-box;
+        }
+
+        .council-name {
+            display: block;
+            font-family: var(--font-secondary);
+            font-size: var(--text-lg);
+            color: var(--heading-color);
+            line-height: 1.1;
+        }
+
+        .council-role {
+            display: block;
+            font-size: var(--text-xs);
             color: var(--skills-color);
+            line-height: var(--leading-snug);
+            margin-top: 2px;
+        }
+
+        /* Get started: one strip, install line then the two buttons */
+        .project-start {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
         }
 
         .project-start code {
-            display: inline-block;
-            padding: 0.35em 0.6em;
             font-size: var(--text-sm);
-            background: var(--bg-color);
             color: var(--heading-color);
-            border-radius: 4px;
             white-space: nowrap;
-            max-width: 100%;
-            overflow-x: auto;
+        }
+
+        .project-start code::before {
+            content: "$ ";
+            color: var(--skills-color);
         }
 
         .project-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 0 var(--space-4);
-            margin: var(--space-2) 0 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .project-links a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-            font-weight: 600;
-        }
-
-        /* Games: a plain list, picture beside the words */
-        .project-list {
-            list-style: none;
+            gap: var(--space-2);
             margin: 0;
             padding: 0;
-            max-width: none;
-        }
-
-        .project-list li {
-            max-width: none;
-        }
-
-        .project-list li {
-            display: grid;
-            grid-template-columns: 160px 1fr;
-            gap: var(--space-4);
-            align-items: center;
-            padding: var(--space-3) 0;
-            border-bottom: 1px solid var(--rule-ink);
-        }
-
-        .project-list li:first-child {
-            padding-top: 0;
-        }
-
-        .project-list .thumb {
-            display: block;
-        }
-
-        .project-list .thumb img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-        }
-
-        .project-list h3 {
-            font-size: var(--text-xl);
-            margin: 0 0 var(--space-1);
-        }
-
-        .project-list h3 a {
-            color: var(--heading-color);
-        }
-
-        .project-list .project-meta {
-            display: block;
-            font-size: var(--text-xs);
-            font-weight: 600;
-            color: var(--skills-color);
-            margin-bottom: var(--space-1);
-        }
-
-        .project-list p {
-            margin: 0;
-            line-height: var(--leading-normal);
-            max-width: 65ch;
-        }
-
-        .projects-more {
-            margin-top: var(--space-4);
+            list-style: none;
         }
 
         /* Secondary button: the theme toggle's pen-drawn pill */
@@ -276,25 +270,137 @@
             border-color: var(--accent-color);
         }
 
+        /* Games: picture beside the words */
+        .project-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-width: none;
+        }
+
+        .project-list li {
+            display: grid;
+            grid-template-columns: 200px minmax(0, 1fr);
+            gap: var(--space-4);
+            align-items: center;
+            padding: 0 0 var(--space-4);
+            margin: 0 0 var(--space-4);
+            max-width: none;
+            border-bottom: 1px solid var(--rule-ink);
+        }
+
+        .project-list .thumb {
+            display: block;
+        }
+
+        .project-list .thumb img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .project-list h3 {
+            font-size: var(--text-2xl);
+            margin: 0 0 var(--space-1);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-1) var(--space-2);
+        }
+
+        .project-list h3 a {
+            color: var(--heading-color);
+        }
+
+        .project-list .project-meta {
+            display: block;
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--skills-color);
+            margin-bottom: var(--space-1);
+        }
+
+        .project-list p {
+            margin: 0;
+            line-height: var(--leading-normal);
+            max-width: 52ch;
+        }
+
+        @media (max-width: 900px) {
+            .council {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                row-gap: var(--space-3);
+            }
+
+            .council::before {
+                display: none;
+            }
+        }
+
         @media (max-width: 768px) {
             h1 {
                 font-size: clamp(2.1rem, 5vw + 1rem, 3.15rem) !important;
             }
 
-            .project-feature {
+            .projects-intro {
+                margin-bottom: var(--space-6);
+            }
+
+            .projects-section {
                 grid-template-columns: minmax(0, 1fr);
-                gap: var(--space-4);
+                gap: var(--space-3);
+                padding: var(--space-5) 0;
+            }
+
+            /* Phones: the council runs down the page, the line on the left */
+            .council {
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--space-2);
+                padding-left: var(--space-4);
+            }
+
+            .council::before {
+                display: block;
+                top: 8px;
+                bottom: 8px;
+                left: 7px;
+                right: auto;
+                width: 2px;
+                height: auto;
+                -webkit-mask: none;
+                mask: none;
+            }
+
+            .council li {
+                padding-top: 0;
+                display: flex;
+                align-items: baseline;
+                gap: var(--space-2);
+            }
+
+            .council li::before {
+                top: 4px;
+                left: calc(-1 * var(--space-4));
+            }
+
+            .council-role {
+                margin-top: 0;
             }
 
             .project-start code {
                 white-space: normal;
-                overflow-x: visible;
             }
 
             .project-list li {
-                grid-template-columns: 96px 1fr;
+                grid-template-columns: 112px minmax(0, 1fr);
                 gap: var(--space-3);
                 align-items: start;
+            }
+
+            .project-list h3 {
+                font-size: var(--text-xl);
             }
         }
     </style>
@@ -343,50 +449,60 @@
             </div>
 
             <section class="projects-section" aria-labelledby="design-tools">
-                <h2 id="design-tools">Design tools</h2>
-                <hr class="hand-rule">
-                <div class="project-feature">
-                    <div>
-                        <p class="project-kind">Design framework · Open source</p>
-                        <h3 class="project-title"><span class="project-mark" aria-hidden="true"></span>Viking</h3>
-                        <p class="project-pitch">When I started doing AI intent-first design, I felt at a loss, like I was already behind. Viking is what I made to help others feel more comfortable.</p>
-                        <p>It’s less about agents and more about skills, for Claude Code or Gemini CLI. They work like a Viking council: seven roles, from creative director to researcher to systems architect, each own a step and hand off to the next. Chained together, they take you from inception to strategy to build, starting with “should this even be AI?” and ending with an engineering handoff.</p>
-                        <p>Made for product designers, design leaders and anyone else in product.</p>
-                    </div>
+                <div class="section-label">
+                    <h2 id="design-tools">Design tools</h2>
+                    <p>Help for designing products with AI.</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-kind">Design framework · For product designers and leaders</p>
+                    <h3 class="project-title"><span class="project-mark" aria-hidden="true"></span>Viking</h3>
+                    <p>When I started doing AI intent-first design, I felt behind. I made Viking to help others feel more at home.</p>
+                    <p>It’s a council of design skills for Claude Code and Gemini CLI. Seven roles, each handing off to the next, take you from inception to strategy to build.</p>
+                    <ol class="council" aria-label="The council, in order">
+                            <li><span class="council-name">Odin</span><span class="council-role">Creative director</span></li>
+                            <li><span class="council-name">Mimir</span><span class="council-role">UX researcher</span></li>
+                            <li><span class="council-name">Tyr</span><span class="council-role">Creative strategist</span></li>
+                            <li><span class="council-name">Heimdall</span><span class="council-role">Systems architect</span></li>
+                            <li><span class="council-name">Loki</span><span class="council-role">Flow designer</span></li>
+                            <li><span class="council-name">Bragi</span><span class="council-role">Content designer</span></li>
+                            <li><span class="council-name">Thor</span><span class="council-role">Handoff specialist</span></li>
+                    </ol>
                     <div class="project-start sketch-fill">
-                        <h4>Get started</h4>
-                        <p class="project-install">Install it with one line:</p>
                         <code>npx skills add kartooner/viking-design</code>
                         <ul class="project-links">
-                            <li><a href="/frameworks/viking/">See how it works</a></li>
-                            <li><a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener noreferrer">Get it on GitHub</a></li>
+                            <li><a href="/frameworks/viking/" class="projects-button view-all">See how it works</a></li>
+                            <li><a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener noreferrer" class="projects-button view-all">Get it on GitHub</a></li>
                         </ul>
                     </div>
                 </div>
             </section>
 
             <section class="projects-section" aria-labelledby="games">
-                <h2 id="games">Games</h2>
-                <hr class="hand-rule is-b">
-                <ul class="project-list">
-                    <li>
-                        <a href="/games/plooka/" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-plooka-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
-                        <div>
-                            <h3><a href="/games/plooka/">Plooka!</a></h3>
-                            <span class="project-meta">iPhone · iPad · Coming soon</span>
-                            <p>A cozy, hand-drawn block-breaking game. Dig as deep as you can.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <a href="/experiments/paper-plane" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-paper-plane-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
-                        <div>
-                            <h3><a href="/experiments/paper-plane">Paper Plane</a></h3>
-                            <span class="project-meta">Browser game</span>
-                            <p>Pilot a paper airplane through rings and obstacles. How far can you get?</p>
-                        </div>
-                    </li>
-                </ul>
-                <p class="projects-more"><a href="/games" class="projects-button view-all">See more games<span aria-hidden="true">&rarr;</span></a></p>
+                <div class="section-label">
+                    <h2 id="games">Games</h2>
+                    <p>Small games I built to learn something new.</p>
+                </div>
+                <div>
+                    <ul class="project-list">
+                        <li>
+                            <a href="/games/plooka/" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-plooka-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
+                            <div>
+                                <h3><a href="/games/plooka/">Plooka!</a> <span class="sketch-chip">Coming soon</span></h3>
+                                <span class="project-meta">iPhone · iPad</span>
+                                <p>A cozy, hand-drawn block-breaking game. Dig as deep as you can.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="/experiments/paper-plane" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-paper-plane-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
+                            <div>
+                                <h3><a href="/experiments/paper-plane">Paper Plane</a></h3>
+                                <span class="project-meta">Browser game</span>
+                                <p>Pilot a paper airplane through rings and obstacles. How far can you get?</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="/games" class="projects-button view-all">See more games<span aria-hidden="true">&rarr;</span></a>
+                </div>
             </section>
 
         </main>
