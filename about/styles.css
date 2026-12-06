@@ -249,7 +249,6 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     padding-top: 0;
 }
 
-.crest-section h2,
 .career-timeline h2,
 .reading-section h2,
 .animate-fade-in.recently-watched h2 {
@@ -692,7 +691,6 @@ a.timeline-company:hover {
     min-height: 150px;
 }
 /* Heading underlines: hand-drawn rule (masks defined in css/style.css) */
-.crest-section h2::after,
 .career-timeline h2::after,
 .reading-section h2::after,
 .animate-fade-in.recently-watched h2::after,
@@ -713,55 +711,4 @@ a.timeline-company:hover {
 .recent-writing-section h2::after {
     -webkit-mask-image: var(--hand-rule-b);
     mask-image: var(--hand-rule-b);
-}
-
-/* The kartooner crest: picture beside a short note, stacked on narrow screens */
-.crest-section {
-    margin-top: var(--space-8);
-}
-
-.crest-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 280px) 1fr;
-    gap: var(--space-6);
-    align-items: start;
-}
-
-.crest-image {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.crest-note {
-    padding-top: var(--space-4);
-    font-size: var(--text-lg);
-    line-height: var(--leading-snug);
-    color: var(--heading-color);
-    max-width: 32ch;
-    margin: 0;
-}
-
-@media (max-width: 640px) {
-    .crest-layout {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: var(--space-4);
-    }
-
-    .crest-image {
-        max-width: 240px;
-        margin-inline: auto;
-    }
-
-    .crest-text {
-        width: 100%;
-    }
-
-    .crest-note {
-        padding-top: 0;
-        margin-inline: auto;
-        text-align: center;
-    }
-
 }

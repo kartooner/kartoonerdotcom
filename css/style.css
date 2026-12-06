@@ -2615,8 +2615,8 @@ footer p {
 .page-home .intro-illustration {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    padding-top: var(--space-2);
+    align-items: center;
+    align-self: center;
 }
 
 /* Leadership + Specialties (paired) | Design Philosophy (wide) */
@@ -2700,6 +2700,7 @@ footer p {
     width: 100%;
     max-width: 400px;
     height: auto;
+    margin-inline: auto;
 }
 
 .page-home .skills-column {
@@ -2877,7 +2878,6 @@ footer p {
 
     .page-home .intro-crest {
         max-width: 220px;
-        margin-inline: auto;
     }
 
     /* Stack the skills row vertically; the asymmetric split is desktop only */
