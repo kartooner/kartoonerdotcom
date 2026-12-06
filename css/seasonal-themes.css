@@ -593,3 +593,45 @@
         animation: none !important;
     }
 }
+
+/* ============================================
+   Greeting mark: one brush-drawn mark per season
+   ============================================ */
+[data-fall="true"] .greeting-mark,
+[data-christmas="true"] .greeting-mark,
+[data-newyear="true"] .greeting-mark,
+[data-spring="true"] .greeting-mark,
+[data-summer="true"] .greeting-mark {
+    width: 3rem;
+    height: 3rem;
+}
+
+[data-fall="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/pumpkin.svg");
+    mask-image: url("/assets/images/marks/pumpkin.svg");
+}
+
+[data-halloween="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/ghost.svg");
+    mask-image: url("/assets/images/marks/ghost.svg");
+}
+
+[data-christmas="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/tree.svg");
+    mask-image: url("/assets/images/marks/tree.svg");
+}
+
+[data-newyear="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/fireworks.svg");
+    mask-image: url("/assets/images/marks/fireworks.svg");
+}
+
+[data-spring="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/tulip.svg");
+    mask-image: url("/assets/images/marks/tulip.svg");
+}
+
+[data-summer="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/sun.svg");
+    mask-image: url("/assets/images/marks/sun.svg");
+}

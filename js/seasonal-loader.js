@@ -32,6 +32,8 @@
     }
 
     function isHalloweenPeriod() {
+        const themeParam = new URLSearchParams(window.location.search).get('theme');
+        if (themeParam) return themeParam === 'halloween';
         const now = new Date();
         const year = now.getFullYear();
         const startDate = new Date(year, 9, 20);
