@@ -196,8 +196,6 @@ blockquote p.source::before {
 .recent-post-date {
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--secondary-color);
     white-space: nowrap;
 }
@@ -351,8 +349,6 @@ blockquote p.source::before {
     font-family: var(--font-main);
     font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--skills-color);
 }
 

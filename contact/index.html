@@ -95,48 +95,7 @@
             min-height: 120px;
         }
 
-        .submit-button {
-            background: var(--accent-color);
-            color: var(--bg-color);
-            border: none;
-            padding: var(--space-2) var(--space-3);
-            border-radius: 4px;
-            font-family: var(--font-main);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
 
-        .submit-button:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-
-        .submit-button:active {
-            transform: translateY(0);
-        }
-
-        .contact-intro {
-            text-align: center;
-            margin-bottom: var(--space-4);
-        }
-
-        .contact-intro h1 {
-            font-family: var(--font-secondary);
-            font-size: var(--text-7xl);
-            color: var(--accent-color);
-            margin-bottom: var(--space-2);
-        }
-
-        .contact-intro p {
-            color: var(--text-color);
-            font-family: var(--font-secondary);
-            font-size: var(--text-xl);
-            line-height: var(--leading-snug);
-            max-width: 600px;
-            margin: 0 auto;
-        }
 
         .success-message {
             text-align: center;
@@ -208,10 +167,6 @@
             display: inline-block;
         }
 
-        .submit-button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
 
         .darkwing-peek {
             position: fixed;
@@ -282,7 +237,7 @@
             <a href="/about" data-nav="about">About</a>
             <a href="/projects" data-nav="projects">Projects</a>
             <a href="/journal" data-nav="journal">Journal</a>
-            <a href="/voice-acting" data-nav="voice-acting">Voice Acting</a>
+            <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
             <a href="/contact" data-nav="contact" class="current" aria-current="page">Contact</a>
         </div>
     </nav>
@@ -302,11 +257,10 @@
 
     <div class="container-narrow">
         <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
-            <div class="contact-intro">
+            <header class="page-header">
                 <h1>Contact me</h1>
-                <p class="page-intro">Have a project in mind? Want to collaborate? Or just want to say hello? I'd love
-                    to hear from you.</p>
-            </div>
+                <p>Got a project, a question or just want to say hi? Write me.</p>
+            </header>
 
             <!-- Status announcements for screen readers -->
             <div id="formStatus" aria-live="polite" aria-atomic="true" class="sr-only"></div>
@@ -340,8 +294,8 @@
                     <span id="message-error" class="error-message" role="alert"></span>
                 </div>
 
-                <button type="submit" class="submit-button" id="submitBtn">
-                    <span class="button-text">Send Message</span>
+                <button type="submit" class="sketch-button is-primary" id="submitBtn">
+                    <span class="button-text">Send message</span>
                     <span class="button-loading" style="display: none;">Sending...</span>
                 </button>
             </form>
@@ -349,13 +303,13 @@
             <div id="errorMessage" class="error-message-box" style="display: none;" role="alert">
                 <h2>Oops! Something went wrong.</h2>
                 <p id="errorText"></p>
-                <button onclick="closeErrorMessage()" class="submit-button">Try again</button>
+                <button onclick="closeErrorMessage()" class="sketch-button">Try again</button>
             </div>
 
             <div id="successMessage" class="success-message" style="display: none;" role="status">
                 <h2>Message has been sent across the tubes.</h2>
                 <p>Once I have my staff of robotic eels read it, I'll be sure to get back to you.</p>
-                <button onclick="resetForm()" class="submit-button">Send another message</button>
+                <button onclick="resetForm()" class="sketch-button">Send another message</button>
             </div>
         </main>
     </div>
@@ -364,7 +318,7 @@
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
             <div class="footer-icon">
-                <img src="/assets/images/joystiq-icn.gif" loading="lazy" alt="" class="icon-default" />
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
                 <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 

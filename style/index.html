@@ -95,6 +95,10 @@
         .sg-logo ul { margin: 0; padding-left: 1.2em; }
         .sg-logo li { margin-bottom: var(--space-1); line-height: var(--leading-normal); }
         .sg-pixel { image-rendering: pixelated; width: 20px; height: auto; }
+        .sg-hierarchy { display: block; padding: var(--space-4) 0; }
+        .sg-hierarchy .page-header h1 { font-size: var(--text-5xl); }
+        .sg-item-title { font-size: var(--text-2xl); color: var(--heading-color); margin: var(--space-3) 0 var(--space-1); }
+        .sg-label { font-size: var(--text-sm); color: var(--skills-color); }
         .sg-joystick { width: 40px; }
         .sg-darkwing { width: 64px; height: auto; }
         .sg-greeting { font-family: var(--font-secondary); font-size: var(--text-2xl); color: var(--accent-color); }
@@ -144,7 +148,7 @@
             <a href="/about" data-nav="about">About</a>
             <a href="/projects" data-nav="projects">Projects</a>
             <a href="/journal" data-nav="journal">Journal</a>
-            <a href="/voice-acting" data-nav="voice-acting">Voice Acting</a>
+            <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
             <a href="/contact" data-nav="contact">Contact</a>
         </div>
     </nav>
@@ -168,6 +172,7 @@
             <p class="grp">Overview</p>
             <ul>
                 <li><a href="#principles">Principles</a></li>
+                <li><a href="#voice">Voice and tone</a></li>
                 <li><a href="#logo">Logo mark</a></li>
             </ul>
             <p class="grp">Foundations</p>
@@ -186,6 +191,7 @@
             <p class="grp">Build</p>
             <ul>
                 <li><a href="#components">Components</a></li>
+                <li><a href="#hierarchy">Hierarchy</a></li>
                 <li><a href="#cards">Cards</a></li>
                 <li><a href="#work-card">Work card</a></li>
                 <li><a href="#chips">Chips</a></li>
@@ -229,6 +235,20 @@
                 </ol>
             </section>
 
+            <section id="voice">
+                <h2>Voice and tone</h2>
+                <p>Everything on the site sounds like one person talking.</p>
+                <ul>
+                    <li><b>Plain and first person.</b> “I made Viking to help others feel more at home,” not “Viking empowers designers.”</li>
+                    <li><b>Short.</b> One idea a sentence. Cut the warm-up.</li>
+                    <li><b>Specific over general.</b> “A demo reel and a campaign I narrated,” not “a collection of voice-over work, character voices and narration samples.”</li>
+                    <li><b>A little dry, never salesy.</b> Small jokes are fine. Skip clichés: “labor of love,” “explore the world of,” “elevate,” “seamless,” stacked questions.</li>
+                    <li><b>Durable.</b> No counts or lists that go stale: “See more games,” not “See all five games.”</li>
+                    <li><b>Sentence case</b> for headings, nav, buttons and labels. Proper names keep their capitals.</li>
+                    <li><b>True.</b> Don’t credit or promise what isn’t there.</li>
+                </ul>
+            </section>
+
             <section id="logo">
                 <h2>Logo mark</h2>
                 <p>The kartooner crest: a gold helm over a four-part shield, Erik’s mark since the mid-2000s. Pencil for drawing, smiley for staying positive, question mark for accepting some ambiguity, inkwell to go with the pencil.</p>
@@ -239,9 +259,9 @@
                     </picture>
                     <ul class="small">
                         <li><b>Files:</b> <code>assets/images/kartooner-crest.png</code> (transparent, 857×725, 2× for sharp screens) and <code>.webp</code>. Serve both in a <code>&lt;picture&gt;</code>. Sticker version with a white die-cut border: <code>kartooner-crest-sticker.png</code>.</li>
-                        <li><b>Where:</b> beside the home intro, as the end seal on /thanks, and above the 404.</li>
+                        <li><b>Where:</b> beside the home intro, as the end seal on /thanks, above the 404, and as the footer icon on every page (the fall pumpkin and New Year disco ball take its place in season).</li>
                         <li><b>As is.</b> Full-color art. It carries its own ink outline. Don’t recolor, redraw, frame, shadow or filter it. It doesn’t change with theme or season, and it sits straight on the page background.</li>
-                        <li><b>Size:</b> 140px wide at the smallest; below that the quarters blur. Too detailed for a favicon until there’s a simplified version.</li>
+                        <li><b>Size:</b> 140px wide at the smallest; below that the quarters blur. The one exception is the footer, where it’s a small sign-off at 64px (56px on phones) from <code>kartooner-crest-160w</code>. Too detailed for a favicon until there’s a simplified version.</li>
                         <li><b>Alt text:</b> describe it where it stands alone. Use <code>alt=""</code> where the text next to it already says what it is.</li>
                     </ul>
                 </div>
@@ -336,6 +356,22 @@
                 <p class="sketch-fill"><strong>The short version:</strong> I don't sell or share anything about you. The games don't collect anything about you. This site counts visits without cookies, and if you write to me, I use your email only to reply.</p>
                 <pre><code>&lt;p class="sketch-fill"&gt;…&lt;/p&gt;</code></pre>
 
+                <h3><code>.sketch-button</code></h3>
+                <p class="small">A pill with a pen outline, 44px tall, accent on hover. The one button style on the site, for buttons and button-like links. Add <code>.is-primary</code> for the filled version, only for the one main action on a page (a form’s submit).</p>
+                <div class="demo">
+                    <a class="sketch-button" href="#kit">See more games<span aria-hidden="true">&rarr;</span></a>
+                    <button class="sketch-button is-primary" type="button">Send message</button>
+                </div>
+                <pre><code>&lt;a class="sketch-button" href="…"&gt;See more games&lt;/a&gt;
+&lt;button class="sketch-button is-primary" type="submit"&gt;Send message&lt;/button&gt;</code></pre>
+
+                <h3><code>.sketch-shadow</code></h3>
+                <p class="small">Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art, so a figure stands on the page instead of floating. Arcade Erik on /about.</p>
+                <div class="demo">
+                    <div class="sketch-shadow"><img src="/assets/images/erik-arcade.gif" alt="" width="70" height="125" data-no-progressive></div>
+                </div>
+                <pre><code>&lt;div class="sketch-shadow"&gt;&lt;img src="…" alt="…"&gt;&lt;/div&gt;</code></pre>
+
                 <h3>Pen ring</h3>
                 <p class="small">Plooka’s circled outline: an accent line plus a lighter second pass at 45%, drawn with the <code>pen-a/b/c</code> filters. It boils on hover unless reduced motion is on. <code>.headshot-sketch</code> in <code>about/styles.css</code>, used on /about.</p>
                 <div class="demo">
@@ -370,6 +406,31 @@
             <section id="components">
                 <h2>Components</h2>
                 <p>Shared parts, rendered from their real markup and CSS.</p>
+
+                <h3 id="hierarchy">Page hierarchy</h3>
+                <p class="small">Every main page reads in the same order. Don’t skip a level or invent a new one.</p>
+                <div class="demo sg-hierarchy">
+                    <header class="page-header">
+                        <h1>Page title</h1>
+                        <p>One short intro line, in the muted color.</p>
+                    </header>
+                    <h2 class="section-heading">Section heading</h2>
+                    <h3 class="sg-item-title">Item title</h3>
+                    <p>Body text in the text color. Plain, first person, short.</p>
+                    <p class="sg-label">Label and meta · sentence case</p>
+                </div>
+                <div class="scroll">
+                    <table>
+                        <thead><tr><th scope="col">Level</th><th scope="col">Class</th><th scope="col" class="hide-sm">Notes</th></tr></thead>
+                        <tbody>
+                            <tr><td>Page header</td><td><code>.page-header</code></td><td class="hide-sm">A <code>&lt;header&gt;</code> with the <code>h1</code> and one <code>p</code>. Centered, accent title, muted intro</td></tr>
+                            <tr><td>Section heading</td><td><code>.section-heading</code></td><td class="hide-sm">On the <code>h2</code>. Small, bold, accent, with a drawn line under it</td></tr>
+                            <tr><td>Item title</td><td>Set by the component</td><td class="hide-sm">Book, game, project or post names. <code>--heading-color</code>, Cartridge</td></tr>
+                            <tr><td>Label and meta</td><td><code>.experiment-tag</code>, <code>.entry-meta</code>, <code>.sketch-chip</code></td><td class="hide-sm">Small, <code>--skills-color</code>, sentence case. Never all-caps</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small">The home intro and About bio open with a larger Cartridge line in <code>--text-color</code>, not the accent or heading color.</p>
 
                 <h3 id="cards">Cards</h3>
                 <p class="small"><code>.experiment-card</code> (/games) and <code>.book-card</code> (/recommended-books), both with <code>.sketch-frame</code>. Picture on top, then the text. Game cards draw a line between the two and carry a tag; book covers sit on a light panel, and the card lifts a little on hover because it opens a larger view. The page sets the grid.</p>
@@ -471,9 +532,9 @@
                             <tr><td><span class="sketch-chip">Coming soon</span></td><td><code>.sketch-chip</code></td><td>Kit chip. Use it for new labels and statuses</td></tr>
                             <tr><td class="page-home"><span class="status-badge">Active</span></td><td><code>.status-badge</code></td><td>Current job on the home page</td></tr>
                             <tr><td class="page-home"><span class="experience-grid"><span class="experience-chip"><svg class="icon experience-glyph" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M0 160l0 96C0 379.7 100.3 480 224 480s224-100.3 224-224l0-96-128 0 0 96c0 53-43 96-96 96s-96-43-96-96l0-96L0 160zm0-32l128 0 0-64c0-17.7-14.3-32-32-32L32 32C14.3 32 0 46.3 0 64l0 64zm320 0l128 0 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64z"/></svg></span></span></td><td><code>.experience-chip</code></td><td>Icon beside each job on the home page</td></tr>
-                            <tr><td><a href="/journal?tag=design" class="tag">design</a></td><td><code>.tag</code> (<code>css/entry.css</code>)</td><td>Journal entries. Links to <code>/journal?tag=</code></td></tr>
+                            <tr><td><a href="/journal?tag=design" class="tag">#design</a></td><td><code>.tag</code> (<code>css/entry.css</code>)</td><td>Journal entries. Looks like <code>.sketch-chip</code>, sized up to tap. Links to <code>/journal?tag=</code></td></tr>
                             <tr><td><span class="category-tag">UX Design</span></td><td><code>.category-tag</code> (<code>about/styles.css</code>)</td><td>Medium articles on /about</td></tr>
-                            <tr><td><span class="experiment-tag">iPhone · iPad · Coming soon</span></td><td><code>.experiment-tag</code></td><td>Label on a game card. Plain text, no chip</td></tr>
+                            <tr><td><span class="experiment-tag">iPhone · iPad · Coming soon</span></td><td><code>.experiment-tag</code></td><td>Label on a game card. Plain text, no chip, sentence case</td></tr>
                             <tr><td>Top right corner</td><td><code>.theme-toggle</code></td><td>Every page. Rough outline in <code>--sketch-ink</code>, accent on hover</td></tr>
                         </tbody>
                     </table>
@@ -493,9 +554,12 @@
                             <tr><td>Page container</td><td><code>.container</code>, <code>.container-narrow</code></td><td class="hide-sm">Wide pages, and forms or reading</td></tr>
                             <tr><td>Navigation</td><td><code>partials/navigation.html</code></td><td class="hide-sm">Baked into pages (top of this one). Current page gets <code>.current</code>: a squiggle on desktop, accent text in the mobile menu</td></tr>
                             <tr><td>Theme toggle</td><td><code>partials/theme-toggle.html</code></td><td class="hide-sm">Fixed top right. Saves <code>localStorage.theme</code></td></tr>
-                            <tr><td>Footer</td><td><code>partials/footer.html</code></td><td class="hide-sm">Bottom of this page. Carries the <code>#sketch-outline</code> filter and the seasonal icon</td></tr>
+                            <tr><td>Footer</td><td><code>partials/footer.html</code></td><td class="hide-sm">Bottom of this page. Carries the <code>#sketch-outline</code> filter and the crest (or the seasonal icon in its place)</td></tr>
                             <tr><td>Cards</td><td><code>.experiment-card</code>, <code>.book-card</code></td><td class="hide-sm"><code>css/style.css</code>. Grid is set by the page</td></tr>
                             <tr><td>Work experience</td><td><code>.page-home .experience-grid .experience</code></td><td class="hide-sm">Home page only</td></tr>
+                            <tr><td>Page header</td><td><code>.page-header</code></td><td class="hide-sm">Every main page except Home, About, Journal and Projects, which open with their own intro in the same colors</td></tr>
+                            <tr><td>Section heading</td><td><code>.section-heading</code></td><td class="hide-sm">/thanks, /voice-acting, /privacy, journal entries</td></tr>
+                            <tr><td>Buttons</td><td><code>.sketch-button</code></td><td class="hide-sm">/projects, /contact, 404, journal entries</td></tr>
                             <tr><td>Callout</td><td><code>.sketch-fill</code></td><td class="hide-sm">/privacy</td></tr>
                             <tr><td>Focus</td><td>Global</td><td class="hide-sm">Accent outline with an offset. Never remove it</td></tr>
                         </tbody>
@@ -531,13 +595,13 @@
                                 <td>Fall (October and November)</td>
                             </tr>
                             <tr>
-                                <td><img src="/assets/images/joystiq-icn.gif" alt="" class="sg-pixel sg-joystick"></td>
-                                <td><strong>Joystick.</strong> The footer icon the rest of the year</td>
+                                <td><img src="/assets/images/kartooner-crest-160w.png" alt="" width="40" height="34"></td>
+                                <td><strong>Crest.</strong> The <a href="#logo">logo mark</a>, as the footer icon the rest of the year</td>
                                 <td>Spring, summer and no season</td>
                             </tr>
                             <tr>
                                 <td><img src="/assets/images/erik-arcade.gif" alt="Erik Sagen as an arcade game character" class="erik-arcade" data-no-progressive></td>
-                                <td><strong>Arcade Erik.</strong> The kid at the arcade cabinet, closing the bio on /about (<code>.erik-arcade</code>)</td>
+                                <td><strong>Arcade Erik.</strong> The kid at the arcade cabinet, closing the bio on /about (<code>.erik-arcade</code>), standing on a <code>.sketch-shadow</code></td>
                                 <td>Always</td>
                             </tr>
                             <tr>
@@ -608,7 +672,7 @@
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
             <div class="footer-icon">
-                <img src="/assets/images/joystiq-icn.gif" loading="lazy" alt="" class="icon-default" />
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
                 <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 

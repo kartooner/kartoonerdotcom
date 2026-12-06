@@ -106,8 +106,6 @@ a.entry-pager-link:visited {
 .entry-pager-label {
     font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--skills-color);
 }
 
@@ -175,8 +173,6 @@ a.entry-pager-link:focus .entry-pager-title {
     margin: 0;
     font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--skills-color);
 }
 
@@ -344,25 +340,6 @@ blockquote p.source::before {
     margin: 40px 0;
 }
 
-.view-all {
-    color: var(--text-color) !important;
-    text-decoration: none !important;
-    padding: 0.5rem 1rem !important;
-    border: 1px solid var(--tertiary-color) !important;
-    border-radius: 4px !important;
-    transition: all 0.3s ease !important;
-    font-size: 1rem !important;
-    background: none !important;
-    display: inline-block !important;
-}
-
-.view-all:hover {
-    color: var(--accent-color) !important;
-    border-color: var(--accent-color) !important;
-    transform: translateY(-2px) !important;
-    background: none !important;
-}
-
 .info-section {
     background: rgba(var(--accent-rgb), 0.08);
     padding: 2rem;
@@ -407,142 +384,103 @@ blockquote p.source::before {
     vertical-align: text-bottom;
 }
 
-/* Tags Section */
-.tags-section {
-    margin: 2rem 0;
-    padding: 1.5rem;
-    border-radius: 8px;
-}
-
-.tags-section h2 {
-    font-family: var(--font-secondary);
-    font-size: 1.2rem;
-    color: var(--heading-color);
-    margin: 0 0 1rem 0;
+/* Tags and related posts: plain sections with the site's section heading */
+.tags-section,
+.related-posts-section {
+    margin: var(--space-6) 0;
 }
 
 .tags-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-1);
 }
 
+/* Tags look like .sketch-chip, sized up so they're easy to tap */
 .tag,
-.tag:visited,
-.tag:hover,
-.tag:focus,
-.tag:active {
-    display: inline-block;
-    padding: 0.375rem 0.875rem;
-    background: none !important;
-    color: var(--bg-color) !important;
-    border-radius: 20px;
+.tag:is(:link, :visited, :hover, :focus, :active) {
     position: relative;
     isolation: isolate;
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-decoration: none !important;
-    opacity: 1 !important;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 0.8em;
     margin: 0;
-    transition: all 0.2s ease;
+    border-radius: 99px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent-color);
+    background: none;
+    text-decoration: none;
 }
 
-.tag:hover,
-.tag:focus {
-    transform: translateY(-2px);
-}
-
-/* Hand-drawn solid chip */
 .tag::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--accent-color);
+    background: rgba(var(--accent-rgb), 0.12);
+    border: 1.5px solid rgba(var(--accent-rgb), 0.45);
     border-radius: inherit;
     filter: url(#sketch-outline);
     pointer-events: none;
 }
 
-/* Related Posts Section */
-.related-posts-section {
-    margin: 2rem 0;
+.tag:hover::before,
+.tag:focus-visible::before {
+    background: rgba(var(--accent-rgb), 0.2);
+    border-color: var(--accent-color);
 }
 
-.related-posts-section h3 {
-    font-family: var(--font-secondary);
-    font-size: 1.5rem;
-    color: var(--heading-color);
-    margin: 0 0 1.5rem 0;
-}
-
+/* Related posts: a list, drawn lines between rows */
 .related-posts-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: none;
 }
 
 .related-post-item {
-    padding: 1.25rem;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-}
-
-.related-post-item:hover {
-    --sketch-fill: rgba(var(--accent-rgb), 0.09);
-    transform: translateX(4px);
-}
-
-/* Hand-drawn panels: tinted fill with an accent edge on the left, drawn on ::before
-   and roughened by #sketch-outline (footer partial) */
-.tags-section,
-.related-post-item {
-    --sketch-fill: rgba(var(--accent-rgb), 0.05);
     position: relative;
-    isolation: isolate;
-}
-
-.tags-section::before,
-.related-post-item::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--sketch-fill);
-    border-left: 3px solid var(--accent-color);
-    border-radius: inherit;
-    filter: url(#sketch-outline);
-    pointer-events: none;
-}
-
-.related-post-item h4 {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.25rem;
-    font-family: var(--font-secondary);
-}
-
-.related-post-item h4 a {
-    color: var(--text-color);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.related-post-item h4 a:hover {
-    color: var(--accent-color);
-}
-
-.related-post-excerpt {
-    color: var(--text-color);
-    font-size: 0.95rem;
-    line-height: 1.5;
+    padding: var(--space-2) 0 var(--space-3);
     margin: 0;
 }
 
-@media (min-width: 768px) {
-    .related-posts-list {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    }
+.related-post-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: var(--rule-ink);
+    -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+    mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
 }
+
+.related-post-item:nth-child(2n)::after {
+    -webkit-mask-image: var(--hand-rule-b);
+    mask-image: var(--hand-rule-b);
+}
+
+.related-post-item h3 {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-secondary);
+    font-size: var(--text-lg);
+    font-weight: 500;
+}
+
+.related-post-item h3 a {
+    color: var(--heading-color);
+}
+
+.related-post-excerpt {
+    color: var(--skills-color);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    margin: 0;
+}
+
 
 /* Table of Contents - Floating on right */
 .table-of-contents {

@@ -17,7 +17,8 @@
 }
 
 .avatar-column {
-    margin: var(--space-6) 0;
+    /* The h1 above already leaves --space-4; together that matches the --space-6 below */
+    margin: var(--space-2) 0 var(--space-6);
     display: flex;
     justify-content: center;
     align-self: center;
@@ -217,9 +218,11 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
 
 /* Remove redundant typography styles */
 
-.erik-arcade {
-    display: block;
+.erik-arcade-stand {
     margin: var(--space-8) auto;
+}
+
+.erik-arcade {
     width: 100px;
     height: auto;
 }
@@ -338,8 +341,6 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     font-style: normal;
     font-weight: 500;
     line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .book-entry .book-info>p:not(.book-author) {
@@ -548,9 +549,7 @@ a.timeline-company:hover {
     color: var(--accent-color);
     border-radius: 12px;
     font-weight: 700;
-    letter-spacing: 0.05em;
     margin-bottom: var(--space-3);
-    text-transform: uppercase;
 }
 
 .writing-container {

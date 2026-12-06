@@ -37,8 +37,6 @@
     <style>
         /* A plain reading page: one readable column, the site's own type. */
         .privacy { max-width: 42rem; margin: 0 auto; padding-block: var(--space-6) var(--space-8); }
-        .privacy h1 { margin-bottom: var(--space-2); }
-        .privacy .updated { color: var(--secondary-color); margin-bottom: var(--space-5); }
         .privacy .short { font-size: var(--text-lg); line-height: var(--leading-relaxed); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-6); }
         .privacy h2 { margin-top: var(--space-6); }
         .privacy p, .privacy li { line-height: var(--leading-relaxed); }
@@ -66,7 +64,7 @@
             <a href="/about" data-nav="about">About</a>
             <a href="/projects" data-nav="projects">Projects</a>
             <a href="/journal" data-nav="journal">Journal</a>
-            <a href="/voice-acting" data-nav="voice-acting">Voice Acting</a>
+            <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
             <a href="/contact" data-nav="contact">Contact</a>
         </div>
     </nav>
@@ -86,29 +84,31 @@
     <div class="container">
         <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
             <article class="privacy">
-                <h1>Privacy</h1>
-                <p class="updated">Last updated November 27, 2026</p>
+                <header class="page-header">
+                    <h1>Privacy</h1>
+                    <p>Last updated November 27, 2026</p>
+                </header>
 
                 <p class="short sketch-fill"><strong>The short version:</strong> I don't sell or share anything about you. The games don't collect anything about you. This site counts visits without cookies, and if you write to me, I use your email only to reply.</p>
 
-                <h2>This website</h2>
+                <h2 class="section-heading">This website</h2>
                 <p>kartooner.com counts visits with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, a simple, privacy-friendly counter. It doesn't use cookies or follow you around the web. For each visit it records the page, the site that sent you, your browser and screen size, and your country. Your IP address is used to work out the country and isn't stored.</p>
                 <p>The site is hosted on GitHub Pages, so <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> keeps the usual server logs, which include IP addresses. Some pages load fonts or code from Google Fonts, cdnjs, unpkg or jsDelivr. Like any web request, those services see your IP address and browser. I don't get any of that.</p>
 
-                <h2>The contact form</h2>
+                <h2 class="section-heading">The contact form</h2>
                 <p>When you use the <a href="/contact">contact form</a>, your name, email and message are sent to me through <a href="https://web3forms.com/privacy">Web3Forms</a>. I use them only to reply. Ask, and I'll delete our messages.</p>
 
-                <h2>Games and experiments</h2>
+                <h2 class="section-heading">Games and experiments</h2>
                 <p>Boop! and the other games here save your progress and settings (things like your best depth, a saved run, sound and dark mode) in your browser's storage, on your device. That stays on your device and is never sent to me. Clearing this site's data in your browser removes it.</p>
                 <p>If you turn on Tilt in Boop!, the game reads your phone's motion sensor to tip the water. That reading stays on your phone and is never saved or sent anywhere.</p>
 
-                <h2>Plooka! for iPhone and iPad</h2>
+                <h2 class="section-heading">Plooka! for iPhone and iPad</h2>
                 <p>Plooka! collects no data. There are no accounts, no ads, no analytics and no tracking. Your progress and settings are saved on your device. If you turn on Tilt, the motion sensor is read on your device only. The Feedback link opens a form on this site in your browser. If you send it, your message, your email (only if you add one), the app version and your device type and screen size come to me through Web3Forms, the same as the contact form.</p>
 
-                <h2>Children</h2>
+                <h2 class="section-heading">Children</h2>
                 <p>The games are made to be fine for all ages, and they don't collect anything from anyone, kids included.</p>
 
-                <h2>Questions</h2>
+                <h2 class="section-heading">Questions</h2>
                 <p>If you have a question about any of this, or want something deleted, <a href="/contact">get in touch</a>. If this page changes, the date at the top will too.</p>
             </article>
         </main>
@@ -118,7 +118,7 @@
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
             <div class="footer-icon">
-                <img src="/assets/images/joystiq-icn.gif" loading="lazy" alt="" class="icon-default" />
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
                 <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
