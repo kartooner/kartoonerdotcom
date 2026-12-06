@@ -91,13 +91,6 @@
         }
 
         /* Viking */
-        .project-kind {
-            font-size: var(--text-sm);
-            font-weight: 600;
-            color: var(--skills-color);
-            margin: 0 0 var(--space-1);
-        }
-
         .project-title {
             display: flex;
             align-items: center;
@@ -195,7 +188,7 @@
             margin-top: 2px;
         }
 
-        /* Get started: install line with a copy button, then the two buttons */
+        /* Get started: two buttons, then a quiet install line */
         .install-label {
             font-size: var(--text-sm);
             color: var(--skills-color);
@@ -206,14 +199,13 @@
             display: flex;
             align-items: center;
             gap: var(--space-1);
-            margin-bottom: var(--space-3);
         }
 
         .install-line code {
             font-size: var(--text-sm);
             color: var(--heading-color);
             padding: 0.4em 0.7em;
-            background: var(--bg-color);
+            background: rgba(var(--accent-rgb), 0.08);
             border-radius: 4px;
             white-space: nowrap;
             min-width: 0;
@@ -263,7 +255,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: var(--space-2);
-            margin: 0;
+            margin: 0 0 var(--space-4);
             padding: 0;
             list-style: none;
         }
@@ -458,10 +450,8 @@
                     <p>Help for designing products with AI.</p>
                 </div>
                 <div class="project-body">
-                    <p class="project-kind">Design framework · For product designers and leaders</p>
                     <h3 class="project-title"><span class="project-mark" aria-hidden="true"></span>Viking</h3>
-                    <p>When I started doing AI intent-first design, I felt behind. I made Viking to help others feel more at home.</p>
-                    <p>It’s a council of design skills for Claude Code and Gemini CLI. Seven roles, each handing off to the next, take you from inception to strategy to build.</p>
+                    <p>When I started doing AI intent-first design, I felt behind. So I made Viking: a council of seven design skills for Claude Code and Gemini CLI.</p>
                     <ol class="council" aria-label="The council, in order">
                             <li><span class="council-name">Odin</span><span class="council-role">Creative director</span></li>
                             <li><span class="council-name">Mimir</span><span class="council-role">UX researcher</span></li>
@@ -471,8 +461,12 @@
                             <li><span class="council-name">Bragi</span><span class="council-role">Content designer</span></li>
                             <li><span class="council-name">Thor</span><span class="council-role">Handoff specialist</span></li>
                     </ol>
-                    <div class="project-start sketch-fill">
-                        <p class="install-label" id="install-label">Install it with one line:</p>
+                    <ul class="project-links">
+                        <li><a href="/frameworks/viking/" class="sketch-button is-primary">Meet the council</a></li>
+                        <li><a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener noreferrer" class="sketch-button">Get it on GitHub</a></li>
+                    </ul>
+                    <div class="project-start">
+                        <p class="install-label" id="install-label">Or install it with one line:</p>
                         <div class="install-line">
                             <code>npx skills add kartooner/<wbr>viking-design</code>
                             <button type="button" class="copy-button" data-copy="npx skills add kartooner/viking-design" aria-label="Copy install command">
@@ -481,10 +475,6 @@
                             </button>
                             <span class="copy-status sr-only" role="status" aria-live="polite"></span>
                         </div>
-                        <ul class="project-links">
-                            <li><a href="/frameworks/viking/" class="sketch-button">See how it works</a></li>
-                            <li><a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener noreferrer" class="sketch-button">Get it on GitHub</a></li>
-                        </ul>
                     </div>
                 </div>
             </section>
