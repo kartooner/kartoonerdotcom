@@ -2650,7 +2650,7 @@ footer p {
     font-size: var(--text-xl);
     font-weight: 500;
     line-height: 1.3;
-    color: var(--heading-color);
+    color: var(--text-color);
     display: block;
     margin-bottom: var(--space-3);
 }
