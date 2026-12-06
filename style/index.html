@@ -90,6 +90,10 @@
         .sg-footer-edge { display: block; width: 220px; height: 10px; background: var(--rule-footer); -webkit-mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat; mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat; }
         .sg-specimens .doodle-lines { margin: 0; width: 220px; height: 60px; }
         .sg-specimens .erik-arcade { margin: 0; width: 72px; }
+        .sg-logo { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: var(--space-5); align-items: start; margin-top: var(--space-3); }
+        .sg-logo img { display: block; width: 100%; height: auto; }
+        .sg-logo ul { margin: 0; padding-left: 1.2em; }
+        .sg-logo li { margin-bottom: var(--space-1); line-height: var(--leading-normal); }
         .sg-pixel { image-rendering: pixelated; width: 20px; height: auto; }
         .sg-joystick { width: 40px; }
         .sg-darkwing { width: 64px; height: auto; }
@@ -111,6 +115,8 @@
             .sg-head h1 { font-size: var(--text-5xl); }
             .hide-sm { display: none; }
             .sg-cards { grid-template-columns: 1fr; gap: var(--space-3); }
+            .sg-logo { grid-template-columns: 1fr; gap: var(--space-3); }
+            .sg-logo img { max-width: 220px; margin-inline: auto; }
             /* Specimen rows stack: the example, then what it is */
             .sg-specimens, .sg-specimens tbody, .sg-specimens tr, .sg-specimens td { display: block; width: auto; }
             .sg-specimens thead { display: none; }
@@ -161,6 +167,7 @@
             <p class="grp">Overview</p>
             <ul>
                 <li><a href="#principles">Principles</a></li>
+                <li><a href="#logo">Logo mark</a></li>
             </ul>
             <p class="grp">Foundations</p>
             <ul>
@@ -219,6 +226,24 @@
                     <li><b>Accessible by default.</b> AA contrast, visible focus, 44px targets, reduced motion respected.</li>
                     <li><b>Simple tweaks.</b> Reuse the kit first. If something new is needed, add it to the kit and the guide.</li>
                 </ol>
+            </section>
+
+            <section id="logo">
+                <h2>Logo mark</h2>
+                <p>The kartooner crest: a gold helm over a four-part shield, Erik’s mark since the mid-2000s. Pencil for drawing, smiley for staying positive, question mark for accepting some ambiguity, inkwell to go with the pencil.</p>
+                <div class="sg-logo">
+                    <picture>
+                        <source srcset="../assets/images/kartooner-crest.webp" type="image/webp">
+                        <img src="../assets/images/kartooner-crest.png" width="861" height="729" alt="The kartooner crest: a gold knight's helm over a shield with a pencil, a smiley face, a question mark and an ink bottle." />
+                    </picture>
+                    <ul class="small">
+                        <li><b>Files:</b> <code>assets/images/kartooner-crest.png</code> (transparent, 861×729, 2× for sharp screens) and <code>.webp</code>. Serve both in a <code>&lt;picture&gt;</code>. Sticker version with a white die-cut border: <code>kartooner-crest-sticker.png</code>.</li>
+                        <li><b>Where:</b> beside the home intro, on /about, as the end seal on /thanks, and above the 404.</li>
+                        <li><b>As is.</b> Full-color art. It carries its own ink outline. Don’t recolor, redraw, frame, shadow or filter it. It doesn’t change with theme or season, and it sits straight on the page background.</li>
+                        <li><b>Size:</b> 140px wide at the smallest; below that the quarters blur. Too detailed for a favicon until there’s a simplified version.</li>
+                        <li><b>Alt text:</b> describe it where it stands alone. Use <code>alt=""</code> where the text next to it already says what it is.</li>
+                    </ul>
+                </div>
             </section>
 
             <section id="color">

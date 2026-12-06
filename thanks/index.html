@@ -175,6 +175,26 @@
             opacity: 0.8;
         }
 
+        /* End-of-credits seal */
+        .poster-crest {
+            position: relative;
+            z-index: 1;
+            margin: var(--space-4) auto 0;
+            text-align: center;
+        }
+
+        .poster-crest img {
+            display: block;
+            width: clamp(160px, 40vw, 240px);
+            height: auto;
+            margin: 0 auto var(--space-2);
+        }
+
+        .poster-crest figcaption {
+            font-size: var(--text-sm);
+            color: var(--skills-color);
+        }
+
         .poster-footer {
             text-align: center;
             margin-top: 4rem;
@@ -422,6 +442,15 @@
                     </div>
 
                 </div>
+
+                <figure class="poster-crest">
+                    <picture>
+                        <source srcset="../assets/images/kartooner-crest.webp" type="image/webp">
+                        <img src="../assets/images/kartooner-crest.png" width="861" height="729" loading="lazy"
+                            alt="The kartooner crest: a gold knight's helm over a shield with a pencil, a smiley face, a question mark and an ink bottle." />
+                    </picture>
+                    <figcaption>A kartooner production, since the mid-2000s</figcaption>
+                </figure>
             </div>
 
         </main>

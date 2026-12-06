@@ -76,6 +76,20 @@
             color: var(--accent-color);
         }
 
+        .not-found-crest {
+            display: block;
+            width: clamp(140px, 30vw, 200px);
+            height: auto;
+            margin: 0 auto var(--space-4);
+        }
+
+        .not-found p.not-found-note {
+            font-size: var(--text-base);
+            color: var(--skills-color);
+            max-width: 40ch;
+            margin-top: calc(-1 * var(--space-4));
+        }
+
         .not-found-link span {
             margin-left: 0.5em;
         }
@@ -128,8 +142,13 @@
     </div>
 
     <main id="main-content" class="not-found animate-fade-in animate-main" tabindex="-1">
+        <picture>
+            <source srcset="/assets/images/kartooner-crest.webp" type="image/webp">
+            <img src="/assets/images/kartooner-crest.png" class="not-found-crest" width="861" height="729" alt="" />
+        </picture>
         <h1>404</h1>
         <p>Page not found</p>
+        <p class="not-found-note">Even my crest has a question mark on it. Some ambiguity is fine, but let's get you somewhere.</p>
         <a href="/" class="not-found-link view-all">Back to home<span aria-hidden="true">&rarr;</span></a>
     </main>
 

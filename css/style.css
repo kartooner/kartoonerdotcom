@@ -2695,12 +2695,11 @@ footer p {
     margin-bottom: 0;
 }
 
-.page-home .philosophy-svg {
+.page-home .intro-crest {
+    display: block;
     width: 100%;
-    max-width: 460px;
+    max-width: 400px;
     height: auto;
-    stroke: var(--secondary-color);
-    opacity: 0.85;
 }
 
 .page-home .skills-column {
@@ -2876,8 +2875,9 @@ footer p {
         padding-top: 0;
     }
 
-    .page-home .philosophy-svg {
-        max-width: 180px;
+    .page-home .intro-crest {
+        max-width: 220px;
+        margin-inline: auto;
     }
 
     /* Stack the skills row vertically; the asymmetric split is desktop only */
