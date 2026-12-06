@@ -62,7 +62,7 @@ test.describe('Projects page', () => {
   });
 
   test('lists Viking and the games', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Viking Design Framework' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Viking', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Games', exact: true })).toBeVisible();
   });
 

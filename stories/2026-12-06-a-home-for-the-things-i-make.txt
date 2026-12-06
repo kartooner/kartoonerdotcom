@@ -1,0 +1,31 @@
+Title: A Home for the Things I Make
+Date: 2026-12-06T12:00:00Z
+Tags: design, ai, projects
+Excerpt: My side projects finally have one place to live: a design framework, a few games, and room for whatever comes next.
+Draft: true
+
+For a long time, the things I made outside of work were scattered. The games had their own page. Viking, my design framework, was a single link tucked into a paragraph on my home page. If you didn't already know where to look, you'd never find it.
+
+So I made a [Projects](/projects) page. It's one place for everything I build on my own time, from design tools to games.
+
+## Viking
+
+When I started doing AI intent-first design, I felt at a loss, like I was already behind. Everyone seemed to be talking about agents. I wanted something more grounded: a way to think through the work before jumping to screens.
+
+[Viking](/frameworks/viking/) is what came out of that. It's a set of design skills for Claude Code and Gemini CLI. Less about agents, more about skills.
+
+It's set up like a Viking council. Seven roles, from creative director to researcher to systems architect, each own a step in the process and hand off to the next. Chained together, they take you from inception to strategy to build: from "should this even be AI?" all the way to an engineering handoff.
+
+I made it to help other designers, design leaders and product people feel more comfortable with this kind of work.
+
+It's open source. You can install it with one line, or take only the parts you need from [the repo on GitHub](https://github.com/kartooner/viking-design).
+
+## The games
+
+Most of my games started as a way to learn something new: physics, Three.js, how to make digging feel cozy. The newest, Plooka!, grew out of Boop! and is on its way to iPhone and iPad. The Projects page shows Plooka! and Paper Plane, and [all of them](/games) are still a click away.
+
+## What's next
+
+That's the point of the page: room to grow. When I make something new, it goes there.
+
+If you try Viking, I'd love to hear how it goes. Tell me what helped and what didn't.

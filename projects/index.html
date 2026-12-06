@@ -56,6 +56,8 @@
 
         .projects-intro h1 {
             color: var(--accent-color);
+            line-height: 1;
+            margin: 0 0 var(--space-2);
         }
 
         .projects-intro p {
@@ -82,26 +84,41 @@
             margin: 0 0 var(--space-5);
         }
 
-        /* Featured project: text beside a framed picture */
+        /* Featured project: text beside a "get started" callout */
         .project-feature {
             display: grid;
-            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
             gap: var(--space-6);
-            align-items: center;
+            align-items: start;
+        }
+
+        .project-kind {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--skills-color);
+            margin: 0 0 var(--space-1);
         }
 
         .project-feature h3 {
             font-size: var(--text-3xl);
             color: var(--heading-color);
-            margin: var(--space-2) 0 var(--space-3);
+            margin: 0 0 var(--space-3);
         }
 
-        .project-pitch {
-            font-family: var(--font-secondary);
-            font-size: var(--text-xl);
-            line-height: var(--leading-snug);
-            color: var(--heading-color);
-            margin: 0 0 var(--space-3);
+        /* Viking's rune mark, in the heading color for every theme and season */
+        .project-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .project-mark {
+            flex: none;
+            width: 0.84em;
+            height: 1em;
+            background: currentColor;
+            -webkit-mask: url("/assets/images/viking-rune.svg") center / contain no-repeat;
+            mask: url("/assets/images/viking-rune.svg") center / contain no-repeat;
         }
 
         .project-feature p {
@@ -109,28 +126,42 @@
             max-width: 60ch;
         }
 
-        .project-install {
-            margin: var(--space-3) 0;
+        .project-feature .project-pitch {
+            font-size: var(--text-lg);
+            line-height: var(--leading-normal);
+            color: var(--heading-color);
+            margin: 0 0 var(--space-3);
+        }
+
+        .project-start h4 {
+            font-size: var(--text-lg);
+            color: var(--heading-color);
+            margin: 0 0 var(--space-2);
+        }
+
+        .project-start .project-install {
+            margin: 0 0 var(--space-1);
             font-size: var(--text-sm);
             color: var(--skills-color);
         }
 
-        .project-install code {
+        .project-start code {
             display: inline-block;
-            margin-top: var(--space-1);
-            padding: 0.35em 0.7em;
+            padding: 0.35em 0.6em;
             font-size: var(--text-sm);
-            background: rgba(var(--accent-rgb), 0.07);
+            background: var(--bg-color);
             color: var(--heading-color);
             border-radius: 4px;
             white-space: nowrap;
+            max-width: 100%;
+            overflow-x: auto;
         }
 
         .project-links {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--space-1) var(--space-4);
-            margin: var(--space-3) 0 0;
+            gap: 0 var(--space-4);
+            margin: var(--space-2) 0 0;
             padding: 0;
             list-style: none;
         }
@@ -140,16 +171,6 @@
             align-items: center;
             min-height: 44px;
             font-weight: 600;
-        }
-
-        .project-shot {
-            display: block;
-        }
-
-        .project-shot img {
-            display: block;
-            width: 100%;
-            height: auto;
         }
 
         /* Games: a plain list, picture beside the words */
@@ -222,17 +243,13 @@
             }
 
             .project-feature {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: var(--space-4);
             }
 
-            .project-shot {
-                order: -1;
-            }
-
-            .project-install code {
-                font-size: 0.75rem;
-                padding: 0.35em 0.5em;
+            .project-start code {
+                white-space: normal;
+                overflow-x: visible;
             }
 
             .project-list li {
@@ -291,17 +308,21 @@
                 <hr class="hand-rule">
                 <div class="project-feature">
                     <div>
-                        <span class="sketch-chip">Open source</span>
-                        <h3>Viking Design Framework</h3>
+                        <p class="project-kind">Design framework · Open source</p>
+                        <h3 class="project-title"><span class="project-mark" aria-hidden="true"></span>Viking</h3>
                         <p class="project-pitch">When I started doing AI intent-first design, I felt at a loss, like I was already behind. Viking is what I made to help others feel more comfortable.</p>
-                        <p>It’s less about agents and more about skills: design commands for Claude Code or Gemini CLI that take you from “should this even be AI?” to an engineering handoff. Made for product designers, design leaders and anyone else in product.</p>
-                        <p class="project-install">Install it with one line:<br><code>npx skills add kartooner/viking-design</code></p>
+                        <p>It’s less about agents and more about skills, for Claude Code or Gemini CLI. They work like a Viking council: seven roles, from creative director to researcher to systems architect, each own a step and hand off to the next. Chained together, they take you from inception to strategy to build, starting with “should this even be AI?” and ending with an engineering handoff.</p>
+                        <p>Made for product designers, design leaders and anyone else in product.</p>
+                    </div>
+                    <div class="project-start sketch-fill">
+                        <h4>Get started</h4>
+                        <p class="project-install">Install it with one line:</p>
+                        <code>npx skills add kartooner/viking-design</code>
                         <ul class="project-links">
                             <li><a href="/frameworks/viking/">See how it works</a></li>
                             <li><a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener noreferrer">Get it on GitHub</a></li>
                         </ul>
                     </div>
-                    <a href="/frameworks/viking/" class="project-shot sketch-frame" tabindex="-1" aria-hidden="true"><picture><source srcset="/assets/images/project-viking.webp" type="image/webp"><img src="/assets/images/project-viking.jpg" alt="" width="1200" height="630" loading="lazy" /></picture></a>
                 </div>
             </section>
 
@@ -310,7 +331,7 @@
                 <hr class="hand-rule is-b">
                 <ul class="project-list">
                     <li>
-                        <a href="/games/plooka/" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><picture><source srcset="/assets/images/experiment-plooka-400w.webp" type="image/webp"><img src="/assets/images/experiment-plooka-400w.webp" alt="" width="400" height="225" loading="lazy" /></picture></a>
+                        <a href="/games/plooka/" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-plooka-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
                         <div>
                             <h3><a href="/games/plooka/">Plooka!</a></h3>
                             <span class="project-meta">iPhone · iPad · Coming soon</span>
@@ -318,11 +339,11 @@
                         </div>
                     </li>
                     <li>
-                        <a href="/experiments/boop/" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><picture><source srcset="/assets/images/experiment-boop-400w.webp" type="image/webp"><img src="/assets/images/experiment-boop-400w.webp" alt="" width="400" height="225" loading="lazy" /></picture></a>
+                        <a href="/experiments/paper-plane" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-paper-plane-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
                         <div>
-                            <h3><a href="/experiments/boop/">Boop!</a></h3>
+                            <h3><a href="/experiments/paper-plane">Paper Plane</a></h3>
                             <span class="project-meta">Browser game</span>
-                            <p>Bounce balls off hand-drawn blocks and dig as deep as you can.</p>
+                            <p>Pilot a paper airplane through rings and obstacles. How far can you get?</p>
                         </div>
                     </li>
                 </ul>
