@@ -268,8 +268,16 @@
             list-style: none;
         }
 
-        /* Secondary button: the theme toggle's pen-drawn pill */
+        /* Games: picture beside the words, a drawn line between rows */
+        .project-list {
+            list-style: none;
+            margin: 0 0 var(--space-4);
+            padding: 0;
+            max-width: none;
+        }
+
         .project-list li {
+            position: relative;
             display: grid;
             grid-template-columns: 200px minmax(0, 1fr);
             gap: var(--space-4);
@@ -277,7 +285,23 @@
             padding: 0 0 var(--space-4);
             margin: 0 0 var(--space-4);
             max-width: none;
-            border-bottom: 1px solid var(--rule-ink);
+        }
+
+        .project-list li::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -3px;
+            height: 6px;
+            background: var(--rule-ink);
+            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+        }
+
+        .project-list li:nth-child(2n)::after {
+            -webkit-mask-image: var(--hand-rule-b);
+            mask-image: var(--hand-rule-b);
         }
 
         .project-list .thumb {
@@ -373,10 +397,10 @@
                 overflow-wrap: anywhere;
             }
 
+            /* Phones: picture on top, words below */
             .project-list li {
-                grid-template-columns: 112px minmax(0, 1fr);
-                gap: var(--space-3);
-                align-items: start;
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--space-2);
             }
 
             .project-list h3 {
@@ -473,7 +497,7 @@
                 <div>
                     <ul class="project-list">
                         <li>
-                            <a href="/games/plooka/" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-plooka-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
+                            <a href="/games/plooka/" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-plooka-400w.webp" srcset="/assets/images/experiment-plooka-400w.webp 400w, /assets/images/experiment-plooka-800w.webp 800w, /assets/images/experiment-plooka-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 200px" alt="" width="400" height="225" loading="lazy" /></a>
                             <div>
                                 <h3><a href="/games/plooka/">Plooka!</a> <span class="sketch-chip">Coming soon</span></h3>
                                 <span class="project-meta">iPhone · iPad</span>
@@ -481,7 +505,7 @@
                             </div>
                         </li>
                         <li>
-                            <a href="/experiments/paper-plane" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-paper-plane-400w.webp" alt="" width="400" height="225" loading="lazy" /></a>
+                            <a href="/experiments/paper-plane" class="thumb sketch-frame" tabindex="-1" aria-hidden="true"><img src="/assets/images/experiment-paper-plane-400w.webp" srcset="/assets/images/experiment-paper-plane-400w.webp 400w, /assets/images/experiment-paper-plane-800w.webp 800w, /assets/images/experiment-paper-plane-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), 200px" alt="" width="400" height="225" loading="lazy" /></a>
                             <div>
                                 <h3><a href="/experiments/paper-plane">Paper Plane</a></h3>
                                 <span class="project-meta">Browser game</span>
