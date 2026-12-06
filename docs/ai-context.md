@@ -302,7 +302,7 @@ The kartooner crest is the site's logo mark: a gold helm over a four-part shield
 
 | | |
 | --- | --- |
-| Files | `assets/images/kartooner-crest.png` (transparent, 861×729, 2× for sharp screens) and `.webp`. Serve both in a `<picture>`. Sticker version with a white die-cut border: `kartooner-crest-sticker.png` |
+| Files | `assets/images/kartooner-crest.png` (transparent, 857×725, 2× for sharp screens) and `.webp`. Serve both in a `<picture>`. Sticker version with a white die-cut border: `kartooner-crest-sticker.png` |
 | Where | Beside the home intro, as the end seal on /thanks, and above the 404 |
 | As is | Full-color art. It carries its own ink outline. Don't recolor, redraw, frame, shadow or filter it. It doesn't change with theme or season, and it sits straight on the page background |
 | Size | 140px wide at the smallest; below that the quarters blur. Too detailed for a favicon until there's a simplified version |
