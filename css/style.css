@@ -1371,7 +1371,7 @@ header {
 .top-skills-box strong {
     display: block;
     margin-bottom: 0.625rem;
-    color: var(--heading-color);
+    color: var(--text-color);
 }
 
 .top-skills-list {
@@ -1528,7 +1528,7 @@ header {
 .link-info h3 {
     font-size: 1.1rem;
     font-weight: 500;
-    color: var(--heading-color);
+    color: var(--text-color);
     margin: 0 0 0.5rem;
 }
 
@@ -1715,7 +1715,7 @@ header {
     font-weight: 600;
     line-height: 1.4;
     margin-bottom: 1.5rem;
-    color: var(--heading-color);
+    color: var(--text-color);
 }
 
 /* Greeting mark: a small brush-drawn mark above the home greeting.
@@ -1773,7 +1773,7 @@ header {
 .book-info h3 {
     font-size: 1.1rem;
     font-weight: 500;
-    color: var(--heading-color);
+    color: var(--text-color);
     margin: 0 0 0.5rem;
 }
 
@@ -1969,7 +1969,7 @@ footer p {
 .webring strong {
     display: block;
     margin-bottom: 0.5rem;
-    color: var(--heading-color);
+    color: var(--text-color);
     font-family: var(--font-secondary);
     font-size: 1.1rem;
 }
@@ -3225,7 +3225,7 @@ footer {
     font-family: var(--font-main);
     font-size: 1.2rem;
     font-weight: 600;
-    color: var(--heading-color);
+    color: var(--text-color);
     margin: 0 0 0.5rem;
 }
 
@@ -3454,7 +3454,7 @@ button.sketch-frame:hover {
     font-size: var(--text-base);
     font-weight: 600;
     line-height: 1.2;
-    color: var(--heading-color);
+    color: var(--text-color);
     background: none;
     text-decoration: none;
     cursor: pointer;
@@ -3493,8 +3493,8 @@ button.sketch-frame:hover {
 
 .sketch-button.is-primary:hover::before,
 .sketch-button.is-primary:focus-visible::before {
-    background: var(--heading-color);
-    border-color: var(--heading-color);
+    background: var(--text-color);
+    border-color: var(--text-color);
 }
 
 .sketch-button:disabled {

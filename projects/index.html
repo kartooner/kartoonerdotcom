@@ -96,12 +96,12 @@
             align-items: center;
             gap: var(--space-2);
             font-size: var(--text-4xl);
-            color: var(--heading-color);
+            color: var(--text-color);
             line-height: 1;
             margin: 0 0 var(--space-3);
         }
 
-        /* Viking's rune mark, in the heading color for every theme and season */
+        /* Viking's rune mark, in the title's text color for every theme and season */
         .project-mark {
             flex: none;
             width: 0.84em;
@@ -176,7 +176,7 @@
             display: block;
             font-family: var(--font-secondary);
             font-size: var(--text-lg);
-            color: var(--heading-color);
+            color: var(--text-color);
             line-height: 1.1;
         }
 
@@ -203,7 +203,7 @@
 
         .install-line code {
             font-size: var(--text-sm);
-            color: var(--heading-color);
+            color: var(--text-color);
             padding: 0.4em 0.7em;
             background: rgba(var(--accent-rgb), 0.08);
             border-radius: 4px;
@@ -318,7 +318,12 @@
         }
 
         .project-list h3 a {
-            color: var(--heading-color);
+            color: var(--text-color);
+        }
+
+        .project-list h3 a:hover,
+        .project-list h3 a:focus-visible {
+            color: var(--accent-color);
         }
 
         .project-list .project-meta {

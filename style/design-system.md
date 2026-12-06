@@ -241,7 +241,7 @@ Every main page reads in the same order. Don't skip a level or invent a new one.
 | --- | --- | --- |
 | Page header | Centered title in the accent color (Cartridge, the `h1` size), then one short intro line in `--skills-color` | `.page-header` (a `<header>` holding the `h1` and one `p`) |
 | Section heading | Small, bold, accent, letter-spaced, with a drawn line under it | `.section-heading` on the `h2` |
-| Item title | A book, game, project or post name. `--heading-color`, weight 500, Cartridge | Set by the component (`.experiment-card h2`, `.project-title`, ...) |
+| Item title | A book, game, project or post name. `--text-color`, weight 500, Cartridge. Not `--heading-color`: the seasons tint it, and titles stay dark | Set by the component (`.experiment-card h2`, `.project-title`, ...) |
 | Body | `--text-color`, Manrope | Global |
 | Label and meta | Small, `--skills-color`, sentence case. Never all-caps | `.experiment-tag`, `.entry-meta`, `.sketch-chip` |
 

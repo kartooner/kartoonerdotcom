@@ -319,12 +319,12 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     font-weight: 600;
     line-height: 1.1;
     margin-bottom: var(--space-1);
-    color: var(--heading-color);
+    color: var(--text-color);
     font-family: var(--font-secondary);
 }
 
 .book-entry .book-info h3 a {
-    color: var(--heading-color);
+    color: var(--text-color);
     text-decoration: underline;
 }
 
@@ -568,11 +568,11 @@ a.timeline-company:hover {
     font-weight: 500;
     line-height: 1.2;
     margin-bottom: var(--space-2);
-    color: var(--heading-color);
+    color: var(--text-color);
 }
 
 .article-info h3 a {
-    color: var(--heading-color);
+    color: var(--text-color);
     text-decoration: underline;
     transition: color 0.3s ease;
 }
