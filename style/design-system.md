@@ -254,7 +254,7 @@ The home page intro and About bio open with a larger line in Cartridge (`.bio-hi
 | Page header | `.page-header` | Every main page except Home and About, which open with their own intro |
 | Section heading | `.section-heading` | /thanks, /voice-acting, /privacy, journal entries. /about styles its `h2`s the same way; Home and /projects use the same size and color, with drawn lines between sections instead of under each heading |
 | Buttons | `.sketch-button`, `.sketch-button.is-primary` | /projects, /contact, 404, journal entries ("View all posts") |
-| Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text) |
+| Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text). Up to 750px wide, the Menu button is a padded button with a light fill and a rough pen edge |
 | Theme toggle | `partials/theme-toggle.html`, `.theme-toggle` | Fixed top right, saves to `localStorage.theme` |
 | Footer | `partials/footer.html` | Drawn top edge. Carries the `#sketch-outline` filter and the crest (or the seasonal icon in its place) |
 | Cards | `.experiment-card` (/games), `.book-card` (/recommended-books), in `css/style.css` | Both use `.sketch-frame`. Picture on top, then the text. Game cards draw a line between the two and carry a tag; book covers sit on a light panel, and the card lifts a little on hover because it opens a larger view. The page sets the grid |

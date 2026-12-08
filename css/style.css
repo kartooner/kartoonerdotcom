@@ -3108,6 +3108,37 @@ footer {
     border-color: var(--accent-color);
 }
 
+/* Mobile Menu button: a padded button with a light fill and a rough
+   pen edge, so it doesn't float on its own */
+@media (max-width: 750px) {
+    .mobile-menu-toggle {
+        isolation: isolate;
+        padding: var(--space-1) var(--space-5);
+        border-radius: 6px;
+    }
+
+    .mobile-menu-toggle::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1.5px solid var(--sketch-ink);
+        filter: url(#sketch-outline);
+        pointer-events: none;
+    }
+
+    [data-theme="light"] .mobile-menu-toggle::before {
+        background: rgba(0, 0, 0, 0.06);
+    }
+
+    .mobile-menu-toggle:hover::before,
+    .mobile-menu-toggle:focus-visible::before {
+        border-color: var(--accent-color);
+    }
+}
+
 /* ==========================================
    Cards: image on top, a drawn line, then the text.
    .experiment-card (/games) and .book-card (/recommended-books).
