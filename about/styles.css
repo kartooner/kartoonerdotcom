@@ -224,13 +224,17 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
 /* Remove redundant typography styles */
 
 .erik-arcade-stand {
+    position: relative;
+    z-index: 1;
     margin: var(--space-8) auto 0;
 }
 
-/* A pen-drawn horizon the cabinet stands on: grounds it, and splits the bio from the timeline */
+/* A pen-drawn horizon behind the cabinet, a little above its feet: grounds it,
+   and splits the bio from the timeline. The bottom margin makes up the lift. */
 .arcade-horizon {
+    --horizon-lift: 48px;
     width: 100%;
-    margin: -10px auto var(--space-8);
+    margin: calc(-1 * var(--horizon-lift)) auto calc(var(--space-8) + var(--horizon-lift) - 6px);
 }
 
 .erik-arcade {
