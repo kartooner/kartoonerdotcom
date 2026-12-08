@@ -1971,18 +1971,17 @@ footer p {
     text-align: center;
 }
 
-.webring strong {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--text-color);
-    font-family: var(--font-secondary);
-    font-size: 1.1rem;
+.webring-intro {
+    margin: 0 auto var(--space-2);
+    color: var(--skills-color);
+    font-size: var(--text-sm);
 }
 
 .webring-links {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
+    gap: var(--space-2) clamp(0.5rem, 3vw, 1.5rem);
     margin-top: 0.5rem;
 }
 
@@ -1990,10 +1989,32 @@ footer p {
     --sketch-line: var(--sketch-ink);
     color: var(--text-color);
     text-decoration: none;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem clamp(0.6rem, 2.5vw, 1rem);
     border-radius: 4px;
     transition: all 0.3s ease;
     font-size: 1rem;
+}
+
+/* Pen-drawn arrows and a die: stroked, not filled */
+.webring-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    white-space: nowrap;
+}
+
+.webring-glyph {
+    height: 1.35em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.webring-glyph .pip {
+    fill: currentColor;
+    stroke: none;
 }
 
 .webring-links a:hover {
@@ -2434,20 +2455,9 @@ footer p {
         margin-top: 1.5rem;
     }
 
-    .webring strong {
-        font-size: 0.9rem;
-    }
-
-    .webring-links {
-        gap: 0.75rem;
-        flex-wrap: wrap;
-    }
-
     .webring-links a {
         font-size: 0.9rem;
-        padding: 0.4rem 0.8rem;
-        flex: 1;
-        min-width: 80px;
+        padding: 0.4rem 0.6rem;
     }
 
     .book-info h3 {
