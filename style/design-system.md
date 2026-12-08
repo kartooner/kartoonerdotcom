@@ -186,7 +186,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 
 ### Dividers
 
-Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), or splits a card's picture from its text. Where two big sections need more than space, use `.sketch-ticks`, not a line. To group one section, use `.sketch-band`, not a box.
+Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), gives a drawing ground to stand on (the horizon under the About arcade, which also closes the bio), or splits a card's picture from its text. Where two big sections need more than space, use `.sketch-ticks`, not a line. To group one section, use `.sketch-band`, not a box.
 
 Every drawn line on the site is the same 6px stroke (`--hand-rule-a` or `--hand-rule-b`) in a different ink. Alternate the two strokes so lines next to each other don't repeat. For new work, use `.hand-rule` and recolor it with `--hand-rule-color`. For a vertical line, such as a timeline, tile `--hand-rule-v` down a 6px-wide element.
 
