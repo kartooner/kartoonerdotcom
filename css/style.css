@@ -1971,12 +1971,10 @@ footer p {
     text-align: center;
 }
 
-.webring strong {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--text-color);
-    font-family: var(--font-secondary);
-    font-size: 1.1rem;
+.webring-intro {
+    margin: 0 auto var(--space-2);
+    color: var(--skills-color);
+    font-size: var(--text-sm);
 }
 
 .webring-links {
