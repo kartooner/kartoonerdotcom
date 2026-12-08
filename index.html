@@ -134,13 +134,11 @@
             color: var(--accent-color);
         }
 
-        /* Lead-in to /projects after the work history */
+        /* Lead-in to /projects: one line closing the work history */
         .home-next {
+            margin: 0;
             padding-bottom: var(--space-12);
-        }
-
-        .home-next .experience-intro {
-            margin: 0 0 var(--space-4);
+            font-size: var(--text-lg);
         }
 
         /* Sketchbook texture (.sketch-texture in style.css) */
@@ -330,13 +328,7 @@
                 </div>
             </div>
 
-            <div class="experience-header home-next">
-                <h2>After hours</h2>
-                <div>
-                    <p class="experience-intro">Outside of work I keep making things: Viking, a set of design skills for AI tools, and a few small games.</p>
-                    <a href="/projects" class="sketch-button">See my projects<span aria-hidden="true">&rarr;</span></a>
-                </div>
-            </div>
+            <p class="home-next">Outside of work I keep making things: Viking, a set of design skills for AI tools, and a few small games. <a href="/projects">See my projects<span aria-hidden="true"> &rarr;</span></a></p>
 
             <div class="sketch-texture" aria-hidden="true"></div>
         </main>
