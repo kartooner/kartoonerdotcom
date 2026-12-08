@@ -425,7 +425,7 @@ Set by `js/seasonal-loader.js` as `<html data-<season>="true">` (preview any sea
 | Cartridge Rough | `--font-secondary` | Headings `h1` to `h6` (the default for all headings) |
 | Cartridge Regular | `--font-display` | Rare display use |
 
-Headings use `font-weight: 500`. Body is `--text-base` at `--leading-normal`; long reading uses `--leading-relaxed`. Use sentence case for headings and UI labels.
+Headings use `font-weight: 500`. Every paragraph, list item, excerpt and card description uses `--leading-relaxed` (1.625), at every size and width, so text keeps one rhythm across pages. Don't set a literal line height on prose. `--leading-normal` is for tables, code and UI controls; headings use 1.1 to 1.3. Use sentence case for headings and UI labels.
 
 ## Hand-drawn kit
 
@@ -532,7 +532,7 @@ The home page intro and About bio open with a larger line in Cartridge (`.bio-hi
 | Page header | `.page-header` | Every main page except Home and About, which open with their own intro |
 | Section heading | `.section-heading` | /thanks, /voice-acting, /privacy, journal entries. /about styles its `h2`s the same way; Home and /projects use the same size and color, with drawn lines between sections instead of under each heading |
 | Buttons | `.sketch-button`, `.sketch-button.is-primary` | /projects, /contact, 404, journal entries ("View all posts") |
-| Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text). Up to 750px wide, the Menu button is a padded button with a light fill and a rough pen edge |
+| Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text). Up to 750px wide, the Menu button is a full-width padded button with a light fill and a rough pen edge, and the theme toggle sits below it on the right (beside the close button when the menu is open) |
 | Theme toggle | `partials/theme-toggle.html`, `.theme-toggle` | Fixed top right, saves to `localStorage.theme` |
 | Footer | `partials/footer.html` | Drawn top edge. Carries the `#sketch-outline` filter and the crest (or the seasonal icon in its place) |
 | Cards | `.experiment-card` (/games), `.book-card` (/recommended-books), in `css/style.css` | Both use `.sketch-frame`. Picture on top, then the text. Game cards draw a line between the two and carry a tag; book covers sit on a light panel, and the card lifts a little on hover because it opens a larger view. The page sets the grid |

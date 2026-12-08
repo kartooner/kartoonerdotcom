@@ -62,7 +62,7 @@ h1, h2, h3 {
 
 .post-content p:first-of-type {
     font-size: var(--text-lg);
-    line-height: var(--leading-normal);
+    line-height: var(--leading-relaxed);
 }
 
 /* Code styling */
@@ -255,7 +255,7 @@ blockquote p.source::before {
     font-size: 1rem;
     color: var(--text-color-secondary, var(--skills-color));
     margin-bottom: 0.75rem;
-    line-height: 1.4;
+    line-height: var(--leading-relaxed);
 }
 
 .info-section-row {
@@ -407,7 +407,7 @@ blockquote p.source::before {
 .journal-snippet-excerpt {
     margin: 0 0 var(--space-2);
     color: var(--text-color);
-    line-height: var(--leading-normal);
+    line-height: var(--leading-relaxed);
 }
 
 .journal-snippet-meta {

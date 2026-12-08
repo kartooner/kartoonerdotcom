@@ -410,7 +410,7 @@ h6 {
 p {
     font-size: var(--text-base);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     /* 25.6px ≈ 24px (3 baseline units) */
     margin-top: 0;
     margin-bottom: var(--space-3);
@@ -423,7 +423,7 @@ ul,
 ol {
     font-size: var(--text-base);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     margin-top: 0;
     margin-bottom: var(--space-3);
     /* 24px - 3 baseline units */
@@ -1338,7 +1338,7 @@ header {
 .bio {
     font-family: var(--font-main);
     font-size: 1.05rem;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     margin-bottom: 2rem;
 }
 
@@ -1415,7 +1415,7 @@ header {
 
 .philosophy-column p {
     font-size: 1.05rem;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     color: var(--text-color);
 }
 
@@ -1446,7 +1446,7 @@ header {
     margin-bottom: 0.75rem;
     font-size: 1.05rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: var(--leading-relaxed);
     color: var(--text-color);
 }
 
@@ -1535,7 +1535,7 @@ header {
 .link-info p {
     color: var(--text-color);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     max-width: 60ch;
     margin: 0 auto;
 }
@@ -1609,7 +1609,7 @@ header {
     color: var(--skills-color) !important;
     max-width: 600px;
     margin: 0 auto 2rem !important;
-    line-height: 1.6 !important;
+    line-height: var(--leading-relaxed) !important;
     text-align: center !important;
     font-weight: normal !important;
     font-family: var(--font-main) !important;
@@ -1780,7 +1780,7 @@ header {
 .book-info p {
     color: var(--text-color);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     margin: 0 0 1rem 0;
 }
 
@@ -2664,7 +2664,7 @@ footer p {
 /* Typography Enhancements - Homepage Only */
 .page-home .bio {
     font-size: var(--text-base);
-    line-height: 1.7;
+    line-height: var(--leading-relaxed);
     margin-bottom: 0;
     max-width: none;
     color: var(--text-color);
@@ -2682,6 +2682,14 @@ footer p {
 
 .page-home h1 {
     margin-bottom: var(--space-4);
+}
+
+/* Phones: the greeting stays clearly bigger than the lead line below it
+   (the site-wide mobile h1 rule is !important, so this has to be too) */
+@media (max-width: 768px) {
+    .page-home h1 {
+        font-size: var(--text-5xl) !important;
+    }
 }
 
 .page-home h2.current-role {
@@ -2712,7 +2720,7 @@ footer p {
 /* Design philosophy inline column */
 .page-home .philosophy-inline p {
     font-size: var(--text-base);
-    line-height: 1.65;
+    line-height: var(--leading-relaxed);
     margin-bottom: 28px;
     color: var(--text-color);
     font-weight: 400;
@@ -2742,7 +2750,7 @@ footer p {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-2);
 }
 
 /* Icon left, label wraps beside it; row grows with content */
@@ -2761,7 +2769,8 @@ footer p {
     content: "";
     position: static;
     flex: 0 0 11px;
-    margin-top: 5px;
+    /* Centered on the first line: half of (line height - icon) */
+    margin-top: calc((var(--leading-relaxed) * 1em - 11px) / 2);
     width: 11px;
     height: 11px;
     background-color: var(--accent-color);
@@ -2796,7 +2805,7 @@ footer p {
 /* Supporting text: reads smaller than the Design philosophy body copy */
 .page-home .experience-intro {
     font-size: 16px;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     color: var(--text-color);
     margin-top: 0;
     margin-bottom: 0;
@@ -3111,12 +3120,12 @@ footer {
 /* Mobile Menu button: a padded button with a light fill and a rough
    pen edge, so it doesn't float on its own */
 @media (max-width: 750px) {
-    /* Mostly full width: from the left margin to just short of the theme
-       toggle, on the same row and at the same height as it */
+    /* Full width, between the page margins. The theme toggle sits
+       below it, on the right */
     .mobile-menu-toggle {
         isolation: isolate;
         left: 2rem;
-        right: calc(2rem + 48px + var(--space-1));
+        right: 2rem;
         top: 1.5rem;
         transform: none;
         min-height: 44px;
@@ -3144,14 +3153,31 @@ footer {
     .mobile-menu-toggle:focus-visible::before {
         border-color: var(--accent-color);
     }
+
+    .theme-toggle {
+        top: calc(1.5rem + 44px + var(--space-1));
+    }
+
+    /* Menu open: back up beside the close button, clear of the links */
+    body:has(.nav-links.mobile-menu-open) .theme-toggle {
+        top: var(--space-1);
+    }
 }
 
 @media (max-width: 500px) {
     .mobile-menu-toggle {
         left: 1rem;
-        right: calc(1rem + 48px + var(--space-1));
+        right: 1rem;
         top: 1rem;
         min-height: 48px;
+    }
+
+    .theme-toggle {
+        top: calc(1rem + 48px + var(--space-1));
+    }
+
+    body:has(.nav-links.mobile-menu-open) .theme-toggle {
+        top: var(--space-1);
     }
 }
 
@@ -3281,7 +3307,7 @@ footer {
     font-size: 0.9rem;
     color: var(--text-color);
     margin: 0;
-    line-height: 1.4;
+    line-height: var(--leading-relaxed);
 }
 
 /* Books open a lightbox: the card lifts and the cover grows a little */
@@ -3417,7 +3443,7 @@ button.sketch-frame:hover {
     max-width: 600px;
     margin: 0 auto;
     font-size: 1.1rem;
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     color: var(--skills-color);
 }
 
