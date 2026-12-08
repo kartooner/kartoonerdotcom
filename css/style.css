@@ -2883,7 +2883,8 @@ footer p {
 
 .page-home .experience-grid .experience p {
     margin: 0;
-    opacity: 0.75;
+    font-family: var(--font-secondary);
+    font-weight: 500;
 }
 
 .page-home .experience-grid .experience h3 {
