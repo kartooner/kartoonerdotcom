@@ -37,8 +37,8 @@ test.describe('About page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('About me');
   });
 
-  test('shows career timeline section', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'The journey so far' })).toBeVisible();
+  test('shows recent writing section', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Recent writing' })).toBeVisible();
   });
 
   test('avatar image loads', async ({ page }) => {

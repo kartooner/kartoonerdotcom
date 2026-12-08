@@ -235,7 +235,7 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
 }
 
 /* A pen-drawn horizon behind the cabinet, a little above its feet: grounds it,
-   and splits the bio from the timeline. The bottom margin makes up the lift. */
+   and closes the bio. The bottom margin makes up the lift. */
 .arcade-horizon {
     --horizon-lift: 48px;
     width: 100%;
@@ -328,12 +328,6 @@ main:has(> .about-sketch) {
     color: var(--accent-color);
 }
 
-.career-timeline {
-    margin-top: var(--space-8);
-    padding-top: 0;
-}
-
-.career-timeline h2,
 .reading-section h2,
 .animate-fade-in.recently-watched h2 {
     font-size: var(--text-lg);
@@ -345,7 +339,6 @@ main:has(> .about-sketch) {
     font-weight: 700;
 }
 
-.timeline-intro,
 .section-intro {
     color: var(--skills-color);
     font-size: var(--text-sm);
@@ -478,101 +471,6 @@ main:has(> .about-sketch) {
     padding: var(--space-6);
     color: var(--skills-color);
     font-size: var(--text-base);
-}
-
-/* Drawn timeline: a sketchy line joins pen-drawn dots.
-   Each row draws the line down to the next row's dot. */
-.timeline {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    padding-left: var(--space-5);
-    max-width: none;
-}
-
-.timeline-item {
-    display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: var(--space-3);
-    align-items: baseline;
-    padding: var(--space-1) 0;
-    position: relative;
-}
-
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    left: calc(-1 * var(--space-5));
-    top: calc(var(--space-1) + 4px);
-    width: 16px;
-    height: 16px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    background: var(--bg-color);
-    border: 2px solid var(--accent-color);
-    filter: url(#sketch-outline);
-    z-index: 1;
-}
-
-.timeline-item:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    left: calc(-1 * var(--space-5) + 5px);
-    top: calc(var(--space-1) + 12px);
-    height: 100%;
-    width: 6px;
-    background: rgba(var(--accent-rgb), 0.45);
-    -webkit-mask: var(--hand-rule-v) 0 0 / 6px 160px repeat-y;
-    mask: var(--hand-rule-v) 0 0 / 6px 160px repeat-y;
-}
-
-.timeline-item:nth-child(2n)::after {
-    -webkit-mask-position: 0 80px;
-    mask-position: 0 80px;
-}
-
-.timeline-item.current::before {
-    background: var(--accent-color);
-}
-
-.timeline-year {
-    font-family: var(--font-secondary);
-    font-size: var(--text-base);
-    color: var(--accent-color);
-    font-weight: 600;
-    line-height: 1.4;
-}
-
-.timeline-role {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.4;
-}
-
-.timeline-title {
-    font-family: var(--font-secondary);
-    color: var(--text-color);
-    font-size: 1.1rem;
-    font-weight: 500;
-}
-
-.timeline-company,
-a.timeline-company {
-    align-self: flex-start;
-    color: var(--skills-color);
-    font-size: var(--text-sm);
-    text-decoration: underline;
-}
-
-a.timeline-company:hover {
-    color: var(--accent-color);
-}
-
-@media (max-width: 500px) {
-    .timeline-item {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2px;
-    }
 }
 
 /* Recent writing: plain section like the others, no box */

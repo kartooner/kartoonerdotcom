@@ -58,7 +58,7 @@ The hand-drawn inks. Only `--rule-accent` changes with the season, because it fo
 | `--rule-footer` | The footer's top edge |
 | `--rule-accent` | Section breaks on the home page: the accent at 35% |
 | `--hand-rule-a`, `--hand-rule-b` | The two drawn-line shapes, as SVG masks. Color them with `background` |
-| `--hand-rule-v` | A drawn line running down, for vertical timelines (About, Projects). Tile it on a 6px-wide element: `mask: var(--hand-rule-v) 0 0 / 6px 160px repeat-y` |
+| `--hand-rule-v` | A drawn line running down, for vertical timelines (the Viking council on phones). Tile it on a 6px-wide element: `mask: var(--hand-rule-v) 0 0 / 6px 160px repeat-y` |
 
 For tints of the accent, use `rgba(var(--accent-rgb), <alpha>)`. Common alphas: 0.07 fills, 0.12 chips, 0.3 to 0.45 lines.
 
@@ -190,9 +190,9 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 
 ### Dividers
 
-Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), gives a drawing a horizon (the line behind the About arcade, which also closes the bio), or splits a card's picture from its text. Where two big sections need more than space, use `.sketch-ticks`, not a line. To group one section, use `.sketch-band`, not a box.
+Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the Viking council), gives a drawing a horizon (the line behind the About arcade, which also closes the bio), or splits a card's picture from its text. Where two big sections need more than space, use `.sketch-ticks`, not a line. To group one section, use `.sketch-band`, not a box.
 
-Every drawn line on the site is the same 6px stroke (`--hand-rule-a` or `--hand-rule-b`) in a different ink. Alternate the two strokes so lines next to each other don't repeat. For new work, use `.hand-rule` and recolor it with `--hand-rule-color`. For a vertical line, such as a timeline, tile `--hand-rule-v` down a 6px-wide element.
+Every drawn line on the site is the same 6px stroke (`--hand-rule-a` or `--hand-rule-b`) in a different ink. Alternate the two strokes so lines next to each other don't repeat. For new work, use `.hand-rule` and recolor it with `--hand-rule-color`. For a vertical line, such as the Viking council on phones, tile `--hand-rule-v` down a 6px-wide element.
 
 | Where | Ink |
 | --- | --- |

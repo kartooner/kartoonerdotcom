@@ -27,7 +27,7 @@ Not in the nav or footer, but linked from pages:
 | URL | Folder | What it is | Design system? |
 | --- | --- | --- | --- |
 | `/` | `index.html` | Home: intro, skills, work experience, Viking link | Yes |
-| `/about` | `about/` (own `styles.css`) | Bio, avatar with pen ring, career timeline, recent writing (Medium, cached in `data/`), movies (Letterboxd) | Yes |
+| `/about` | `about/` (own `styles.css`) | Bio, avatar with pen ring, arcade, recent writing (Medium, cached in `data/`), movies (Letterboxd) | Yes |
 | `/journal` | `journal/` | Journal index by year. `?tag=` filters by tag | Yes |
 | `/entry/<slug>.html` | `entry/` | Journal entries. **Generated** from `stories/` by `scripts/journal-cms.js`; edit the story, not the HTML | Yes (`css/entry.css`) |
 | `/voice-acting` | `voice-acting/` | Voice demos | Yes |
