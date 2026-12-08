@@ -331,7 +331,7 @@
                 <p>Reusable classes in <code>css/style.css</code>. They need the <code>#sketch-outline</code> filter, which the footer partial puts on every page. Every example below is the real class, not a copy.</p>
 
                 <h3 id="dividers">Dividers</h3>
-                <p class="small">Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), or splits a card’s picture from its text. Where two big sections need more than space, use <code>.sketch-ticks</code>, not a line.</p>
+                <p class="small">Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), or splits a card’s picture from its text. Where two big sections need more than space, use <code>.sketch-ticks</code>, not a line. To group one section, use <code>.sketch-band</code>, not a box.</p>
                 <p class="small">Every drawn line on the site is the same 6px stroke (<code>--hand-rule-a</code> or <code>--hand-rule-b</code>) in a different ink. Alternate the two strokes so lines next to each other don’t repeat. For new work, use <code>.hand-rule</code> and recolor it with <code>--hand-rule-color</code>. For a vertical line, such as a timeline, tile <code>--hand-rule-v</code> down a 6px-wide element.</p>
                 <div class="scroll">
                     <table class="sg-specimens">
@@ -374,6 +374,13 @@
                     <div class="sketch-ticks" aria-hidden="true"></div>
                 </div>
                 <pre><code>&lt;div class="sketch-ticks" aria-hidden="true"&gt;&lt;/div&gt;</code></pre>
+
+                <h3><code>.sketch-band</code></h3>
+                <p class="small">A soft accent tint behind one section, the full width of the window, with the footer’s wobbly edge on top and bottom. A little stronger on dark paper. Groups a section without boxing it. Once per page at most: only the home skills row today.</p>
+                <div class="demo sketch-band" style="padding: var(--space-5) 0;">
+                    <p class="small" style="margin: 0;">Leadership, Specialties and Design philosophy sit on this.</p>
+                </div>
+                <pre><code>&lt;div class="skills-row sketch-band"&gt;…&lt;/div&gt;</code></pre>
 
                 <h3><code>.sketch-shadow</code></h3>
                 <p class="small">Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art, so a figure stands on the page instead of floating. Arcade Erik on /about.</p>
