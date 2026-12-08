@@ -233,6 +233,32 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     margin-bottom: var(--space-8);
 }
 
+/* Closing sketch: an oversized line of lettering from Erik's sketchbook,
+   a faint texture behind the bottom of the page, colored by the theme */
+main:has(> .about-sketch) {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: var(--space-8);
+}
+
+.about-sketch {
+    position: absolute;
+    z-index: -1;
+    right: calc(50% - 50vw + 3vw);
+    bottom: 0;
+    width: clamp(340px, 72vw, 1040px);
+    aspect-ratio: 763 / 445;
+    pointer-events: none;
+    background: var(--text-color);
+    opacity: 0.1;
+    -webkit-mask: url("../assets/images/marks/about-lettering.png") 0 0 / contain no-repeat;
+    mask: url("../assets/images/marks/about-lettering.png") 0 0 / contain no-repeat;
+}
+
+[data-theme="dark"] .about-sketch {
+    opacity: 0.12;
+}
+
 .currently-reading {
     margin-top: var(--space-8);
     padding: 0;
