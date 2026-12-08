@@ -441,6 +441,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | `.sketch-ticks` | Three short accent pen strokes, 32px: the motion lines that flick out when you boop a drawing in Plooka, drawn still. Put it on an empty `div` with `aria-hidden="true"` | A break between big side-by-side sections where space alone isn't enough. On /projects, and as an opener above the first line of /about |
 | `.sketch-band` | A soft accent tint behind one section, the full width of the window, with the footer's wobbly edge on top and bottom. A little stronger on dark paper | Grouping one section without boxing it. Once per page at most: only the home skills row today |
 | `.sketch-shadow` | Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art | A figure or object that should stand on the page instead of floating (Arcade Erik on /about) |
+| `.sketch-texture` | One of Erik's sketchbook drawings, oversized and faint (10%, 12% on dark paper) in `--text-color`, low on the page and running into the footer. `<main>` keeps room at the bottom so it never sits over content. Set `--texture`, `--texture-ratio` and `--texture-h` on `<main>`; add `.is-left` for the left side | Texture and personality, readable but not content. One per page: the taco truck on home, the rat on /contact, the knight on /projects, the ghost on 404 (About and Journal have their own versions) |
 
 ```html
 <hr class="hand-rule">
@@ -455,6 +456,8 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 <div class="sketch-ticks" aria-hidden="true"></div>
 
 <div class="skills-row sketch-band">…</div>
+
+<div class="sketch-texture" aria-hidden="true"></div>
 
 <a class="sketch-button" href="/games">See more games</a>
 <button class="sketch-button is-primary" type="submit">Send message</button>
