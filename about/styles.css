@@ -123,6 +123,11 @@
 }
 
 /* First bio paragraph uses display font */
+/* Plooka ticks flick out just above the opening line */
+.about-intro .intro-ticks {
+    margin: 0 0 var(--space-2) calc(-1 * var(--space-1));
+}
+
 .about-intro .intro-text {
     font-family: var(--font-secondary);
     font-size: var(--text-2xl);
@@ -219,7 +224,22 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
 /* Remove redundant typography styles */
 
 .erik-arcade-stand {
-    margin: var(--space-8) auto;
+    position: relative;
+    z-index: 1;
+    margin: var(--space-8) auto 0;
+}
+
+/* The horizon grounds the cabinet now, so its hatched shadow can sit back */
+.erik-arcade-stand::after {
+    opacity: 0.3;
+}
+
+/* A pen-drawn horizon behind the cabinet, a little above its feet: grounds it,
+   and splits the bio from the timeline. The bottom margin makes up the lift. */
+.arcade-horizon {
+    --horizon-lift: 48px;
+    width: 100%;
+    margin: calc(-1 * var(--horizon-lift)) auto calc(var(--space-8) + var(--horizon-lift) - 6px);
 }
 
 .erik-arcade {
@@ -233,41 +253,64 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     margin-bottom: var(--space-8);
 }
 
-/* Closing sketch: an oversized line of lettering from Erik's sketchbook,
-   a faint texture over the bottom of the page and into the footer, colored by the theme */
+/* Closing sketch: the Viking egg and its line of lettering from Erik's sketchbook,
+   oversized, a faint texture over the bottom of the page and into the footer.
+   --sketch-w is the lettering's width; the egg stands just left of it. */
 main:has(> .about-sketch) {
+    --sketch-w: clamp(340px, 60vw, 700px);
     position: relative;
     padding-bottom: var(--space-8);
 }
 
-.about-sketch {
+.about-sketch,
+.about-sketch-egg {
     position: absolute;
     z-index: 1;
-    right: calc(50% - 50vw + 3vw);
-    bottom: 0;
-    transform: translateY(70%);
-    width: clamp(340px, 60vw, 700px);
-    aspect-ratio: 763 / 445;
     pointer-events: none;
     background: var(--text-color);
     opacity: 0.1;
+}
+
+.about-sketch {
+    right: calc(50% - 50vw + 3vw);
+    bottom: 0;
+    width: var(--sketch-w);
+    aspect-ratio: 763 / 445;
+    transform: translateY(70%);
     -webkit-mask: url("../assets/images/marks/about-lettering.png") 0 0 / contain no-repeat;
     mask: url("../assets/images/marks/about-lettering.png") 0 0 / contain no-repeat;
 }
 
-[data-theme="dark"] .about-sketch {
+/* The egg only shows on wider screens, standing left of the line */
+.about-sketch-egg {
+    display: none;
+    height: clamp(160px, 20vw, 250px);
+    aspect-ratio: 524 / 500;
+    -webkit-mask: url("../assets/images/marks/about-egg.png") 0 0 / contain no-repeat;
+    mask: url("../assets/images/marks/about-egg.png") 0 0 / contain no-repeat;
+}
+
+[data-theme="dark"] .about-sketch,
+[data-theme="dark"] .about-sketch-egg {
     opacity: 0.12;
 }
 
-/* Wider screens: more room under the movies so the line reads clear of the cards */
-@media (min-width: 769px) {
+/* Tablets and up: more room under the movies so the line reads clear of the cards,
+   and the egg stands on the footer edge at the left, the line on the right */
+@media (min-width: 640px) {
     main:has(> .about-sketch) {
+        --sketch-w: clamp(340px, 60vw, 760px);
         padding-bottom: calc(var(--space-12) + var(--space-8));
     }
 
     .about-sketch {
-        width: clamp(340px, 60vw, 760px);
         transform: translateY(65%);
+    }
+
+    .about-sketch-egg {
+        display: block;
+        left: 0;
+        bottom: calc(-1 * var(--space-4));
     }
 }
 
