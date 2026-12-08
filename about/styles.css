@@ -229,6 +229,11 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     margin: var(--space-8) auto 0;
 }
 
+/* The horizon grounds the cabinet now, so its hatched shadow can sit back */
+.erik-arcade-stand::after {
+    opacity: 0.3;
+}
+
 /* A pen-drawn horizon behind the cabinet, a little above its feet: grounds it,
    and splits the bio from the timeline. The bottom margin makes up the lift. */
 .arcade-horizon {
