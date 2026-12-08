@@ -659,13 +659,15 @@ button:focus-visible {
     box-shadow: 0 0 0 1px var(--bg-color);
 }
 
-/* Tag links - override global link hover/visited styling */
+/* Tag links - override global link hover/visited styling. Text color,
+   not accent: accent text on the tinted chip (css/entry.css) falls under
+   AA contrast */
 .tag,
 .tag:visited,
 .tag:hover,
 .tag:focus,
 .tag:active {
-    color: var(--bg-color) !important;
+    color: var(--text-color) !important;
     text-decoration: none !important;
     opacity: 1 !important;
 }

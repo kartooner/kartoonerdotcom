@@ -409,7 +409,7 @@ blockquote p.source::before {
     border-radius: 99px;
     font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--accent-color);
+    color: var(--text-color);
     background: none;
     text-decoration: none;
 }

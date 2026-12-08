@@ -270,7 +270,7 @@ The home page intro and About bio open with a larger line in Cartridge (`.bio-hi
 | `.sketch-chip` | Kit chip. Use it for new labels and statuses |
 | `.status-badge` | Current job on the home page |
 | `.experience-chip` | Icon beside each job on the home page |
-| `.tag` (`css/entry.css`) | Journal entries. Looks like `.sketch-chip`, sized up to tap. Links to `/journal?tag=` |
+| `.tag` (`css/entry.css`) | Journal entries. The `.sketch-chip` shape, sized up to tap, with text in `--text-color` (accent text on the tinted fill falls under AA). Links to `/journal?tag=` |
 | `.category-tag` (`about/styles.css`) | Medium articles on /about |
 | `.experiment-tag` | Label on a game card. Plain text, no chip, sentence case ("Three.js game") |
 | `.theme-toggle` | Every page. Rough outline in `--sketch-ink`, accent on hover |
