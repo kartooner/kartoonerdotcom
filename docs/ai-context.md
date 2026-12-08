@@ -314,7 +314,7 @@ Everything on the site sounds like one person talking.
 
 ## Logo mark
 
-The kartooner crest is the site's logo mark: a gold helm over a four-part shield, Erik's mark since the mid-2000s. Pencil for drawing, smiley for staying positive, question mark for accepting some ambiguity, inkwell to go with the pencil.
+The kartooner crest is the site's logo mark: a gold helm over a four-part shield, Erik's mark since the mid-2000s. The quarters are red, purple, blue and green, each with one of Erik's own pen drawings: pencil for drawing, smiley for staying positive, question mark for accepting some ambiguity, inkwell to go with the pencil.
 
 | | |
 | --- | --- |
