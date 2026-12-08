@@ -3111,9 +3111,16 @@ footer {
 /* Mobile Menu button: a padded button with a light fill and a rough
    pen edge, so it doesn't float on its own */
 @media (max-width: 750px) {
+    /* Mostly full width: from the left margin to just short of the theme
+       toggle, on the same row and at the same height as it */
     .mobile-menu-toggle {
         isolation: isolate;
-        padding: var(--space-1) var(--space-5);
+        left: 2rem;
+        right: calc(2rem + 48px + var(--space-1));
+        top: 1.5rem;
+        transform: none;
+        min-height: 44px;
+        padding: 0 var(--space-3);
         border-radius: 6px;
     }
 
@@ -3136,6 +3143,15 @@ footer {
     .mobile-menu-toggle:hover::before,
     .mobile-menu-toggle:focus-visible::before {
         border-color: var(--accent-color);
+    }
+}
+
+@media (max-width: 500px) {
+    .mobile-menu-toggle {
+        left: 1rem;
+        right: calc(1rem + 48px + var(--space-1));
+        top: 1rem;
+        min-height: 48px;
     }
 }
 
