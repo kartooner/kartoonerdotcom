@@ -425,7 +425,7 @@ Set by `js/seasonal-loader.js` as `<html data-<season>="true">` (preview any sea
 | Cartridge Rough | `--font-secondary` | Headings `h1` to `h6` (the default for all headings) |
 | Cartridge Regular | `--font-display` | Rare display use |
 
-Headings use `font-weight: 500`. Body is `--text-base` at `--leading-normal`; long reading uses `--leading-relaxed`. Use sentence case for headings and UI labels.
+Headings use `font-weight: 500`. Every paragraph, list item, excerpt and card description uses `--leading-relaxed` (1.625), at every size and width, so text keeps one rhythm across pages. Don't set a literal line height on prose. `--leading-normal` is for tables, code and UI controls; headings use 1.1 to 1.3. Use sentence case for headings and UI labels.
 
 ## Hand-drawn kit
 
