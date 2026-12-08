@@ -390,14 +390,14 @@
                 <pre><code>&lt;div class="sketch-shadow"&gt;&lt;img src="…" alt="…"&gt;&lt;/div&gt;</code></pre>
 
                 <h3><code>.sketch-texture</code></h3>
-                <p class="small">One of Erik’s sketchbook drawings, oversized and faint (10%, 12% on dark paper) in the text color, low on the page and running into the footer. Readable, but there for texture and personality. <code>&lt;main&gt;</code> keeps room at the bottom so it never sits over content. One per page: the popcorn pals on home, the rat on /contact, the knight on /projects, the ghost on 404.</p>
+                <p class="small">One of Erik’s sketchbook drawings, oversized and faint (10%, 12% on dark paper) in the text color, sitting on the bottom-right corner of the page’s last section. Readable, but there for texture and personality. <code>&lt;main&gt;</code> keeps room at the bottom so it never sits over content. One per page: the popcorn pals on home, the rat on /contact, the knight on /projects, the ghost on 404.</p>
                 <pre><code>#main-content {
     --texture: url("/assets/images/marks/sketch-rat-desk.png");
     --texture-ratio: 380 / 440;
     --texture-h: clamp(200px, 28vw, 380px);
 }
 
-&lt;!-- last child of &lt;main&gt;; add .is-left for the left side --&gt;
+&lt;!-- last child of &lt;main&gt; --&gt;
 &lt;div class="sketch-texture" aria-hidden="true"&gt;&lt;/div&gt;</code></pre>
 
                 <h3>Pen ring</h3>
