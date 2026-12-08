@@ -134,37 +134,6 @@
             color: var(--accent-color);
         }
 
-        /* The taco truck from Erik's sketchbook, faint, in the bottom-right
-           corner of the tinted band: above the tint, behind the text */
-        .skills-row.sketch-band {
-            --truck-h: clamp(96px, 9vw, 130px);
-            /* room under the text so the truck never sits behind it */
-            padding-bottom: calc(var(--truck-h) + var(--space-3));
-        }
-
-        .skills-row.sketch-band::after {
-            z-index: -2;
-        }
-
-        .skills-row.sketch-band::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            right: calc(50% - 50vw + 3vw);
-            bottom: 12px;
-            height: var(--truck-h);
-            aspect-ratio: 512 / 360;
-            pointer-events: none;
-            background: var(--text-color);
-            opacity: 0.1;
-            -webkit-mask: url("/assets/images/marks/sketch-taco-truck.png") 0 0 / contain no-repeat;
-            mask: url("/assets/images/marks/sketch-taco-truck.png") 0 0 / contain no-repeat;
-        }
-
-        [data-theme="dark"] .skills-row.sketch-band::before {
-            opacity: 0.12;
-        }
-
         /* Sketchbook texture (.sketch-texture in style.css) */
         #main-content {
             --texture: url("/assets/images/marks/sketch-popcorn-pals.png");
