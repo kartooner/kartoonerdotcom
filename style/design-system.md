@@ -155,11 +155,13 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 
 | Class | What it does | Use for |
 | --- | --- | --- |
-| `.hand-rule` | A drawn horizontal line, 6px tall, in `--rule-ink`. Add `.is-b` for the second stroke and `.is-flip` to mirror it. Recolor with `--hand-rule-color` | Section dividers. Alternate A and B so lines don't repeat |
+| `.hand-rule` | A drawn horizontal line, 6px tall, in `--rule-ink`. Add `.is-b` for the second stroke and `.is-flip` to mirror it. Recolor with `--hand-rule-color` | Rarely (see Dividers). Alternate A and B so lines don't repeat |
 | `.sketch-frame` | A 2px pen frame drawn over the element's edge in `--sketch-ink`. On a link or button it turns accent on hover. Override `--sketch-line` to recolor | Cards, image tiles |
 | `.sketch-fill` | A rough tinted fill with a 4px drawn accent edge on the left, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
 | `.sketch-chip` | A small rough pill: text color on an accent-tinted fill, drawn accent edge. Accent text on the tint falls under AA, so the text stays `--text-color` | Labels, statuses, counts |
 | `.sketch-button` | A pill with a pen outline, 44px tall. Accent on hover. Add `.is-primary` for a filled accent pill | Every button and button-like link. `.is-primary` only for the one main action on a page, like a form's submit |
+| `.sketch-ticks` | Three short accent pen strokes, 32px: the motion lines that flick out when you boop a drawing in Plooka, drawn still. Put it on an empty `div` with `aria-hidden="true"` | A break between big side-by-side sections where space alone isn't enough. Only /projects today |
+| `.sketch-band` | A soft accent tint behind one section, the full width of the window, with the footer's wobbly edge on top and bottom. A little stronger on dark paper | Grouping one section without boxing it. Once per page at most: only the home skills row today |
 | `.sketch-shadow` | Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art | A figure or object that should stand on the page instead of floating (Arcade Erik on /about) |
 
 ```html
@@ -172,6 +174,10 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 
 <span class="sketch-chip">New</span>
 
+<div class="sketch-ticks" aria-hidden="true"></div>
+
+<div class="skills-row sketch-band">…</div>
+
 <a class="sketch-button" href="/games">See more games</a>
 <button class="sketch-button is-primary" type="submit">Send message</button>
 
@@ -180,6 +186,8 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 
 ### Dividers
 
+Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), or splits a card's picture from its text. Where two big sections need more than space, use `.sketch-ticks`, not a line. To group one section, use `.sketch-band`, not a box.
+
 Every drawn line on the site is the same 6px stroke (`--hand-rule-a` or `--hand-rule-b`) in a different ink. Alternate the two strokes so lines next to each other don't repeat. For new work, use `.hand-rule` and recolor it with `--hand-rule-color`. For a vertical line, such as a timeline, tile `--hand-rule-v` down a 6px-wide element.
 
 | Where | Ink |
@@ -187,7 +195,6 @@ Every drawn line on the site is the same 6px stroke (`--hand-rule-a` or `--hand-
 | `.hand-rule`: new work | `--rule-ink` |
 | `.hand-rule.is-b`: the second stroke. `.is-flip` mirrors either | `--rule-ink` |
 | Under the nav, every page. Hidden where the doodle lines or Christmas lights sit right below it | `--rule-nav` |
-| Between sections on the home page | `--rule-accent` |
 | Inside a game card, between picture and text. Turns accent on hover | `--sketch-line` |
 | Between rows of the mobile menu | `--rule-ink` |
 | Top edge of the footer, every page. Fill and line share one wobbly path | `--rule-footer`, `--footer-edge-line` |
@@ -240,7 +247,7 @@ Every main page reads in the same order. Don't skip a level or invent a new one.
 | Level | Looks like | Class |
 | --- | --- | --- |
 | Page header | Centered title in the accent color (Cartridge, the `h1` size), then one short intro line in `--skills-color` | `.page-header` (a `<header>` holding the `h1` and one `p`) |
-| Section heading | Small, bold, accent, letter-spaced, with a drawn line under it | `.section-heading` on the `h2` |
+| Section heading | Small, bold, accent, letter-spaced. No line under it: the space above sets it off | `.section-heading` on the `h2` |
 | Item title | A book, game, project or post name. `--text-color`, weight 500, Cartridge. Not `--heading-color`: the seasons tint it, and titles stay dark | Set by the component (`.experiment-card h2`, `.project-title`, ...) |
 | Body | `--text-color`, Manrope | Global |
 | Label and meta | Small, `--skills-color`, sentence case. Never all-caps | `.experiment-tag`, `.entry-meta`, `.sketch-chip` |
@@ -252,7 +259,7 @@ The home page intro and About bio open with a larger line in Cartridge (`.bio-hi
 | --- | --- | --- |
 | Page container | `.container` (wide), `.container-narrow` (forms, reading) | |
 | Page header | `.page-header` | Every main page except Home and About, which open with their own intro |
-| Section heading | `.section-heading` | /thanks, /voice-acting, /privacy, journal entries. /about styles its `h2`s the same way; Home and /projects use the same size and color, with drawn lines between sections instead of under each heading |
+| Section heading | `.section-heading` | /thanks, /voice-acting, /privacy, journal entries. /about styles its `h2`s the same way; Home and /projects use the same size and color. /projects puts `.sketch-ticks` between its two sections |
 | Buttons | `.sketch-button`, `.sketch-button.is-primary` | /projects, /contact, 404, journal entries ("View all posts") |
 | Navigation | `partials/navigation.html` | Baked into each page. Current page gets `.current` (desktop squiggle, mobile accent text). Up to 750px wide, the Menu button is a full-width padded button with a light fill and a rough pen edge, and the theme toggle sits below it on the right (beside the close button when the menu is open) |
 | Theme toggle | `partials/theme-toggle.html`, `.theme-toggle` | Fixed top right, saves to `localStorage.theme` |

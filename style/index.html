@@ -331,6 +331,7 @@
                 <p>Reusable classes in <code>css/style.css</code>. They need the <code>#sketch-outline</code> filter, which the footer partial puts on every page. Every example below is the real class, not a copy.</p>
 
                 <h3 id="dividers">Dividers</h3>
+                <p class="small">Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), or splits a card’s picture from its text. Where two big sections need more than space, use <code>.sketch-ticks</code>, not a line. To group one section, use <code>.sketch-band</code>, not a box.</p>
                 <p class="small">Every drawn line on the site is the same 6px stroke (<code>--hand-rule-a</code> or <code>--hand-rule-b</code>) in a different ink. Alternate the two strokes so lines next to each other don’t repeat. For new work, use <code>.hand-rule</code> and recolor it with <code>--hand-rule-color</code>. For a vertical line, such as a timeline, tile <code>--hand-rule-v</code> down a 6px-wide element.</p>
                 <div class="scroll">
                     <table class="sg-specimens">
@@ -339,7 +340,7 @@
                             <tr><td><hr class="hand-rule"></td><td><code>.hand-rule</code>: new work</td><td><code>--rule-ink</code></td></tr>
                             <tr><td><hr class="hand-rule is-b"></td><td><code>.hand-rule.is-b</code>: the second stroke. <code>.is-flip</code> mirrors either</td><td><code>--rule-ink</code></td></tr>
                             <tr><td><hr class="hand-rule" style="--hand-rule-color: var(--rule-nav)"></td><td>Under the nav, every page. Hidden where the doodle lines or Christmas lights sit right below it</td><td><code>--rule-nav</code></td></tr>
-                            <tr><td><hr class="hand-rule" style="--hand-rule-color: var(--rule-accent)"></td><td>Between sections on the home page (above <a href="#work-card">Work experience</a>)</td><td><code>--rule-accent</code></td></tr>
+                            <tr><td><hr class="hand-rule" style="--hand-rule-color: var(--rule-accent)"></td>XX<td><code>--rule-accent</code></td></tr>
                             <tr><td><hr class="hand-rule" style="--hand-rule-color: var(--sketch-ink)"></td><td>Inside a <a href="#cards">game card</a>, between picture and text. Turns accent on hover</td><td><code>--sketch-line</code></td></tr>
                             <tr><td><hr class="hand-rule is-b"></td><td>Between rows of the mobile menu (open Menu at 390px wide)</td><td><code>--rule-ink</code></td></tr>
                             <tr><td><span class="sg-footer-edge" aria-hidden="true"></span></td><td>Top edge of the footer, every page (bottom of this page). Fill and line share one wobbly path</td><td><code>--rule-footer</code>, <code>--footer-edge-line</code></td></tr>
@@ -366,6 +367,20 @@
                 </div>
                 <pre><code>&lt;a class="sketch-button" href="…"&gt;See more games&lt;/a&gt;
 &lt;button class="sketch-button is-primary" type="submit"&gt;Send message&lt;/button&gt;</code></pre>
+
+                <h3><code>.sketch-ticks</code></h3>
+                <p class="small">The three motion strokes that flick out when you boop a drawing in Plooka, drawn still, in the accent color. A break between big side-by-side sections where space alone isn’t enough. Only /projects, between Design tools and Games.</p>
+                <div class="demo">
+                    <div class="sketch-ticks" aria-hidden="true"></div>
+                </div>
+                <pre><code>&lt;div class="sketch-ticks" aria-hidden="true"&gt;&lt;/div&gt;</code></pre>
+
+                <h3><code>.sketch-band</code></h3>
+                <p class="small">A soft accent tint behind one section, the full width of the window, with the footer’s wobbly edge on top and bottom. A little stronger on dark paper. Groups a section without boxing it. Once per page at most: only the home skills row today.</p>
+                <div class="demo sketch-band" style="padding: var(--space-5) 0;">
+                    <p class="small" style="margin: 0;">Leadership, Specialties and Design philosophy sit on this.</p>
+                </div>
+                <pre><code>&lt;div class="skills-row sketch-band"&gt;…&lt;/div&gt;</code></pre>
 
                 <h3><code>.sketch-shadow</code></h3>
                 <p class="small">Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art, so a figure stands on the page instead of floating. Arcade Erik on /about.</p>
@@ -426,7 +441,7 @@
                         <thead><tr><th scope="col">Level</th><th scope="col">Class</th><th scope="col" class="hide-sm">Notes</th></tr></thead>
                         <tbody>
                             <tr><td>Page header</td><td><code>.page-header</code></td><td class="hide-sm">A <code>&lt;header&gt;</code> with the <code>h1</code> and one <code>p</code>. Centered, accent title, muted intro</td></tr>
-                            <tr><td>Section heading</td><td><code>.section-heading</code></td><td class="hide-sm">On the <code>h2</code>. Small, bold, accent, with a drawn line under it</td></tr>
+                            <tr><td>Section heading</td><td><code>.section-heading</code></td><td class="hide-sm">On the <code>h2</code>. Small, bold, accent. No line under it: the space above sets it off</td></tr>
                             <tr><td>Item title</td><td>Set by the component</td><td class="hide-sm">Book, game, project or post names. <code>--text-color</code>, Cartridge</td></tr>
                             <tr><td>Label and meta</td><td><code>.experiment-tag</code>, <code>.entry-meta</code>, <code>.sketch-chip</code></td><td class="hide-sm">Small, <code>--skills-color</code>, sentence case. Never all-caps</td></tr>
                         </tbody>
