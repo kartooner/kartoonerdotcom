@@ -158,7 +158,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | `.hand-rule` | A drawn horizontal line, 6px tall, in `--rule-ink`. Add `.is-b` for the second stroke and `.is-flip` to mirror it. Recolor with `--hand-rule-color` | Section dividers. Alternate A and B so lines don't repeat |
 | `.sketch-frame` | A 2px pen frame drawn over the element's edge in `--sketch-ink`. On a link or button it turns accent on hover. Override `--sketch-line` to recolor | Cards, image tiles |
 | `.sketch-fill` | A rough tinted fill with a 4px drawn accent edge on the left, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
-| `.sketch-chip` | A small rough pill: accent text, tinted fill, drawn edge | Labels, statuses, counts |
+| `.sketch-chip` | A small rough pill: text color on an accent-tinted fill, drawn accent edge. Accent text on the tint falls under AA, so the text stays `--text-color` | Labels, statuses, counts |
 | `.sketch-button` | A pill with a pen outline, 44px tall. Accent on hover. Add `.is-primary` for a filled accent pill | Every button and button-like link. `.is-primary` only for the one main action on a page, like a form's submit |
 | `.sketch-shadow` | Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art | A figure or object that should stand on the page instead of floating (Arcade Erik on /about) |
 
@@ -270,7 +270,7 @@ The home page intro and About bio open with a larger line in Cartridge (`.bio-hi
 | `.sketch-chip` | Kit chip. Use it for new labels and statuses |
 | `.status-badge` | Current job on the home page |
 | `.experience-chip` | Icon beside each job on the home page |
-| `.tag` (`css/entry.css`) | Journal entries. The `.sketch-chip` shape, sized up to tap, with text in `--text-color` (accent text on the tinted fill falls under AA). Links to `/journal?tag=` |
+| `.tag` (`css/entry.css`) | Journal entries. A `.sketch-chip` sized up to tap. Links to `/journal?tag=` |
 | `.category-tag` (`about/styles.css`) | Medium articles on /about |
 | `.experiment-tag` | Label on a game card. Plain text, no chip, sentence case ("Three.js game") |
 | `.theme-toggle` | Every page. Rough outline in `--sketch-ink`, accent on hover |
