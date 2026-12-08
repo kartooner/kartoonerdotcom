@@ -2893,7 +2893,8 @@ footer p {
     display: inline-block;
     font-size: 0.65rem;
     font-weight: 700;
-    color: var(--accent-color);
+    /* Text color, not accent: accent text on the tint falls under AA */
+    color: var(--text-color);
     background: rgba(var(--accent-rgb), 0.12);
     border: 1px solid rgba(var(--accent-rgb), 0.3);
     border-radius: 99px;
@@ -3410,7 +3411,8 @@ button.sketch-frame:hover {
     border-radius: 99px;
     font-size: var(--text-xs);
     font-weight: 700;
-    color: var(--accent-color);
+    /* Text color, not accent: accent text on the tinted fill falls under AA */
+    color: var(--text-color);
 }
 
 .sketch-chip::before {
