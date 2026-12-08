@@ -3463,16 +3463,15 @@ button.sketch-frame:hover {
 }
 
 /* Sketch texture: one of Erik's sketchbook drawings, oversized and faint,
-   sitting on the bottom-right corner of the page's last section. Readable, but there for
+   in the bottom-right corner of the page, half over the footer. Readable, but there for
    texture and personality. Put an empty div with aria-hidden="true" as the
    last child of <main>, and set on <main> in the page's CSS:
    --texture (the mask image), --texture-ratio (width / height) and
-   --texture-h (its height). <main> keeps enough room at the bottom that the
-   drawing never sits over the content. Always the bottom-right corner, so every page places it the same way. */
+   --texture-h (its height). It bleeds into the footer, so the page keeps
+   its usual gap above the footer. Always the bottom-right corner, so every
+   page places it the same way. */
 main:has(> .sketch-texture) {
-    --texture-drop: 0;
     position: relative;
-    padding-bottom: calc(var(--texture-h, 300px) * (1 - var(--texture-drop)) + var(--space-4));
 }
 
 .sketch-texture {
@@ -3480,9 +3479,9 @@ main:has(> .sketch-texture) {
     z-index: 1;
     right: calc(50% - 50vw + 3vw);
     bottom: 0;
+    transform: translateY(50%);
     height: var(--texture-h, 300px);
     aspect-ratio: var(--texture-ratio, 1);
-    transform: translateY(calc(var(--texture-drop) * 100%));
     pointer-events: none;
     background: var(--text-color);
     opacity: 0.1;
