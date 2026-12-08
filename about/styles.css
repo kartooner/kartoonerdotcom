@@ -239,7 +239,7 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
 main:has(> .about-sketch) {
     --sketch-w: clamp(340px, 60vw, 700px);
     position: relative;
-    padding-bottom: calc(var(--space-12) + var(--space-10));
+    padding-bottom: var(--space-8);
 }
 
 .about-sketch,
@@ -261,11 +261,10 @@ main:has(> .about-sketch) {
     mask: url("../assets/images/marks/about-lettering.png") 0 0 / contain no-repeat;
 }
 
-/* Phones: stacked, the egg standing above the start of the line */
+/* The egg only shows on wider screens, standing left of the line */
 .about-sketch-egg {
-    left: 3vw;
-    bottom: calc(0.3 * var(--sketch-w) * 445 / 763 + var(--space-2));
-    height: 130px;
+    display: none;
+    height: clamp(160px, 20vw, 250px);
     aspect-ratio: 524 / 500;
     -webkit-mask: url("../assets/images/marks/about-egg.png") 0 0 / contain no-repeat;
     mask: url("../assets/images/marks/about-egg.png") 0 0 / contain no-repeat;
@@ -276,9 +275,9 @@ main:has(> .about-sketch) {
     opacity: 0.12;
 }
 
-/* Wider screens: more room under the movies so the line reads clear of the cards,
+/* Tablets and up: more room under the movies so the line reads clear of the cards,
    and the egg stands on the footer edge at the left, the line on the right */
-@media (min-width: 769px) {
+@media (min-width: 640px) {
     main:has(> .about-sketch) {
         --sketch-w: clamp(340px, 60vw, 760px);
         padding-bottom: calc(var(--space-12) + var(--space-8));
@@ -289,9 +288,9 @@ main:has(> .about-sketch) {
     }
 
     .about-sketch-egg {
+        display: block;
         left: 0;
         bottom: calc(-1 * var(--space-4));
-        height: clamp(160px, 20vw, 250px);
     }
 }
 
