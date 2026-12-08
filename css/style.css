@@ -3462,6 +3462,37 @@ button.sketch-frame:hover {
     background: rgba(var(--accent-rgb), 0.09);
 }
 
+/* Sketch texture: one of Erik's sketchbook drawings, oversized and faint,
+   in the bottom-right corner of the page, half over the footer. Readable, but there for
+   texture and personality. Put an empty div with aria-hidden="true" as the
+   last child of <main>, and set on <main> in the page's CSS:
+   --texture (the mask image), --texture-ratio (width / height) and
+   --texture-h (its height). It bleeds into the footer, so the page keeps
+   its usual gap above the footer. Always the bottom-right corner, so every
+   page places it the same way. */
+main:has(> .sketch-texture) {
+    position: relative;
+}
+
+.sketch-texture {
+    position: absolute;
+    z-index: 1;
+    right: calc(50% - 50vw + 3vw);
+    bottom: 0;
+    transform: translateY(50%);
+    height: var(--texture-h, 300px);
+    aspect-ratio: var(--texture-ratio, 1);
+    pointer-events: none;
+    background: var(--text-color);
+    opacity: 0.1;
+    -webkit-mask: var(--texture) 0 0 / contain no-repeat;
+    mask: var(--texture) 0 0 / contain no-repeat;
+}
+
+[data-theme="dark"] .sketch-texture {
+    opacity: 0.12;
+}
+
 /* Page header: every main page opens with this. Centered title in the
    accent color, then one short intro line in the muted color. */
 .page-header {

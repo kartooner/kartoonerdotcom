@@ -216,6 +216,12 @@
                 display: none !important;
             }
         }
+        /* Sketchbook texture (.sketch-texture in style.css) */
+        #main-content {
+            --texture: url("/assets/images/marks/sketch-rat-desk.png");
+            --texture-ratio: 380 / 440;
+            --texture-h: clamp(200px, 28vw, 380px);
+        }
     </style>
 </head>
 
@@ -311,6 +317,7 @@
                 <p>Once I have my staff of robotic eels read it, I'll be sure to get back to you.</p>
                 <button onclick="resetForm()" class="sketch-button">Send another message</button>
             </div>
+            <div class="sketch-texture" aria-hidden="true"></div>
         </main>
     </div>
 

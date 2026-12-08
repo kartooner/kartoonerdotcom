@@ -80,6 +80,12 @@
             margin-top: calc(-1 * var(--space-4));
         }
 
+        /* Sketchbook texture (.sketch-texture in style.css) */
+        #main-content {
+            --texture: url("/assets/images/marks/sketch-ghost-stilts.png");
+            --texture-ratio: 425 / 440;
+            --texture-h: clamp(200px, 28vw, 380px);
+        }
     </style>
 </head>
 
@@ -138,6 +144,7 @@
         <p>Page not found</p>
         <p class="not-found-note">Even my crest has a question mark on it. Some ambiguity is fine, but let's get you somewhere.</p>
         <a href="/" class="sketch-button">Back to home<span aria-hidden="true">&rarr;</span></a>
+        <div class="sketch-texture" aria-hidden="true"></div>
     </main>
 
     <!-- partial:footer (generated from partials/, edit there and run npm run build) -->

@@ -376,6 +376,12 @@
                 font-size: var(--text-xl);
             }
         }
+        /* Sketchbook texture (.sketch-texture in style.css) */
+        #main-content {
+            --texture: url("/assets/images/marks/sketch-knight-fall.png");
+            --texture-ratio: 619 / 320;
+            --texture-h: clamp(140px, 22vw, 300px);
+        }
     </style>
 </head>
 
@@ -503,6 +509,7 @@
                     });
                 });
             </script>
+            <div class="sketch-texture" aria-hidden="true"></div>
         </main>
     </div>
 

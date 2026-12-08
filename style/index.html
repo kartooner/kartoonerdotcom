@@ -331,7 +331,7 @@
                 <p>Reusable classes in <code>css/style.css</code>. They need the <code>#sketch-outline</code> filter, which the footer partial puts on every page. Every example below is the real class, not a copy.</p>
 
                 <h3 id="dividers">Dividers</h3>
-                <p class="small">Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), or splits a card’s picture from its text. Where two big sections need more than space, use <code>.sketch-ticks</code>, not a line. To group one section, use <code>.sketch-band</code>, not a box.</p>
+                <p class="small">Use as few as you can. Space and type do the separating: no line under a heading, between rows of a list, or between sections of a page. A line stays only where it frames the page (nav, footer), draws a structure (the About timeline, the Viking council), gives a drawing a horizon (the line behind the About arcade, which also closes the bio), or splits a card’s picture from its text. Where two big sections need more than space, use <code>.sketch-ticks</code>, not a line. To group one section, use <code>.sketch-band</code>, not a box.</p>
                 <p class="small">Every drawn line on the site is the same 6px stroke (<code>--hand-rule-a</code> or <code>--hand-rule-b</code>) in a different ink. Alternate the two strokes so lines next to each other don’t repeat. For new work, use <code>.hand-rule</code> and recolor it with <code>--hand-rule-color</code>. For a vertical line, such as a timeline, tile <code>--hand-rule-v</code> down a 6px-wide element.</p>
                 <div class="scroll">
                     <table class="sg-specimens">
@@ -369,7 +369,7 @@
 &lt;button class="sketch-button is-primary" type="submit"&gt;Send message&lt;/button&gt;</code></pre>
 
                 <h3><code>.sketch-ticks</code></h3>
-                <p class="small">The three motion strokes that flick out when you boop a drawing in Plooka, drawn still, in the accent color. A break between big side-by-side sections where space alone isn’t enough. Only /projects, between Design tools and Games.</p>
+                <p class="small">The three motion strokes that flick out when you boop a drawing in Plooka, drawn still, in the accent color. A break between big side-by-side sections where space alone isn’t enough. On /projects between Design tools and Games, and above the first line of /about.</p>
                 <div class="demo">
                     <div class="sketch-ticks" aria-hidden="true"></div>
                 </div>
@@ -388,6 +388,17 @@
                     <div class="sketch-shadow"><img src="/assets/images/erik-arcade.gif" alt="" width="70" height="125" data-no-progressive></div>
                 </div>
                 <pre><code>&lt;div class="sketch-shadow"&gt;&lt;img src="…" alt="…"&gt;&lt;/div&gt;</code></pre>
+
+                <h3><code>.sketch-texture</code></h3>
+                <p class="small">One of Erik’s sketchbook drawings, oversized and faint (10%, 12% on dark paper) in the text color, in the bottom-right corner of the page, half over the footer. Readable, but there for texture and personality. It bleeds into the footer, so the page keeps its usual gap above it. One per page: the popcorn pals on home, the rat on /contact, the knight on /projects, the ghost on 404.</p>
+                <pre><code>#main-content {
+    --texture: url("/assets/images/marks/sketch-rat-desk.png");
+    --texture-ratio: 380 / 440;
+    --texture-h: clamp(200px, 28vw, 380px);
+}
+
+&lt;!-- last child of &lt;main&gt; --&gt;
+&lt;div class="sketch-texture" aria-hidden="true"&gt;&lt;/div&gt;</code></pre>
 
                 <h3>Pen ring</h3>
                 <p class="small">Plooka’s circled outline: an accent line plus a lighter second pass at 45%, drawn with the <code>pen-a/b/c</code> filters. It boils on hover unless reduced motion is on. <code>.headshot-sketch</code> in <code>about/styles.css</code>, used on /about.</p>
