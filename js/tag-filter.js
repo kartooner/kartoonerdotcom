@@ -16,7 +16,7 @@
     }
 
     const archive = document.querySelector('.journal-archive');
-    const title = document.querySelector('.logo');
+    const title = document.querySelector('.journal-intro h1');
     if (!archive || !title) return;
 
     let matches = 0;
@@ -33,7 +33,7 @@
 
     // Escape tag to prevent XSS and update title
     const escapedTag = tagFilter.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    title.innerHTML = `Journal <span style="font-size: 0.6em; color: var(--text-color);">/ #${escapedTag}</span>`;
+    title.innerHTML = `Journal <span class="journal-filter-tag">/ #${escapedTag}</span>`;
     document.title = `#${tagFilter} · Journal`;
 
     const note = document.createElement('p');

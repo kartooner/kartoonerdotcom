@@ -428,7 +428,17 @@ blockquote p.source::before {
     }
 }
 
-/* Tag filter (?tag=) */
+/* Tag filter (?tag=): hidden entries, months and years stay hidden even
+   where a layout rule sets display */
+.journal-archive [hidden] {
+    display: none !important;
+}
+
+.journal-filter-tag {
+    font-size: 0.6em;
+    color: var(--text-color);
+}
+
 .journal-filter-note {
     margin: var(--space-6) 0 0;
     text-align: center;
