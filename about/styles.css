@@ -123,6 +123,11 @@
 }
 
 /* First bio paragraph uses display font */
+/* Plooka ticks flick out just above the opening line */
+.about-intro .intro-ticks {
+    margin: 0 0 var(--space-2) calc(-1 * var(--space-1));
+}
+
 .about-intro .intro-text {
     font-family: var(--font-secondary);
     font-size: var(--text-2xl);
