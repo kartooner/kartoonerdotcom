@@ -181,7 +181,7 @@ class MediumUI {
             <div class="article-entry">
                 <div class="article-info">
                     <h3><a href="${this.safeUrl(article.link, this.profileUrl)}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(article.title)}</a></h3>
-                    <p class="article-meta">Published ${formattedDate}</p>
+                    <p class="article-meta">${formattedDate}</p>
                     ${article.excerpt ? `<p class="article-excerpt">${this.escapeHtml(article.excerpt)}</p>` : ''}
                 </div>
             </div>

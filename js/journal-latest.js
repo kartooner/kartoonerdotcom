@@ -81,7 +81,7 @@ class JournalUI {
             <div class="article-entry">
                 <div class="article-info">
                     <h3><a href="${entry.link}" rel="noopener noreferrer" aria-label="Read journal entry">${this.escapeHtml(entry.title)}</a></h3>
-                    <p class="article-meta">Published ${formattedDate}</p>
+                    <p class="article-meta">${formattedDate}</p>
                     ${entry.excerpt ? `<p class="article-excerpt">${this.escapeHtml(entry.excerpt)}</p>` : ''}
                 </div>
             </div>
