@@ -700,7 +700,6 @@ ${tagsHtml}
 
 ${relatedPostsHtml}
 
-        <hr class="divider" />
 ${pagerHtml}
 
         <div class="navigation">

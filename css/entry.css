@@ -446,23 +446,6 @@ blockquote p.source::before {
     margin: 0;
 }
 
-.related-post-item:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 6px;
-    background: var(--rule-ink);
-    -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-    mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-}
-
-.related-post-item:nth-child(2n)::after {
-    -webkit-mask-image: var(--hand-rule-b);
-    mask-image: var(--hand-rule-b);
-}
-
 .related-post-item h3 {
     margin: 0 0 var(--space-1);
     font-family: var(--font-secondary);

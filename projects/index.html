@@ -58,21 +58,10 @@
             position: relative;
         }
 
-        .projects-section::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 6px;
-            background: var(--rule-ink);
-            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-        }
-
-        .projects-section + .projects-section::before {
-            -webkit-mask-image: var(--hand-rule-b);
-            mask-image: var(--hand-rule-b);
+        /* Sections are split by the Plooka ticks, not a line; the next
+           section starts a little closer so the ticks belong to it */
+        .projects-section + .sketch-ticks + .projects-section {
+            padding-top: var(--space-4);
         }
 
         .section-label h2 {
@@ -274,26 +263,9 @@
             grid-template-columns: 200px minmax(0, 1fr);
             gap: var(--space-4);
             align-items: center;
-            padding: 0 0 var(--space-4);
-            margin: 0 0 var(--space-4);
+            padding: 0;
+            margin: 0 0 var(--space-6);
             max-width: none;
-        }
-
-        .project-list li::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -3px;
-            height: 6px;
-            background: var(--rule-ink);
-            -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-            mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
-        }
-
-        .project-list li:nth-child(2n)::after {
-            -webkit-mask-image: var(--hand-rule-b);
-            mask-image: var(--hand-rule-b);
         }
 
         .project-list .thumb {
@@ -484,6 +456,8 @@
                 </div>
             </section>
 
+            <div class="sketch-ticks" aria-hidden="true"></div>
+
             <section class="projects-section" aria-labelledby="games">
                 <div class="section-label">
                     <h2 id="games">Games</h2>
@@ -536,7 +510,7 @@
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
             <div class="footer-icon">
-                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
                 <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
