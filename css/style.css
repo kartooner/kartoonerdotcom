@@ -2670,6 +2670,13 @@ footer p {
     color: var(--text-color);
 }
 
+/* Narrow column: tighter lines so the paragraph reads as one block */
+@media (max-width: 500px) {
+    .page-home .bio {
+        line-height: var(--leading-normal);
+    }
+}
+
 .page-home .bio-highlight {
     font-family: var(--font-secondary);
     font-size: var(--text-xl);
