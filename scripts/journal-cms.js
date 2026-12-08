@@ -845,7 +845,7 @@ function generateJournalHtml(journal) {
                             <article class="journal-snippet">
                                 <h4 class="journal-snippet-title"><a href="/entry/${entry.id}.html">${escapeHtml(entry.title)}</a></h4>
                                 ${entry.excerpt ? `<p class="journal-snippet-excerpt">${escapeHtml(entry.excerpt)}</p>` : ''}
-                                <p class="journal-snippet-meta"><time datetime="${isoDate}">${formatDate(entry.date)}</time> &middot; ${ICONS.clock}${calculateReadingTime(entry.content)}</p>
+                                <p class="journal-snippet-meta"><time class="sr-only" datetime="${isoDate}">${formatDate(entry.date)}</time>${ICONS.clock}${calculateReadingTime(entry.content)}</p>
                             </article>
                         </li>`;
     };

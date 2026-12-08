@@ -575,26 +575,9 @@ a.timeline-company:hover {
     }
 }
 
-/* Recent Writing Section */
+/* Recent writing: plain section like the others, no box */
 .recent-writing-section {
-    position: relative;
     margin-top: var(--space-8);
-    padding: var(--space-6);
-    border-radius: 12px;
-    isolation: isolate;
-}
-
-/* Hand-drawn fill and outline (filter lives in the footer partial) */
-.recent-writing-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgba(var(--accent-rgb), 0.06);
-    border: 2px solid rgba(var(--accent-rgb), 0.35);
-    border-radius: inherit;
-    filter: url(#sketch-outline);
-    pointer-events: none;
 }
 
 .recent-writing-section h2 {
@@ -621,15 +604,11 @@ a.timeline-company:hover {
 }
 
 .writing-source {
-    display: inline-block;
-    width: fit-content;
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    background: rgba(var(--accent-rgb), 0.15);
-    color: var(--accent-color);
-    border-radius: 12px;
+    display: block;
+    font-size: var(--text-sm);
     font-weight: 700;
-    margin-bottom: var(--space-3);
+    color: var(--skills-color);
+    margin-bottom: var(--space-1);
 }
 
 .writing-container {
@@ -663,10 +642,7 @@ a.timeline-company:hover {
 
 .article-meta {
     font-size: var(--text-sm);
-    font-weight: 500;
-    color: var(--accent-color);
-    opacity: 0.9;
-    letter-spacing: 0.02em;
+    color: var(--skills-color);
     margin-bottom: var(--space-2);
 }
 
