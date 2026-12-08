@@ -910,6 +910,8 @@ function generateJournalHtml(journal) {
 
         <div class="journal-archive">${archiveHtml}
         </div>
+
+        <div class="journal-tree" aria-hidden="true"></div>
     </main>
 
     <!-- Footer placeholder - loaded dynamically -->
