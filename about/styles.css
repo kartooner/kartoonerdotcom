@@ -479,7 +479,7 @@ main:has(> .about-sketch) {
 
 .book-feature {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 270px minmax(0, 1fr);
     grid-template-areas:
         "art label"
         "art info";
@@ -494,22 +494,66 @@ main:has(> .about-sketch) {
     margin-bottom: var(--space-2);
 }
 
+/* A little guy holding the cover up over his head. The drawing is two
+   masks, like .sketch-texture but full strength: his ink on top, and under
+   it a fill in the page color so his fingers sit in front of the cover. The
+   cover's place is the board he drew, as a share of the drawing. */
 .book-art {
     grid-area: art;
-    padding: var(--space-2);
+    position: relative;
+    aspect-ratio: 520 / 915;
+}
+
+.book-art picture {
+    display: block;
+    position: absolute;
+    left: 14.6%;
+    top: 1.1%;
+    width: 75%;
+    height: 62.1%;
 }
 
 .book-cover {
     display: block;
     width: 100%;
-    height: auto;
-    border-radius: 3px;
-    transform: rotate(-2deg);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.12);
+    height: 100%;
+    object-fit: fill;
+    border-radius: 2px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
 }
 
 [data-theme="dark"] .book-cover {
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.book-buddy {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.book-buddy::before,
+.book-buddy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--buddy) 0 0 / 100% 100% no-repeat;
+    mask: var(--buddy) 0 0 / 100% 100% no-repeat;
+}
+
+.book-buddy::before {
+    --buddy: url("/assets/images/marks/sketch-reader-fill.webp");
+    /* Paper plus the band's tint, so his fingers match what's around them */
+    background: linear-gradient(rgba(var(--accent-rgb), 0.06), rgba(var(--accent-rgb), 0.06)), var(--bg-color);
+}
+
+[data-theme="dark"] .book-buddy::before {
+    background: linear-gradient(rgba(var(--accent-rgb), 0.09), rgba(var(--accent-rgb), 0.09)), var(--bg-color);
+}
+
+.book-buddy::after {
+    --buddy: url("/assets/images/marks/sketch-reader.webp");
+    background: var(--text-color);
 }
 
 .book-feature .book-info {
@@ -585,7 +629,8 @@ main:has(> .about-sketch) {
     }
 
     .book-art {
-        width: 180px;
+        width: 190px;
+        justify-self: center;
     }
 
     .book-feature .book-title {
@@ -640,7 +685,7 @@ main:has(> .about-sketch) {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: fill;
 }
 
 .review-title {
