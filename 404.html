@@ -82,7 +82,7 @@
 
         /* Sketchbook texture (.sketch-texture in style.css) */
         #main-content {
-            --texture: url("/assets/images/marks/sketch-ghost-stilts.png");
+            --texture: url("/assets/images/marks/sketch-ghost-stilts.webp");
             --texture-ratio: 425 / 440;
             --texture-h: clamp(200px, 28vw, 380px);
         }
@@ -137,7 +137,7 @@
 
     <main id="main-content" class="not-found animate-fade-in animate-main" tabindex="-1">
         <picture>
-            <source srcset="/assets/images/kartooner-crest.webp" type="image/webp">
+            <source srcset="/assets/images/kartooner-crest-440w.webp 440w, /assets/images/kartooner-crest.webp 857w" sizes="200px" type="image/webp">
             <img src="/assets/images/kartooner-crest.png" class="not-found-crest" width="857" height="725" alt="" />
         </picture>
         <h1>404</h1>
@@ -200,7 +200,7 @@
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
     <script src="/js/app.min.js"></script>
-    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>

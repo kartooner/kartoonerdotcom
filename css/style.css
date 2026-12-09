@@ -758,12 +758,12 @@ button:focus-visible {
    December) sit right under the nav and act as its divider, so the drawn
    line would double up. Hidden rather than removed: the nav keeps its height. */
 body:has(.doodle-lines) .persistent-nav,
-body:has(.christmas-lights) .persistent-nav {
+[data-christmas="true"] .persistent-nav {
     border-bottom-color: transparent;
 }
 
 body:has(.doodle-lines) .persistent-nav::after,
-body:has(.christmas-lights) .persistent-nav::after {
+[data-christmas="true"] .persistent-nav::after {
     display: none;
 }
 

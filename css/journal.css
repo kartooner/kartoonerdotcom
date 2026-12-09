@@ -466,8 +466,8 @@ blockquote p.source::before {
     pointer-events: none;
     background: var(--text-color);
     opacity: 0.08;
-    -webkit-mask: url("../assets/images/marks/journal-tree.png") 0 0 / contain no-repeat;
-    mask: url("../assets/images/marks/journal-tree.png") 0 0 / contain no-repeat;
+    -webkit-mask: url("../assets/images/marks/journal-tree.webp") 0 0 / contain no-repeat;
+    mask: url("../assets/images/marks/journal-tree.webp") 0 0 / contain no-repeat;
 }
 
 [data-theme="dark"] .journal-tree {

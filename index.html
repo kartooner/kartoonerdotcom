@@ -146,7 +146,7 @@
 
         /* Sketchbook texture (.sketch-texture in style.css) */
         #main-content {
-            --texture: url("/assets/images/marks/sketch-popcorn-pals.png");
+            --texture: url("/assets/images/marks/sketch-popcorn-pals.webp");
             --texture-ratio: 458 / 400;
             --texture-h: clamp(180px, 26vw, 360px);
         }
@@ -248,7 +248,7 @@
                     </div>
                     <div class="intro-illustration">
                         <picture>
-                            <source srcset="/assets/images/kartooner-crest.webp" type="image/webp">
+                            <source srcset="/assets/images/kartooner-crest-440w.webp 440w, /assets/images/kartooner-crest.webp 857w" sizes="(max-width: 768px) 220px, 400px" type="image/webp">
                             <img src="/assets/images/kartooner-crest.png" class="intro-crest" width="857" height="725" fetchpriority="high"
                                 alt="The kartooner crest: a gold knight's helm over a shield with a pencil, a smiley face, a question mark and an ink bottle." />
                         </picture>
@@ -392,7 +392,7 @@
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
     <script src="/js/app.min.js"></script>
-    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>

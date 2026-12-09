@@ -277,8 +277,8 @@ main:has(> .about-sketch) {
     width: var(--sketch-w);
     aspect-ratio: 763 / 445;
     transform: translateY(70%);
-    -webkit-mask: url("../assets/images/marks/about-lettering.png") 0 0 / contain no-repeat;
-    mask: url("../assets/images/marks/about-lettering.png") 0 0 / contain no-repeat;
+    -webkit-mask: url("../assets/images/marks/about-lettering.webp") 0 0 / contain no-repeat;
+    mask: url("../assets/images/marks/about-lettering.webp") 0 0 / contain no-repeat;
 }
 
 /* The egg only shows on wider screens, standing left of the line */
@@ -286,8 +286,8 @@ main:has(> .about-sketch) {
     display: none;
     height: clamp(160px, 20vw, 250px);
     aspect-ratio: 524 / 500;
-    -webkit-mask: url("../assets/images/marks/about-egg.png") 0 0 / contain no-repeat;
-    mask: url("../assets/images/marks/about-egg.png") 0 0 / contain no-repeat;
+    -webkit-mask: url("../assets/images/marks/about-egg.webp") 0 0 / contain no-repeat;
+    mask: url("../assets/images/marks/about-egg.webp") 0 0 / contain no-repeat;
 }
 
 [data-theme="dark"] .about-sketch,
