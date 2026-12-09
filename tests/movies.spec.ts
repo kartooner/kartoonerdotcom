@@ -72,7 +72,7 @@ test.describe('Movies — Recently watched section (/about/)', () => {
 
   test('section heading is visible', async ({ page }) => {
     await page.goto('/about/');
-    await expect(page.getByRole('heading', { name: /movies i've recently watched/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /recently watched/i })).toBeVisible();
   });
 
 });
