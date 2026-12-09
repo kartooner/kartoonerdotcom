@@ -47,12 +47,13 @@ test.describe('Movies — Recently watched section (/about/)', () => {
     }
   });
 
-  test('each card shows a star rating containing ★ or ½', async ({ page }) => {
+  test('each card shows drawn stars with a spoken rating', async ({ page }) => {
     const cards = await getMovieCards(page);
     for (const card of await cards.all()) {
       const stars = card.locator('.review-stars');
       await expect(stars).toBeVisible();
-      await expect(stars).toContainText(/[★½]/);
+      await expect(stars).toHaveAttribute('aria-label', /^\d(\.5)? out of 5 stars$/);
+      expect(await stars.locator('svg').count()).toBeGreaterThan(0);
     }
   });
 

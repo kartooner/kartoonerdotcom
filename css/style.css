@@ -210,6 +210,8 @@ picture {
 
     /* Specific use colors */
     --skills-color: #d1d8e0;
+    /* Letterboxd green, for the drawn movie stars. Darker on light paper to keep 3:1 */
+    --letterboxd-green: #00e054;
     --heading-color: #f0f2ff;
     --experience-text-color: #c4d0e0;
     --light-gray: #d1d5db;
@@ -236,6 +238,7 @@ picture {
 
     /* Specific use colors */
     --skills-color: #2d3748;
+    --letterboxd-green: #008f36;
     --heading-color: #1a202c;
     --experience-text-color: #4a5568;
     --light-gray: #374151;
@@ -1794,94 +1797,7 @@ header {
    Movie Reviews Section
    ========================================== */
 
-#reviews-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 10px;
-}
-
-.review-card {
-    position: relative;
-    aspect-ratio: 2/3;
-    overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-}
-
-.review-card:hover {
-    transform: translateY(-4px);
-}
-
-.review-card a {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    height: 100%;
-    border-radius: 8px;
-}
-
-.review-card a:focus-visible {
-    outline: 3px solid var(--accent-color);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 1px var(--bg-color);
-}
-
-.review-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
-}
-
-.review-card:hover img {
-    transform: scale(1.05);
-}
-
-.review-info {
-    position: absolute;
-    inset: 0;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    background: linear-gradient(to bottom,
-            transparent 0%,
-            rgba(0, 0, 0, 0.2) 40%,
-            rgba(0, 0, 0, 0.7) 70%,
-            rgba(0, 0, 0, 0.85) 100%);
-    color: white;
-    opacity: 0.95;
-    transition: opacity 0.3s ease;
-}
-
-.review-card:hover .review-info {
-    opacity: 1;
-}
-
-.review-info h3 {
-    margin: 0 0 8px 0;
-    font-size: 1.1rem;
-    line-height: 1.3;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-.review-info time {
-    font-size: 0.9rem;
-    opacity: 0.9;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-.review-stars {
-    font-size: 1rem;
-    letter-spacing: 1px;
-    color: #00e054;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
+/* The movie cards live with the About page: about/styles.css */
 
 .loading {
     grid-column: 1 / -1;

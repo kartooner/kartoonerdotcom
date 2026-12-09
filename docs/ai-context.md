@@ -356,6 +356,7 @@ Set on `<html data-theme="dark|light">`. Dark is the default. Seasons override t
 | `--secondary-color` | `#b8c4f5` | `#4a5568` |
 | `--tertiary-color` | `#4a4e65` | `#cbd5e0` |
 | `--skills-color` | `#d1d8e0` | `#2d3748` |
+| `--letterboxd-green` | `#00e054` | `#008f36` |
 | `--heading-color` | `#f0f2ff` | `#1a202c` |
 | `--experience-text-color` | `#c4d0e0` | `#4a5568` |
 | `--light-gray` | `#d1d5db` | `#374151` |
