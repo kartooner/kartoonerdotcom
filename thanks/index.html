@@ -82,6 +82,21 @@
                 gap: var(--space-5);
             }
         }
+
+        /* Sketchbook texture (.sketch-texture in style.css) */
+        #main-content {
+            --texture: url("/assets/images/marks/sketch-trophy.webp");
+            --texture-ratio: 450 / 460;
+            --texture-h: clamp(180px, 24vw, 340px);
+        }
+
+        /* On phones the last block runs full width, so make room for the
+           half of the drawing that sits above the footer */
+        @media (max-width: 768px) {
+            #main-content {
+                padding-bottom: calc(var(--texture-h) / 2);
+            }
+        }
     </style>
 </head>
 
@@ -221,6 +236,8 @@
                 </section>
             </div>
 
+
+            <div class="sketch-texture" aria-hidden="true"></div>
         </main>
     </div>
 
