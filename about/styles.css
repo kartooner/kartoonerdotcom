@@ -552,6 +552,12 @@ main:has(> .about-sketch) {
     margin: 0;
 }
 
+.review-card a:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
 .review-card a:hover .review-title {
     color: var(--accent-color);
     text-decoration: underline;

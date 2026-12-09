@@ -34,8 +34,13 @@ test.describe('Movies — Recently watched section (/about/)', () => {
     for (const card of await cards.all()) {
       const img = card.locator('img');
       await expect(img).toBeVisible();
-      const naturalWidth = await img.evaluate((el) => (el as HTMLImageElement).naturalWidth);
-      expect(naturalWidth, 'poster image should have a positive naturalWidth').toBeGreaterThan(0);
+      // Posters load lazily: bring each into view and wait for it to arrive
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth), {
+          message: 'poster image should have a positive naturalWidth',
+        })
+        .toBeGreaterThan(0);
     }
   });
 

@@ -61,8 +61,8 @@ class ReviewsUI {
                 const poster = showPosters && this.safeUrl(movie.imageUrl);
                 return `
                 <article class="review-card">
-                    <a href="${this.safeUrl(movie.link, this.profileUrl)}" target="_blank" rel="noopener">
-                        <span class="review-poster">${poster ? `<img src="${poster}" alt="" loading="lazy">` : ''}</span>
+                    <a class="review-link" href="${this.safeUrl(movie.link, this.profileUrl)}" target="_blank" rel="noopener">
+                        <span class="review-poster">${poster ? `<img src="${poster}" alt="" width="600" height="900" loading="lazy">` : ''}</span>
                         <h3 class="review-title">${this.escapeHtml(movie.title)}</h3>
                     </a>
                     ${this.stars(movie.rating)}
