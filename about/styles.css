@@ -494,16 +494,104 @@ main:has(> .about-sketch) {
     }
 }
 
+/* Movies: posters set down like the book above, flat and still, with the
+   title and drawn stars underneath. The whole poster and title link to the
+   review on Letterboxd, where the thoughts are. */
 .reviews-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-4);
-    margin-top: 0;
+    margin: 0;
+    padding: 0;
 }
 
-/* The shared rule adds 10px on top; this page keeps the 24px rhythm */
-#reviews-container.reviews-grid {
-    padding-top: 0;
+.review-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.review-card a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+/* The title already says where the link goes */
+.review-card a[target="_blank"]::after {
+    content: none;
+}
+
+.review-poster {
+    display: block;
+    aspect-ratio: 2 / 3;
+    border-radius: 3px;
+    overflow: hidden;
+    background: rgba(var(--accent-rgb), 0.08);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .review-poster {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.review-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.review-title {
+    font-family: var(--font-secondary);
+    font-size: var(--text-lg);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.review-card a:hover .review-title {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+.review-stars {
+    display: flex;
+    gap: 2px;
+    color: var(--letterboxd-green);
+}
+
+.review-stars svg {
+    width: 20px;
+    height: 20px;
+    overflow: visible;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+}
+
+/* Hand-placed: each star sits at its own small angle, with the site's pen wobble */
+.review-stars path {
+    filter: url(#sketch-outline);
+}
+
+.review-stars svg:nth-child(5n+1) { transform: rotate(-6deg); }
+.review-stars svg:nth-child(5n+2) { transform: rotate(4deg) translateY(-1px); }
+.review-stars svg:nth-child(5n+3) { transform: rotate(-2deg); }
+.review-stars svg:nth-child(5n+4) { transform: rotate(7deg) translateY(1px); }
+.review-stars svg:nth-child(5n+5) { transform: rotate(-4deg); }
+
+.review-stars .star-rest {
+    fill: none;
+    opacity: 0.45;
+}
+
+.reviews-cta {
+    grid-column: 1 / -1;
+    margin: 0;
 }
 
 .reviews-loading {
@@ -655,7 +743,8 @@ main:has(> .about-sketch) {
 
 @media (max-width: 768px) {
     .reviews-grid {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-6);
     }
 }
 
