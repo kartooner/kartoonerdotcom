@@ -538,7 +538,12 @@ main:has(> .about-sketch) {
 
 .book-buddy::before {
     --buddy: url("/assets/images/marks/sketch-reader-fill.webp");
-    background: var(--bg-color);
+    /* Paper plus the band's tint, so his fingers match what's around them */
+    background: linear-gradient(rgba(var(--accent-rgb), 0.06), rgba(var(--accent-rgb), 0.06)), var(--bg-color);
+}
+
+[data-theme="dark"] .book-buddy::before {
+    background: linear-gradient(rgba(var(--accent-rgb), 0.09), rgba(var(--accent-rgb), 0.09)), var(--bg-color);
 }
 
 .book-buddy::after {
