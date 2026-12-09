@@ -59,12 +59,6 @@ picture {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-
-    .animate-fade-in,
-    .animate-main,
-    .animate-footer {
-        animation: none !important;
-    }
 }
 
 
@@ -2196,19 +2190,6 @@ footer p {
    Animations
    ========================================== */
 
-/* Fade-in Animation Keyframes */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* Doodle Line Float Animations */
 @keyframes vertical-float-1 {
 
@@ -2270,39 +2251,9 @@ footer p {
     }
 }
 
-/* Animation Classes */
-.animate-fade-in {
-    opacity: 0;
-    animation-name: fadeIn;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-}
-
-/* Specific animations for each section with different delays. Kept short so
-   the staggered entrance doesn't hold back content on slow devices. */
-.animate-header {
-    animation-duration: 0.5s;
-    animation-delay: 0.05s;
-}
-
-.animate-main {
-    animation-duration: 0.5s;
-    animation-delay: 0.15s;
-}
-
-.animate-footer {
-    animation-duration: 0.5s;
-    animation-delay: 0.25s;
-}
-
-/* Disable animations for users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    .animate-fade-in {
-        animation: none;
-        opacity: 1;
-        transform: none;
-    }
-}
+/* The page used to fade in on load. It held content back for no reason,
+   so it's gone: .animate-fade-in, .animate-main and .animate-footer are
+   left in the markup but do nothing. */
 
 /* ==========================================
    Responsive Design
