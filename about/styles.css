@@ -359,13 +359,20 @@ main:has(> .about-sketch) {
 }
 
 /* Currently reading: one book, given room. It sits on the page's one
-   .sketch-band so it reads as a pause between the lists around it. The cover
-   is set down at a slight angle, like a book on a table. */
+   .sketch-band so it reads as a pause between the lists around it. The band
+   starts --band-drop below the section's top, so the cover, set down at a
+   slight angle like a book on a table, rises out over its edge. The text
+   starts inside the band. */
 .currently-reading {
+    --band-drop: 5rem;
     margin-top: var(--space-8);
-    padding: var(--space-8) 0;
+    padding: 0 0 var(--space-8);
     background: none;
     border-radius: 0;
+}
+
+.currently-reading::after {
+    top: var(--band-drop);
 }
 
 .book-feature {
@@ -381,7 +388,7 @@ main:has(> .about-sketch) {
 
 .book-feature > h2 {
     grid-area: label;
-    align-self: end;
+    padding-top: calc(var(--band-drop) + var(--space-6));
     margin-bottom: var(--space-2);
 }
 
@@ -457,18 +464,26 @@ main:has(> .about-sketch) {
 }
 
 @media (max-width: 768px) {
+    /* Stacked: the cover leads and hangs over the band's top edge */
+    .currently-reading {
+        --band-drop: 6rem;
+    }
+
     .book-feature {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
         grid-template-areas:
-            "label"
             "art"
+            "label"
             "info";
+    }
+
+    .book-feature > h2 {
+        padding-top: var(--space-4);
     }
 
     .book-art {
         width: 180px;
-        margin-bottom: var(--space-4);
     }
 
     .book-feature .book-title {
