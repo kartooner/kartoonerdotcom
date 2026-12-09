@@ -622,8 +622,8 @@ a[target="_blank"]:after {
     vertical-align: middle;
 }
 
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):hover,
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):focus {
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):hover,
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus {
     color: var(--accent-color);
     text-decoration: underline;
     background: rgba(var(--accent-rgb), 0.1);
