@@ -145,6 +145,18 @@
                 top: -35px;
             }
         }
+
+        /* Sketchbook texture (.sketch-texture in style.css) */
+        #main-content {
+            --texture: url("/assets/images/marks/sketch-wireframes.webp");
+            --texture-ratio: 460 / 387;
+            /* Thin pen lines read lighter than the other drawings, so this one
+               uses the larger size (as on Contact and 404) */
+            --texture-h: clamp(200px, 28vw, 380px);
+            /* The last row of cards runs the full width, so make room for the
+               half of the drawing that sits above the footer */
+            padding-bottom: calc(var(--texture-h) / 2);
+        }
     </style>
 </head>
 
@@ -362,6 +374,8 @@
                 </a>
 
             </div>
+
+            <div class="sketch-texture" aria-hidden="true"></div>
         </main>
     </div>
 
