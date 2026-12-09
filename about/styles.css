@@ -519,6 +519,11 @@ main:has(> .about-sketch) {
     height: 100%;
     object-fit: fill;
     border-radius: 2px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="dark"] .book-cover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
 .book-buddy {
@@ -624,7 +629,7 @@ main:has(> .about-sketch) {
     }
 
     .book-art {
-        width: 220px;
+        width: 190px;
         justify-self: center;
     }
 
