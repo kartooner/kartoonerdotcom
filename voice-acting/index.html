@@ -27,7 +27,6 @@
     <title>Voice acting - Erik Sagen</title>
     <!-- Resource hints for external domains -->
     <link rel="dns-prefetch" href="https://w.soundcloud.com">
-    <link rel="dns-prefetch" href="https://player.vimeo.com">
     <link rel="dns-prefetch" href="https://api.web3forms.com">
     <!-- Fonts are self-hosted in /assets/fonts -->
     <link rel="preload" href="/assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,14 +58,14 @@
 
         /* One drawn frame around each player; the facade fills it until clicked */
         .soundcloud-embed,
-        .vimeo-embed {
+        .video-embed {
             position: relative;
             isolation: isolate;
             border-radius: 8px;
         }
 
         .soundcloud-embed::after,
-        .vimeo-embed::after {
+        .video-embed::after {
             content: "";
             position: absolute;
             inset: 0;
@@ -80,12 +79,21 @@
             height: 166px;
         }
 
-        .vimeo-embed {
+        /* Our own copy of the United Way spot (720p, used with permission).
+           Nothing downloads until someone presses play. */
+        .video-embed {
             aspect-ratio: 16 / 9;
         }
 
-        .soundcloud-embed iframe,
-        .vimeo-embed iframe {
+        .video-embed video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: #000;
+        }
+
+        .soundcloud-embed iframe {
             width: 100%;
             border: none;
             display: block;
@@ -187,12 +195,14 @@
                 <section class="voice-sample">
                     <h2 class="section-heading">United Way campaign</h2>
                     <p>Narrating a delightfully chaotic campaign that actually worked.</p>
-                    <div class="vimeo-embed">
-                        <div class="embed-facade" data-embed-type="vimeo"
-                            data-embed-url="https://player.vimeo.com/video/250322458?referrer=https%3A%2F%2Fbigpicturefilm.com%2F" role="button"
-                            aria-label="Play the United Way campaign on Vimeo" tabindex="0">
-                            <span class="play-button" aria-hidden="true"></span>
-                        </div>
+                    <div class="video-embed">
+                        <video controls preload="none" playsinline width="1280" height="720"
+                            poster="/assets/video/united-way-poster.webp"
+                            aria-label="United Way campaign, narrated by Erik Sagen">
+                            <source src="/assets/video/united-way.mp4" type="video/mp4">
+                            <track kind="captions" src="/assets/video/united-way.vtt" srclang="en" label="English" default>
+                            <p><a href="/assets/video/united-way.mp4">Download the United Way campaign video</a> (MP4).</p>
+                        </video>
                     </div>
                 </section>
             </div>
@@ -291,15 +301,6 @@
                         iframe.frameBorder = 'no';
                         // Enable autoplay for SoundCloud
                         finalUrl = embedUrl.replace('auto_play=false', 'auto_play=true');
-                    } else if (embedType === 'vimeo') {
-                        iframe.style.position = 'absolute';
-                        iframe.style.top = '0';
-                        iframe.style.left = '0';
-                        iframe.style.width = '100%';
-                        iframe.style.height = '100%';
-                        iframe.allowFullscreen = true;
-                        // Enable autoplay for Vimeo
-                        finalUrl = embedUrl + (embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
                     }
 
                     iframe.src = finalUrl;
