@@ -255,22 +255,30 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     height: auto;
 }
 
-/* The cabinet left on: hover and the screen blooms, and its light catches
-   the rim of Erik's hair and face. Two layers cut to the art's own pixels
-   (masks in /assets/images/arcade), lit in the art's own screen and rim
-   colors. Left running, the light slowly rises and falls. With reduced
-   motion the light still comes on, steady, with no fade or pulse. */
+/* The cabinet left on: hover (or tap) and the screen blooms, and its light
+   catches the rim of Erik's hair and face. Two layers cut to the art's own
+   pixels (masks in /assets/images/arcade), lit in the art's own screen and
+   rim colors. Left running, the light slowly rises and falls.
+   .arcade-light fades the whole glow in and out; the pulse runs inside it,
+   so turning it on or off is always a smooth fade, never a snap. With
+   reduced motion the light still comes on, steady, with no fade or pulse. */
 .erik-arcade-stand {
     --arcade-screen: rgb(19, 196, 217);
     --arcade-screen-lit: rgb(190, 250, 255);
     --arcade-rim-lit: rgb(255, 246, 190);
+    -webkit-tap-highlight-color: transparent;
 }
 
+.arcade-light,
 .arcade-bloom,
-.arcade-rim {
+.arcade-rim,
+.arcade-screen {
     position: absolute;
     inset: 0;
     pointer-events: none;
+}
+
+.arcade-light {
     opacity: 0;
 }
 
@@ -281,8 +289,6 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
 }
 
 .arcade-screen {
-    position: absolute;
-    inset: 0;
     background: radial-gradient(ellipse at 52% 35%, var(--arcade-screen-lit) 0, rgba(120, 235, 250, 0.85) 60%, var(--arcade-screen) 100%);
     -webkit-mask: url("/assets/images/arcade/erik-arcade-screen.png") 0 0 / 100% 100% no-repeat;
     mask: url("/assets/images/arcade/erik-arcade-screen.png") 0 0 / 100% 100% no-repeat;
@@ -295,27 +301,49 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     mask: url("/assets/images/arcade/erik-arcade-rim.png") 0 0 / 100% 100% no-repeat;
 }
 
-.erik-arcade-stand:hover .arcade-bloom,
-.erik-arcade-stand:hover .arcade-rim {
+/* On: mouse hover, or a tap (about.js toggles .is-lit) */
+.erik-arcade-stand.is-lit .arcade-light {
     opacity: 1;
 }
 
+@media (hover: hover) {
+    .erik-arcade-stand:hover .arcade-light {
+        opacity: 1;
+    }
+}
+
 /* A touch softer on dark paper, like the cabinet image itself */
-[data-theme="dark"] .erik-arcade-stand:hover .arcade-bloom,
-[data-theme="dark"] .erik-arcade-stand:hover .arcade-rim {
+[data-theme="dark"] .erik-arcade-stand.is-lit .arcade-light {
     opacity: 0.9;
 }
 
+@media (hover: hover) {
+    [data-theme="dark"] .erik-arcade-stand:hover .arcade-light {
+        opacity: 0.9;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    .arcade-bloom,
-    .arcade-rim {
-        transition: opacity 0.35s ease;
+    .arcade-light {
+        transition: opacity 0.5s ease-in-out;
     }
 
-    /* Screen and rim rise and fall together. Slow and gentle: nothing flashes */
-    .erik-arcade-stand:hover .arcade-bloom,
-    .erik-arcade-stand:hover .arcade-rim {
-        animation: arcade-glow 2.6s ease-in-out 0.35s infinite;
+    /* Screen and rim rise and fall together, gently: nothing flashes.
+       Paused while the light is off, so it costs nothing. */
+    .arcade-bloom,
+    .arcade-rim {
+        animation: arcade-glow 2.6s ease-in-out infinite;
+        animation-play-state: paused;
+    }
+
+    .erik-arcade-stand.is-lit :is(.arcade-bloom, .arcade-rim) {
+        animation-play-state: running;
+    }
+
+    @media (hover: hover) {
+        .erik-arcade-stand:hover :is(.arcade-bloom, .arcade-rim) {
+            animation-play-state: running;
+        }
     }
 }
 
