@@ -63,28 +63,20 @@ class JournalUI {
 
     renderCta() {
         this.container.innerHTML = `
-            <div class="article-entry">
-                <div class="article-info">
-                    <h3><a href="${this.profileUrl}" target="_blank" rel="noopener noreferrer">Read my journal</a></h3>
-                    <p class="article-meta">Visit my journal to see what I've been writing about.</p>
-                </div>
-            </div>
+            <span class="writing-date"></span>
+            <h3 class="writing-title"><a href="${this.profileUrl}" rel="noopener noreferrer">Read my journal</a></h3>
         `;
     }
 
     render(entry) {
-        const formattedDate = entry.date instanceof Date ?
-            entry.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) :
-            new Date(entry.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const date = entry.date instanceof Date ? entry.date : new Date(entry.date);
+        const valid = !isNaN(date);
+        const shown = valid ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 
+        // One row of a dated list: date, then title. The source chip sits beside it in the page
         this.container.innerHTML = `
-            <div class="article-entry">
-                <div class="article-info">
-                    <h3><a href="${entry.link}" rel="noopener noreferrer" aria-label="Read journal entry">${this.escapeHtml(entry.title)}</a></h3>
-                    <p class="article-meta">${formattedDate}</p>
-                    ${entry.excerpt ? `<p class="article-excerpt">${this.escapeHtml(entry.excerpt)}</p>` : ''}
-                </div>
-            </div>
+            <time class="writing-date"${valid ? ` datetime="${date.toISOString().slice(0, 10)}"` : ''}>${shown}</time>
+            <h3 class="writing-title"><a href="${entry.link}" rel="noopener noreferrer">${this.escapeHtml(entry.title)}</a></h3>
         `;
     }
 

@@ -320,13 +320,6 @@ main:has(> .about-sketch) {
     }
 }
 
-.currently-reading {
-    margin-top: var(--space-8);
-    padding: 0;
-    background: none;
-    border-radius: 0;
-}
-
 .logo {
     text-align: center;
     font-family: var(--font-secondary);
@@ -339,17 +332,20 @@ main:has(> .about-sketch) {
     font-size: var(--text-lg);
     letter-spacing: 0.05em;
     color: var(--accent-color);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-1);
     position: relative;
     display: block;
     font-weight: 700;
 }
 
+/* Section rhythm on this page: heading, 8px, intro line, 24px, content.
+   With no intro (the book), the heading sits 16px above the content. */
 .section-intro {
     color: var(--skills-color);
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
-    margin-bottom: var(--space-4);
+    margin-top: 0;
+    margin-bottom: var(--space-3);
     max-width: 65ch;
 }
 
@@ -365,102 +361,136 @@ main:has(> .about-sketch) {
     color: var(--accent-color);
 }
 
-.book-entry {
+/* Currently reading: one book, given room. It sits on the page's one
+   .sketch-band so it reads as a pause between the lists around it. The band
+   starts --band-drop below the section's top, so the cover, set down at a
+   slight angle like a book on a table, rises out over its edge. The text
+   starts inside the band. */
+.currently-reading {
+    --band-drop: 5rem;
+    margin-top: var(--space-8);
+    padding: 0 0 var(--space-8);
+    background: none;
+    border-radius: 0;
+}
+
+.currently-reading::after {
+    top: var(--band-drop);
+}
+
+.book-feature {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--space-3);
-    align-items: start;
-    margin-bottom: var(--space-4);
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+        "art label"
+        "art info";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    max-width: 52rem;
+}
+
+.book-feature > h2 {
+    grid-area: label;
+    padding-top: calc(var(--band-drop) + var(--space-6));
+    margin-bottom: var(--space-2);
+}
+
+.book-art {
+    grid-area: art;
+    padding: var(--space-2);
 }
 
 .book-cover {
-    width: 150px;
+    display: block;
+    width: 100%;
     height: auto;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 3px;
+    transform: rotate(-2deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.12);
 }
 
-.book-cover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+[data-theme="dark"] .book-cover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
-[data-theme="light"] .book-cover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+.book-feature .book-info {
+    grid-area: info;
 }
 
-[data-theme="light"] .book-cover:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.book-entry .book-info h3 {
-    font-size: var(--text-2xl);
-    font-weight: 600;
-    line-height: 1.1;
-    margin-bottom: var(--space-1);
-    color: var(--text-color);
+.book-feature .book-title {
     font-family: var(--font-secondary);
+    font-size: var(--text-4xl);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 var(--space-2);
 }
 
-.book-entry .book-info h3 a {
+.book-feature .book-title a {
     color: var(--text-color);
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
 }
 
-.book-entry .book-info h3 a:hover {
+.book-feature .book-title a:hover {
     color: var(--accent-color);
 }
 
-.book-author {
-    font-size: var(--text-sm);
-    color: var(--skills-color);
-    opacity: 1;
-    margin-top: 0;
-    margin-bottom: var(--space-6);
-    font-style: normal;
+.book-feature .book-author {
+    font-size: var(--text-lg);
     font-weight: 500;
-    line-height: 1.4;
-}
-
-.book-entry .book-info>p:not(.book-author) {
-    margin-top: 0;
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    margin-bottom: 0;
-    opacity: 0.8;
     color: var(--skills-color);
+    margin: 0 0 var(--space-4);
 }
 
-.books-callout {
-    margin-top: var(--space-3);
-    font-size: var(--text-xs);
-}
-
-.books-callout p {
-    margin-bottom: 0;
+.book-feature .book-note {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
     color: var(--text-color);
+    max-width: 46ch;
+    margin: 0 0 var(--space-4);
 }
 
-.books-callout a {
+.book-feature .book-more {
+    font-size: var(--text-sm);
+    color: var(--skills-color);
+    margin: 0;
+}
+
+.book-feature .book-more a {
     font-weight: 700;
     color: var(--accent-color);
     text-decoration: underline;
 }
 
-.books-callout a:hover {
-    color: var(--secondary-color);
+.book-feature .book-more a:hover {
+    color: var(--text-color);
 }
 
 @media (max-width: 768px) {
-    .book-entry {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
+    /* Stacked: the cover leads and hangs over the band's top edge */
+    .currently-reading {
+        --band-drop: 6rem;
     }
 
-    .book-cover {
-        max-width: 200px;
-        margin: 0 auto;
+    .book-feature {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas:
+            "art"
+            "label"
+            "info";
+    }
+
+    .book-feature > h2 {
+        padding-top: var(--space-4);
+    }
+
+    .book-art {
+        width: 180px;
+    }
+
+    .book-feature .book-title {
+        font-size: var(--text-3xl);
     }
 }
 
@@ -468,7 +498,12 @@ main:has(> .about-sketch) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: var(--space-4);
-    margin-top: var(--space-4);
+    margin-top: 0;
+}
+
+/* The shared rule adds 10px on top; this page keeps the 24px rhythm */
+#reviews-container.reviews-grid {
+    padding-top: 0;
 }
 
 .reviews-loading {
@@ -488,74 +523,94 @@ main:has(> .about-sketch) {
     font-size: var(--text-lg);
     letter-spacing: 0.05em;
     color: var(--accent-color);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-1);
     position: relative;
     display: block;
     font-weight: 700;
     margin-top: 0;
 }
 
-.writing-grid {
+/* Recent writing: a short dated list, like the journal index. Date, title,
+   and a chip for where it lives. No excerpts: the title is enough. */
+.writing-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 52rem;
+}
+
+.writing-row {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
-    margin-top: var(--space-4);
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    grid-template-areas: "date title source";
+    column-gap: var(--space-4);
+    align-items: baseline;
+    padding: var(--space-3) 0;
 }
 
-.writing-column {
-    display: flex;
-    flex-direction: column;
+.writing-row:first-child {
+    padding-top: 0;
 }
 
-.writing-source {
-    display: block;
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--skills-color);
-    margin-bottom: var(--space-1);
+.writing-row + .writing-row {
+    border-top: 1px dashed var(--rule-ink);
 }
 
+/* The script fills the container; its children join the row's grid */
 .writing-container {
-    flex: 1;
+    display: contents;
 }
 
-.article-entry {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+.writing-date {
+    grid-area: date;
+    font-family: var(--font-secondary);
+    font-size: var(--text-base);
+    color: var(--text-color);
 }
 
-.article-info h3 {
+.writing-title {
+    grid-area: title;
     font-family: var(--font-secondary);
     font-size: var(--text-xl);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.2;
-    margin-bottom: var(--space-2);
-    color: var(--text-color);
+    margin: 0;
 }
 
-.article-info h3 a {
+.writing-title a {
     color: var(--text-color);
     text-decoration: underline;
-    transition: color 0.3s ease;
 }
 
-.article-info h3 a:hover {
+.writing-title a:hover {
     color: var(--accent-color);
 }
 
-.article-meta {
-    font-size: var(--text-sm);
-    color: var(--skills-color);
-    margin-bottom: var(--space-2);
+.writing-source {
+    grid-area: source;
+    justify-self: start;
 }
 
-.article-excerpt {
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-    color: var(--text-color);
-    opacity: 0.9;
-    margin-bottom: var(--space-2);
+.writing-row .article-loading {
+    grid-column: 1 / -1;
+    min-height: 0;
+    padding: var(--space-2);
+}
+
+.writing-row .spinner {
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .writing-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "date source"
+            "title title";
+        row-gap: var(--space-1);
+    }
 }
 
 .article-categories {
@@ -596,11 +651,6 @@ main:has(> .about-sketch) {
 }
 
 @media (max-width: 768px) {
-    .writing-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-8);
-    }
-
     .reviews-grid {
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     }

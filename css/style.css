@@ -3406,7 +3406,7 @@ button.sketch-frame:hover {
 /* Band: a soft accent tint behind one section, running the full width of
    the window, with the footer's wobbly edge on top and bottom. Groups a
    section without boxing it. Use it once per page at most (the home skills
-   row today). The page's body clips the overflow sideways. */
+   row and the book on /about today). The page's body clips the overflow sideways. */
 .sketch-band {
     position: relative;
     isolation: isolate;

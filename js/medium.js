@@ -162,29 +162,20 @@ class MediumUI {
 
     renderCta() {
         this.container.innerHTML = `
-            <div class="article-entry">
-                <div class="article-info">
-                    <h3><a href="${this.profileUrl}" target="_blank" rel="noopener noreferrer">Read my latest articles on Medium</a></h3>
-                    <p class="article-meta">Visit my Medium profile to see what I've been writing about.</p>
-                </div>
-            </div>
+            <span class="writing-date"></span>
+            <h3 class="writing-title"><a href="${this.profileUrl}" target="_blank" rel="noopener noreferrer">Read my latest articles on Medium</a></h3>
         `;
     }
 
     render(article) {
-        const formattedDate = article.date instanceof Date ?
-            article.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) :
-            new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const date = article.date instanceof Date ? article.date : new Date(article.date);
+        const valid = !isNaN(date);
+        const shown = valid ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 
-        // Text only, like the journal column beside it, so the section stays even
+        // One row of a dated list: date, then title. The source chip sits beside it in the page
         this.container.innerHTML = `
-            <div class="article-entry">
-                <div class="article-info">
-                    <h3><a href="${this.safeUrl(article.link, this.profileUrl)}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(article.title)}</a></h3>
-                    <p class="article-meta">${formattedDate}</p>
-                    ${article.excerpt ? `<p class="article-excerpt">${this.escapeHtml(article.excerpt)}</p>` : ''}
-                </div>
-            </div>
+            <time class="writing-date"${valid ? ` datetime="${date.toISOString().slice(0, 10)}"` : ''}>${shown}</time>
+            <h3 class="writing-title"><a href="${this.safeUrl(article.link, this.profileUrl)}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(article.title)}</a></h3>
         `;
     }
 
