@@ -11,6 +11,13 @@
     padding: 0;
 }
 
+/* Set for an instant by the theme toggle so colors swap without a fade */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+}
+
 html {
     scroll-behavior: smooth;
     overflow-y: scroll;
