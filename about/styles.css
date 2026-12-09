@@ -25,15 +25,18 @@
     width: 100%;
 }
 
+/* Two explicit columns, so both start on the same line (CSS columns let
+   Safari carry spacing across the break and push the second one down) */
 .bio-columns-flow {
-    column-count: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-8);
+    align-items: start;
     width: 100%;
     text-align: left;
 }
 
 .bio-columns-flow p {
-    break-inside: avoid;
     margin-bottom: var(--space-4);
     font-size: var(--text-base);
     line-height: var(--leading-relaxed);
@@ -42,7 +45,11 @@
 
 @media (max-width: 768px) {
     .bio-columns-flow {
-        column-count: 1;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bio-col + .bio-col {
+        margin-top: var(--space-3);
     }
 }
 
@@ -148,7 +155,7 @@
     color: var(--text-color);
 }
 
-.bio-columns-flow p:last-child {
+.bio-col > p:last-child {
     margin-bottom: 0;
 }
 
@@ -163,7 +170,6 @@
 /* Signing off the bio */
 .bio-columns-flow .signature {
     margin-top: var(--space-3);
-    break-inside: avoid;
 }
 
 /* The signature draws itself, in the order Erik signs, once when it scrolls

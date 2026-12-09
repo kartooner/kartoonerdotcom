@@ -50,6 +50,13 @@
 
 
 
+        /* Sketchbook texture (.sketch-texture in style.css) */
+        #main-content {
+            --texture: url("/assets/images/marks/sketch-blob-family.png");
+            --texture-ratio: 460 / 363;
+            --texture-h: clamp(180px, 24vw, 340px);
+        }
+
         /* Cards: .experiment-card in css/style.css (see /style) */
         .experiments-grid {
             display: grid;
@@ -182,6 +189,7 @@
 
             </div>
 
+            <div class="sketch-texture" aria-hidden="true"></div>
         </main>
     </div>
 
