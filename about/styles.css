@@ -332,17 +332,20 @@ main:has(> .about-sketch) {
     font-size: var(--text-lg);
     letter-spacing: 0.05em;
     color: var(--accent-color);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-1);
     position: relative;
     display: block;
     font-weight: 700;
 }
 
+/* Section rhythm on this page: heading, 8px, intro line, 24px, content.
+   With no intro (the book), the heading sits 16px above the content. */
 .section-intro {
     color: var(--skills-color);
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
-    margin-bottom: var(--space-4);
+    margin-top: 0;
+    margin-bottom: var(--space-3);
     max-width: 65ch;
 }
 
@@ -495,7 +498,12 @@ main:has(> .about-sketch) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: var(--space-4);
-    margin-top: var(--space-4);
+    margin-top: 0;
+}
+
+/* The shared rule adds 10px on top; this page keeps the 24px rhythm */
+#reviews-container.reviews-grid {
+    padding-top: 0;
 }
 
 .reviews-loading {
@@ -515,7 +523,7 @@ main:has(> .about-sketch) {
     font-size: var(--text-lg);
     letter-spacing: 0.05em;
     color: var(--accent-color);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-1);
     position: relative;
     display: block;
     font-weight: 700;
@@ -526,7 +534,7 @@ main:has(> .about-sketch) {
    and a chip for where it lives. No excerpts: the title is enough. */
 .writing-list {
     list-style: none;
-    margin: var(--space-4) 0 0;
+    margin: 0;
     padding: 0;
     max-width: 52rem;
 }
@@ -538,6 +546,10 @@ main:has(> .about-sketch) {
     column-gap: var(--space-4);
     align-items: baseline;
     padding: var(--space-3) 0;
+}
+
+.writing-row:first-child {
+    padding-top: 0;
 }
 
 .writing-row + .writing-row {
