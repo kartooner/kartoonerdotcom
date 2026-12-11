@@ -623,7 +623,7 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
 
         const template = `<!DOCTYPE html>
 <!--
-  Hi. You opened the source. Good.
+  Hei Der! You opened the source and that's good, take a peek.
   I built this site by hand. The short notes inside say why things are here:
   for speed, for accessibility, for the drawn look. More in /css/style.css.
   If you want to learn HTML, go check out https://www.w3schools.com/html/
@@ -873,7 +873,7 @@ function generateJournalHtml(journal) {
 
     const template = `<!DOCTYPE html>
 <!--
-  Hi. You opened the source. Good.
+  Hei Der! You opened the source and that's good, take a peek.
   I built this site by hand. The short notes inside say why things are here:
   for speed, for accessibility, for the drawn look. More in /css/style.css.
   If you want to learn HTML, go check out https://www.w3schools.com/html/
