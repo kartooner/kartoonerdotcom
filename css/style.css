@@ -3312,6 +3312,39 @@ button.sketch-frame:hover {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.6 10.1 12.4 12.4'%3E%3Cpath d='M5 19Q7.6 16.6 10 14M10 21Q11.3 18.6 12.5 16M3 13Q5.8 12.1 8.5 11.5' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* Underline: a pen stroke in the accent color under a short phrase, with a
+   lighter second pass, like Plooka's circled outline. For the one line in a
+   section that matters most. Short phrases only: it doesn't wrap.
+   <strong class="sketch-underline">I default to trust.</strong> */
+.sketch-underline {
+    position: relative;
+    font-weight: inherit;
+    white-space: nowrap;
+}
+
+.sketch-underline::after {
+    content: "";
+    position: absolute;
+    left: -0.1em;
+    right: -0.15em;
+    bottom: -0.34em;
+    height: 0.55em;
+    background: var(--accent-color);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.2Q20 3.6 46 5.4Q78 8.6 117 3.6' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M8 10.4Q44 7.6 98 9.4Q106 9.6 111 8.4' fill='none' stroke='%23000' stroke-opacity='0.5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.2Q20 3.6 46 5.4Q78 8.6 117 3.6' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M8 10.4Q44 7.6 98 9.4Q106 9.6 111 8.4' fill='none' stroke='%23000' stroke-opacity='0.5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+@media (forced-colors: active) {
+    .sketch-underline::after {
+        display: none;
+    }
+
+    .sketch-underline {
+        text-decoration: underline;
+    }
+}
+
 /* Band: a soft accent tint behind one section, running the full width of
    the window, with the footer's wobbly edge on top and bottom. Groups a
    section without boxing it. Use it once per page at most (the home skills
