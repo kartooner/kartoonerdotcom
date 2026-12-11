@@ -33,13 +33,28 @@
 
     // Hidden until it's on screen, so the first draw is seen
     sig.classList.add('is-waiting');
+    function start() {
+        if (!sig.classList.contains('is-waiting')) return;
+        seen.disconnect();
+        window.removeEventListener('scroll', atEnd);
+        draw();
+    }
+
     var seen = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) {
-            seen.disconnect();
-            draw();
-        }
+        if (entries[0].isIntersecting) start();
     }, { rootMargin: '0px 0px -15% 0px', threshold: 1 });
     seen.observe(sig);
+
+    // A signature at the very end of a page (the operating manual) can't
+    // scroll up past that bottom 15%, so it would never draw. Once the page
+    // can't scroll any further and it's fully in view, draw it anyway.
+    function atEnd() {
+        var box = sig.getBoundingClientRect();
+        var bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        if (bottom && box.top >= 0 && box.bottom <= window.innerHeight) start();
+    }
+    window.addEventListener('scroll', atEnd, { passive: true });
+    atEnd();
 
     function replay() {
         if (!sig.classList.contains('is-waiting') && !sig.classList.contains('is-drawing')) draw();
