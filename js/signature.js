@@ -9,7 +9,7 @@
     'use strict';
 
     // The signature is whichever SVG holds the #sig-ink stroke mask
-    // (/about, the Plooka feedback page, /style)
+    // (/about, the Plooka feedback page, /style, the operating manual)
     var mask = document.getElementById('sig-ink');
     var sig = mask && mask.closest('svg');
     if (!sig) return;
