@@ -175,8 +175,9 @@
 
 [data-christmas="true"] .doodle-lines { display: none; }
 
-/* For a steady page: the lights arrive after the first paint (seasonal-loader.js). Their room
-   is reserved under the nav from the start, so nothing jumps when they do:
+/* For a steady page: the lights arrive after the first paint
+   (seasonal-loader.js). Their room is reserved under the nav from the
+   start, so nothing jumps when they do:
    84px tall, pulled 3.5rem up, 1rem below = 84px - 2.5rem of extra room.
    The nav's 3rem bottom margin grows by that, and the lights' top margin
    shrinks by the same amount, since the two margins collapse together. */
