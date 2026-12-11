@@ -27,7 +27,7 @@
         if (match) matches++;
     });
 
-    archive.querySelectorAll('.journal-month, .journal-year').forEach(section => {
+    archive.querySelectorAll('.journal-year').forEach(section => {
         section.hidden = !section.querySelector('.journal-item:not([hidden])');
     });
 
