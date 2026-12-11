@@ -240,6 +240,18 @@
             }
         }
 
+        /* No nav here, so the toggle doesn't need to follow you down the page,
+           where it would sit over the text. It stays at the top. */
+        .theme-toggle {
+            position: absolute;
+        }
+
+        @media (max-width: 500px) {
+            .theme-toggle {
+                top: var(--space-2);
+            }
+        }
+
         @media (max-width: 600px) {
             .manual-header {
                 flex-direction: column;
