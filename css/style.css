@@ -1866,27 +1866,22 @@ footer p {
 }
 
 
-/* Footer links: one quiet row, plain underlines. Spaced, not dotted, so a
-   wrapped row on phones doesn't start with a stray dot. */
+/* Footer links: written as a sentence, in the site's voice, not a row of
+   link labels. */
 .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-1) var(--space-4);
-    margin: 0 0 var(--space-4);
-    padding: 0;
-    list-style: none;
-    max-width: none;
+    max-width: 36rem !important;
+    margin: 0 auto var(--space-4);
+    padding: 0 var(--space-2);
     font-size: var(--text-sm);
-}
-
-.footer-links li {
-    margin: 0;
+    line-height: 1.6;
+    color: var(--skills-color);
+    text-wrap: balance;
 }
 
 .footer-links a,
 .footer-links a:visited {
     color: var(--skills-color);
+    white-space: nowrap;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
