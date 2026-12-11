@@ -453,7 +453,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 </section>
 <section id="color">
   <h2>Color</h2>
-  <p class="lede">Every color here has been checked against the paper, light first and then dark. All the text colors pass WCAG AA, and ink and soft ink go all the way to AAA.</p>
+  <p class="lede">Every color used in this game has been checked against the paper, in light and dark modes. All text colors pass WCAG AA, and ink and soft ink pass AAA.</p>
   <h3>Interface</h3>
   <div class="scroll" role="region" aria-labelledby="cap-1" tabindex="0"><table>
     <caption class="sr" id="cap-1">UI colors</caption>
@@ -463,13 +463,14 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     </tbody></table></div>
 
   <h3>Blocks</h3>
-  <p class="muted">Blocks show their toughness on the outside as numbers, colors and textures. They go from light (easy) to dark (tough) for the depth you’re at, and the textures mean you never have to rely on color alone. Numbers are ink on every color (at least 5.5:1), except brown, where they’re light (4.9:1).</p>
+  <p class="muted">Blocks show their toughness on the outside as numbers, colors and textures. They go from light (easy) to dark (tough) for the depth you’re at, and the textures mean you don’t have to rely on color alone. The numbers are inked in every color (at least 5.5:1), except brown, where the ink flips to the opposite color (4.9:1).</p>
   <ul class="ladder" aria-label="Block colors, fewest hits to most">
     <li class="p-dots" style="background-color:var(--block-2)"><b>2</b>Green<br><span class="small">dots</span></li><li class="p-diag" style="background-color:var(--block-4)"><b>4</b>Sky<br><span class="small">diagonal stripes</span></li><li class="p-plus" style="background-color:var(--block-6)"><b>6</b>Teal<br><span class="small">plus signs</span></li><li class="p-dash" style="background-color:var(--block-9)"><b>9</b>Yellow<br><span class="small">dashes</span></li><li class="p-hatch" style="background-color:var(--block-14)"><b>14</b>Apricot<br><span class="small">crosshatch</span></li><li class="p-ring" style="background-color:var(--block-24)"><b>24</b>Coral<br><span class="small">rings</span></li><li class="p-zig" style="background-color:var(--block-39)"><b>39</b>Rose<br><span class="small">zigzag</span></li><li class="max p-vert" style="background-color:var(--block-max)"><b>40+</b>Brown<br><span class="small">vertical stripes, light numbers</span></li>
   </ul>
   <p class="small muted">Each number is the top of its band before scaling. To pick a color, the game divides a block’s number by a scale, so the same number looks easier the deeper you go. The scale grows with depth, from 1.6 at depth 1 to 5.5 at depth 11 and deeper. Extra balls raise it again: ×1.35 for 2 balls, ×1.7 for 3, ×2.05 for 4. So a 141 at depth 9 (2 balls) is coral. Tower blocks skip the scale. The patterns here are close copies of the block shader’s (<code>www/blockshader.js</code>).</p>
 
   <h3>Props</h3>
+  <p class="muted">Little toys that show up on each board. They add a bit of whimsy, but they count as gameplay too.</p>
   <div class="scroll" role="region" aria-labelledby="cap-2" tabindex="0"><table>
     <caption class="sr" id="cap-2">Prop colors</caption>
     <thead><tr><th scope="col"><span class="sr">Swatch</span></th><th scope="col">Token</th><th scope="col">Hex</th><th scope="col">Used for</th></tr></thead>
@@ -477,7 +478,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   </table></div>
 
   <h3>Seasons</h3>
-  <p class="muted">Around some holidays, the paper and blocks dress up for the occasion. Nothing else changes. The device’s date picks the season, or you can add <code>?season=fall</code>, <code>winter</code> or <code>none</code> to the address to peek at one.</p>
+  <p class="muted">Around some holidays, the paper and blocks match the occasion. No gameplay changes though. The device you’re using picks the season and it’s a bit magical. To peek at one, add <code>?season=fall</code>, <code>winter</code> or <code>none</code> to the address.</p>
   <div class="scroll" role="region" aria-labelledby="cap-3" tabindex="0"><table>
     <caption class="sr" id="cap-3">Season colors</caption>
     <thead><tr><th scope="col">Season</th><th scope="col">When</th><th scope="col">Paper / panel (light)</th><th scope="col">Paper / panel (dark)</th><th scope="col" class="hide-sm">Extras</th></tr></thead>
@@ -488,7 +489,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 </section>
 <section id="type">
   <h2>Type</h2>
-  <p class="lede">Plooka! sticks to one font, Manrope, hosted with the game (<code>/assets/fonts/Manrope-latin.woff2</code>, variable 200–800). Numbers that change use tabular figures, so they don’t jiggle around while you play.</p>
+  <p class="lede">Plooka! uses Manrope throughout, and it’s also hosted with the game. Numbers that change use tabular figures (that can also flip upside down from time to time) so they don’t jiggle while you play.</p>
   <div class="scroll" role="region" aria-labelledby="cap-4" tabindex="0"><table class="spec">
     <caption class="sr" id="cap-4">Type styles</caption>
     <thead><tr><th scope="col">Sample</th><th scope="col">Style</th><th scope="col">Size</th><th scope="col">Weight / line</th><th scope="col" class="hide-sm">Where</th></tr></thead>
@@ -497,7 +498,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 </section>
 <section id="sketch">
   <h2>Sketchy style</h2>
-  <p class="lede">Here’s how things get that hand-drawn look. There are three tricks: a wobble filter, uneven corners and drawn lines. Reach for the cheapest one that does the job.</p>
+  <p class="lede">Everything has a hand-drawn look and that’s on purpose. There are three kinds of styles: wobble, uneven corners and drawn lines. The game uses the best one that does the job.</p>
   <div class="row">
     <figure><div class="swatchbox"></div><figcaption>Plain</figcaption></figure>
     <figure><div class="swatchbox" style="filter:url(#sketchy)"></div><figcaption><code>#sketchy</code></figcaption></figure>
@@ -534,7 +535,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 </section>
 <section id="words">
   <h2>Words</h2>
-  <p class="lede">Plooka! talks like a person, because it is one: Erik, or Boop speaking for him. Plain words, short sentences, sentence case. The App Store listing plays by the same rules.</p>
+  <p class="lede">Plooka! talks like a person because everything Boop says was written by one. Plain words, short sentences, all in sentence case.</p>
   <dl class="kv">
     <dt>Who’s talking</dt><dd>Boop and the game say “I”. So write “A screenshot of this helps me fix it”, not “helps fix it”.</dd>
     <dt>Say what happens</dt><dd>Tell people what will happen, with the number when there is one: “End this run at depth 12 and start over?”</dd>
