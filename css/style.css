@@ -2016,11 +2016,11 @@ footer p {
     width: 64px;
 }
 
-/* Social icons: drawn in pen like the webring buttons below them. They sit
-   still: no hover effect, just the keyboard focus ring. */
+/* Social icons: pen-drawn glyphs like the webring arrows below them. They
+   sit still: no hover effect, just the keyboard focus ring. */
 .social-icons {
     display: flex;
-    gap: var(--space-3);
+    gap: var(--space-2);
     align-items: center;
     justify-content: center;
     margin: 0;
@@ -2030,31 +2030,29 @@ footer p {
 
 .social-icon,
 .social-icon:visited {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 50%;
     color: var(--text-color);
     text-decoration: none !important;
     border-bottom: none !important;
 }
 
-.social-icon::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 2px solid var(--sketch-ink);
-    border-radius: 50%;
-    filter: url(#sketch-outline);
-    pointer-events: none;
+.social-glyph {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.social-icon .icon {
-    width: 1.15rem;
-    height: 1.15rem;
+.social-glyph .pip {
+    fill: currentColor;
+    stroke: none;
 }
 
 .social-icon:focus-visible {
