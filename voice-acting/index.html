@@ -1,11 +1,18 @@
 <!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        /* Apply the saved (or system) theme before first paint to avoid a flash */
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
         (function () {
             var theme;
             try { theme = localStorage.getItem('theme'); } catch (e) {}
@@ -141,6 +148,8 @@
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- partial:navigation (generated from partials/, edit there and run npm run build) -->
+    <!-- For accessibility: the link to the page you're on gets aria-current="page"
+         (baked in by scripts/build-partials.js), so screen readers say where you are. -->
     <nav class="persistent-nav" aria-label="Site navigation">
         <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="site-nav-links">
             <span class="menu-text">Menu</span>
@@ -162,6 +171,7 @@
 
     <!-- partial:theme-toggle (generated from partials/, edit there and run npm run build) -->
     <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
+    <!-- For accessibility: the icon is decoration, so it's hidden; the words say what the button does. -->
     <button id="theme-toggle" class="theme-toggle">
         <span class="theme-toggle-icon" aria-hidden="true">
             <svg class="icon icon-moon" viewBox="0 0 384 512" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
@@ -219,41 +229,49 @@
     <!-- partial:footer (generated from partials/, edit there and run npm run build) -->
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
+            <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
             <div class="footer-icon">
                 <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
                 <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
-            <p class="changelog">
-                &copy; <span id="current-year">2026</span> Erik Sagen. Built with care in Rochester, NY. <a href="https://github.com/kartooner/kartoonerdotcom?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">Code licensed under MIT</a>. <a href="/games">Games</a>. <a href="/thanks">Special thanks</a>. <a href="/privacy">Privacy</a>. <a href="/journal-feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
-            </p>
+            <ul class="footer-links">
+                <li><a href="/thanks">Special thanks</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="https://github.com/kartooner/kartoonerdotcom?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            </ul>
 
-            <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
+            <!-- Fun fact: birds are living dinosaurs. So technically I keep a small flock of them. -->
+            <p class="changelog">&copy; <span id="current-year">2026</span> Erik Sagen. Made in Rochester, NY.</p>
+
+            <!-- For the drawn look: social glyphs drawn by hand to match the webring arrows.
+                 For accessibility: each one's name is there for screen readers. -->
             <div class="social-icons" role="navigation" aria-label="Social media links">
                 <a href="https://bsky.app/profile/kartooner.bsky.social" target="_blank" rel="noopener noreferrer" class="social-icon bluesky">
-                    <span class="tooltip">Bluesky</span>
+                    <span class="sr-only">Bluesky</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 11.6Q8.5 5.6 4.6 4.4Q2.6 4.1 3.2 7.6Q3.6 11.4 7.4 12.3Q9.8 12.6 11.8 12.1M12 11.6Q15.6 5.4 19.5 4.3Q21.5 4 20.8 7.8Q20.4 11.2 16.7 12.2Q14.2 12.7 12.2 12.1M11.6 12.6Q7.8 13 6.4 15.4Q5.6 18.6 8.3 19.6Q10.6 19.8 11.9 15.1M12.3 12.6Q16.1 13 17.6 15.3Q18.4 18.4 15.8 19.5Q13.4 19.9 12.1 15.2"/><path d="M4.4 6.1Q4.8 10.3 8.6 11.4M19.6 6.2Q19.3 10.1 15.6 11.4" stroke-width="1" stroke-opacity="0.5"/></svg>
                 </a>
                 <a href="https://www.threads.net/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon threads">
-                    <span class="tooltip">Threads</span>
+                    <span class="sr-only">Threads</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM294.2 244.3c19.5 9.3 33.7 23.5 41.2 40.9c10.4 24.3 11.4 63.9-20.2 95.4c-24.2 24.1-53.5 35-95.1 35.3h-.2c-46.8-.3-82.8-16.1-106.9-46.8C91.5 341.8 80.4 303.7 80 256v-.1-.1c.4-47.7 11.5-85.7 33-113.1c24.2-30.7 60.2-46.5 106.9-46.8h.2c46.9 .3 83.3 16 108.2 46.6c12.3 15.1 21.3 33.3 27 54.4l-26.9 7.2c-4.7-17.2-11.9-31.9-21.4-43.6c-19.4-23.9-48.7-36.1-87-36.4c-38 .3-66.8 12.5-85.5 36.2c-17.5 22.3-26.6 54.4-26.9 95.5c.3 41.1 9.4 73.3 26.9 95.5c18.7 23.8 47.4 36 85.5 36.2c34.3-.3 56.9-8.4 75.8-27.3c21.5-21.5 21.1-47.9 14.2-64c-4-9.4-11.4-17.3-21.3-23.3c-2.4 18-7.9 32.2-16.5 43.2c-11.4 14.5-27.7 22.4-48.4 23.5c-15.7 .9-30.8-2.9-42.6-10.7c-13.9-9.2-22-23.2-22.9-39.5c-1.7-32.2 23.8-55.3 63.5-57.6c14.1-.8 27.3-.2 39.5 1.9c-1.6-9.9-4.9-17.7-9.8-23.4c-6.7-7.8-17.1-11.8-30.8-11.9h-.4c-11 0-26 3.1-35.6 17.6l-23-15.8c12.8-19.4 33.6-30.1 58.5-30.1h.6c41.8 .3 66.6 26.3 69.1 71.8c1.4 .6 2.8 1.2 4.2 1.9l.1 .5zm-71.8 67.5c17-.9 36.4-7.6 39.7-48.8c-8.8-1.9-18.6-2.9-29-2.9c-3.2 0-6.4 .1-9.6 .3c-28.6 1.6-38.1 15.5-37.4 27.9c.9 16.7 19 24.5 36.4 23.6l-.1-.1z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 11.3Q15.2 8.6 12.4 8.7Q9.3 8.9 9.2 12.2Q9.4 15.1 12.2 15.1Q15.3 14.9 15.4 11.3Q15.6 16.4 18.4 15.6Q20.6 14.6 20.2 11.1Q19.6 4.6 12.3 4.2Q4.4 4.3 3.9 12.1Q4.2 19.8 12.1 20Q15.2 19.9 17.4 18.6"/><path d="M5.3 9.4Q7 5.6 11.6 5.3" stroke-width="1" stroke-opacity="0.5"/></svg>
                 </a>
                 <a href="https://linkedin.com/in/eriksagen" target="_blank" rel="noopener noreferrer" class="social-icon linkedin">
-                    <span class="tooltip">LinkedIn</span>
+                    <span class="sr-only">LinkedIn</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.6 4.4Q12.4 3.6 19.4 4.9Q20.1 11.6 19.3 19.6Q12.1 20.4 4.6 19.4Q3.9 12.2 4.8 5.6Q5 4.6 6.4 4.3"/><path d="M6 6.2Q11.8 5.2 18.6 6.4" stroke-width="1" stroke-opacity="0.5"/><path d="M8.3 10.9Q8.1 13.8 8.4 16.7M11.5 16.8Q11.3 13.6 11.6 10.9M11.6 13.3Q12.7 10.9 14.7 11Q16.5 11.3 16.4 13.6Q16.5 15.3 16.3 16.8"/><circle cx="8.3" cy="8.2" r="1.3" class="pip"/></svg>
                 </a>
                 <a href="https://medium.com/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon medium">
-                    <span class="tooltip">Medium</span>
+                    <span class="sr-only">Medium</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 7.1Q11.9 7.2 12 12.1Q11.8 17 7 16.9Q2.2 16.8 2.1 11.9Q2.3 7.4 7.8 7.1M15.6 7.4Q17.8 7.6 17.9 12Q17.7 16.6 15.4 16.6Q13.3 16.4 13.2 11.9Q13.4 7.6 16 7.5M20.6 8Q21.5 8.2 21.5 12Q21.4 16 20.6 16Q19.8 15.8 19.8 12Q19.9 8.3 20.9 8.1"/><path d="M3.4 10.2Q4.3 8.2 6.6 8" stroke-width="1" stroke-opacity="0.5"/></svg>
                 </a>
             </div>
         </div>
 
-        <!-- Hand-drawn outline: used by .sketch-outline boxes via filter: url(#sketch-outline) -->
+        <!-- For the drawn look: the pen filter. Noise (feTurbulence) nudges every pixel a little
+             (feDisplacementMap), so anything with filter: url(#sketch-outline) gets a wobbly edge. -->
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
             <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
                 <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>

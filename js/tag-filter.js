@@ -1,5 +1,5 @@
 /**
- * Tag Filtering for the Journal page
+ * For simplicity: tag filtering for the Journal page, with no page per tag.
  * The page already lists every entry (with its tags in data-tags), so a
  * ?tag= in the URL just hides the ones without it, plus any month or year
  * left empty.
@@ -27,7 +27,7 @@
         if (match) matches++;
     });
 
-    archive.querySelectorAll('.journal-month, .journal-year').forEach(section => {
+    archive.querySelectorAll('.journal-year').forEach(section => {
         section.hidden = !section.querySelector('.journal-item:not([hidden])');
     });
 

@@ -159,7 +159,7 @@
     margin-bottom: 0;
 }
 
-/* Erik's signature, traced from pen on paper. It takes the text colour. */
+/* For fun: my signature, traced from pen on paper. It takes the text color. */
 .signature {
     display: block;
     width: 64px;
@@ -254,6 +254,10 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     width: 100px;
     height: auto;
 }
+
+/* Still here? The 1989 Turtles arcade game let four people play at once,
+   which felt like magic then. The Turtles themselves started in 1984 as a
+   black and white comic two friends published on their own. */
 
 /* The cabinet left on: hover (or tap) and the screen blooms, and its light
    catches the rim of Erik's hair and face. Two layers cut to the art's own

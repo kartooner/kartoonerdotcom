@@ -622,13 +622,20 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
         </section>` : '';
 
         const template = `<!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        /* Apply the saved (or system) theme before first paint to avoid a flash */
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
         (function () {
             var theme;
             try { theme = localStorage.getItem('theme'); } catch (e) {}
@@ -837,6 +844,11 @@ function generateJournalHtml(journal) {
             months.get(month).push(entry);
         });
 
+    const monthName = d => {
+        const date = new Date(d);
+        return isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-US', { month: 'long' });
+    };
+
     const snippetHtml = entry => {
         const date = new Date(entry.date);
         const isoDate = isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
@@ -844,32 +856,36 @@ function generateJournalHtml(journal) {
         return `
                         <li class="journal-item" data-tags="${tags}">
                             <article class="journal-snippet">
-                                <h4 class="journal-snippet-title"><a href="/entry/${entry.id}.html">${escapeHtml(entry.title)}</a></h4>
+                                <h3 class="journal-snippet-title"><a href="/entry/${entry.id}.html">${escapeHtml(entry.title)}</a></h3>
                                 ${entry.excerpt ? `<p class="journal-snippet-excerpt">${escapeHtml(entry.excerpt)}</p>` : ''}
-                                <p class="journal-snippet-meta"><time class="sr-only" datetime="${isoDate}">${formatDate(entry.date)}</time>${ICONS.clock}${calculateReadingTime(entry.content)}</p>
+                                <p class="journal-snippet-meta"><time datetime="${isoDate}" title="${formatDate(entry.date)}">${monthName(entry.date)}</time><span aria-hidden="true"> · </span>${ICONS.clock}${calculateReadingTime(entry.content)}</p>
                             </article>
                         </li>`;
     };
 
+    // Grouped by year only: the month sits in each post's meta line
     const archiveHtml = [...byYear].map(([year, months]) => `
         <section class="journal-year" aria-labelledby="year-${year}">
             <h2 class="journal-year-title" id="year-${year}">${year}</h2>
-            ${[...months].map(([month, monthEntries]) => `
-            <section class="journal-month" aria-labelledby="month-${year}-${month.toLowerCase()}">
-                <h3 class="journal-month-title" id="month-${year}-${month.toLowerCase()}">${month} <span class="sr-only">${year}</span></h3>
-                <ol class="journal-list">${monthEntries.map(snippetHtml).join('')}
-                </ol>
-            </section>`).join('')}
+            <ol class="journal-list">${[...months].map(([, monthEntries]) => monthEntries.map(snippetHtml).join('')).join('')}
+            </ol>
         </section>`).join('');
 
     const template = `<!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        /* Apply the saved (or system) theme before first paint to avoid a flash */
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
         (function () {
             var theme;
             try { theme = localStorage.getItem('theme'); } catch (e) {}

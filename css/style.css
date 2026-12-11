@@ -1,7 +1,14 @@
+/* Hei Der! You opened the source and that's good, take a peek.
+   I built this site by hand: HTML, CSS, a little JavaScript, no framework.
+   The short notes along the way say why something is here. They start
+   with what it's for: speed, accessibility, themes, the drawn look.
+   Take any of the code you like. It's MIT licensed. Erik */
+
 /* ==========================================
    CSS Reset & Base Styles
    ========================================== */
 
+/* For sanity: a width means the whole box, padding and border included. */
 * {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -28,8 +35,9 @@ html {
     text-size-adjust: 100%;
 }
 
-/* Inline SVG icons (replacing the Font Awesome webfont): sized like a glyph,
-   1em tall with the width following the icon's shape, colored by the text */
+/* For speed: a few inline SVG icons instead of a whole icon font. Sized like
+   a glyph, 1em tall with the width following the icon's shape, colored by
+   the text */
 .icon {
     display: inline-block;
     height: 1em;
@@ -56,6 +64,8 @@ picture {
    Accessibility - Reduced Motion
    ========================================== */
 
+/* For accessibility: motion makes some people dizzy. If they've asked
+   their system for less, they get none here. */
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -83,7 +93,9 @@ picture {
    Font Imports
    ========================================== */
 
-/* Body text, served from the site instead of Google Fonts: one variable file covers every weight */
+/* For speed: body text served from the site, not Google Fonts. One variable
+   file covers every weight, and swap shows text right away in a fallback
+   font until mine arrives. */
 @font-face {
     font-family: "Manrope";
     src: url("/assets/fonts/Manrope-latin.woff2") format("woff2");
@@ -116,6 +128,8 @@ picture {
    CSS Custom Properties (Variables)
    ========================================== */
 
+/* For consistency: every color, size and space lives in a variable (a
+   token). Themes and seasons change these, never the rules that use them. */
 :root {
   /* Hand-drawn divider lines (a variant of Plooka's drawn line): masks, colored per use */
   --hand-rule-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M0 3.0Q12 3.5 23 3.2Q36 3.7 49 3.2Q58 3.4 67 2.9Q78 3.0 90 3.4Q101 2.7 112 2.7Q123 2.1 135 2.4Q145 3.7 155 3.4Q164 2.9 174 3.3Q185 2.0 197 2.6Q209 2.4 222 2.7Q235 3.2 248 3.4Q261 3.3 274 3.1Q284 3.7 294 3.5Q307 3.3 320 3.5Q330 2.3 340 2.7Q350 3.0 359 2.9Q367 3.1 376 3.3Q386 3.4 397 3.4Q398 3.3 400 3.1' stroke-width='1.6'/%3E%3Cpath d='M17 2.0Q37 2.2 57 2.0Q72 1.8 88 1.7Q107 1.2 126 1.5Q145 1.7 165 1.6Q181 2.4 197 2.1Q214 1.8 232 1.9Q250 2.1 268 2.2Q284 2.0 301 2.2Q316 1.9 331 2.2Q346 2.7 361 2.5' stroke-width='1' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
@@ -129,8 +143,9 @@ picture {
     --font-secondary: "Cartridge Rough", sans-serif;
     --font-display: "Cartridge Regular", sans-serif;
 
-    /* Fluid Typography Scale - Based on 1.25 (Major Third) modular ratio
-       Responsive from mobile (375px) to desktop (1200px) using clamp() */
+    /* For every screen: a fluid type scale on a 1.25 ratio. clamp() grows
+       each size with the window, from phone (375px) to desktop (1200px),
+       and stops at both ends. No breakpoints needed. */
     --text-xs: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
     /* 12.8-14px */
     --text-sm: clamp(0.875rem, 0.84rem + 0.17vw, 0.938rem);
@@ -195,6 +210,8 @@ picture {
     --space-3xl: var(--space-8);
 }
 
+/* For themes: <html data-theme> picks dark or light. A tiny script in each
+   page's <head> sets it before paint, so there's no flash. */
 /* Dark theme (default) */
 :root,
 [data-theme="dark"] {
@@ -607,6 +624,8 @@ a:visited {
     position: relative;
 }
 
+/* New-tab arrow: a hand-drawn box and arrow, masked so it takes the
+   link's own color in every theme and season */
 a[target="_blank"]:after {
     content: "";
     /* Screen readers hear this instead of nothing; browsers without the
@@ -616,14 +635,14 @@ a[target="_blank"]:after {
     width: 0.8em;
     height: 0.8em;
     margin-left: 0.2em;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'%3E%3C/path%3E%3Cpolyline points='15 3 21 3 21 9'%3E%3C/polyline%3E%3Cline x1='10' y1='14' x2='21' y2='3'%3E%3C/line%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.2 4.6Q6.8 5.4 3.6 4.9Q4.6 12.4 3.9 19.8Q11.6 20.6 19.4 19.6Q18.6 16.6 19.3 12.8'/%3E%3Cpath d='M9.6 14.2Q13.2 10.8 15.4 8.1Q17.6 6 20.2 3.4M13.4 3.6Q17.1 4.1 20.4 3.2Q20 6.6 20.8 10.4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.2 4.6Q6.8 5.4 3.6 4.9Q4.6 12.4 3.9 19.8Q11.6 20.6 19.4 19.6Q18.6 16.6 19.3 12.8'/%3E%3Cpath d='M9.6 14.2Q13.2 10.8 15.4 8.1Q17.6 6 20.2 3.4M13.4 3.6Q17.1 4.1 20.4 3.2Q20 6.6 20.8 10.4'/%3E%3C/svg%3E") center / contain no-repeat;
     vertical-align: middle;
 }
 
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):hover,
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus {
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):hover,
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus {
     color: var(--accent-color);
     text-decoration: underline;
     background: rgba(var(--accent-rgb), 0.1);
@@ -647,16 +666,12 @@ a[target="_blank"] svg:not(.icon) {
 }
 
 /* Light theme link adjustments */
-[data-theme="light"] a[target="_blank"]:after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230052a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'%3E%3C/path%3E%3Cpolyline points='15 3 21 3 21 9'%3E%3C/polyline%3E%3Cline x1='10' y1='14' x2='21' y2='3'%3E%3C/line%3E%3C/svg%3E");
-}
-
 [data-theme="light"] a[target="_blank"] svg:not(.icon) {
     color: var(--accent-color);
     stroke: var(--accent-color);
 }
 
-/* Enhanced focus styles for keyboard navigation */
+/* For accessibility: keyboard users always see where they are. */
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--accent-color);
@@ -1164,7 +1179,8 @@ body:has(.doodle-lines) .persistent-nav::after,
    Accessibility Features
    ========================================== */
 
-/* Skip Link Styling */
+/* For accessibility: the first stop for keyboard and screen reader users,
+   a jump straight past the nav. Hidden until it has focus. */
 .skip-link {
     position: absolute !important;
     left: -9999px;
@@ -1859,26 +1875,43 @@ footer p {
     font-style: normal;
     font-weight: 400;
     line-height: 1.4;
-    margin: 0 0 1.4em 0;
+    margin: 0 0 var(--space-4) 0;
     padding: 0;
     border-top: none;
     max-width: none !important;
 }
 
 
-.changelog a,
-.changelog a:visited {
-    color: var(--skills-color);
-    border-bottom: 1px dotted var(--skills-color);
-    text-decoration: none;
-    opacity: 1;
+/* Footer links: one quiet row under the crest, plain underlines. Spaced,
+   not dotted, so a wrapped row on phones doesn't start with a stray dot. */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-4);
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    list-style: none;
+    max-width: none;
+    font-size: var(--text-sm);
 }
 
-.changelog a:hover,
-.changelog a:focus {
+.footer-links li {
+    margin: 0;
+}
+
+.footer-links a,
+.footer-links a:visited {
+    color: var(--skills-color);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
     color: var(--accent-color);
-    border-bottom: 1px solid var(--accent-color);
-    text-decoration: none;
 }
 
 /* Webring */
@@ -1992,120 +2025,53 @@ footer p {
     width: 64px;
 }
 
-/* Social Icons */
+/* Social icons: pen-drawn glyphs like the webring arrows below them. They
+   sit still: no hover effect, just the keyboard focus ring. */
 .social-icons {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--space-2);
     align-items: center;
     justify-content: center;
-    margin: 0.5rem 0 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.social-icon {
-    position: relative;
+.social-icon,
+.social-icon:visited {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 3.125rem;
-    height: 3.125rem;
-    border-radius: 50%;
-    background: var(--bg-color);
+    width: 2.75rem;
+    height: 2.75rem;
     color: var(--text-color);
-    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     text-decoration: none !important;
     border-bottom: none !important;
 }
 
-.social-icon:hover,
-.social-icon:focus,
-.social-icon:visited {
-    text-decoration: none !important;
-    border-bottom: none !important;
+.social-glyph {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.social-icon .icon {
-    font-size: 20px;
-    transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+.social-glyph .pip {
+    fill: currentColor;
+    stroke: none;
 }
 
-/* Tooltip */
-.social-icon .tooltip {
-    position: absolute;
-    top: 0;
-    font-size: 0.875rem;
-    background: #fff;
-    color: #fff;
-    padding: 5px 8px;
-    border-radius: 5px;
-    opacity: 0;
-    pointer-events: none;
-    white-space: nowrap;
-    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+.social-icon:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
 }
 
-.social-icon .tooltip::before {
-    position: absolute;
-    content: "";
-    height: 8px;
-    width: 8px;
-    background: #fff;
-    bottom: -3px;
-    left: 50%;
-    transform: translate(-50%) rotate(45deg);
-    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.social-icon:is(:hover, :focus-visible) .tooltip {
-    top: -45px;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.social-icon:is(:hover, :focus-visible) .tooltip {
-    text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
-}
-
-.social-icon:is(:hover, :focus-visible) .icon {
-    transform: scale(1.1);
-}
-
-/* Remove external link icon from social icons */
+/* No external-link arrow on the icons */
 .social-icon[target="_blank"]::after {
     display: none !important;
-}
-
-/* Brand Colors */
-.social-icon.bluesky:is(:hover, :focus-visible),
-.social-icon.bluesky:is(:hover, :focus-visible) .tooltip,
-.social-icon.bluesky:is(:hover, :focus-visible) .tooltip::before {
-    background: #1185fe;
-    color: #fff;
-}
-
-.social-icon.threads:is(:hover, :focus-visible),
-.social-icon.threads:is(:hover, :focus-visible) .tooltip,
-.social-icon.threads:is(:hover, :focus-visible) .tooltip::before {
-    background: #000000;
-    color: #fff;
-}
-
-.social-icon.linkedin:is(:hover, :focus-visible),
-.social-icon.linkedin:is(:hover, :focus-visible) .tooltip,
-.social-icon.linkedin:is(:hover, :focus-visible) .tooltip::before {
-    background: #0177B5;
-    color: #fff;
-}
-
-.social-icon.medium:is(:hover, :focus-visible),
-.social-icon.medium:is(:hover, :focus-visible) .tooltip,
-.social-icon.medium:is(:hover, :focus-visible) .tooltip::before {
-    background: #00ab6c;
-    color: #fff;
 }
 
 
@@ -2305,10 +2271,6 @@ footer p {
     footer {
         padding: 2rem 1.5rem;
         margin-top: 2.5rem;
-    }
-
-    .footer-content {
-        gap: 1rem;
     }
 
     .changelog {
@@ -2535,19 +2497,13 @@ footer p {
     align-self: center;
 }
 
-/* Leadership + Specialties (paired) | Design Philosophy (wide) */
+/* How I work | Design philosophy */
 .page-home .skills-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--grid-gutter);
     padding-top: 56px;
     padding-bottom: 56px;
-}
-
-.page-home .skills-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
 }
 
 /* Typography Enhancements - Homepage Only */
@@ -2806,8 +2762,7 @@ footer p {
     }
 
     /* Stack the skills row vertically; the asymmetric split is desktop only */
-    .page-home .skills-row,
-    .page-home .skills-pair {
+    .page-home .skills-row {
         grid-template-columns: 1fr;
         gap: 40px;
     }
@@ -2862,10 +2817,15 @@ footer p {
    High contrast (Windows forced colors)
    ========================================== */
 
+/* For accessibility: high contrast mode uses the person's own colors.
+   Masks and filters fall back to plain borders, underlines and text. */
+
 @media (forced-colors: active) {
     /* Background-image icons can vanish or clash with the system colors */
     a[target="_blank"]:after {
-        background-image: none !important;
+        background: none !important;
+        -webkit-mask: none !important;
+        mask: none !important;
         content: "\2197" / " (opens in new tab)";
         width: auto;
         height: auto;
@@ -2884,20 +2844,10 @@ footer p {
         display: none;
     }
 
-    /* Shapes that only show through background or shadow get a system-colored edge */
-    .social-icon {
-        border: 1px solid LinkText !important;
-    }
-
     .theme-toggle,
     .mobile-menu-toggle,
     .mobile-close-button {
         border: 1px solid ButtonText;
-    }
-
-    .social-icon .tooltip,
-    .social-icon .tooltip::before {
-        border: 1px solid CanvasText;
     }
 
     .nav-links.mobile-menu-open {
@@ -2949,6 +2899,9 @@ footer {
     --hand-rule-color: var(--rule-footer);
 }
 
+/* For the drawn look: #sketch-outline (an SVG filter in the footer) wobbles
+   a plain border so it looks like pen on paper. It goes on a ::before
+   behind the content, never on text, so words stay crisp. */
 /* ==========================================
    Hand-drawn chips: fill and edge drawn on ::before
    (filter lives in the footer partial)
@@ -3222,6 +3175,8 @@ footer {
    (footer partial) on the page.
    ========================================== */
 
+/* For the drawn look: lines are pen paths used as masks. The mask is the
+   shape, the background is the ink, so one drawing takes any color. */
 /* A drawn line. Add .is-b for the second stroke, .is-flip to mirror it. */
 .hand-rule {
     display: block;
@@ -3317,6 +3272,39 @@ button.sketch-frame:hover {
     background: var(--accent-color);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.6 10.1 12.4 12.4'%3E%3Cpath d='M5 19Q7.6 16.6 10 14M10 21Q11.3 18.6 12.5 16M3 13Q5.8 12.1 8.5 11.5' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.6 10.1 12.4 12.4'%3E%3Cpath d='M5 19Q7.6 16.6 10 14M10 21Q11.3 18.6 12.5 16M3 13Q5.8 12.1 8.5 11.5' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Underline: a pen stroke in the accent color under a short phrase, with a
+   lighter second pass, like Plooka's circled outline. For the one word or
+   short phrase in a section that matters most. It doesn't wrap.
+   <strong class="sketch-underline">I default to trust.</strong> */
+.sketch-underline {
+    position: relative;
+    font-weight: inherit;
+    white-space: nowrap;
+}
+
+.sketch-underline::after {
+    content: "";
+    position: absolute;
+    left: -0.1em;
+    right: -0.15em;
+    bottom: -0.34em;
+    height: 0.55em;
+    background: var(--accent-color);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.2Q20 3.6 46 5.4Q78 8.6 117 3.6' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M8 10.4Q44 7.6 98 9.4Q106 9.6 111 8.4' fill='none' stroke='%23000' stroke-opacity='0.5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7.2Q20 3.6 46 5.4Q78 8.6 117 3.6' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M8 10.4Q44 7.6 98 9.4Q106 9.6 111 8.4' fill='none' stroke='%23000' stroke-opacity='0.5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+@media (forced-colors: active) {
+    .sketch-underline::after {
+        display: none;
+    }
+
+    .sketch-underline {
+        text-decoration: underline;
+    }
 }
 
 /* Band: a soft accent tint behind one section, running the full width of
@@ -3557,3 +3545,7 @@ footer::before {
     -webkit-mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat;
     mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat;
 }
+
+/* Still reading? Did you know most of the dinosaurs in Jurassic Park were
+   real animatronics? The CG gets the most praise, but most of what holds up
+   is practical. Kind of like this site. */
