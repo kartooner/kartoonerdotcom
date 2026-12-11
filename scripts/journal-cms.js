@@ -837,6 +837,11 @@ function generateJournalHtml(journal) {
             months.get(month).push(entry);
         });
 
+    const monthName = d => {
+        const date = new Date(d);
+        return isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-US', { month: 'long' });
+    };
+
     const snippetHtml = entry => {
         const date = new Date(entry.date);
         const isoDate = isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
@@ -844,22 +849,19 @@ function generateJournalHtml(journal) {
         return `
                         <li class="journal-item" data-tags="${tags}">
                             <article class="journal-snippet">
-                                <h4 class="journal-snippet-title"><a href="/entry/${entry.id}.html">${escapeHtml(entry.title)}</a></h4>
+                                <h3 class="journal-snippet-title"><a href="/entry/${entry.id}.html">${escapeHtml(entry.title)}</a></h3>
                                 ${entry.excerpt ? `<p class="journal-snippet-excerpt">${escapeHtml(entry.excerpt)}</p>` : ''}
-                                <p class="journal-snippet-meta"><time class="sr-only" datetime="${isoDate}">${formatDate(entry.date)}</time>${ICONS.clock}${calculateReadingTime(entry.content)}</p>
+                                <p class="journal-snippet-meta"><time datetime="${isoDate}" title="${formatDate(entry.date)}">${monthName(entry.date)}</time><span aria-hidden="true"> · </span>${ICONS.clock}${calculateReadingTime(entry.content)}</p>
                             </article>
                         </li>`;
     };
 
+    // Grouped by year only: the month sits in each post's meta line
     const archiveHtml = [...byYear].map(([year, months]) => `
         <section class="journal-year" aria-labelledby="year-${year}">
             <h2 class="journal-year-title" id="year-${year}">${year}</h2>
-            ${[...months].map(([month, monthEntries]) => `
-            <section class="journal-month" aria-labelledby="month-${year}-${month.toLowerCase()}">
-                <h3 class="journal-month-title" id="month-${year}-${month.toLowerCase()}">${month} <span class="sr-only">${year}</span></h3>
-                <ol class="journal-list">${monthEntries.map(snippetHtml).join('')}
-                </ol>
-            </section>`).join('')}
+            <ol class="journal-list">${[...months].map(([, monthEntries]) => monthEntries.map(snippetHtml).join('')).join('')}
+            </ol>
         </section>`).join('');
 
     const template = `<!DOCTYPE html>
