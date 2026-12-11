@@ -2438,7 +2438,7 @@ const WHATS_NEW = [
         version: '1.6',
         line: 'New in 1.6: the free dig is 40 zones deep.',
         items: [
-            { icon: 'summary', title: 'A 40-zone dig', text: "Clear depth 40 and you've reached the bottom. Plooka! keeps digging, coming soon to iPhone and iPad." },
+            { icon: 'summary', title: 'A 40-zone dig', text: "Clear depth 40 and you've reached the bottom. Plooka! keeps digging, on iPhone and iPad." },
         ],
     },
     {
