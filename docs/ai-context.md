@@ -550,7 +550,7 @@ The home page intro and About bio open with a larger line in Cartridge (`.bio-hi
 | Cards | `.experiment-card` (/games), `.book-card` (/recommended-books), in `css/style.css` | Both use `.sketch-frame`. Picture on top, then the text. Game cards draw a line between the two and carry a tag; book covers sit on a light panel, and the card lifts a little on hover because it opens a larger view. The page sets the grid |
 | Work card | `.page-home .experience-grid .experience` | Home page only. Rough outline in accent at 45% |
 | Callout | `.sketch-fill` | /privacy |
-| Links | Global `a` styles | Underlined. Hover gets accent color and a soft tint, except on `.sketch-frame` cards, which don't move. External links get an icon and "(opens in new tab)" |
+| Links | Global `a` styles | Underlined. Hover gets accent color and a soft tint, except on `.sketch-frame` cards, which don't move. External links get a hand-drawn new-tab glyph (masked, so it takes the link color) and "(opens in new tab)" |
 | Focus | Global | Accent outline with an offset. Never remove it |
 
 ### Chips and labels
