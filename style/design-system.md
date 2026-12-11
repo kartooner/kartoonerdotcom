@@ -10,7 +10,7 @@ It covers the main site pages. The games, `/coded`, `/frameworks/viking` and the
 
 ## Principles
 
-1. **Hand-made, not polished.** Lines, frames and fills look drawn with a pen: slightly wobbly, never perfectly straight. Text stays crisp; only the decoration is rough.
+1. **Hand-made, not polished.** The site should feel like Plooka, and like how Erik works: rough sketches early, real over polished. Warm paper, dark ink, one accent, lines a little uneven on purpose. Nothing shiny. Lines, frames and fills look drawn with a pen; text stays crisp, only the decoration is rough.
 2. **Type over decoration.** Hierarchy comes from size, weight and the two typefaces, not from boxes, shadows or icons.
 3. **Flat.** No cards inside cards. Separate sections with space and drawn rules, not nested containers.
 4. **Restrained color.** Neutrals carry the page. The accent marks what matters: headings, current state, links on hover, one callout.

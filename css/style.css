@@ -2535,19 +2535,13 @@ footer p {
     align-self: center;
 }
 
-/* Leadership + Specialties (paired) | Design Philosophy (wide) */
+/* How I work | Design philosophy */
 .page-home .skills-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--grid-gutter);
     padding-top: 56px;
     padding-bottom: 56px;
-}
-
-.page-home .skills-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
 }
 
 /* Typography Enhancements - Homepage Only */
@@ -2806,8 +2800,7 @@ footer p {
     }
 
     /* Stack the skills row vertically; the asymmetric split is desktop only */
-    .page-home .skills-row,
-    .page-home .skills-pair {
+    .page-home .skills-row {
         grid-template-columns: 1fr;
         gap: 40px;
     }
