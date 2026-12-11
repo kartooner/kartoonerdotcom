@@ -3313,9 +3313,9 @@ button.sketch-frame:hover {
 }
 
 /* Underline: a pen stroke in the accent color under a short phrase, with a
-   lighter second pass, like Plooka's circled outline. For the one line in a
-   section that matters most. Short phrases only: it doesn't wrap.
-   <strong class="sketch-underline">I default to trust.</strong> */
+   lighter second pass, like Plooka's circled outline. For the one word or
+   short phrase in a section that matters most. It doesn't wrap.
+   I default to <strong class="sketch-underline">trust</strong>. */
 .sketch-underline {
     position: relative;
     font-weight: inherit;
