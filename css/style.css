@@ -622,8 +622,8 @@ a[target="_blank"]:after {
     vertical-align: middle;
 }
 
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):hover,
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.changelog a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus {
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):hover,
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus {
     color: var(--accent-color);
     text-decoration: underline;
     background: rgba(var(--accent-rgb), 0.1);
@@ -1859,26 +1859,51 @@ footer p {
     font-style: normal;
     font-weight: 400;
     line-height: 1.4;
-    margin: 0 0 1.4em 0;
+    margin: 0 0 var(--space-4) 0;
     padding: 0;
     border-top: none;
     max-width: none !important;
 }
 
 
-.changelog a,
-.changelog a:visited {
-    color: var(--skills-color);
-    border-bottom: 1px dotted var(--skills-color);
-    text-decoration: none;
-    opacity: 1;
+/* Footer links: one quiet row under the crest, plain underlines. Spaced,
+   not dotted, so a wrapped row on phones doesn't start with a stray dot. */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-4);
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    list-style: none;
+    max-width: none;
+    font-size: var(--text-sm);
 }
 
-.changelog a:hover,
-.changelog a:focus {
+.footer-links li {
+    margin: 0;
+}
+
+.footer-links a,
+.footer-links a:visited {
+    color: var(--skills-color);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
     color: var(--accent-color);
-    border-bottom: 1px solid var(--accent-color);
-    text-decoration: none;
+}
+
+/* New-tab arrow takes the link's own color, not the global blue */
+.footer-links a[target="_blank"]::after,
+[data-theme="light"] .footer-links a[target="_blank"]::after {
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Webring */
@@ -1992,120 +2017,53 @@ footer p {
     width: 64px;
 }
 
-/* Social Icons */
+/* Social icons: pen-drawn glyphs like the webring arrows below them. They
+   sit still: no hover effect, just the keyboard focus ring. */
 .social-icons {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--space-2);
     align-items: center;
     justify-content: center;
-    margin: 0.5rem 0 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.social-icon {
-    position: relative;
+.social-icon,
+.social-icon:visited {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 3.125rem;
-    height: 3.125rem;
-    border-radius: 50%;
-    background: var(--bg-color);
+    width: 2.75rem;
+    height: 2.75rem;
     color: var(--text-color);
-    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     text-decoration: none !important;
     border-bottom: none !important;
 }
 
-.social-icon:hover,
-.social-icon:focus,
-.social-icon:visited {
-    text-decoration: none !important;
-    border-bottom: none !important;
+.social-glyph {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.social-icon .icon {
-    font-size: 20px;
-    transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+.social-glyph .pip {
+    fill: currentColor;
+    stroke: none;
 }
 
-/* Tooltip */
-.social-icon .tooltip {
-    position: absolute;
-    top: 0;
-    font-size: 0.875rem;
-    background: #fff;
-    color: #fff;
-    padding: 5px 8px;
-    border-radius: 5px;
-    opacity: 0;
-    pointer-events: none;
-    white-space: nowrap;
-    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+.social-icon:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
 }
 
-.social-icon .tooltip::before {
-    position: absolute;
-    content: "";
-    height: 8px;
-    width: 8px;
-    background: #fff;
-    bottom: -3px;
-    left: 50%;
-    transform: translate(-50%) rotate(45deg);
-    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.social-icon:is(:hover, :focus-visible) .tooltip {
-    top: -45px;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.social-icon:is(:hover, :focus-visible) .tooltip {
-    text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
-}
-
-.social-icon:is(:hover, :focus-visible) .icon {
-    transform: scale(1.1);
-}
-
-/* Remove external link icon from social icons */
+/* No external-link arrow on the icons */
 .social-icon[target="_blank"]::after {
     display: none !important;
-}
-
-/* Brand Colors */
-.social-icon.bluesky:is(:hover, :focus-visible),
-.social-icon.bluesky:is(:hover, :focus-visible) .tooltip,
-.social-icon.bluesky:is(:hover, :focus-visible) .tooltip::before {
-    background: #1185fe;
-    color: #fff;
-}
-
-.social-icon.threads:is(:hover, :focus-visible),
-.social-icon.threads:is(:hover, :focus-visible) .tooltip,
-.social-icon.threads:is(:hover, :focus-visible) .tooltip::before {
-    background: #000000;
-    color: #fff;
-}
-
-.social-icon.linkedin:is(:hover, :focus-visible),
-.social-icon.linkedin:is(:hover, :focus-visible) .tooltip,
-.social-icon.linkedin:is(:hover, :focus-visible) .tooltip::before {
-    background: #0177B5;
-    color: #fff;
-}
-
-.social-icon.medium:is(:hover, :focus-visible),
-.social-icon.medium:is(:hover, :focus-visible) .tooltip,
-.social-icon.medium:is(:hover, :focus-visible) .tooltip::before {
-    background: #00ab6c;
-    color: #fff;
 }
 
 
@@ -2305,10 +2263,6 @@ footer p {
     footer {
         padding: 2rem 1.5rem;
         margin-top: 2.5rem;
-    }
-
-    .footer-content {
-        gap: 1rem;
     }
 
     .changelog {
@@ -2884,20 +2838,10 @@ footer p {
         display: none;
     }
 
-    /* Shapes that only show through background or shadow get a system-colored edge */
-    .social-icon {
-        border: 1px solid LinkText !important;
-    }
-
     .theme-toggle,
     .mobile-menu-toggle,
     .mobile-close-button {
         border: 1px solid ButtonText;
-    }
-
-    .social-icon .tooltip,
-    .social-icon .tooltip::before {
-        border: 1px solid CanvasText;
     }
 
     .nav-links.mobile-menu-open {
