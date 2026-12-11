@@ -291,7 +291,7 @@ It covers the main site pages. The games, `/coded`, `/frameworks/viking` and the
 
 ## Principles
 
-1. **Hand-made, not polished.** Lines, frames and fills look drawn with a pen: slightly wobbly, never perfectly straight. Text stays crisp; only the decoration is rough.
+1. **Hand-made, not polished.** The site should feel like Plooka, and like how Erik works: rough sketches early, real over polished. Warm paper, dark ink, one accent, lines a little uneven on purpose. Nothing shiny. Lines, frames and fills look drawn with a pen; text stays crisp, only the decoration is rough.
 2. **Type over decoration.** Hierarchy comes from size, weight and the two typefaces, not from boxes, shadows or icons.
 3. **Flat.** No cards inside cards. Separate sections with space and drawn rules, not nested containers.
 4. **Restrained color.** Neutrals carry the page. The accent marks what matters: headings, current state, links on hover, one callout.
@@ -441,6 +441,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | `.sketch-chip` | A small rough pill: text color on an accent-tinted fill, drawn accent edge. Accent text on the tint falls under AA, so the text stays `--text-color` | Labels, statuses, counts |
 | `.sketch-button` | A pill with a pen outline, 44px tall. Accent on hover. Add `.is-primary` for a filled accent pill | Every button and button-like link. `.is-primary` only for the one main action on a page, like a form's submit |
 | `.sketch-ticks` | Three short accent pen strokes, 32px: the motion lines that flick out when you boop a drawing in Plooka, drawn still. Put it on an empty `div` with `aria-hidden="true"` | A break between big side-by-side sections where space alone isn't enough. On /projects, and as an opener above the first line of /about |
+| `.sketch-underline` | A pen stroke in the accent color under a short phrase, with a lighter second pass, like Plooka's circled outline. Put it on a `strong`; it keeps the text's weight and doesn't wrap. Plain underline in high contrast | The one word or short phrase in a section that matters most. Once per section at most: "I default to trust." on home |
 | `.sketch-band` | A soft accent tint behind one section, the full width of the window, with the footer's wobbly edge on top and bottom. A little stronger on dark paper | Grouping one section without boxing it. Once per page at most: the home skills row and the book on /about today |
 | `.sketch-shadow` | Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art | A figure or object that should stand on the page instead of floating (Arcade Erik on /about) |
 | `.sketch-texture` | One of Erik's sketchbook drawings, oversized and faint (10%, 12% on dark paper) in `--text-color`, in the bottom-right corner of the page, half over the footer. It bleeds into the footer, so the page keeps its usual gap above it. Set `--texture`, `--texture-ratio` and `--texture-h` on `<main>` | Texture and personality, readable but not content. One per page: the popcorn pals on home, the rat on /contact, the knight on /projects, the taco truck on /voice-acting, the blob family on /games, the wireframes on /recommended-books, the trophy on /thanks, the ghost on 404 (About and Journal have their own versions). A drawing can also hold real content at full strength: on About a little guy holds up the Currently reading cover, his fingers in front of it If the page ends in a full row of content, add `padding-bottom: calc(var(--texture-h) / 2)` to `<main>` so the drawing clears it (as on /recommended-books) |
@@ -456,6 +457,8 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 <span class="sketch-chip">New</span>
 
 <div class="sketch-ticks" aria-hidden="true"></div>
+
+<strong class="sketch-underline">I default to trust.</strong>
 
 <div class="skills-row sketch-band">…</div>
 

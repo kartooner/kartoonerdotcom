@@ -226,7 +226,7 @@
             <section id="principles">
                 <h2>Principles</h2>
                 <ol>
-                    <li><b>Hand-made, not polished.</b> Lines, frames and fills look drawn with a pen. Text stays crisp; only the decoration is rough.</li>
+                    <li><b>Hand-made, not polished.</b> It should feel like Plooka, and like how I work: rough sketches early, real over polished. Warm paper, dark ink, one accent, lines a little uneven on purpose. Nothing shiny. Text stays crisp; only the decoration is rough.</li>
                     <li><b>Type over decoration.</b> Hierarchy comes from size, weight and the two typefaces, not boxes, shadows or icons.</li>
                     <li><b>Flat.</b> No cards inside cards. Space and drawn rules separate sections.</li>
                     <li><b>Restrained color.</b> Neutrals carry the page. The accent marks what matters.</li>
@@ -375,6 +375,13 @@
                     <div class="sketch-ticks" aria-hidden="true"></div>
                 </div>
                 <pre><code>&lt;div class="sketch-ticks" aria-hidden="true"&gt;&lt;/div&gt;</code></pre>
+
+                <h3><code>.sketch-underline</code></h3>
+                <p class="small">A pen stroke in the accent color under a short phrase, with a lighter second pass, like Plooka&rsquo;s circled outline. For the one word or short phrase in a section that matters most, once per section at most. Put it on a <code>strong</code>: it keeps the text&rsquo;s weight and doesn&rsquo;t wrap, so keep the phrase short. On home under &ldquo;I default to trust.&rdquo;</p>
+                <div class="demo">
+                    <p><strong class="sketch-underline">I default to trust.</strong> I&rsquo;d rather see a rough sketch early than a polished one late.</p>
+                </div>
+                <pre><code>&lt;strong class="sketch-underline"&gt;I default to trust.&lt;/strong&gt;</code></pre>
 
                 <h3><code>.sketch-band</code></h3>
                 <p class="small">A soft accent tint behind one section, the full width of the window, with the footer’s wobbly edge on top and bottom. A little stronger on dark paper. Groups a section without boxing it. Once per page at most: the home skills row and the book on /about today.</p>
