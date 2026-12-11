@@ -1,5 +1,6 @@
 <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
     <div class="footer-content">
+        <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
         <div class="footer-icon">
             <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
             <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
@@ -11,9 +12,11 @@
             <li><a href="https://github.com/kartooner/kartoonerdotcom?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">MIT license</a></li>
         </ul>
 
+        <!-- Fun fact: birds are living dinosaurs. So technically I keep a small flock of them. -->
         <p class="changelog">&copy; <span id="current-year"></span> Erik Sagen. Made in Rochester, NY.</p>
 
-        <!-- Social glyphs: drawn by hand to match the webring arrows -->
+        <!-- For the drawn look: social glyphs drawn by hand to match the webring arrows.
+             For accessibility: each one's name is there for screen readers. -->
         <div class="social-icons" role="navigation" aria-label="Social media links">
             <a href="https://bsky.app/profile/kartooner.bsky.social" target="_blank" rel="noopener noreferrer" class="social-icon bluesky">
                 <span class="sr-only">Bluesky</span>
@@ -46,7 +49,8 @@
             <a href="https://webri.ng/webring/cssjoy/next?via=https://www.kartooner.com">Next<svg class="icon webring-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.9 11.2Q8.2 12.8 13.1 11.6Q16.3 11.4 19.4 12.1M12.8 5.6Q15.1 8 17.4 9.8Q18.4 10.9 19.6 11.9Q17.1 14.5 15.4 15.9Q14.1 17.2 12.4 18.3"/><path d="M4.8 12.6Q10.5 13.4 16.9 12.8M13.6 6.9Q16.2 9.5 18.4 11.3" stroke-width="1" stroke-opacity="0.5"/></svg></a>
         </div>
     </div>
-    <!-- Hand-drawn outline: used by .sketch-outline boxes via filter: url(#sketch-outline) -->
+    <!-- For the drawn look: the pen filter. Noise (feTurbulence) nudges every pixel a little
+         (feDisplacementMap), so anything with filter: url(#sketch-outline) gets a wobbly edge. -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
             <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>

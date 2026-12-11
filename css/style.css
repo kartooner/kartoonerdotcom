@@ -1,7 +1,14 @@
+/* Hi. You opened the source. Good.
+   I built this site by hand: HTML, CSS, a little JavaScript, no framework.
+   The short notes along the way say why something is here. They start
+   with what it's for: speed, accessibility, themes, the drawn look.
+   Take any of the code you like. It's MIT licensed. Erik */
+
 /* ==========================================
    CSS Reset & Base Styles
    ========================================== */
 
+/* For sanity: a width means the whole box, padding and border included. */
 * {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -28,8 +35,9 @@ html {
     text-size-adjust: 100%;
 }
 
-/* Inline SVG icons (replacing the Font Awesome webfont): sized like a glyph,
-   1em tall with the width following the icon's shape, colored by the text */
+/* For speed: a few inline SVG icons instead of a whole icon font. Sized like
+   a glyph, 1em tall with the width following the icon's shape, colored by
+   the text */
 .icon {
     display: inline-block;
     height: 1em;
@@ -56,6 +64,8 @@ picture {
    Accessibility - Reduced Motion
    ========================================== */
 
+/* For accessibility: motion makes some people dizzy. If they've asked
+   their system for less, they get none here. */
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -83,7 +93,9 @@ picture {
    Font Imports
    ========================================== */
 
-/* Body text, served from the site instead of Google Fonts: one variable file covers every weight */
+/* For speed: body text served from the site, not Google Fonts. One variable
+   file covers every weight, and swap shows text right away in a fallback
+   font until mine arrives. */
 @font-face {
     font-family: "Manrope";
     src: url("/assets/fonts/Manrope-latin.woff2") format("woff2");
@@ -116,6 +128,8 @@ picture {
    CSS Custom Properties (Variables)
    ========================================== */
 
+/* For consistency: every color, size and space lives in a variable (a
+   token). Themes and seasons change these, never the rules that use them. */
 :root {
   /* Hand-drawn divider lines (a variant of Plooka's drawn line): masks, colored per use */
   --hand-rule-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M0 3.0Q12 3.5 23 3.2Q36 3.7 49 3.2Q58 3.4 67 2.9Q78 3.0 90 3.4Q101 2.7 112 2.7Q123 2.1 135 2.4Q145 3.7 155 3.4Q164 2.9 174 3.3Q185 2.0 197 2.6Q209 2.4 222 2.7Q235 3.2 248 3.4Q261 3.3 274 3.1Q284 3.7 294 3.5Q307 3.3 320 3.5Q330 2.3 340 2.7Q350 3.0 359 2.9Q367 3.1 376 3.3Q386 3.4 397 3.4Q398 3.3 400 3.1' stroke-width='1.6'/%3E%3Cpath d='M17 2.0Q37 2.2 57 2.0Q72 1.8 88 1.7Q107 1.2 126 1.5Q145 1.7 165 1.6Q181 2.4 197 2.1Q214 1.8 232 1.9Q250 2.1 268 2.2Q284 2.0 301 2.2Q316 1.9 331 2.2Q346 2.7 361 2.5' stroke-width='1' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
@@ -129,8 +143,9 @@ picture {
     --font-secondary: "Cartridge Rough", sans-serif;
     --font-display: "Cartridge Regular", sans-serif;
 
-    /* Fluid Typography Scale - Based on 1.25 (Major Third) modular ratio
-       Responsive from mobile (375px) to desktop (1200px) using clamp() */
+    /* For every screen: a fluid type scale on a 1.25 ratio. clamp() grows
+       each size with the window, from phone (375px) to desktop (1200px),
+       and stops at both ends. No breakpoints needed. */
     --text-xs: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
     /* 12.8-14px */
     --text-sm: clamp(0.875rem, 0.84rem + 0.17vw, 0.938rem);
@@ -195,6 +210,8 @@ picture {
     --space-3xl: var(--space-8);
 }
 
+/* For themes: <html data-theme> picks dark or light. A tiny script in each
+   page's <head> sets it before paint, so there's no flash. */
 /* Dark theme (default) */
 :root,
 [data-theme="dark"] {
@@ -654,7 +671,7 @@ a[target="_blank"] svg:not(.icon) {
     stroke: var(--accent-color);
 }
 
-/* Enhanced focus styles for keyboard navigation */
+/* For accessibility: keyboard users always see where they are. */
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--accent-color);
@@ -1162,7 +1179,8 @@ body:has(.doodle-lines) .persistent-nav::after,
    Accessibility Features
    ========================================== */
 
-/* Skip Link Styling */
+/* For accessibility: the first stop for keyboard and screen reader users,
+   a jump straight past the nav. Hidden until it has focus. */
 .skip-link {
     position: absolute !important;
     left: -9999px;
@@ -2799,6 +2817,9 @@ footer p {
    High contrast (Windows forced colors)
    ========================================== */
 
+/* For accessibility: high contrast mode uses the person's own colors.
+   Masks and filters fall back to plain borders, underlines and text. */
+
 @media (forced-colors: active) {
     /* Background-image icons can vanish or clash with the system colors */
     a[target="_blank"]:after {
@@ -2878,6 +2899,9 @@ footer {
     --hand-rule-color: var(--rule-footer);
 }
 
+/* For the drawn look: #sketch-outline (an SVG filter in the footer) wobbles
+   a plain border so it looks like pen on paper. It goes on a ::before
+   behind the content, never on text, so words stay crisp. */
 /* ==========================================
    Hand-drawn chips: fill and edge drawn on ::before
    (filter lives in the footer partial)
@@ -3151,6 +3175,8 @@ footer {
    (footer partial) on the page.
    ========================================== */
 
+/* For the drawn look: lines are pen paths used as masks. The mask is the
+   shape, the background is the ink, so one drawing takes any color. */
 /* A drawn line. Add .is-b for the second stroke, .is-flip to mirror it. */
 .hand-rule {
     display: block;
@@ -3519,3 +3545,7 @@ footer::before {
     -webkit-mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat;
     mask: var(--footer-edge-line) 0 0 / 100% 100% no-repeat;
 }
+
+/* Still reading? Did you know most of the dinosaurs in Jurassic Park were
+   real animatronics? The CG gets the most praise, but most of what holds up
+   is practical. Kind of like this site. */

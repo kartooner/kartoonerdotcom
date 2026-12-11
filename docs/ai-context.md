@@ -312,6 +312,7 @@ Everything on the site sounds like one person talking.
 - **Durable.** Avoid counts and lists that go stale ("See more games," not "See all five games").
 - **Sentence case** for headings, nav, buttons and labels. Proper names keep their capitals (Plooka!, Paper Plane, United Way).
 - **True.** Don't credit or promise what isn't there.
+- **Notes in the source** are for whoever opens view-source. Keep them short and start with what the thing is for: "For speed:", "For accessibility:", "For themes:", "For the drawn look:". Say why, not what. Now and then a fun one ("Still reading?") with a true bit of trivia.
 
 ## Logo mark
 

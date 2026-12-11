@@ -1,5 +1,5 @@
 /**
- * Erik's signature draws itself: once when it scrolls into view, and again
+ * For fun: my signature draws itself, once when it scrolls into view, and again
  * each time it's hovered or tapped. The strokes and their timing live in the SVG's
  * #sig-ink mask; the CSS is in about/styles.css (and inline on the Plooka
  * feedback page, which keeps its own styles). Nothing happens with
