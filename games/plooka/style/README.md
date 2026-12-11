@@ -1,6 +1,6 @@
 # Plooka! style guide
 
-Hidden page (`noindex`, not linked): <https://www.kartooner.com/games/plooka/style/>
+Public page, linked from the Plooka page footer: <https://www.kartooner.com/games/plooka/style/>
 
 The game is the real source. Its code is in a private repo on GitHub. When something changes there, update it here.
 

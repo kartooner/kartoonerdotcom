@@ -14,7 +14,6 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-<meta name="robots" content="noindex, nofollow">
 <title>Plooka! Style guide</title>
 <link rel="icon" href="/games/plooka/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/games/plooka/img/favicon-32.png">
@@ -450,7 +449,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <dt>Boop</dt><dd>Say hi to Boop! He’s a little blue block (<code>#8fc3e3</code>), leaning back at −7°. He breathes every 3.2 seconds, blinks, looks around and wiggles when you tap him. His eyes are mostly shut because he’s happy, and he wears a hat for the season.</dd>
       <dt>Voice</dt><dd>He never says more than he needs to, which is usually a couple of sentences. You know why? He knows you’re busy playing the game. He talks as “I” (“Trust me on this one.”), warm and a little cheeky.</dd>
       <dt>Signature</dt><dd>That’s Erik’s real signature, traced and tidied up. It uses <code>currentColor</code> at 56–64px wide. You’ll spot it in How to play, on the feedback page and on /about. On the web pages it writes itself out in Erik’s own stroke order (<code>/js/signature.js</code>), which is a nice touch.</dd>
-      <dt>App icon</dt><dd>You’ll find the 1024px original in the game’s repo (<code>ios/</code>).</dd>
+      <dt>App icon</dt><dd>The 1024px original ships with the iOS app.</dd>
     </dl>
   </div>
 </section>
@@ -470,7 +469,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   <ul class="ladder" aria-label="Block colors, fewest hits to most">
     <li class="p-dots" style="background-color:var(--block-2)"><b>2</b>Green<br><span class="small">dots</span></li><li class="p-diag" style="background-color:var(--block-4)"><b>4</b>Sky<br><span class="small">diagonal stripes</span></li><li class="p-plus" style="background-color:var(--block-6)"><b>6</b>Teal<br><span class="small">plus signs</span></li><li class="p-dash" style="background-color:var(--block-9)"><b>9</b>Yellow<br><span class="small">dashes</span></li><li class="p-hatch" style="background-color:var(--block-14)"><b>14</b>Apricot<br><span class="small">crosshatch</span></li><li class="p-ring" style="background-color:var(--block-24)"><b>24</b>Coral<br><span class="small">rings</span></li><li class="p-zig" style="background-color:var(--block-39)"><b>39</b>Rose<br><span class="small">zigzag</span></li><li class="max p-vert" style="background-color:var(--block-max)"><b>40+</b>Brown<br><span class="small">vertical stripes, light numbers</span></li>
   </ul>
-  <p class="small muted">Each number is the top of its band before scaling. To pick a color, the game divides a block’s number by a scale, so the same number looks easier the deeper you go. The scale grows with depth, from 1.6 at depth 1 to 5.5 at depth 11 and deeper. Extra balls raise it again: ×1.35 for 2 balls, ×1.7 for 3, ×2.05 for 4. So a 141 at depth 9 (2 balls) is coral. Tower blocks skip the scale. The patterns here are close copies of the block shader’s (<code>www/blockshader.js</code>).</p>
+  <p class="small muted">Each number is the top of its band before scaling. To pick a color, the game divides a block’s number by a scale, so the same number looks easier the deeper you go. The scale grows with depth, from 1.6 at depth 1 to 5.5 at depth 11 and deeper. Extra balls raise it again: ×1.35 for 2 balls, ×1.7 for 3, ×2.05 for 4. So a 141 at depth 9 (2 balls) is coral. Tower blocks skip the scale. The patterns here are close copies of the ones in the game.</p>
 
   <h3>Props</h3>
   <p class="muted">Little toys that show up on each board. They add a bit of whimsy, but they count as gameplay too.</p>
@@ -548,8 +547,8 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <dt>Exclamation marks</dt><dd>Save them for the big game moments, like “New best!”, “Swish!” and “Bonus stage next!”. Instructions and settings can stay calm.</dd>
     <dt>When it breaks</dt><dd>Say sorry, give one next step, and put the raw error last in brackets: “Sorry, something broke. If it keeps happening, a screenshot of this helps me fix it. Tap to hide. (…)”</dd>
     <dt>Not in the game</dt><dd>Leave out developer words, debug text and emoji, and stock marketing words like “immersive”, “addictive” or “unleash”.</dd>
-    <dt>Store art</dt><dd>App Store art and video never show “Coming soon”, a price or a date. The website can say “Coming soon” until launch.</dd>
-    <dt>Kids</dt><dd>It’s fine to say “for little ones or slow evenings”. Just don’t say it’s made for kids, or use “kids” as a keyword. Apple saves that for apps in the Kids category.</dd>
+    <dt>Store art</dt><dd>App Store art and video never show a price or a date.</dd>
+    <dt>Kids</dt><dd>It’s fine to say “for little ones or slow evenings”. Plooka! is for everyone, though, so don’t pitch it as a game made for kids.</dd>
   </dl>
 </section>
 <section id="components">
@@ -741,11 +740,10 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td><code>img/boards/</code></td><td>Board captures (iPhone, 390×720)</td></tr>
       <tr><td><code>img/app-icon.png</code></td><td>App icon, 512px</td></tr>
     </tbody></table></div>
-  <p class="small muted">Psst: this page is hidden. Nothing on the site links to it, and it’s marked <code>noindex</code>.</p>
 </section>
 <section id="history">
   <h2>History</h2>
-  <p class="lede">Here’s what changed on the design side, newest first. For the whole story, see <code>ROADMAP.md</code> in the game’s repo.</p>
+  <p class="lede">Here’s what changed recently, newest first.</p>
   <div class="scroll" role="region" aria-labelledby="cap-8" tabindex="0"><table class="log">
     <caption class="sr" id="cap-8">History</caption>
     <thead><tr><th scope="col">Date</th><th scope="col">Build</th><th scope="col">Change</th></tr></thead>
@@ -754,12 +752,6 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td>2026-12-11</td><td>1.0 (23)</td><td>New game asks first, in place (Asking first). End run saves best depth and counts the game. Pause table: Best depth is just the number, Best zone replaces Your best par, Boop’s count says “blocks popped”, labels don’t wrap</td></tr>
       <tr><td>2026-12-11</td><td>1.0 (23)</td><td>What’s new icons are drawn with no tile behind them. Screen reader status line for depth and low shots. App Store header, search art and video end cards now use the drawn wordmark, with no “Coming soon”. Settings shows the build number (v1.0.23)</td></tr>
       <tr><td>2026-12-10</td><td>1.0 (23)</td><td>Water jars hang from one grey nail at the bottom and tip around it</td></tr>
-      <tr><td>2026-12-05</td><td>1.0 (16)</td><td>Instruction booklet in the game: How to play ends with “Read the instruction booklet”. Its drawings and tap animations added under Drawings. Booklet bubble tails match the game’s. Drawing outlines follow the theme’s ink</td></tr>
-      <tr><td>2026-12-04</td><td>1.0 (16)</td><td>Settings goes two columns on an iPad held sideways. How to play, What’s new and Settings get the aim line under the title and, mid-run, the pause screen’s close X. The hidden developer group is gone.</td></tr>
-      <tr><td>2026-12-04</td><td>1.0 (15)</td><td>Style guide started. Settings grouped into Game, Sound and feel, Look, with lines only between groups. Theme became Auto / Light / Dark. Version line moved to the bottom of Settings. Logo: the accent tip on the “!” is on purpose</td></tr>
-      <tr><td>2026-12-04</td><td>1.0 (15)</td><td>Bonus stages: no payout caps (the “Max!” and “maxed out” labels are gone); hoops pay +1 per basket. Pennant shows a bonus’s payout and “Tied your best!”. Boop says “Welcome back!” on a saved run</td></tr>
-      <tr><td>2026-12-04</td><td>1.0 (14)</td><td>Feedback opens a Plooka feedback page (logo, Boop, Erik’s note and signature). Hand-drawn dividers in Settings, How to play and What’s new. Signature under the credit in How to play</td></tr>
-      <tr><td>2026-12-04</td><td>1.0 (14)</td><td>Display face: Cartridge Rough dropped from the game; headings are Manrope 800</td></tr>
     </tbody></table></div>
 </section>
 </main>
