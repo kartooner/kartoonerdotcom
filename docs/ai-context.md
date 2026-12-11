@@ -217,7 +217,7 @@ Not in the nav or footer, but linked from pages:
 
 | URL | Folder | What it is | Listed? | Design system? |
 | --- | --- | --- | --- | --- |
-| `/games/plooka/` | `games/plooka/` | Plooka! one-pager for the iPhone and iPad game. `feedback/` is the in-app feedback form; `style/` is its style guide, linked in the footer | On /games | Own: see `games/plooka/style/README.md` |
+| `/games/plooka/` | `games/plooka/` | Plooka! one-pager for the iPhone and iPad game. `feedback/` is the in-app feedback form; `style/` is its style guide and `press/` its press kit (facts, copy, trailer, screenshots, logos), both linked in the footer | On /games | Own: see `games/plooka/style/README.md` |
 | `/experiments/boop/` | `experiments/boop/` | Boop!, the browser game Plooka grew from | On /games | Own |
 | `/experiments/paper-plane` | `experiments/paper-plane/` | Three.js paper airplane game | On /games | Own |
 | `/experiments/slime-game` | `experiments/slime-game/` | Three.js soft-body slime demo | On /games | Own |
