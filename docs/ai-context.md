@@ -257,7 +257,7 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 | `style/` | Style guide, design system, tokens |
 | `scripts/` | Build and check scripts (journal, partials, images, tokens, AI context, page checks). `scripts/entry/` and `scripts/journal/` are old copies, not used |
 | `tests/` | Playwright tests (`npm test`) |
-| `docs/` | Project readme, working rules, image notes, the one-file AI context |
+| `docs/` | Project readme, working rules, image notes, the one-file AI context. Also `erik-manual.html`, Erik's operating manual for his team: site paper, ink and pen with the theme toggle, no nav or footer, `noindex` |
 | `.claude/skills/`, `.gemini/commands/` | AI skills (see `AGENTS.md`) |
 | `server.js` | Local server on port 8000 with clean URLs (`npm run serve`) |
 | `backups/` | Old manual backups. Don't edit or link |

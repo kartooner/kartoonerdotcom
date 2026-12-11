@@ -1,386 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <script>
+        /* Apply the saved (or system) theme before first paint to avoid a flash */
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <title>Erik’s operating manual</title>
+    <meta name="description" content="How I work, and how to work with me.">
+    <link rel="preload" href="/assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- The site's paper and ink come from the season palettes -->
+    <link rel="stylesheet" id="seasonal-themes" href="/css/seasonal-themes.css">
+    <script src="/js/seasonal-loader.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* A document for the team: the site's paper, ink and pen, no nav or
+           footer. */
+        .manual {
+            padding-top: var(--space-8);
+            padding-bottom: var(--space-8);
         }
 
-        :root {
-            --color-bg: #FFFFFF;
-            --color-text: #000000;
-            --color-accent: #000000;
-            --color-muted: #333333;
-            --color-border: #000000;
-            --space-xs: 0.5rem;
-            --space-sm: 1rem;
-            --space-md: 2rem;
-            --space-lg: 4rem;
-            --space-xl: 6rem;
-            --space-xxl: 8rem;
-        }
-
-        body {
-            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Arial', sans-serif;
-            font-size: 18px;
-            line-height: 1.6;
-            color: var(--color-text);
-            background-color: var(--color-bg);
-            padding: 0;
-            font-weight: 500;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: #FFFFFF;
-            padding: var(--space-xl) var(--space-lg);
-            box-shadow: none;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            letter-spacing: -0.04em;
-            margin-bottom: var(--space-lg);
-            line-height: 1.1;
-        }
-
-        h2 {
-            font-size: 1.75rem;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            margin-top: var(--space-xl);
-            margin-bottom: var(--space-md);
-            color: var(--color-text);
-            line-height: 1.2;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-top: var(--space-md);
-            margin-bottom: var(--space-sm);
-            line-height: 1.3;
-        }
-
-        p {
-            margin-bottom: var(--space-md);
-            max-width: 65ch;
-        }
-
-        ul {
-            list-style: none;
-            margin-bottom: var(--space-md);
-        }
-
-        ul li {
-            padding-left: 1.5rem;
-            margin-bottom: 0.5rem;
-            position: relative;
-        }
-
-        ul li:before {
-            content: "■";
-            position: absolute;
-            left: 0;
-            color: var(--color-accent);
-            font-weight: 900;
-        }
-
-        .section {
-            margin-bottom: var(--space-xl);
-        }
-
-        .intro {
-            font-size: 1.25rem;
-            color: var(--color-text);
-            padding-left: 0;
-            margin-bottom: var(--space-xl);
-            font-weight: 500;
-            line-height: 1.5;
-        }
-
-        .grid-section {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-md);
-            margin-bottom: var(--space-xl);
-        }
-
-        .grid-item {
-            padding: var(--space-md);
-            background: #FFFFFF;
-            border: 3px solid var(--color-accent);
-        }
-
-        .grid-item h3 {
-            margin-top: 0;
-        }
-
-        .divider {
-            height: 2px;
-            background: var(--color-border);
-            margin: var(--space-xl) 0;
-        }
-
-        .header-section {
+        .manual-header {
             display: flex;
-            flex-direction: column;
+            justify-content: flex-start;
             align-items: center;
-            text-align: center;
-            gap: var(--space-md);
-            margin-bottom: var(--space-xl);
+            width: 100%;
+            text-align: left;
+            gap: var(--space-4);
+            margin-bottom: var(--space-4);
         }
 
-        .avatar {
-            width: 150px;
-            height: 150px;
+        .manual-header h1 {
+            margin: 0;
+            font-size: var(--text-4xl);
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        .manual-intro {
+            font-size: var(--text-lg);
+            margin: 0 0 var(--space-6);
+        }
+
+        /* Plooka's circled outline, as on /about */
+        .manual-avatar {
+            position: relative;
+            flex: none;
+            width: 96px;
+            line-height: 0;
             border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 3px solid var(--color-accent);
         }
 
-        .header-section h1 {
+        .manual-avatar img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+        }
+
+        .manual-avatar::before,
+        .manual-avatar::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .manual-avatar::after {
+            inset: 0;
+            border: 3px solid var(--accent-color);
+            filter: url(#pen-a);
+        }
+
+        .manual-avatar::before {
+            inset: -5px -2px -1px -4px;
+            border: 2px solid var(--accent-color);
+            opacity: 0.45;
+            transform: rotate(-8deg);
+            filter: url(#pen-c);
+        }
+
+        .manual-section {
+            margin-top: var(--space-7);
+        }
+
+        .manual-section h3 {
+            font-size: var(--text-base);
+            font-weight: 700;
+            margin: var(--space-4) 0 var(--space-1);
+        }
+
+        .manual-section p {
+            margin: 0 0 var(--space-2);
+        }
+
+        .manual-section .sketch-fill p:last-child {
             margin-bottom: 0;
-            width: fit-content;
         }
 
-        @media (max-width: 768px) {
-            body {
-                padding: 0;
+        .manual-section ul {
+            margin: 0;
+            padding-left: var(--space-4);
+        }
+
+        .manual-section li {
+            margin-bottom: var(--space-1);
+        }
+
+        .manual-section li::marker {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 600px) {
+            .manual-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-3);
             }
 
-            .container {
-                padding: var(--space-lg) var(--space-md);
-            }
-
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .grid-section {
-                grid-template-columns: 1fr;
-                gap: var(--space-sm);
-            }
-
-            .header-section {
-                margin-bottom: var(--space-lg);
-            }
-
-            .avatar {
-                width: 120px;
-                height: 120px;
+            .manual-avatar {
+                width: 80px;
             }
         }
     </style>
 </head>
-
 <body>
-    <div class="container">
-        <div class="header-section">
-            <img src="https://www.kartooner.com/assets/images/erik-avatar-26.jpg" alt="Erik" class="avatar">
-            <h1>Erik’s operating manual</h1>
-        </div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- partial:theme-toggle (generated from partials/, edit there and run npm run build) -->
+    <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
+    <button id="theme-toggle" class="theme-toggle">
+        <span class="theme-toggle-icon" aria-hidden="true">
+            <svg class="icon icon-moon" viewBox="0 0 384 512" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 512 512" focusable="false"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
+        </span>
+        <span class="sr-only">Switch to </span><span class="theme-toggle-text">Dark mode</span>
+    </button>
+    <!-- /partial:theme-toggle -->
 
-        <div class="section">
-            <div class="intro">
-                <p>This is how I work, so you don’t have to guess.</p>
-            </div>
-        </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pen-a" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-c" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>
+            <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="w"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain"/>
+            <feDisplacementMap in="w" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
 
-        <div class="divider"></div>
+    <div class="container-narrow">
+        <main id="main-content" class="manual" tabindex="-1">
+            <header class="manual-header">
+                <span class="manual-avatar"><img src="/assets/images/erik-avatar-26-400w.webp" width="400" height="400" alt=""></span>
+                <h1>Erik’s operating manual</h1>
+            </header>
+            <p class="manual-intro">This is how I work, so you don’t have to guess.</p>
 
-        <div class="section">
-            <h2>TL;DR</h2>
-            <p><strong>How I work:</strong> I default to trust. I’d rather see a rough sketch early than a polished one
-                late, and that goes for words too. I’m your second brain, not your enabler, and I want you to need me
-                less over time.</p>
-            <p><strong>How to work with me:</strong> Make the call, since you’re closest to the problem. Show me
-                things rough. Pull in the right people early. And tell me when something’s off, including me.</p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>How I show up as a lead</h2>
-
-            <h3>I default to trust.</h3>
-            <p>I assume you’re capable, thoughtful and making good calls with what you know. If I have concerns, I’ll
-                tell you directly. When we trust each other, changing direction isn’t scary. It’s just part of the
-                work.</p>
-
-            <h3>I’m your second brain, not your enabler.</h3>
-            <p>I help you think through problems, unblock decisions and clear dynamics. I’m not here to think for you
-                or decide for you.</p>
-
-            <h3>I want you to need me less.</h3>
-            <p>My job is to help you grow your own judgment, not to become the bottleneck for every decision you
-                make.</p>
-
-            <h3>I clear the way.</h3>
-            <p>I don’t tell you what to design. I set expectations for how we work together, clear out the
-                organizational noise and make sure the right people are in the room at the right time.</p>
-
-            <h3>Invite me in.</h3>
-            <p>Pull me in when you’re stuck, when there’s a dynamic to navigate or when you want a gut check. Tell me
-                when you need space to think, and we’ll pick it back up when you’re ready.</p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>What I expect from you</h2>
-
-            <h3>Own your decisions.</h3>
-            <p>You’re in the day-to-day. You hear the nuances, see the patterns and have context I don’t. That matters
-                more than any vision I could hand down from a distance. Make the call and move forward. If it doesn’t
-                work out, that’s information. We adjust.</p>
-
-            <h3>Show me things rough.</h3>
-            <p>Rough sketches, messy Miro boards, half-formed ideas. That goes for words too: tell me what you actually
-                think, not a carefully worded version of what you think I want to hear. The earlier we talk, the
-                faster we learn.</p>
-
-            <h3>Pull in the right people early.</h3>
-            <p>If Arch needs to weigh in, bring them in now. If Dev has context that matters, loop them in. If your PO
-                can help clarify something, ask. Don’t wait for the “right moment.” It’s now.</p>
-
-            <h3>Bring me problems before you have solutions.</h3>
-            <p>If something’s not working (a process, a dynamic, something I said or did), tell me. If you’re
-                struggling or you disagree with a direction, say so. I’d rather know than guess. And if you need more
-                from me, or less, just say that too.</p>
-
-            <h3>Do work you’re proud of.</h3>
-            <p>That’s the bar. Not perfect work, and not work that makes everyone happy. Work you can stand behind,
-                that solves real problems for real people.</p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>How we work together</h2>
-
-            <h3>We’re partners, not the design police.</h3>
-            <p>We’re in it with Product, Dev and Arch from the start, solving shared problems. Not showing up at the
-                end to approve or reject.</p>
-
-            <h3>Discovery and delivery run at the same time.</h3>
-            <p>We don’t wait until we know everything to start building. Both tracks move forward together, and we
-                check in, share what we’re seeing and adjust as we go.</p>
-
-            <h3>Ask what we’re learning, not whether it’s polished.</h3>
-            <p>We make the best call we can with what we know, then keep learning. If something doesn’t land, that’s
-                not failure. It’s information. We can always polish later.</p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>When to loop me in</h2>
-            <ul>
-                <li>You’re stuck on a decision and want help thinking it through</li>
-                <li>There’s a dynamic slowing you down (people, process, politics)</li>
-                <li>You want a gut check before something moves forward</li>
-                <li>You need me to clear a path or connect dots across projects</li>
-                <li>Something’s unclear and you want to talk through how to approach it</li>
-                <li>You’re proud of something and want to show it off</li>
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2>When not to</h2>
-            <ul>
-                <li>You’re exploring and need room to think. Take the space; we’ll sync up when you’re ready</li>
-                <li>You’re working something out with your PO or Dev and it’s moving</li>
-                <li>The decision is yours and you’ve got what you need</li>
-                <li>You’re in the weeds on execution details. I trust you with those</li>
-            </ul>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>What good looks like</h2>
-            <ul>
-                <li>You’re talking with your PO regularly and building lo-fi in Miro</li>
-                <li>Arch is in early, not after things are baked</li>
-                <li>You’re iterating on what you’re learning, not waiting for permission</li>
-                <li>When something doesn’t work, we celebrate the early catch</li>
-                <li>You’re getting better at your craft</li>
-            </ul>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>How I think and talk</h2>
-
-            <h3>I think in frameworks and systems.</h3>
-            <p>If I’m asking a lot of questions, it’s not because I doubt you. I’m trying to understand the system
-                we’re working in so I can help you get around it. My questions are there to help you see connections,
-                not to question your ability.</p>
-
-            <h3>I use metaphors a lot.</h3>
-            <p>Vampires. Second brains. Overclocked humans. Burgers. If it makes something clearer, I’ll reach for it.
-                Call me out if one isn’t landing.</p>
-
-            <h3>I care about energy.</h3>
-            <p>Yours and mine. If you’re burned out, tell me. If I’m asking too much, say so. Work we can keep doing
-                matters more than short-term heroics.</p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>A bit about me outside of work</h2>
-
-            <h3>I’m a reader, a drawer and a movie person.</h3>
-            <p>I grew up on 80s and 90s cartoons, Back to the Future, Jurassic Park and TMNT. I still love classic
-                cinema and I’m always watching something. Pop culture is a language I speak fluently, so if you want
-                to talk movies, games or what you’re reading, I’m in.</p>
-
-            <h3>I draw to think.</h3>
-            <p>If you see me sketching in a meeting, I’m not checked out. I’m thinking.</p>
-
-            <h3>My path wasn’t straight.</h3>
-            <p>I’ve been a janitor, a ride operator, a graphics editor and now a design lead. I don’t expect your path
-                to be straight either. What matters is where you’re headed and how you’re growing, not how you got
-                here.</p>
-
-            <h3>I keep chickens.</h3>
-            <p>They’re ridiculous and delightful. If you ever want to hear about chicken drama, just ask.</p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>When I’m making your work harder</h2>
-            <p>If I’m off track, not helping or making things harder instead of easier, tell me directly. I won’t get
-                defensive. I’ll adjust. I’d rather fix it early than find out later I was in the way.</p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>Last thing</h2>
-            <p>You’re capable. You see things I don’t. My job is to make room for you to do your best work and keep
-                getting better at it.</p>
-            <p>Invite me in when you need me. Tell me when you don’t.</p>
-        </div>
+            <section class="manual-section">
+                <h2 class="section-heading">TL;DR</h2>
+                <div class="sketch-fill">
+                <p><strong>How I work:</strong> I default to trust. I’d rather see a rough sketch early than a polished one
+                    late, and that goes for words too. I’m your second brain, not your enabler, and I want you to need me
+                    less over time.</p>
+                <p><strong>How to work with me:</strong> Make the call, since you’re closest to the problem. Show me
+                    things rough. Pull in the right people early. And tell me when something’s off, including me.</p>
+                </div>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">How I show up as a lead</h2>
+    
+                <h3>I default to trust.</h3>
+                <p>I assume you’re capable, thoughtful and making good calls with what you know. If I have concerns, I’ll
+                    tell you directly. When we trust each other, changing direction isn’t scary. It’s just part of the
+                    work.</p>
+    
+                <h3>I’m your second brain, not your enabler.</h3>
+                <p>I help you think through problems, unblock decisions and clear dynamics. I’m not here to think for you
+                    or decide for you.</p>
+    
+                <h3>I want you to need me less.</h3>
+                <p>My job is to help you grow your own judgment, not to become the bottleneck for every decision you
+                    make.</p>
+    
+                <h3>I clear the way.</h3>
+                <p>I don’t tell you what to design. I set expectations for how we work together, clear out the
+                    organizational noise and make sure the right people are in the room at the right time.</p>
+    
+                <h3>Invite me in.</h3>
+                <p>Pull me in when you’re stuck, when there’s a dynamic to navigate or when you want a gut check. Tell me
+                    when you need space to think, and we’ll pick it back up when you’re ready.</p>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">What I expect from you</h2>
+    
+                <h3>Own your decisions.</h3>
+                <p>You’re in the day-to-day. You hear the nuances, see the patterns and have context I don’t. That matters
+                    more than any vision I could hand down from a distance. Make the call and move forward. If it doesn’t
+                    work out, that’s information. We adjust.</p>
+    
+                <h3>Show me things rough.</h3>
+                <p>Rough sketches, messy Miro boards, half-formed ideas. That goes for words too: tell me what you actually
+                    think, not a carefully worded version of what you think I want to hear. The earlier we talk, the
+                    faster we learn.</p>
+    
+                <h3>Pull in the right people early.</h3>
+                <p>If Arch needs to weigh in, bring them in now. If Dev has context that matters, loop them in. If your PO
+                    can help clarify something, ask. Don’t wait for the “right moment.” It’s now.</p>
+    
+                <h3>Bring me problems before you have solutions.</h3>
+                <p>If something’s not working (a process, a dynamic, something I said or did), tell me. If you’re
+                    struggling or you disagree with a direction, say so. I’d rather know than guess. And if you need more
+                    from me, or less, just say that too.</p>
+    
+                <h3>Do work you’re proud of.</h3>
+                <p>That’s the bar. Not perfect work, and not work that makes everyone happy. Work you can stand behind,
+                    that solves real problems for real people.</p>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">How we work together</h2>
+    
+                <h3>We’re partners, not the design police.</h3>
+                <p>We’re in it with Product, Dev and Arch from the start, solving shared problems. Not showing up at the
+                    end to approve or reject.</p>
+    
+                <h3>Discovery and delivery run at the same time.</h3>
+                <p>We don’t wait until we know everything to start building. Both tracks move forward together, and we
+                    check in, share what we’re seeing and adjust as we go.</p>
+    
+                <h3>Ask what we’re learning, not whether it’s polished.</h3>
+                <p>We make the best call we can with what we know, then keep learning. If something doesn’t land, that’s
+                    not failure. It’s information. We can always polish later.</p>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">When to loop me in</h2>
+                <ul>
+                    <li>You’re stuck on a decision and want help thinking it through</li>
+                    <li>There’s a dynamic slowing you down (people, process, politics)</li>
+                    <li>You want a gut check before something moves forward</li>
+                    <li>You need me to clear a path or connect dots across projects</li>
+                    <li>Something’s unclear and you want to talk through how to approach it</li>
+                    <li>You’re proud of something and want to show it off</li>
+                </ul>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">When not to</h2>
+                <ul>
+                    <li>You’re exploring and need room to think. Take the space; we’ll sync up when you’re ready</li>
+                    <li>You’re working something out with your PO or Dev and it’s moving</li>
+                    <li>The decision is yours and you’ve got what you need</li>
+                    <li>You’re in the weeds on execution details. I trust you with those</li>
+                </ul>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">What good looks like</h2>
+                <ul>
+                    <li>You’re talking with your PO regularly and building lo-fi in Miro</li>
+                    <li>Arch is in early, not after things are baked</li>
+                    <li>You’re iterating on what you’re learning, not waiting for permission</li>
+                    <li>When something doesn’t work, we celebrate the early catch</li>
+                    <li>You’re getting better at your craft</li>
+                </ul>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">How I think and talk</h2>
+    
+                <h3>I think in frameworks and systems.</h3>
+                <p>If I’m asking a lot of questions, it’s not because I doubt you. I’m trying to understand the system
+                    we’re working in so I can help you get around it. My questions are there to help you see connections,
+                    not to question your ability.</p>
+    
+                <h3>I use metaphors a lot.</h3>
+                <p>Vampires. Second brains. Overclocked humans. Burgers. If it makes something clearer, I’ll reach for it.
+                    Call me out if one isn’t landing.</p>
+    
+                <h3>I care about energy.</h3>
+                <p>Yours and mine. If you’re burned out, tell me. If I’m asking too much, say so. Work we can keep doing
+                    matters more than short-term heroics.</p>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">A bit about me outside of work</h2>
+    
+                <h3>I’m a reader, a drawer and a movie person.</h3>
+                <p>I grew up on 80s and 90s cartoons, Back to the Future, Jurassic Park and TMNT. I still love classic
+                    cinema and I’m always watching something. Pop culture is a language I speak fluently, so if you want
+                    to talk movies, games or what you’re reading, I’m in.</p>
+    
+                <h3>I draw to think.</h3>
+                <p>If you see me sketching in a meeting, I’m not checked out. I’m thinking.</p>
+    
+                <h3>My path wasn’t straight.</h3>
+                <p>I’ve been a janitor, a ride operator, a graphics editor and now a design lead. I don’t expect your path
+                    to be straight either. What matters is where you’re headed and how you’re growing, not how you got
+                    here.</p>
+    
+                <h3>I keep chickens.</h3>
+                <p>They’re ridiculous and delightful. If you ever want to hear about chicken drama, just ask.</p>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">When I’m making your work harder</h2>
+                <p>If I’m off track, not helping or making things harder instead of easier, tell me directly. I won’t get
+                    defensive. I’ll adjust. I’d rather fix it early than find out later I was in the way.</p>
+            </section>
+    
+            <section class="manual-section">
+                <h2 class="section-heading">Last thing</h2>
+                <p>You’re capable. You see things I don’t. My job is to make room for you to do your best work and keep
+                    getting better at it.</p>
+                <p>Invite me in when you need me. Tell me when you don’t.</p>
+            </section>
+        </main>
     </div>
-</body>
 
+    <script src="/js/theme-toggle-loader.js"></script>
+</body>
 </html>
