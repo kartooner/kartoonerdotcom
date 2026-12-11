@@ -1,3 +1,5 @@
+// For themes: the dark and light switch. Your choice is saved in this browser
+// (localStorage) and nowhere else.
 (function() {
     // A baked-in toggle sits above this script, so set it up right away
     if (document.getElementById('theme-toggle')) {

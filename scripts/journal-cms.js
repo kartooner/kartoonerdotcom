@@ -622,13 +622,20 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
         </section>` : '';
 
         const template = `<!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        /* Apply the saved (or system) theme before first paint to avoid a flash */
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
         (function () {
             var theme;
             try { theme = localStorage.getItem('theme'); } catch (e) {}
@@ -865,13 +872,20 @@ function generateJournalHtml(journal) {
         </section>`).join('');
 
     const template = `<!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        /* Apply the saved (or system) theme before first paint to avoid a flash */
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
         (function () {
             var theme;
             try { theme = localStorage.getItem('theme'); } catch (e) {}

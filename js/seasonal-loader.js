@@ -1,3 +1,6 @@
+// For fun: picks the season from today's date (or ?theme= in the URL) and
+// adds its touches: lights at Christmas, a pumpkin in fall, a disco ball for
+// New Year.
 (function () {
     'use strict';
 

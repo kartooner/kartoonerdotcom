@@ -1,3 +1,7 @@
+/* For fun: the site changes with the seasons. A season swaps the same color
+   variables the themes use, plus a few small touches like the lights.
+   Add ?theme=christmas (or fall, spring, summer, newyear) to any page. */
+
 /* ==========================================
    Seasonal Themes - Consolidated
    All seasonal theme styles in one file
@@ -171,8 +175,9 @@
 
 [data-christmas="true"] .doodle-lines { display: none; }
 
-/* The lights arrive after the first paint (seasonal-loader.js). Their room
-   is reserved under the nav from the start, so nothing jumps when they do:
+/* For a steady page: the lights arrive after the first paint
+   (seasonal-loader.js). Their room is reserved under the nav from the
+   start, so nothing jumps when they do:
    84px tall, pulled 3.5rem up, 1rem below = 84px - 2.5rem of extra room.
    The nav's 3rem bottom margin grows by that, and the lights' top margin
    shrinks by the same amount, since the two margins collapse together. */
@@ -214,7 +219,7 @@
 [data-christmas="true"][data-theme="light"] .bulb-white { fill: #7f8c8d; }
 [data-christmas="true"][data-theme="light"] .bulb-gold { fill: #d68910; }
 
-/* Bulbs stay steady (no blinking): a filtered bulb that animates is redrawn every frame */
+/* For speed: bulbs stay steady (no blinking): a filtered bulb that animates is redrawn every frame */
 
 /* Bulbs are clickable (the rest of the string ignores the pointer) */
 [data-christmas="true"] .christmas-lights .light {
@@ -488,6 +493,9 @@
 [data-summer="true"][data-theme="light"] .nav-links a.current::after {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23c34500' stroke-width='3' fill='none' opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
 }
+
+/* A new year, a little time travel: in an early draft of Back to the Future,
+   the time machine was a refrigerator. The DeLorean was the right call. */
 
 /* ==========================================
    NEW YEAR'S THEME

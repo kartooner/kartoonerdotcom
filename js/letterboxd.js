@@ -1,4 +1,5 @@
-// letterboxd.js — reads from build-time cached movie data
+// For speed: my recent movies, read from a file cached at build time, so the
+// page never waits on Letterboxd.
 class ReviewsUI {
     constructor(containerId) {
         this.container = document.getElementById(containerId);

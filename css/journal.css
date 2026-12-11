@@ -363,7 +363,8 @@ blockquote p.source::before {
     text-underline-offset: 0.2em;
 }
 
-/* Posts you've already read are a little quieter */
+/* For orientation: posts you've already read are a little quieter.
+   :visited is private; only your browser knows. */
 .journal-snippet-title a:visited {
     color: var(--accent-color);
     color: color-mix(in srgb, var(--accent-color) 55%, var(--skills-color));
