@@ -18,7 +18,7 @@ Every page and folder, and how people reach them: [`SITEMAP.md`](SITEMAP.md).
 ## How a page is put together
 
 - **Each page is a folder** with an `index.html`, served at a clean URL (`about/index.html` is `/about`).
-- **Shared parts** (nav, theme toggle, footer) live in `partials/`. `npm run build:partials` bakes them into every page, between `` markers. Edit the partial, never the baked copy.
+- **Shared parts** (nav, theme toggle, footer, and the GoatCounter visit counter) live in `partials/`. `npm run build:partials` bakes them into every page, between `` markers. The counter goes into every public page on its own; hidden (`noindex`) and unlisted pages skip it. Edit the partial, never the baked copy.
 - **Styles** come from `css/style.css` (plus `css/seasonal-themes.css` for the seasons). Page-only styles sit in a `<style>` block on the page.
 - **Themes:** dark and light, set on `<html data-theme>` and saved in the browser.
 - **Seasons:** fall, Christmas, New Year, spring and summer, picked by date (or `?theme=`) by `js/seasonal-loader.js`. They swap the color tokens and add small touches like the Christmas lights.
@@ -135,7 +135,7 @@ Claude Code loads these from [`.claude/skills/`](.claude/skills/) in this repo. 
 
 ## Build
 
-- `npm run build:partials` bakes `partials/` (nav, theme toggle, footer) into every page. Edit the partial, then run it.
+- `npm run build:partials` bakes `partials/` (nav, theme toggle, footer, GoatCounter) into every page. GoatCounter goes into every public page without a placeholder; never paste the tag by hand. Edit the partial, then run it.
 - `npm run build` builds the journal from `/stories`.
 - `npm run build:style` regenerates `style/tokens.json` and the token tables; `npm run check:style` fails if they're stale (CI runs it).
 - `npm run check:pages -- <paths> --seasons=,christmas --widths=1280,390` screenshots pages straight from the repo in each theme, season and width, and flags overflow, console errors and missing files. No server needed.
@@ -250,7 +250,7 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 | --- | --- |
 | `css/` | Site CSS: `style.css` (tokens, base, kit), `seasonal-themes.css`, `entry.css`, and extra font faces (`pixelify.css`, `figtree.css`) |
 | `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, the signature drawing on /about, `app.min.js`, Letterboxd and Medium widgets, journal tag filter. `js/vendor/` holds three.js (MIT) for the New Year disco ball |
-| `partials/` | Nav, theme toggle, footer. Baked into pages by `npm run build:partials` |
+| `partials/` | Nav, theme toggle, footer and `analytics.html` (GoatCounter). Baked into pages by `npm run build:partials`; GoatCounter goes into every public page, not hidden or unlisted ones |
 | `stories/` | Journal entries as text files (format in `stories/README.md`) |
 | `data/` | JSON the pages read: journal index, home page links, Letterboxd and Medium caches with fallbacks |
 | `assets/` | `fonts/`, `images/` (responsive sizes made by `npm run build:images`), `share/` link-preview images |
@@ -591,7 +591,7 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
 1. Copy the skeleton below into `<section>/index.html`. Clean URLs work, so `/section/index.html` is served at `/section`.
 2. Write page-specific CSS in the page's `<style>` block, using tokens and kit classes. Move anything reused by two or more pages into `css/style.css` and add it to this file.
 3. If the page belongs in the main nav, add it to `partials/navigation.html` with a `data-nav` value.
-4. Run `npm run build:partials`. It bakes the nav, theme toggle and footer into every page between `` markers.
+4. Run `npm run build:partials`. It bakes the nav, theme toggle and footer into every page between `` markers, and adds the GoatCounter tag before `</body>` on public pages.
 5. If you changed tokens in the CSS, run `npm run build:style`.
 6. Check it in dark and light, in a season and at 390px wide:
    ```bash
@@ -664,7 +664,7 @@ The placeholder divs work as they are (the loader scripts fetch the partials), a
 | `css/seasonal-themes.css` | Season color overrides and decorations |
 | `css/entry.css` | Journal entry pages: tags, related posts, contents box |
 | `about/styles.css` | About page, including the pen ring |
-| `partials/` | Navigation, theme toggle, footer (with the sketch filter) |
+| `partials/` | Navigation, theme toggle, footer (with the sketch filter), GoatCounter |
 | `js/seasonal-loader.js` | Picks the season by date or `?theme=`, adds lights and greetings |
 | `js/theme-toggle-loader.js` | Theme toggle behavior (saves `localStorage.theme`) |
 | `js/navigation-loader.js` | Nav fallback loader and the mobile menu |

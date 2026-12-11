@@ -5,6 +5,10 @@
  * Bakes /partials (navigation, theme toggle, footer) into each page's HTML so
  * they render with the page instead of arriving later via fetch.
  *
+ * The analytics partial (GoatCounter) needs no placeholder: it goes into every
+ * public page, just before </body>. Hidden pages (noindex) and the unlisted
+ * prototypes below don't get it.
+ *
  * Each baked partial is wrapped in <!-- partial:name --> ... <!-- /partial:name -->
  * markers, so re-running this script refreshes them after a partial changes.
  * Pages that still have a placeholder div (or skip this step) keep working:
@@ -23,8 +27,28 @@ const SKIP_DIRS = new Set(['node_modules', 'backups', 'scripts', 'partials', 'pl
 const PARTIALS = [
     { name: 'navigation', file: 'navigation.html', placeholder: 'navigation-placeholder' },
     { name: 'theme-toggle', file: 'theme-toggle.html', placeholder: 'theme-toggle-placeholder' },
-    { name: 'footer', file: 'footer.html', placeholder: 'footer-placeholder' }
+    { name: 'footer', file: 'footer.html', placeholder: 'footer-placeholder' },
+    { name: 'analytics', file: 'analytics.html', placeholder: 'analytics-placeholder' }
 ];
+
+// Pages that are reachable by URL only (see SITEMAP.md), so they aren't counted
+const UNLISTED = [
+    '/coded/',
+    '/experiments/color-lab.html',
+    '/experiments/sludge-hero.html',
+    '/experiments/ingen/',
+    '/experiments/jump-start/',
+    '/experiments/lgdesigner/',
+    '/experiments/taskflow/',
+    '/experiments/timesync-demo/',
+    '/experiments/wonderz/'
+];
+
+// Public pages get the analytics partial; hidden and unlisted ones don't
+function wantsAnalytics(html, urlPath) {
+    if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) return false;
+    return !UNLISTED.some(prefix => urlPath.startsWith(prefix));
+}
 
 // Find every HTML page under the site root
 function findPages(dir) {
@@ -105,6 +129,11 @@ function buildPage(file, sources) {
             baked++;
         } else if (placeholderDiv.test(html)) {
             html = html.replace(placeholderDiv, (match, prefix) => block(prefix));
+            baked++;
+        } else if (name === 'analytics' && wantsAnalytics(html, urlPath) && /<\/body>/i.test(html)) {
+            // Swap a hand-pasted tag for the partial, placed just before </body>
+            html = html.replace(/^[ \t]*<script data-goatcounter=[\s\S]*?<\/script>[ \t]*\n/gm, '');
+            html = html.replace(/^([ \t]*)<\/body>/im, (match, prefix) => `${block(prefix + '    ')}\n${match}`);
             baked++;
         }
     }

@@ -313,7 +313,7 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
 1. Copy the skeleton below into `<section>/index.html`. Clean URLs work, so `/section/index.html` is served at `/section`.
 2. Write page-specific CSS in the page's `<style>` block, using tokens and kit classes. Move anything reused by two or more pages into `css/style.css` and add it to this file.
 3. If the page belongs in the main nav, add it to `partials/navigation.html` with a `data-nav` value.
-4. Run `npm run build:partials`. It bakes the nav, theme toggle and footer into every page between `<!-- partial:name -->` markers.
+4. Run `npm run build:partials`. It bakes the nav, theme toggle and footer into every page between `<!-- partial:name -->` markers, and adds the GoatCounter tag before `</body>` on public pages.
 5. If you changed tokens in the CSS, run `npm run build:style`.
 6. Check it in dark and light, in a season and at 390px wide:
    ```bash
@@ -386,7 +386,7 @@ The placeholder divs work as they are (the loader scripts fetch the partials), a
 | `css/seasonal-themes.css` | Season color overrides and decorations |
 | `css/entry.css` | Journal entry pages: tags, related posts, contents box |
 | `about/styles.css` | About page, including the pen ring |
-| `partials/` | Navigation, theme toggle, footer (with the sketch filter) |
+| `partials/` | Navigation, theme toggle, footer (with the sketch filter), GoatCounter |
 | `js/seasonal-loader.js` | Picks the season by date or `?theme=`, adds lights and greetings |
 | `js/theme-toggle-loader.js` | Theme toggle behavior (saves `localStorage.theme`) |
 | `js/navigation-loader.js` | Nav fallback loader and the mobile menu |

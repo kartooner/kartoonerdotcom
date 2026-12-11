@@ -76,7 +76,7 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 | --- | --- |
 | `css/` | Site CSS: `style.css` (tokens, base, kit), `seasonal-themes.css`, `entry.css`, and extra font faces (`pixelify.css`, `figtree.css`) |
 | `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, the signature drawing on /about, `app.min.js`, Letterboxd and Medium widgets, journal tag filter. `js/vendor/` holds three.js (MIT) for the New Year disco ball |
-| `partials/` | Nav, theme toggle, footer. Baked into pages by `npm run build:partials` |
+| `partials/` | Nav, theme toggle, footer and `analytics.html` (GoatCounter). Baked into pages by `npm run build:partials`; GoatCounter goes into every public page, not hidden or unlisted ones |
 | `stories/` | Journal entries as text files (format in `stories/README.md`) |
 | `data/` | JSON the pages read: journal index, home page links, Letterboxd and Medium caches with fallbacks |
 | `assets/` | `fonts/`, `images/` (responsive sizes made by `npm run build:images`), `share/` link-preview images |

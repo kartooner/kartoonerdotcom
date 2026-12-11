@@ -11,7 +11,7 @@ Every page and folder, and how people reach them: [`SITEMAP.md`](SITEMAP.md).
 ## How a page is put together
 
 - **Each page is a folder** with an `index.html`, served at a clean URL (`about/index.html` is `/about`).
-- **Shared parts** (nav, theme toggle, footer) live in `partials/`. `npm run build:partials` bakes them into every page, between `<!-- partial:name -->` markers. Edit the partial, never the baked copy.
+- **Shared parts** (nav, theme toggle, footer, and the GoatCounter visit counter) live in `partials/`. `npm run build:partials` bakes them into every page, between `<!-- partial:name -->` markers. The counter goes into every public page on its own; hidden (`noindex`) and unlisted pages skip it. Edit the partial, never the baked copy.
 - **Styles** come from `css/style.css` (plus `css/seasonal-themes.css` for the seasons). Page-only styles sit in a `<style>` block on the page.
 - **Themes:** dark and light, set on `<html data-theme>` and saved in the browser.
 - **Seasons:** fall, Christmas, New Year, spring and summer, picked by date (or `?theme=`) by `js/seasonal-loader.js`. They swap the color tokens and add small touches like the Christmas lights.
