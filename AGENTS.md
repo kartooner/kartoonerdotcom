@@ -46,7 +46,7 @@ Claude Code loads these from [`.claude/skills/`](.claude/skills/) in this repo. 
 
 ## Build
 
-- `npm run build:partials` bakes `partials/` (nav, theme toggle, footer) into every page. Edit the partial, then run it.
+- `npm run build:partials` bakes `partials/` (nav, theme toggle, footer, GoatCounter) into every page. GoatCounter goes into every public page without a placeholder; never paste the tag by hand. Edit the partial, then run it.
 - `npm run build` builds the journal from `/stories`.
 - `npm run build:style` regenerates `style/tokens.json` and the token tables; `npm run check:style` fails if they're stale (CI runs it).
 - `npm run check:pages -- <paths> --seasons=,christmas --widths=1280,390` screenshots pages straight from the repo in each theme, season and width, and flags overflow, console errors and missing files. No server needed.
