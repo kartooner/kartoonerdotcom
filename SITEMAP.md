@@ -8,9 +8,9 @@ What kartooner.com holds, how people get to each part, and which folder it lives
 
 ```
 Main nav (every site page)        Footer (every site page)
-├─ Home         /                 ├─ MIT license (GitHub)
+├─ Home         /                 ├─ Special thanks /thanks
 ├─ About        /about            ├─ Privacy        /privacy
-├─ Projects     /projects         ├─ Special thanks /thanks
+├─ Projects     /projects         ├─ MIT license (GitHub)
 ├─ Journal      /journal          ├─ Social: Bluesky, Threads, LinkedIn, Medium
 ├─ Voice acting /voice-acting     └─ CSS Joy webring (previous, random, next)
 └─ Contact      /contact
