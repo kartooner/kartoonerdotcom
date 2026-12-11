@@ -196,7 +196,8 @@ footer a { color: var(--soft); }
 
       <div>
         <label class="field" for="message">Your message</label>
-        <textarea id="message" name="message" required aria-describedby="message-err" placeholder="If something went wrong, what were you doing just before?"></textarea>
+        <p class="hint" id="message-hint">Found a bug? Say what you were doing just before.</p>
+        <textarea id="message" name="message" required aria-describedby="message-hint message-err"></textarea>
         <p class="err" id="message-err" role="alert"></p>
       </div>
 
@@ -256,7 +257,9 @@ footer a { color: var(--soft); }
   var form = document.getElementById('fb');
   form.app_version.value = app;
   form.device.value = device;
-  document.getElementById('sent-with').textContent = 'Sent along to help with bugs: ' + app + ', ' + device + '.';
+  var sw = document.getElementById('sent-with'), pl = document.createElement('a');
+  pl.href = '/privacy/'; pl.textContent = 'How I use it';
+  sw.textContent = 'Sent along to help with bugs: ' + app + ', ' + device + '. '; sw.append(pl);
 
 
   var msg = document.getElementById('message');
