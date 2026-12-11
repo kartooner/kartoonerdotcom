@@ -48,7 +48,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 500 1.0625rem/1.6 var(--font); }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 500 1.0625rem/1.6 var(--font); }
 a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 a:hover { color: var(--dot); }
 :focus-visible { outline: 3px solid var(--dot); outline-offset: 3px; border-radius: 6px; }
@@ -109,12 +109,14 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .links span { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--soft); }
 
 /* About the game: the one-liner big, the longer text beside a dotted aim line. Each can be copied. */
-.copy-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; max-width: 62ch; }
+.copy-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
 .copy-head h3 { font-size: 0.875rem; color: var(--soft); }
 .copy-btn { font: 700 0.875rem var(--font); color: var(--ink); background: none; border: 0; padding: 10px 4px; min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .copy-btn:hover { color: var(--dot); }
-.oneliner { margin: 0 0 28px; max-width: 30ch; font-size: clamp(1.375rem, 4vw, 1.75rem); font-weight: 800; line-height: 1.3; text-wrap: balance; }
-.long { position: relative; padding-left: 26px; max-width: 64ch; }
+.oneliner { margin: 0 0 40px; max-width: none; font-size: clamp(1.375rem, 4vw, 2.25rem); font-weight: 800; line-height: 1.3; text-wrap: balance; }
+.long { position: relative; padding-left: 26px; }
+.long p { max-width: 64ch; }
+@media (min-width: 820px) { .long { columns: 2; column-gap: 48px; } .long p { max-width: none; } }
 .long::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; border-left: 3px dotted var(--soft); opacity: 0.8; }
 .long::after { content: ''; position: absolute; left: -1px; bottom: -4px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--ink); box-sizing: border-box; }
 .long p:last-child { margin-bottom: 0; }
@@ -128,7 +130,19 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .things p { margin: 0; color: var(--soft); }
 
 /* Who made it: a short note, signed. */
+/* Band: the site's .sketch-band, copied here because this page has its own styles.
+   A soft tint of the accent behind one section, full width, with the footer's wobbly
+   edge top and bottom. Once per page. */
+.band { position: relative; isolation: isolate; margin-top: 56px; padding-block: 52px 48px; }
+.band::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--dot) 7%, transparent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 4.0Q8 3.0 16 3.0Q24 5.2 32 5.8Q40 3.4 48 2.6Q56 4.1 64 5.2Q72 5.0 80 4.2Q88 3.0 96 2.5Q104 3.9 112 5.0Q120 2.7 128 2.4Q136 2.4 144 4.6Q152 2.9 160 2.6Q168 3.1 176 2.7Q184 3.5 192 4.6Q200 5.3 208 6.8Q216 5.1 224 2.9Q232 3.1 240 3.5Q248 4.1 256 5.7Q264 7.3 272 7.5Q280 6.9 288 5.4Q296 4.3 304 4.4Q312 6.2 320 7.7Q328 5.2 336 2.5Q344 5.7 352 7.0Q360 6.0 368 3.8Q376 2.9 384 3.0Q392 4.1 400 2.9L400 10L0 10Z'/%3E%3C/svg%3E") 0 0 / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 10px / 100% calc(100% - 20px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 4.0Q8 3.0 16 3.0Q24 5.2 32 5.8Q40 3.4 48 2.6Q56 4.1 64 5.2Q72 5.0 80 4.2Q88 3.0 96 2.5Q104 3.9 112 5.0Q120 2.7 128 2.4Q136 2.4 144 4.6Q152 2.9 160 2.6Q168 3.1 176 2.7Q184 3.5 192 4.6Q200 5.3 208 6.8Q216 5.1 224 2.9Q232 3.1 240 3.5Q248 4.1 256 5.7Q264 7.3 272 7.5Q280 6.9 288 5.4Q296 4.3 304 4.4Q312 6.2 320 7.7Q328 5.2 336 2.5Q344 5.7 352 7.0Q360 6.0 368 3.8Q376 2.9 384 3.0Q392 4.1 400 2.9L400 0L0 0Z'/%3E%3C/svg%3E") 0 100% / 100% 10px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 4.0Q8 3.0 16 3.0Q24 5.2 32 5.8Q40 3.4 48 2.6Q56 4.1 64 5.2Q72 5.0 80 4.2Q88 3.0 96 2.5Q104 3.9 112 5.0Q120 2.7 128 2.4Q136 2.4 144 4.6Q152 2.9 160 2.6Q168 3.1 176 2.7Q184 3.5 192 4.6Q200 5.3 208 6.8Q216 5.1 224 2.9Q232 3.1 240 3.5Q248 4.1 256 5.7Q264 7.3 272 7.5Q280 6.9 288 5.4Q296 4.3 304 4.4Q312 6.2 320 7.7Q328 5.2 336 2.5Q344 5.7 352 7.0Q360 6.0 368 3.8Q376 2.9 384 3.0Q392 4.1 400 2.9L400 10L0 10Z'/%3E%3C/svg%3E") 0 0 / 100% 10px no-repeat, linear-gradient(#000 0 0) 0 10px / 100% calc(100% - 20px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 4.0Q8 3.0 16 3.0Q24 5.2 32 5.8Q40 3.4 48 2.6Q56 4.1 64 5.2Q72 5.0 80 4.2Q88 3.0 96 2.5Q104 3.9 112 5.0Q120 2.7 128 2.4Q136 2.4 144 4.6Q152 2.9 160 2.6Q168 3.1 176 2.7Q184 3.5 192 4.6Q200 5.3 208 6.8Q216 5.1 224 2.9Q232 3.1 240 3.5Q248 4.1 256 5.7Q264 7.3 272 7.5Q280 6.9 288 5.4Q296 4.3 304 4.4Q312 6.2 320 7.7Q328 5.2 336 2.5Q344 5.7 352 7.0Q360 6.0 368 3.8Q376 2.9 384 3.0Q392 4.1 400 2.9L400 0L0 0Z'/%3E%3C/svg%3E") 0 100% / 100% 10px no-repeat; }
+:root[data-theme="dark"] .band::after { background: color-mix(in srgb, var(--dot) 10%, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .band::after { background: color-mix(in srgb, var(--dot) 10%, transparent); } }
+main section.band { padding-block: 52px 48px; }
 .maker p { max-width: 58ch; }
+.maker p:first-of-type { max-width: none; font-size: clamp(1.125rem, 2.4vw, 1.375rem); line-height: 1.5; text-wrap: pretty; }
 .sig { display: block; width: 112px; height: auto; margin-top: 6px; color: var(--ink); }
 
 /* Trailer: the phone and the files side by side, the only split on the page. */
@@ -287,7 +301,7 @@ footer a { color: var(--soft); }
     <p class="more">Also: a dotted aim line that shows every bounce before you shoot, dark mode, Reduce Motion support, fall and winter looks (Boop gets a knit hat), and it saves itself.</p>
   </section>
 
-  <section class="wrap maker" aria-labelledby="maker-h">
+  <section class="wrap maker band" aria-labelledby="maker-h">
     <h2 id="maker-h">Who made it</h2>
     <p>I'm Erik Sagen, a product designer and illustrator in Rochester, NY. It started as Boop!, a small web game I made to see if physics could feel cozy. Plooka! is the full version, for iPhone and iPad.</p>
     <p>I drew, coded and tuned it myself. The <a href="../style/">style guide</a> shows how it all fits together, from the hand-drawn blocks to how Boop talks.</p>
