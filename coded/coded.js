@@ -1713,67 +1713,6 @@ ${js}
             }
         }
 
-        // Load code from URL parameter
-        function loadFromUrl() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const shareId = urlParams.get('share');
-
-            if (!shareId) {
-                return; // No share parameter, skip
-            }
-
-            // Fetch from backend
-            fetch(`/api/share?id=${encodeURIComponent(shareId)}`)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Share not found');
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    // Load the code
-                    htmlEditor.value = data.html || '';
-                    cssEditor.value = data.css || '';
-                    jsEditor.value = data.js || '';
-
-                    // Update highlights
-                    highlightEditor(htmlEditor, htmlHighlight, 'markup');
-                    highlightEditor(cssEditor, cssHighlight, 'css');
-                    highlightEditor(jsEditor, jsHighlight, 'javascript');
-
-                    // Run the code
-                    runCode();
-
-                    // Enter share mode
-                    isShareMode = true;
-                    shareModeBanner.classList.add('active');
-                    document.body.classList.add('share-mode');
-
-                    // Update banner text to show it's shared code
-                    const bannerInfo = shareModeBanner.querySelector('.share-mode-info');
-                    if (bannerInfo) {
-                        bannerInfo.innerHTML = `<span style="font-size: 1.2rem;">🔗</span><span><strong>Loaded shared code</strong> — Make edits and save as needed</span>`;
-                    }
-
-                    // Announce to screen readers
-                    if (window.announceToScreenReader) {
-                        window.announceToScreenReader('Loaded shared code from URL');
-                    }
-
-                    // Clean URL (remove share parameter) but keep share mode active
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                })
-                .catch(e => {
-                    console.error('Failed to load shared code:', e);
-                    alert('Failed to load shared code. The share may not exist or the server may be unavailable.');
-                });
-        }
-
-        // Update share link (creates new share URL with current code)
-        function updateShareLink() {
-            shareCode(); // Reuse the share function
-        }
-
         // Exit share mode and start fresh
         function startFresh() {
             if (confirm('Start fresh? This will clear all code and exit share mode.')) {
@@ -2129,14 +2068,7 @@ ${js}
         // Apply stored panel size
         applyStoredPanelSize();
 
-        // Check for shared code in URL first, then load from localStorage
-        loadFromUrl();
-
-        // Only load from localStorage if there was no share parameter
-        const urlParams = new URLSearchParams(window.location.search);
-        if (!urlParams.get('share')) {
-            loadCode();
-        }
+        loadCode();
 
         // Load .coded file function
         function loadCodedFile(file) {
