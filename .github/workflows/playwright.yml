@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
-    # A normal run takes 2-3 minutes; anything past 10 is hung.
-    timeout-minutes: 10
+    # A normal run takes a few minutes (more when the browsers aren't cached yet); anything past 15 is hung.
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
     - name: Install Playwright browsers
       if: steps.pw-cache.outputs.cache-hit != 'true'
       run: |
-        for try in 1 2 3; do
+        for try in 1 2; do
           timeout 240 npx playwright install chromium webkit && exit 0
           echo "Browser download stalled or failed (try $try), trying again"
         done
