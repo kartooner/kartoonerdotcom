@@ -216,6 +216,15 @@ a.entry-pager-link:focus .entry-pager-title {
     box-shadow: none;
 }
 
+/* A P.S. icon is small and framed by the kit, so it skips the photo treatment above */
+.entry-content .sketch-ps img,
+[data-theme="dark"] .entry-content .sketch-ps img {
+    height: 100%;
+    margin: 0;
+    border-radius: inherit;
+    box-shadow: none;
+}
+
 /* Captioned image: the caption sits tight under the image it describes */
 .entry-figure {
     margin: 0 0 2rem 0;
