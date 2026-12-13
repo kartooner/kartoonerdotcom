@@ -46,4 +46,8 @@ I also put together a [style guide](/games/plooka/style/) with a lot of the game
 
 [image 5]
 
+## What's next
+
+What I learned from all of this is that I'll never stop creating things, whether they're games like this one or something else. In fact, I'm thinking about extending this sketchy look to other games and continuing to add features to Plooka!, because I'm not done with it yet. Far from it.
+
 [ps /assets/images/plooka-icon-96.webp] **Psst.** Plooka! is out now on [iPhone and iPad](https://apps.apple.com/app/plooka-bounce-dig/id6839873757), so give it a go!
