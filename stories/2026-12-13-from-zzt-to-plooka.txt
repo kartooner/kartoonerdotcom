@@ -3,8 +3,8 @@ Date: 2026-12-13T12:00:00Z
 Tags: personal, games, projects, longform
 Excerpt: I started making games at 15 in an ASCII game engine. Plooka! is where that same joy ended up.
 Images: /assets/images/experiment-plooka.jpg, /assets/images/zzt-title-screen.png, /assets/images/plooka-sketch.webp, /assets/images/plooka-boards.webp, /assets/images/plooka-drawings.webp
-Image alt: The Plooka! title card: a smiling blue block over the hand-drawn Plooka! logo and "Bounce. Pop. Dig deeper.", between two screens of numbered blocks | The title screen of one of my ZZT games: “E&M Productions Present:” over a big green ASCII title, with a grinning pixel face and “Game created by Erik Sagen” | A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)” | Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks | Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie
-Image caption:  | One of my old ZZT title screens. | The first sketch, in pen on printer paper. | How it looks now. The paper gets darker every 10 depths, like digging through layers of dirt. | Boop and two of its friends. Each was drawn for the instruction booklet.
+Image alt: The Plooka! title card: a smiling blue block over the hand-drawn Plooka! logo and "Bounce. Pop. Dig deeper.", between two screens of numbered blocks | The title screen of one of my ZZT games: “E&M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen” | A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)” | Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks | Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie
+Image caption:  | The title screen of the one you can play. | The first sketch, in pen on printer paper. | How it looks now. The paper gets darker every 10 depths, like digging through layers of dirt. | Boop and two of its friends. Each was drawn for the instruction booklet.
 Draft: true
 
 ## Where it started
@@ -37,9 +37,9 @@ Making a game used a lot of what I do at work. Nobody reads a manual, so Boop te
 
 ## How it's built
 
-My front-end skills come from a lot of trial and error. Plooka! is what happens when I pair that with my art background.
+My front-end skills have always come to life through a lot of trial and error, and a lot of working backwards. Plooka! is the result of pairing that with my art background.
 
-It's mostly JavaScript: Three.js draws the board and Rapier handles the physics. Every block is a real physics body, so knock out its nails and it swings, then falls. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool that runs Xcode for me, builds it.
+The game is mostly JavaScript. Three.js draws the board and the blocks, and Rapier handles the physics. Every block started as something drawn and now has a real physics body, so when you knock it out, it swings on a hinge and falls. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool, runs Xcode for me and helps me build it.
 
 ## The style guide
 
