@@ -13,7 +13,7 @@ When I was around 15, I started making small games in ZZT and MegaZeux, these AS
 
 [image 2]
 
-What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrap it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.
+What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrapping it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.
 
 ## Still making things
 
