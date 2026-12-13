@@ -27,7 +27,7 @@ So after messing around with Three.js and Rapier, the physics engine that pairs 
 
 ## From a sketch
 
-It all started on paper, back when it was still called Boop!, and my notes kind of say it all: shoot balls, wear blocks down, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi's Island helped me shape my vision.
+It first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, wear blocks down, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi's Island helped me shape my vision.
 
 [image 3]
 
