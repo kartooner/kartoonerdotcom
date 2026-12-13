@@ -643,8 +643,8 @@ main:has(> .about-sketch) {
 }
 
 /* Movies: posters set down like the book above, flat and still, with the
-   title and drawn stars underneath. The whole poster and title link to the
-   review on Letterboxd, where the thoughts are. */
+   title, a short preview of the review and drawn stars underneath. The
+   poster and title link to the full review on Letterboxd. */
 .reviews-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -709,6 +709,20 @@ main:has(> .about-sketch) {
 .review-card a:hover .review-title {
     color: var(--accent-color);
     text-decoration: underline;
+}
+
+/* A taste of what I wrote, three lines at most. The full review is one
+   click away on Letterboxd. */
+.review-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--skills-color);
 }
 
 .review-stars {
