@@ -4,14 +4,16 @@ Tags: personal, games, projects, longform
 Excerpt: I started making games at 15 in an ASCII game engine. Plooka! is where that same joy ended up.
 Images: /assets/images/experiment-plooka.jpg, /assets/images/zzt-title-screen.png, /assets/images/plooka-sketch.webp, /assets/images/plooka-boards.webp, /assets/images/plooka-drawings.webp
 Image alt: The Plooka! title card: a smiling blue block over the hand-drawn Plooka! logo and "Bounce. Pop. Dig deeper.", between two screens of numbered blocks | The title screen of one of my ZZT games: “E&M Productions Present:” over a big green ASCII title, with a grinning pixel face and “Game created by Erik Sagen” | A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)” | Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks | Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie
-Image caption:  | One of my old ZZT title screens. | The first sketch. Back then it was called Boop! | Four boards from the style guide. The paper gets darker every 10 depths, like digging through layers of dirt. | Boop and two of its friends. Each was drawn for the instruction booklet.
+Image caption:  | One of my old ZZT title screens. | The first sketch, in pen on printer paper. | How it looks now. The paper gets darker every 10 depths, like digging through layers of dirt. | Boop and two of its friends. Each was drawn for the instruction booklet.
 Draft: true
 
-When I was 15, I started making small games in ZZT and MegaZeux. They were ASCII-based game engines with simple, object-oriented scripting languages, and because each game lived inside the engine, sharing one was easy. If you're curious, a couple of mine are archived at the [Museum of ZZT](https://museumofzzt.com/file/browse/author/erik-sagen/). You can even [play one in your browser](https://museumofzzt.com/file/play/advofbob/).
+## Where it started
+
+When I was 15, I started making small games in ZZT and MegaZeux. They were ASCII-based game engines with simple, object-oriented scripting languages, and because each game lived inside the engine, sharing one was easy. A couple of mine are archived at the [Museum of ZZT](https://museumofzzt.com/file/browse/author/erik-sagen/), and you can even [play one in your browser](https://museumofzzt.com/file/play/advofbob/).
 
 [image 2]
 
-The joy of making them came down to taking everything I love as a creative person, drawing, writing and storytelling, and wrapping it up in something interactive that anyone could enjoy. I also got to share that joy with my brother and my close friends, who liked coding too.
+The joy of making them came from taking everything I love as a creative person (drawing, writing and storytelling) and wrapping it up in something interactive that anyone could enjoy. I also got to share that joy with my brother and my close friends, who liked coding too.
 
 ## Still making things
 
@@ -19,11 +21,15 @@ That love never faded. Today I'm a lead product designer. I design in pixels and
 
 ## Plooka!
 
-So after dabbling with Three.js and Rapier, the physics engine that pairs with it, I made [Plooka!](/games/plooka/). I'm calling it a cozy block-breaking game. It borrows from Crayon Physics, Holedown and other games I've loved over the years, baked into a cake of my own.
-
-[image 3]
+After dabbling with Three.js and Rapier, the physics engine that pairs with it, I made [Plooka!](/games/plooka/), a cozy block-breaking game. It borrows from Crayon Physics, Holedown and other games I've loved over the years, baked into a cake of my own.
 
 [image 4]
+
+## From a sketch
+
+Like most things I make, it started on paper. Back then it was called Boop! The notes say it plainly: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a squashy ball, toy props and jelly blocks were there from day one. Holedown for the gameplay, Yoshi's Island for the look.
+
+[image 3]
 
 ## How it's built
 
@@ -31,7 +37,7 @@ It's mostly JavaScript: Three.js draws the board and Rapier handles the physics.
 
 ## The style guide
 
-I also put together a [style guide](/games/plooka/style/) with a lot of the game design ideas I explored while making it. It's there for anyone to dig through.
+I also put together a [style guide](/games/plooka/style/) with a lot of the game design ideas I explored while making it, from the colors and the wobbly ink to Boop's voice. It's there for anyone to dig through.
 
 [image 5]
 

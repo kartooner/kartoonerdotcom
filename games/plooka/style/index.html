@@ -216,6 +216,8 @@ ol.principles span { color: var(--ink-soft); }
 figure { margin: 0; }
 figcaption { font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); margin-top: var(--s1); }
 .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s3) var(--s2); }
+.first-sketch { max-width: 640px; margin-bottom: var(--s3); }
+.first-sketch img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
 .boards img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
 dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: var(--s1) var(--s3); font-size: 0.875rem; line-height: 1.5; }
 dl.kv dt { font-weight: 800; }
@@ -738,12 +740,17 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td><code>js/pen.js</code></td><td>The circled outline, as in the game</td></tr>
       <tr><td><code>js/toys.js</code></td><td>The booklet’s drawings and their tap animations</td></tr>
       <tr><td><code>img/props/</code></td><td>The How to play pictures, plus the hanging bomb</td></tr>
+      <tr><td><code>img/first-sketch.webp</code></td><td>The first pen sketch, from when it was called Boop!</td></tr>
       <tr><td><code>img/boards/</code></td><td>Board captures (iPhone, 390×720)</td></tr>
       <tr><td><code>img/app-icon.png</code></td><td>App icon, 512px</td></tr>
     </tbody></table></div>
 </section>
 <section id="history">
   <h2>History</h2>
+  <figure class="first-sketch">
+    <img src="img/first-sketch.webp" alt="A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)”" loading="lazy" width="1400" height="1218">
+    <figcaption>Where it started: the first sketch, back when the game was called Boop! Fuzzy blocks, a squashy ball, toy props and jelly blocks were all there on day one. Holedown for the gameplay, Yoshi’s Island for the look.</figcaption>
+  </figure>
   <p class="lede">Here’s what changed recently, newest first.</p>
   <div class="scroll" role="region" aria-labelledby="cap-8" tabindex="0"><table class="log">
     <caption class="sr" id="cap-8">History</caption>
