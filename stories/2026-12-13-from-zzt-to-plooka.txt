@@ -27,7 +27,7 @@ After dabbling with Three.js and Rapier, the physics engine that pairs with it, 
 
 ## From a sketch
 
-Like most things I make, it started on paper. Back then it was called Boop! The notes say it plainly: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a squashy ball, toy props and jelly blocks were there from day one. Holedown for the gameplay, Yoshi's Island for the look.
+Like most things I make, it started on paper. Back then it was called Boop! The notes say it plainly: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a squashy ball, toy props and jelly blocks were there from day one. Holedown and Yoshi's Island helped me shape my vision.
 
 [image 3]
 
