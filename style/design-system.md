@@ -164,6 +164,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | `.sketch-button` | A pill with a pen outline, 44px tall. Accent on hover. Add `.is-primary` for a filled accent pill | Every button and button-like link. `.is-primary` only for the one main action on a page, like a form's submit |
 | `.sketch-ticks` | Three short accent pen strokes, 32px: the motion lines that flick out when you boop a drawing in Plooka, drawn still. Put it on an empty `div` with `aria-hidden="true"` | A break between big side-by-side sections where space alone isn't enough. On /projects, and as an opener above the first line of /about |
 | `.sketch-underline` | A pen stroke in the accent color under a short phrase, with a lighter second pass, like Plooka's circled outline. Put it on a `strong`; it keeps the text's weight and doesn't wrap. Plain underline in high contrast | The one word or short phrase in a section that matters most. Once per section at most: "I default to trust." on home |
+| `.sketch-ps` | One quiet line for something Erik wants people to see right now: a small icon (36px, rounded, optional) with an accent pen line around it, a bold lead-in and a link to that thing's own page. Text-sm | Under the home intro, promoting one thing at a time: a game (Plooka! today), Viking, a new journal post ("**Just posted.** <a>Title</a>", with a crop of its image or no icon). Swap the icon, lead-in and link; don't stack two. Link to the project's page, not a store, and keep it still: no badges, no motion |
 | `.sketch-band` | A soft accent tint behind one section, the full width of the window, with the footer's wobbly edge on top and bottom. A little stronger on dark paper | Grouping one section without boxing it. Once per page at most: the home skills row and the book on /about today |
 | `.sketch-shadow` | Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art | A figure or object that should stand on the page instead of floating (Arcade Erik on /about) |
 | `.sketch-texture` | One of Erik's sketchbook drawings, oversized and faint (10%, 12% on dark paper) in `--text-color`, in the bottom-right corner of the page, half over the footer. It bleeds into the footer, so the page keeps its usual gap above it. Set `--texture`, `--texture-ratio` and `--texture-h` on `<main>` | Texture and personality, readable but not content. One per page: the popcorn pals on home, the rat on /contact, the knight on /projects, the taco truck on /voice-acting, the blob family on /games, the wireframes on /recommended-books, the trophy on /thanks, the ghost on 404 (About and Journal have their own versions). A drawing can also hold real content at full strength: on About a little guy holds up the Currently reading cover, his fingers in front of it If the page ends in a full row of content, add `padding-bottom: calc(var(--texture-h) / 2)` to `<main>` so the drawing clears it (as on /recommended-books) |
@@ -181,6 +182,9 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 <div class="sketch-ticks" aria-hidden="true"></div>
 
 <strong class="sketch-underline">I default to trust.</strong>
+
+<p class="sketch-ps"><span class="sketch-ps-icon"><img src="/assets/images/plooka-icon-96.webp" alt="" width="96" height="96"></span>
+  <span><strong>Psst, I made a game.</strong> <a href="/games/plooka/">Plooka!</a> is out now on iPhone and iPad.</span></p>
 
 <div class="skills-row sketch-band">…</div>
 
