@@ -21,7 +21,7 @@ That love has never really gone away. Today I'm a lead product designer, and a l
 
 ## Plooka!
 
-So after messing around with Three.js and Rapier, the physics engine that pairs with it, I made [Plooka!](/games/plooka/), what I'm calling a cozy block-breaking game. It borrows a little from Crayon Physics, Holedown and other games I've loved over the years and bakes them into a cake of my own.
+So after messing around with Three.js and Rapier, a physics engine that works well with it, I made [Plooka!](/games/plooka/), what I'm calling a cozy block-breaking game. It borrows a little from Crayon Physics, Holedown and other games I've loved over the years and bakes them into a cake of my own.
 
 [image 4]
 
