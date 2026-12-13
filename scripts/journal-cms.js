@@ -532,7 +532,7 @@ function entryImageHtml(entry, index, { eager = false, absolute = false } = {}) 
     const img = absolute
         ? `<img src="${src}" alt="${alt}" />`
         : `<img src="${src}" alt="${alt}" sizes="${ENTRY_IMAGE_SIZES}" data-progressive ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />`;
-    return caption ? `<figure class="entry-figure">${img}<figcaption>${escapeHtml(caption)}</figcaption></figure>` : img;
+    return caption ? `<figure class="entry-figure"><span class="entry-figure-art">${img}</span><figcaption>${escapeHtml(caption)}</figcaption></figure>` : img;
 }
 
 // A story places one of its images in the body with a line of its own like [image 1],

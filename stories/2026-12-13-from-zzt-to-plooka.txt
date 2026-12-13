@@ -2,9 +2,9 @@ Title: From ZZT to Plooka!
 Date: 2026-12-13T12:00:00Z
 Tags: personal, games, projects, longform
 Excerpt: I've been making games since I was 15, starting with ZZT. Here's how that led to Plooka!, and how I made it.
-Images: /assets/images/experiment-plooka.jpg, /assets/images/zzt-title-screen.png, /assets/images/plooka-sketch.webp, /assets/images/plooka-boards.webp, /assets/images/plooka-drawings.webp
+Images: /assets/images/experiment-plooka.jpg, /assets/images/zzt-title-screen.webp, /assets/images/plooka-sketch.webp, /assets/images/plooka-boards.webp, /assets/images/plooka-drawings.webp
 Image alt: The Plooka! title card: a smiling blue block over the hand-drawn Plooka! logo and "Bounce. Pop. Dig deeper.", between two screens of numbered blocks | The title screen of The Adventures of Bob, one of my ZZT games: “E&M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen” | A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)” | Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks | Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie
-Image caption:  | The title screen of The Adventures of Bob, a game I made about an intergalactic janitor. | The first sketch, in pen on printer paper. | How it looks now. The paper gets darker every 10 depths, like digging through layers of dirt. | Boop and two of its friends. Each was drawn for the instruction booklet.
+Image caption:  | The title screen of The Adventures of Bob, a game I made about an intergalactic janitor. | The first sketch, in pen on printer paper. | Here's some shots from the iOS app. The paper gets darker every 10 depths, like digging through layers of dirt. | Boop and two of its friends. Each was drawn for the instruction booklet.
 Draft: true
 
 ## Where it started
@@ -17,7 +17,7 @@ What I loved about making them was taking everything I enjoy as a creative perso
 
 ## Still making things
 
-That love has never really gone away. Today I'm a lead product designer, and a lot of what I do is design thinking in pixels, and these days passing what I've learned on to my team, but my heart still lives in the joy of making things.
+That love has never really gone away. Today I'm a lead product designer, where a lot of what I do is design thinking in pixels and, these days, passing what I've learned on to my team. But my heart still lives in the joy of making things.
 
 ## Plooka!
 
@@ -25,7 +25,7 @@ So after messing around with Three.js and Rapier, a physics engine that works we
 
 [image 4]
 
-## From a sketch
+## Pen and paper
 
 It first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, chip away at blocks and their numbers, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi's Island helped me shape my vision.
 
