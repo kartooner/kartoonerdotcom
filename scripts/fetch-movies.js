@@ -59,8 +59,8 @@ function parseRss(xml) {
 }
 
 // The review as plain text, or null when the entry is only a log ("Watched on
-// ...") or carries a spoiler warning. Kept short: the page shows a preview and
-// links to the full review.
+// ...") or carries a spoiler warning. Kept to the first sentence: the page
+// shows a preview and links to the full review.
 function getReview(description) {
     if (!description) return null;
     const paragraphs = (description.match(/<p>([\s\S]*?)<\/p>/g) || [])
@@ -69,9 +69,11 @@ function getReview(description) {
     if (paragraphs.length === 0) return null;
     if (paragraphs.some(p => /may contain spoilers/i.test(p))) return null;
     if (paragraphs.length === 1 && /^Watched on /.test(paragraphs[0])) return null;
+    // Just the first sentence: it reads like a pull quote and ends on a whole thought
     const text = paragraphs.join(' ');
-    if (text.length <= 280) return text;
-    return text.slice(0, 280).replace(/\s+\S*$/, '') + '…';
+    const first = (text.match(/^.+?[.!?…](?=\s|$)/) || [text])[0];
+    if (first.length <= 280) return first;
+    return first.slice(0, 280).replace(/\s+\S*$/, '') + '…';
 }
 
 function decodeEntities(text) {

@@ -642,7 +642,7 @@ main:has(> .about-sketch) {
     }
 }
 
-/* Movies: posters set down like the book above, flat and still, with the
+/* Movies: posters set down flat with a pen line around them, and the
    title, a short preview of the review and drawn stars underneath. The
    poster and title link to the full review on Letterboxd. */
 .reviews-grid {
@@ -659,6 +659,12 @@ main:has(> .about-sketch) {
     gap: var(--space-1);
 }
 
+/* Pinned to the bottom, so a row of stars lines up however long each preview is */
+.review-card .review-stars {
+    margin-top: auto;
+    padding-top: var(--space-1);
+}
+
 .review-card a {
     display: flex;
     flex-direction: column;
@@ -673,16 +679,28 @@ main:has(> .about-sketch) {
 }
 
 .review-poster {
+    --sketch-line: var(--sketch-ink);
+    position: relative;
     display: block;
     aspect-ratio: 2 / 3;
     border-radius: 3px;
-    overflow: hidden;
     background: rgba(var(--accent-rgb), 0.08);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-[data-theme="dark"] .review-poster {
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+/* For the drawn look: a pen line around each poster instead of a shadow.
+   Accent on hover, like the other links. */
+.review-poster::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid var(--sketch-line);
+    border-radius: 5px;
+    filter: url(#sketch-outline);
+    pointer-events: none;
+}
+
+.review-card a:hover .review-poster {
+    --sketch-line: var(--accent-color);
 }
 
 .review-poster img {
@@ -690,6 +708,7 @@ main:has(> .about-sketch) {
     width: 100%;
     height: 100%;
     object-fit: fill;
+    border-radius: inherit;
 }
 
 .review-title {
@@ -711,13 +730,13 @@ main:has(> .about-sketch) {
     text-decoration: underline;
 }
 
-/* A taste of what I wrote, three lines at most. The full review is one
+/* A taste of what I wrote: the first sentence, four lines at most. The full review is one
    click away on Letterboxd. */
 .review-preview {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
     overflow: hidden;
     margin: 0;
     font-size: var(--text-sm);

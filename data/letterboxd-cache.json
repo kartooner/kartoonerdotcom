@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T22:59:08.079Z",
+  "fetchedAt": "2026-12-13T23:02:29.964Z",
   "movies": [
     {
       "title": "The Host",
@@ -9,7 +9,7 @@
       "stars": "★★★★",
       "rating": 4,
       "date": "2026-12-13",
-      "review": "Bong Joo Ho remains one of my favorite directors and this movie points to his genius. It’s a slow-roll film that picks up midway and doesn’t let up, despite some of its shortcomings in regard to the story. The creature, all these years later, still holds up."
+      "review": "Bong Joo Ho remains one of my favorite directors and this movie points to his genius."
     },
     {
       "title": "Hope",
@@ -19,7 +19,7 @@
       "stars": "★★★",
       "rating": 3,
       "date": "2026-12-13",
-      "review": "The potential of this film can’t be overstated. First half had me locked in, while the second half lost its footing. That said, the overall vibe of the film reminds me of the best of what’s been made in the Pacific Northwest, even though this was filmed in Korea."
+      "review": "The potential of this film can’t be overstated."
     },
     {
       "title": "Behemoth!",
@@ -39,7 +39,7 @@
       "stars": "★★★★★",
       "rating": 5,
       "date": "2026-12-08",
-      "review": "I am glad Martin Mull not only lived during my time but contributed so much to comedy and the art world. This documentary made me appreciate him even more, and yet so many involved in the making of this film have since passed. Thanks, Martin."
+      "review": "I am glad Martin Mull not only lived during my time but contributed so much to comedy and the art world."
     }
   ]
 }
