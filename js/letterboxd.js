@@ -66,6 +66,7 @@ class ReviewsUI {
                         <span class="review-poster">${poster ? `<img src="${poster}" alt="" width="600" height="900" loading="lazy">` : ''}</span>
                         <h3 class="review-title">${this.escapeHtml(movie.title)}</h3>
                     </a>
+                    ${movie.review ? `<p class="review-preview">${this.escapeHtml(movie.review)}</p>` : ''}
                     ${this.stars(movie.rating)}
                 </article>`;
             })
