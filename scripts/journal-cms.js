@@ -456,6 +456,13 @@ function convertMarkdownToHtml(markdown, trackH2s = false) {
             }
         }
 
+        // A P.S. with a small icon: "[ps /path/icon.webp] **Psst.** Text". Uses .sketch-ps from the kit.
+        const psMatch = lines.length === 1 && lines[0].trim().match(/^\[ps (\/[^\]\s]+)\]\s+(.+)$/);
+        if (psMatch) {
+            convertedBlocks.push(`<p class="sketch-ps"><span class="sketch-ps-icon"><img src="${escapeHtml(psMatch[1])}" alt="" width="96" height="96" loading="lazy"></span><span>${processInlineMarkdown(psMatch[2])}</span></p>`);
+            continue;
+        }
+
         // Check if it's a horizontal rule
         if (lines.length === 1 && lines[0].trim().match(/^(-{3,}|\*{3,}|_{3,})$/)) {
             convertedBlocks.push('<hr>');
@@ -525,7 +532,7 @@ function entryImageHtml(entry, index, { eager = false, absolute = false } = {}) 
     const img = absolute
         ? `<img src="${src}" alt="${alt}" />`
         : `<img src="${src}" alt="${alt}" sizes="${ENTRY_IMAGE_SIZES}" data-progressive ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />`;
-    return caption ? `<figure class="entry-figure">${img}<figcaption>${escapeHtml(caption)}</figcaption></figure>` : img;
+    return caption ? `<figure class="entry-figure"><span class="entry-figure-art">${img}</span><figcaption>${escapeHtml(caption)}</figcaption></figure>` : img;
 }
 
 // A story places one of its images in the body with a line of its own like [image 1],

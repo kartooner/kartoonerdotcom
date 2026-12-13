@@ -5,9 +5,61 @@
   <link href="https://www.kartooner.com/journal-atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://www.kartooner.com/journal" />
   <generator uri="https://www.kartooner.com">Journal CMS</generator>
-  <updated>2026-12-09T13:11:06.182Z</updated>
+  <updated>2026-12-13T23:48:29.477Z</updated>
   <id>https://www.kartooner.com/journal-atom.xml</id>
   
+  <entry xml:lang="en">
+    <title><![CDATA[From ZZT to Plooka!]]></title>
+    <published>2026-12-13T12:00:00.000Z</published>
+    <updated>2026-12-13T12:00:00.000Z</updated>
+    <link href="https://www.kartooner.com/entry/from-zzt-to-plooka.html" type="text/html" />
+    <id>https://www.kartooner.com/entry/from-zzt-to-plooka.html</id>
+    <author>
+      <name><![CDATA[Erik Sagen]]></name>
+    </author>
+    <category term="Journal" />
+    <content type="html"><![CDATA[<h2 id="where-it-started">Where it started</h2>
+
+<p>When I was around 15, I started making small games in ZZT and MegaZeux, these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends. A couple of mine are still archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious, you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" /></span><figcaption>The title screen of The Adventures of Bob, a game I made about an intergalactic janitor.</figcaption></figure>
+
+<p>What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrapping it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.</p>
+
+<h2 id="still-making-things">Still making things</h2>
+
+<p>That love has never really gone away. Today I&#39;m a lead product designer, where a lot of what I do is design thinking in pixels and, these days, passing what I&#39;ve learned on to my team. But my heart still lives in the joy of making things.</p>
+
+<h2 id="plooka">Plooka!</h2>
+
+<p>So after messing around with Three.js and Rapier, a physics engine that works well with it, I made <a href="/games/plooka/">Plooka!</a>, what I&#39;m calling a cozy block-breaking game. It borrows a little from Crayon Physics, Holedown and other games I&#39;ve loved over the years and bakes them into a cake of my own.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/plooka-boards.webp" alt="Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks" /></span><figcaption>Here&#39;s some shots from the iOS app. The paper gets darker every 10 depths, like digging through layers of dirt.</figcaption></figure>
+
+<h2 id="pen-and-paper">Pen and paper</h2>
+
+<p>It first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, chip away at blocks and their numbers, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi&#39;s Island helped me shape my vision.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/plooka-sketch.webp" alt="A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)”" /></span><figcaption>The first sketch, in pen on printer paper.</figcaption></figure>
+
+<h2 id="where-ux-comes-in">Where UX comes in</h2>
+
+<p>A lot of what I do at work made its way into the game. Nobody wants to read a manual, so Boop teaches you as you go with short little tips, and it only says what you need to know, which is how I think a good product should talk too. I also wanted everyone to be able to play, so every text color passes WCAG AA, Reduce Motion calms the animations down, and a screen reader will tell you your depth and when you&#39;re running low on shots.</p>
+
+<h2 id="how-its-built">How it&#39;s built</h2>
+
+<p>My front-end skills have always come to life through a lot of trial and error, and a lot of working backwards. Plooka! is the result of pairing that with my art background.</p>
+
+<p>The game is mostly JavaScript. Three.js draws the board and the blocks, and Rapier handles the physics. Every block started as something drawn and now has a real physics body, so when you knock it out, it swings on a hinge and falls. <a href="https://capacitorjs.com">Capacitor</a> wraps it into an iOS app, and <a href="https://codemagic.io">Codemagic</a>, a wonderful cloud-based tool, runs Xcode for me and helps me build it.</p>
+
+<h2 id="the-style-guide">The style guide</h2>
+
+<p>I also put together a <a href="/games/plooka/style/">style guide</a> with a lot of the game design ideas I was exploring while I made it, like the colors, the wobbly ink and how Boop talks, and it&#39;s there for anyone who wants to poke around.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/plooka-drawings.webp" alt="Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie" /></span><figcaption>Boop and two of its friends. Each was drawn for the instruction booklet.</figcaption></figure>
+
+<p class="sketch-ps"><span class="sketch-ps-icon"><img src="/assets/images/plooka-icon-96.webp" alt="" width="96" height="96" loading="lazy"></span><span><strong>Psst.</strong> Plooka! is out now on <a href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757">iPhone and iPad</a>, so give it a go!</span></p>]]></content>
+  </entry>
   <entry xml:lang="en">
     <title><![CDATA[Moments like these]]></title>
     <published>2026-10-30T14:00:00.000Z</published>
@@ -22,7 +74,7 @@
 
 <p>My then-girlfriend, now my wife, was there. Afterward I lay down in our old room and thought this was a turning point, not only for me but for my family. I knew the four of us, my grandma who helped raise me, my dad, my brother, and me, would never all be together in that house again. So I captured it like a Polaroid.</p>
 
-<figure class="entry-figure"><img src="https://www.kartooner.com/assets/images/moments-like-these-cover.png" alt="Three faded Polaroid-style photos scattered together: a covered back patio with a blue checkered tablecloth, a light blue house with white gable trim and a front lawn, and a stone birdbath with a small child statue" /><figcaption>Images originally taken in 2001 at the house I grew up in. They were not Polaroids, that’s just for effect.</figcaption></figure>
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/moments-like-these-cover.png" alt="Three faded Polaroid-style photos scattered together: a covered back patio with a blue checkered tablecloth, a light blue house with white gable trim and a front lawn, and a stone birdbath with a small child statue" /></span><figcaption>Images originally taken in 2001 at the house I grew up in. They were not Polaroids, that’s just for effect.</figcaption></figure>
 
 <p>I didn&#39;t know exactly why at the time, but some part of me knew I&#39;d look back someday, reflect, and understand why that moment stuck.</p>
 

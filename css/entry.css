@@ -216,13 +216,83 @@ a.entry-pager-link:focus .entry-pager-title {
     box-shadow: none;
 }
 
+/* A P.S. icon is small and framed by the kit, so it skips the photo treatment above */
+.entry-content .sketch-ps img,
+[data-theme="dark"] .entry-content .sketch-ps img {
+    height: 100%;
+    margin: 0;
+    border-radius: inherit;
+    box-shadow: none;
+}
+
+/* For the drawn look: each section opens with the site's hand-drawn line and room to breathe */
+.entry-content h2 {
+    position: relative;
+    margin: var(--space-6) 0 var(--space-3);
+    padding-top: var(--space-4);
+    /* For reading: one size at every width, so a heading never ends up smaller than the text under it */
+    font-size: var(--text-xl);
+}
+
+@media (max-width: 768px) {
+    .entry-content h2 {
+        margin-top: var(--space-5);
+        padding-top: var(--space-3);
+    }
+}
+
+.entry-content h2::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--rule-ink);
+    -webkit-mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+    mask: var(--hand-rule-a) 0 0 / 100% 100% no-repeat;
+}
+
+/* Every other line is the second drawing, so they don't look stamped */
+.entry-content h2:nth-of-type(even)::before {
+    -webkit-mask-image: var(--hand-rule-b);
+    mask-image: var(--hand-rule-b);
+}
+
 /* Captioned image: the caption sits tight under the image it describes */
 .entry-figure {
     margin: 0 0 2rem 0;
 }
 
 .entry-content .entry-figure img {
+    /* For honesty: a captioned image is shown whole, so the caption describes what you actually see */
+    display: block;
+    height: auto;
+    object-fit: contain;
     margin-bottom: 0;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+/* For the drawn look: a pen line around the picture instead of a shadow, like the movie posters */
+.entry-figure-art {
+    position: relative;
+    display: block;
+}
+
+.entry-figure-art::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--sketch-ink);
+    border-radius: 7px;
+    filter: url(#sketch-outline);
+    pointer-events: none;
+}
+
+/* Cutout PNGs have no edge to draw around */
+.entry-figure-art:has(img[src$=".png"])::after {
+    content: none;
 }
 
 .entry-figure figcaption {

@@ -66,9 +66,23 @@ Put image files in `/assets/images/` and list them in `Images:` (e.g. `/assets/i
 
 To put an image partway through the text instead, add `[image 1]` on a line of its own where it should go. The number counts from the `Images:` list, so `[image 2]` is the second one.
 
-PNGs with a transparent background show whole, with no rounded corners or shadow. JPGs are cropped to a fixed height.
+PNGs with a transparent background show whole, with no rounded corners or shadow. An image with a caption also shows whole. Other images are cropped to a fixed height.
 
 The build makes smaller copies of every image for phones and picks the right one for each device, so use the largest original you have.
+
+## Headings and the jump list
+
+Start a line with `## ` for a section heading. With three or more, the entry gets a "Jump to section" list at the top.
+
+## A P.S. with an icon
+
+To end with a small note, like pointing to something you made, put this on a line of its own:
+
+```
+[ps /assets/images/plooka-icon-96.webp] **Psst.** Plooka! is out now on iPhone and iPad.
+```
+
+The icon is about 36px with a drawn frame around it, so use a small square image. Links and bold work in the text.
 
 ## Building
 
