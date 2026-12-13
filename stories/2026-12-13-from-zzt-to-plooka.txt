@@ -31,9 +31,13 @@ Like most things I make, it started on paper. Back then it was called Boop! The 
 
 [image 3]
 
+## Where UX comes in
+
+Making a game used a lot of what I do at work. Nobody reads a manual, so Boop teaches as you go with short tips. Boop also talks the way a good product should: only what you need, warm and a little cheeky. And I wanted everyone to be able to play. Every text color passes WCAG AA, Reduce Motion calms the animations, and a screen reader hears your depth and when you're low on shots.
+
 ## How it's built
 
-It's mostly JavaScript: Three.js draws the board and Rapier handles the physics. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool that runs Xcode for me, builds it.
+It's mostly JavaScript: Three.js draws the board and Rapier handles the physics. Every block is a real physics body, so knock out its nails and it swings, then falls. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool that runs Xcode for me, builds it.
 
 ## The style guide
 
