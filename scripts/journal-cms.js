@@ -99,6 +99,10 @@ function parseStoryFile(filePath) {
                     case 'draft':
                         metadata.draft = /^(true|yes)$/i.test(value);
                         break;
+                    case 'hero':
+                        // "Hero: band" sets the opening image in the site's full-width .sketch-band
+                        metadata.hero = value.toLowerCase();
+                        break;
                     case 'image caption':
                         // Same | separator as Image alt, one caption per image
                         metadata.imageCaptions = value.split('|').map(caption => caption.trim());
@@ -128,6 +132,7 @@ function parseStoryFile(filePath) {
             images: metadata.images,
             imageAlts: metadata.imageAlts,
             imageCaptions: metadata.imageCaptions,
+            ...(metadata.hero === 'band' && { heroBand: true }),
             ...(metadata.draft && { draft: true })
         };
     } catch (error) {
@@ -590,11 +595,14 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
         // The first opening image is usually the largest thing on screen, so it loads
         // right away at high priority; any others wait until they're scrolled near
         const { html: bodyHtml, placed } = placeEntryImages(contentHtml, entry);
-        const imagesHtml = (entry.images || [])
+        const openingHtml = (entry.images || [])
             .map((img, index) => index)
             .filter(index => !placed.has(index))
             .map((index, position) => entryImageHtml(entry, index, { eager: position === 0 }))
             .join('\n            ');
+        const imagesHtml = entry.heroBand && openingHtml
+            ? `<div class="entry-hero sketch-band">${openingHtml}</div>`
+            : openingHtml;
 
         // Generate "Tagged with" section with clickable tags
         const tagsHtml = entry.tags && entry.tags.length > 0 ? `

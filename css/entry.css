@@ -189,7 +189,9 @@ a.entry-pager-link:focus .entry-pager-title {
 /* Image styling */
 .entry-content img {
     width: 100%;
-    height: 400px;
+    /* For phones: one shape at every width, so a wide image isn't cropped harder on a small screen */
+    height: auto;
+    aspect-ratio: 73 / 40;
     object-fit: cover;
     object-position: center;
     margin: 0 0 2rem 0;
@@ -201,16 +203,13 @@ a.entry-pager-link:focus .entry-pager-title {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-@media (max-width: 768px) {
-    .entry-content img {
-        height: 250px;
-    }
-}
+
 
 /* Transparent PNGs (cutouts, scattered prints) show whole, with no frame of their own */
 .entry-content img[src$=".png"],
 [data-theme="dark"] .entry-content img[src$=".png"] {
     height: auto;
+    aspect-ratio: auto;
     object-fit: contain;
     border-radius: 0;
     box-shadow: none;
@@ -220,6 +219,7 @@ a.entry-pager-link:focus .entry-pager-title {
 .entry-content .sketch-ps img,
 [data-theme="dark"] .entry-content .sketch-ps img {
     height: 100%;
+    aspect-ratio: auto;
     margin: 0;
     border-radius: inherit;
     box-shadow: none;
@@ -238,6 +238,20 @@ a.entry-pager-link:focus .entry-pager-title {
     }
 }
 
+/* For the drawn look: a story with "Hero: band" sets its opening image in the site's
+   full-width tinted band (.sketch-band), so the picture sits inside it rather than floating */
+.entry-hero {
+    padding: var(--space-6) 0;
+    margin: 0 0 var(--space-6);
+}
+
+.entry-content .entry-hero img,
+[data-theme="dark"] .entry-content .entry-hero img {
+    margin: 0;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
 /* Captioned image: the caption sits tight under the image it describes */
 .entry-figure {
     margin: 0 0 2rem 0;
@@ -247,6 +261,7 @@ a.entry-pager-link:focus .entry-pager-title {
     /* For honesty: a captioned image is shown whole, so the caption describes what you actually see */
     display: block;
     height: auto;
+    aspect-ratio: auto;
     object-fit: contain;
     margin-bottom: 0;
     border-radius: 4px;
