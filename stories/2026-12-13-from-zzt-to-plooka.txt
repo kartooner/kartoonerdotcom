@@ -13,11 +13,11 @@ When I was around 15, I started making small games in ZZT and MegaZeux, these AS
 
 [image 2]
 
-What I loved most about making them was getting to take everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrap it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.
+What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrap it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.
 
 ## Still making things
 
-That love has never really gone away. Today I'm a lead product designer, and while a lot of what I do is design thinking in pixels, and these days passing what I've learned on to my team, my heart still lives in the joy of making things.
+That love has never really gone away. Today I'm a lead product designer, and a lot of what I do is design thinking in pixels, and these days passing what I've learned on to my team, but my heart still lives in the joy of making things.
 
 ## Plooka!
 
@@ -27,13 +27,13 @@ So after messing around with Three.js and Rapier, the physics engine that pairs 
 
 ## From a sketch
 
-Like most things I make, it started on paper, back when it was still called Boop!, and my notes pretty much say it all: shoot balls, wear blocks down, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi's Island really helped me shape my vision.
+It all started on paper, back when it was still called Boop!, and my notes kind of say it all: shoot balls, wear blocks down, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi's Island helped me shape my vision.
 
 [image 3]
 
 ## Where UX comes in
 
-Making a game pulled from a lot of what I do at work. Nobody wants to read a manual, so Boop teaches you as you go with short little tips, and it talks the way I think a good product should, saying only what you need, warm and a little cheeky. I also wanted everyone to be able to play, so every text color passes WCAG AA, Reduce Motion calms the animations down, and a screen reader will tell you your depth and when you're running low on shots.
+A lot of what I do at work made its way into the game. Nobody wants to read a manual, so Boop teaches you as you go with short little tips, and it only says what you need to know, which is how I think a good product should talk too. I also wanted everyone to be able to play, so every text color passes WCAG AA, Reduce Motion calms the animations down, and a screen reader will tell you your depth and when you're running low on shots.
 
 ## How it's built
 
@@ -43,7 +43,7 @@ The game is mostly JavaScript. Three.js draws the board and the blocks, and Rapi
 
 ## The style guide
 
-I also put together a [style guide](/games/plooka/style/) with a lot of the game design ideas I was exploring while I made it, everything from the colors and the wobbly ink to how Boop talks, and it's there for anyone who wants to poke around.
+I also put together a [style guide](/games/plooka/style/) with a lot of the game design ideas I was exploring while I made it, like the colors, the wobbly ink and how Boop talks, and it's there for anyone who wants to poke around.
 
 [image 5]
 
