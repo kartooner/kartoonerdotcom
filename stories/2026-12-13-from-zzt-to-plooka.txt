@@ -37,7 +37,9 @@ Making a game used a lot of what I do at work. Nobody reads a manual, so Boop te
 
 ## How it's built
 
-My front-end skills come from a lot of trial and error. Plooka! is what happens when I pair that with my art background. It's mostly JavaScript: Three.js draws the board and Rapier handles the physics. Every block is a real physics body, so knock out its nails and it swings, then falls. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool that runs Xcode for me, builds it.
+My front-end skills come from a lot of trial and error. Plooka! is what happens when I pair that with my art background.
+
+It's mostly JavaScript: Three.js draws the board and Rapier handles the physics. Every block is a real physics body, so knock out its nails and it swings, then falls. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool that runs Xcode for me, builds it.
 
 ## The style guide
 
