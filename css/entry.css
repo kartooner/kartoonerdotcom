@@ -222,6 +222,9 @@ a.entry-pager-link:focus .entry-pager-title {
 }
 
 .entry-content .entry-figure img {
+    /* For honesty: a captioned image is shown whole, so the caption describes what you actually see */
+    height: auto;
+    object-fit: contain;
     margin-bottom: 0;
 }
 
