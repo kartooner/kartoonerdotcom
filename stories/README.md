@@ -70,6 +70,10 @@ PNGs with a transparent background show whole, with no rounded corners or shadow
 
 The build makes smaller copies of every image for phones and picks the right one for each device, so use the largest original you have.
 
+## A hero in a band
+
+Add `Hero: band` to the header to set the opening image inside the site's full-width tinted band, the same one behind the skills on the home page. Good for wide key art that should sit inside something rather than float. Use it for one-off posts; most entries don't need it.
+
 ## Headings and the jump list
 
 Start a line with `## ` for a section heading. With three or more, the entry gets a "Jump to section" list at the top.
