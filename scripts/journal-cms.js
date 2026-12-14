@@ -527,16 +527,18 @@ function escapeHtml(text) {
 // How wide entry images show: the text column, less its side padding on phones.
 // build-images.js passes this on so phones download a smaller copy
 const ENTRY_IMAGE_SIZES = '(max-width: 800px) calc(100vw - 56px), 730px';
+// A hero in a band breaks out of the text column (see .entry-hero in entry.css)
+const ENTRY_HERO_SIZES = '(max-width: 1132px) calc(100vw - 32px), 1100px';
 
 // An entry image, wrapped in a <figure> when it has a caption. Feeds get an absolute
 // src and none of the page's progressive-loading attributes
-function entryImageHtml(entry, index, { eager = false, absolute = false } = {}) {
+function entryImageHtml(entry, index, { eager = false, absolute = false, sizes = ENTRY_IMAGE_SIZES } = {}) {
     const src = (absolute ? 'https://www.kartooner.com' : '') + entry.images[index];
     const alt = escapeHtml((entry.imageAlts && entry.imageAlts[index]) || 'Illustration accompanying the journal entry');
     const caption = entry.imageCaptions && entry.imageCaptions[index];
     const img = absolute
         ? `<img src="${src}" alt="${alt}" />`
-        : `<img src="${src}" alt="${alt}" sizes="${ENTRY_IMAGE_SIZES}" data-progressive ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />`;
+        : `<img src="${src}" alt="${alt}" sizes="${sizes}" data-progressive ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />`;
     return caption ? `<figure class="entry-figure"><span class="entry-figure-art">${img}</span><figcaption>${escapeHtml(caption)}</figcaption></figure>` : img;
 }
 
@@ -598,7 +600,7 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
         const openingHtml = (entry.images || [])
             .map((img, index) => index)
             .filter(index => !placed.has(index))
-            .map((index, position) => entryImageHtml(entry, index, { eager: position === 0 }))
+            .map((index, position) => entryImageHtml(entry, index, { eager: position === 0, ...(entry.heroBand && { sizes: ENTRY_HERO_SIZES }) }))
             .join('\n            ');
         const imagesHtml = entry.heroBand && openingHtml
             ? `<div class="entry-hero sketch-band">${openingHtml}</div>`

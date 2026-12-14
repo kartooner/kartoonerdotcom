@@ -138,15 +138,10 @@ h1, h2, h3 {
 }
 
 /* Links */
+/* The underline and tint on hover come from the site-wide link rule */
 .post-content a {
     color: var(--accent-color);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease;
-}
-
-.post-content a:hover {
-    border-bottom-color: var(--accent-color);
 }
 
 blockquote p.source {
