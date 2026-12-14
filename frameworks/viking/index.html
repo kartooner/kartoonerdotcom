@@ -173,7 +173,7 @@
           <div>
             <div class="member-name">Odin</div>
             <div class="member-role">Creative Director</div>
-            <p class="item-desc">Sets the creative mandate and business goals. Leads the 5 Gates review. The strategic lead and aesthetic guardian.</p>
+            <p class="item-desc">Sets the creative mandate and business goals. Signs off on the 5 Gates that Mimir runs, and owns the final quality audit. The strategic lead and aesthetic guardian.</p>
           </div>
         </div>
         <div class="council-member">
@@ -221,7 +221,7 @@
           <div>
             <div class="member-name">Thor</div>
             <div class="member-role">Handoff Specialist</div>
-            <p class="item-desc">Delivers component contracts and design tokens to engineering. The work doesn't leave design until Thor says it's ready.</p>
+            <p class="item-desc">Delivers component contracts, acceptance criteria, and QA checklists to engineering, with design tokens handed off through DESIGN.md. The work doesn't leave design until Thor says it's ready.</p>
           </div>
         </div>
       </div>
@@ -321,6 +321,22 @@
           <p class="canon-desc">The baseline quality review at every milestone. Visibility of status and user control are blockers on AI features. No exceptions.</p>
         </div>
         <div class="canon-item">
+          <div class="canon-author">Greg Storey</div>
+          <div class="canon-title">Creative Intelligence</div>
+          <p class="canon-desc">Think with AI, don't just ask it. Diverge before you converge, name the collaboration mode, and never skip the Evaluate step. AI features help people think, not vend answers.</p>
+          <a class="principle-link" href="https://medium.com/paychex-ux/ai-as-a-thought-partner-not-a-shortcut-3859d5b486ed" target="_blank" rel="noopener">Companion: AI as a thought partner, not a shortcut →</a>
+        </div>
+        <div class="canon-item">
+          <div class="canon-author">Jeff Gothelf &amp; Josh Seiden</div>
+          <div class="canon-title">Lean UX</div>
+          <p class="canon-desc">Outcomes over outputs. Every design is a hypothesis about a change in behavior. Test the riskiest, most valuable assumption first, with the least work that answers it.</p>
+        </div>
+        <div class="canon-item">
+          <div class="canon-author">Cliff Kuang &amp; Robert Fabricant</div>
+          <div class="canon-title">User Friendly</div>
+          <p class="canon-desc">"User error" is design error. Indicators show what actually happened, not what was requested. Each signal means one thing.</p>
+        </div>
+        <div class="canon-item">
           <div class="canon-author">W3C Web Accessibility Initiative</div>
           <div class="canon-title">WCAG 2.2</div>
           <p class="canon-desc">POUR principles baked into every deliverable. Contrast, keyboard access, touch targets, and screen reader parity are specced from the start, not audited after ship.</p>
@@ -335,9 +351,9 @@
   <section id="commands" class="off-white">
     <div class="container">
       <p class="section-label">Usage</p>
-      <h2>Nine commands. Start anywhere.</h2>
+      <h2>Ten commands. Start anywhere.</h2>
       <p class="section-intro section-intro--spaced">
-        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Viking automatically detects tools in your environment (Figma MCP, Pencil, and others) and incorporates them into the workflow.
+        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Viking checks for design tools in your environment (Figma, Pencil, Miro) and uses them when they're connected. Otherwise it writes Markdown.
       </p>
       <div class="commands-list">
         <div class="command-item">
@@ -366,7 +382,7 @@
           <div>
             <p class="cmd-desc">Logic mapping. Walk through Things, States, and Rules for your product.</p>
             <p class="cmd-example">e.g. "Map the object model for a ticket that can be open, pending, escalated, or resolved."</p>
-            <p class="cmd-tools">Uses Miro MCP if available.</p>
+            <p class="cmd-tools">Draws the map in Miro or FigJam if connected. Always gives a Markdown map too.</p>
           </div>
         </div>
         <div class="command-item">
@@ -389,7 +405,7 @@
           <div>
             <p class="cmd-desc">Handoff specs. Component contracts, acceptance criteria, and QA checklists engineering can build from.</p>
             <p class="cmd-example">e.g. "Write the handoff spec for the triage review card."</p>
-            <p class="cmd-tools">Uses Figma MCP if available.</p>
+            <p class="cmd-tools">Hands off tokens through DESIGN.md. If Figma is connected, offers to sync them to Figma variables and asks first.</p>
           </div>
         </div>
         <div class="command-item">
@@ -404,7 +420,14 @@
           <div>
             <p class="cmd-desc">Run the AI Slop Test. Quality audit for aesthetics and design judgment before you ship.</p>
             <p class="cmd-example">e.g. "Review these screens before we hand off to engineering."</p>
-            <p class="cmd-tools">Uses Figma MCP, Pencil, or Playwright if available.</p>
+            <p class="cmd-tools">Runs the slop detector on your CSS and HTML first.</p>
+          </div>
+        </div>
+        <div class="command-item">
+          <code class="cmd-name">/viking-design document</code>
+          <div>
+            <p class="cmd-desc">Draft a DESIGN.md from your project's existing tokens.</p>
+            <p class="cmd-example">e.g. "Document the design system in this repo."</p>
           </div>
         </div>
       </div>
@@ -432,7 +455,7 @@
       </div>
       <hr class="cta-divider">
       <p class="cta-attribution">
-        Built on <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">Impeccable</a> and <a href="https://designwithintent.ai/" target="_blank" rel="noopener">Design with Intent</a>. Original contributions by <a href="/about/">Erik Sagen</a>. MIT licensed. Draws from Norman, Garrett, Krug, Yablonski, Klein, Greever &amp; Nielsen. <a href="https://www.kartooner.com/recommended-books/" target="_blank" rel="noopener">Full reading list →</a>
+        Built on <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">Impeccable</a> and <a href="https://designwithintent.ai/" target="_blank" rel="noopener">Design with Intent</a>. Original contributions by <a href="/about/">Erik Sagen</a>. MIT licensed. Draws from Norman, Garrett, Krug, Yablonski, Klein, Greever, Nielsen, Storey, Gothelf &amp; Seiden, and Kuang &amp; Fabricant. <a href="https://www.kartooner.com/recommended-books/" target="_blank" rel="noopener">Full reading list →</a>
       </p>
     </div>
   </section>
