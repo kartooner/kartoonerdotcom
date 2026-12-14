@@ -5,7 +5,7 @@
     <link>https://www.kartooner.com</link>
     <description>Personal journal entries from Erik Sagen</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 23:58:29 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:01:26 GMT</lastBuildDate>
     <generator>Journal CMS</generator>
     
     <item>
@@ -16,7 +16,7 @@
       <description><![CDATA[I've been making games since I was 15, starting with ZZT. Here's how that led to Plooka!, and how I made it.]]></description>
       <content:encoded><![CDATA[<p>When I was around 15, I started making small games in ZZT and MegaZeux, these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends. A couple of mine are still archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious, you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>.</p>
 
-<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" /></span><figcaption>The title screen of The Adventures of Bob, a game I made about an intergalactic janitor.</figcaption></figure>
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" /></span><figcaption>The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor.</figcaption></figure>
 
 <p>What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrapping it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.</p>
 

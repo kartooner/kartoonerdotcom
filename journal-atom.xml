@@ -5,7 +5,7 @@
   <link href="https://www.kartooner.com/journal-atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://www.kartooner.com/journal" />
   <generator uri="https://www.kartooner.com">Journal CMS</generator>
-  <updated>2026-12-13T23:58:29.003Z</updated>
+  <updated>2026-12-14T00:01:26.603Z</updated>
   <id>https://www.kartooner.com/journal-atom.xml</id>
   
   <entry xml:lang="en">
@@ -20,7 +20,7 @@
     <category term="Journal" />
     <content type="html"><![CDATA[<p>When I was around 15, I started making small games in ZZT and MegaZeux, these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends. A couple of mine are still archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious, you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>.</p>
 
-<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" /></span><figcaption>The title screen of The Adventures of Bob, a game I made about an intergalactic janitor.</figcaption></figure>
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" /></span><figcaption>The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor.</figcaption></figure>
 
 <p>What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrapping it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.</p>
 

@@ -2,6 +2,8 @@
    this one file, so the browser downloads it once and reuses it for every entry */
 
 .entry-container {
+    width: 100%;
+    box-sizing: border-box;
     max-width: 800px;
     margin: 0 auto;
     padding: 0 2em;
@@ -241,8 +243,21 @@ a.entry-pager-link:focus .entry-pager-title {
 /* For the drawn look: a story with "Hero: band" sets its opening image in the site's
    full-width tinted band (.sketch-band), so the picture sits inside it rather than floating */
 .entry-hero {
-    padding: var(--space-6) 0;
+    padding: 0;
     margin: 0 0 var(--space-6);
+}
+
+/* Wider than the text column: up to 1100px, centered, with a little paper showing at the sides.
+   The progressive loader wraps the picture in a div with an inline width: 100%, hence !important */
+.entry-hero > * {
+    display: block !important;
+    width: min(1100px, calc(100vw - 2rem)) !important;
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+
+.entry-content .entry-hero picture img {
+    display: block;
 }
 
 .entry-content .entry-hero img,
