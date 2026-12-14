@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <!-- iOS-specific optimizations -->
@@ -14,9 +15,17 @@
     <meta name="theme-color" content="#050505">
 
     <!-- Google Font: Press Start 2P -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Press Start 2P (SIL Open Font License), self-hosted like the site's other fonts -->
+    <link rel="preload" href="/assets/fonts/PressStart2P-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face {
+            font-family: 'Press Start 2P';
+            src: url('/assets/fonts/PressStart2P-latin.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
 
     <title>ThreeJS: Paper Airplane</title>
     <style>
@@ -919,6 +928,10 @@
             </div>
             <div id="play-button">PLAY GAME</div>
             <div id="how-to-play-button">HOW TO PLAY</div>
+            <div id="start-links">
+                <button type="button" id="settings-button" class="settings-open">SETTINGS</button>
+                <a id="feedback-link" href="/contact/?about=paper-plane" target="_blank" rel="noopener">FEEDBACK</a>
+            </div>
             <div id="copyright-notice">
                 © 1980 Erik Sagen<br>
                 MCMLXXX
@@ -933,33 +946,39 @@
 
             <h2>WELCOME TO PAPER AIRPLANE</h2>
             <div style="text-align: center; margin: 20px 0;">
-                <img src="screenshot.jpeg" alt="Paper Airplane Screenshot" style="max-width: 100%; border: 2px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);">
+                <img src="screenshot.jpeg" alt="The white paper plane flying over a pixelated cyan wireframe landscape toward a tall building, with pause, lives, level, hearts and score along the top" style="max-width: 100%; border: 2px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);">
             </div>
             <p>You're a pilot on the flight of a lifetime! PAPER AIRPLANE is a game where you fly forever. Test your reflexes and see how far you can go.</p>
 
             <p>Your job is simple: FLY. Don't crash into things. Collect rings. Earn points. Buy cool upgrades. The game never ends—only YOU decide how far you'll fly!</p>
 
-            <p>Fly through a bright neon city full of buildings, walls, and huge boss enemies. Fly through glowing rings to get points. Then spend those points at checkpoints to make your plane better. Get thrusters for speed, laser guns, invincibility, and more.</p>
+            <p>Fly through a bright neon city full of buildings, walls, changing weather, and a giant Sky Leviathan. Fly through glowing rings to get points. Then spend those points at checkpoints to make your plane better. Get thrusters for speed, laser guns, invincibility, and more.</p>
 
             <p>Every 25 miles you'll reach a checkpoint. This is your only chance to rest, fill up your hearts, and pick a new upgrade. But watch out: if you crash too much, you'll lose your upgrades. Choose smart!</p>
 
             <h2>BASIC CONTROLS</h2>
-            <p><strong>Desktop:</strong> Move your mouse to fly the plane. You can also use arrow keys or WASD to control the plane. Click to shoot lasers (if you bought them). Double-click to do a barrel roll (if you bought it).</p>
+            <p><strong>Desktop:</strong> Move your mouse to fly the plane, or use the arrow keys or WASD. Hold Space for a speed boost. Double-click for a barrel roll (if you bought it).</p>
 
-            <p><strong>Tablet/Mobile:</strong> Touch and drag your finger to steer. Tap to shoot lasers (if you bought them). Double-tap for barrel roll (if you bought it).</p>
+            <p><strong>Tablet/Mobile:</strong> Touch and drag your finger to steer. Double-tap for a barrel roll (if you bought it).</p>
+
+            <p><strong>Lasers:</strong> Once you buy them, they fire on their own at whatever is ahead. Click, tap or press Space to fire extra shots.</p>
 
             <p><strong>How to fly:</strong> Your plane moves smoothly like a real plane. It has weight, so it drifts a little. Don't turn too hard or you might crash!</p>
 
-            <h2>DISPLAY</h2>
+            <h2>DISPLAY & SETTINGS</h2>
             <p><strong>Full screen (Desktop):</strong> Press F to toggle full screen mode.</p>
+            <p>Settings is on the start screen and in the pause menu.</p>
+            <p><strong>Pixel filter:</strong> The game has a chunky, low-res look by default. Choose Off, Fine or Chunky.</p>
+            <p><strong>Assisted Mode:</strong> No game over, a gentler pace, no bosses. Great for younger pilots.</p>
 
             <h2>THE GAME LOOP</h2>
             <p><strong>The rhythm:</strong> Paper Airplane follows a repeating loop that gets harder the farther you go:</p>
             <ul>
-                <li><strong>Breather (5-12 seconds):</strong> A moment to catch your breath and get ready.</li>
-                <li><strong>Buildings gauntlet (1-7 minutes):</strong> Dense waves of buildings coming at you. Dodge left and right constantly! Early game gives you 1-2 minutes to learn. At 500+ miles, this becomes a 4-7 minute marathon!</li>
-                <li><strong>Variety phases:</strong> Rings for scoring, coins for currency, wind gusts for speed boosts.</li>
-                <li><strong>Checkpoint (~25 miles):</strong> Fly through the checkpoint ring to upgrade your plane. Then the loop repeats—but harder!</li>
+                <li><strong>Breather (12-18 seconds):</strong> A moment to catch your breath and get ready.</li>
+                <li><strong>Building waves:</strong> Buildings coming at you, wave after wave. Dodge left and right constantly! Early on a stretch lasts about a minute. Past 300 miles it can run for several minutes.</li>
+                <li><strong>Variety phases:</strong> Rings for scoring, coins for currency, speed-boost swirls.</li>
+                <li><strong>Checkpoint (every 25 miles):</strong> Fly through the checkpoint ring to upgrade your plane. Then the loop repeats, but harder!</li>
+                <li><strong>Bosses (from 150 miles):</strong> Every 100 miles, a boss fight takes over. See Bosses below.</li>
             </ul>
 
             <h2>OBSTACLES & BARRIERS</h2>
@@ -976,23 +995,34 @@
                 <li><strong>Real flying:</strong> Your plane flies with weight and momentum. At high speeds (with thrusters), controls become smoother to prevent jittery movement.</li>
                 <li><strong>Lives:</strong> You have 3 lives per run. Watch your lives counter at the top of the screen!</li>
                 <li><strong>Hearts:</strong> You have 4 hearts of health. Take damage when you crash into obstacles. When all hearts are lost, you lose a life.</li>
-                <li><strong>Death & respawn:</strong> When you lose a life, your hearts refill and you respawn at your current position. Keep going!</li>
-                <li><strong>Game Over:</strong> When you lose all 3 lives, it's Game Over. You can retry for a new run or quit to the main menu.</li>
+                <li><strong>Losing a life:</strong> You keep flying from where you are, with no hearts and 5 seconds of safety. Reach the next checkpoint to refill your hearts.</li>
+                <li><strong>Game Over:</strong> When you lose all 3 lives, it's Game Over. You can retry for a new run or quit to the main menu. (In Assisted Mode there's no game over: your hearts refill and you keep flying.)</li>
                 <li><strong>Shields:</strong> Buy shields (200 points) to take 2 extra hits. Find green capsules to refill your shields.</li>
                 <li><strong>Cool crashes:</strong> When you hit buildings and walls, they break into pieces!</li>
-                <li><strong>Boss gauntlets:</strong> At 150 miles (and every 100 miles after that), face dense building gauntlets that last 30 seconds. Survive the barrage!</li>
-                <li><strong>Snow:</strong> During winter, watch for special snowfall!</li>
-                <li><strong>Progressive difficulty:</strong> The farther you go, the harder it gets. Buildings spawn closer together, waves come faster, and gauntlets last longer. Making it to 200-500 miles means you've truly earned it!</li>
+                <li><strong>Bosses:</strong> At 150 miles, and every 100 miles after, a boss arrives. It alternates between the <strong>Sky Leviathan</strong> and a <strong>building gauntlet</strong>. (No bosses in Assisted Mode.)
+                    <ul>
+                        <li><strong>Sky Leviathan:</strong> a giant wireframe creature far off in the distance. The path clears, and it drops hazards onto it: a row of orange spores at your height (find the gap, or go over or under), pink pillars (dodge sideways) and pink bars (fly over a low one, under a high one). It also sheds glowing <strong>cyan energy</strong>. Fly through it and your plane fires it back. About 8 direct hits bring it down: +1000 and a heart back. Lasers, if you have them, chip away at it too. If it takes too long, it flies off.</li>
+                        <li><strong>Gauntlet:</strong> 30 seconds of dense buildings. Survive the barrage!</li>
+                    </ul>
+                </li>
+                <li><strong>Weather:</strong> From the second checkpoint (50 miles), the weather can change at each checkpoint. Each kind changes things a little, and the game tells you when it arrives. (In Assisted Mode it's just scenery.)
+                    <ul>
+                        <li><strong>Snowfall:</strong> you can't see as far ahead. Around the holidays (Dec 20 to Jan 1) it always snows.</li>
+                        <li><strong>Neon storm:</strong> crosswinds push your plane sideways (the screen shows which way), with flashes of lightning. Steer against it.</li>
+                        <li><strong>Aurora:</strong> rings are worth double while it lights up the sky.</li>
+                    </ul>
+                </li>
+                <li><strong>Progressive difficulty:</strong> The farther you go, the harder it gets. Buildings spawn closer together, waves come faster, and building stretches last longer. Making it to 200-500 miles means you've truly earned it!</li>
                 <li><strong>Level up:</strong> Every 20 miles you go up a level. The land changes every 3 levels.</li>
                 <li><strong>Upgrades:</strong> Every 25 miles, buy upgrades like thrusters, lasers, invincibility, shields, barrel rolls, different plane shapes, and more!</li>
                 <li><strong>Rings & coins:</strong> Fly through green rings (25 points) or rare pink rings (50 points). Grab coins for 2 points each.</li>
-                <li><strong>Wind gusts:</strong> Rare wind gusts appear during breather moments. Fly through these swirling patterns to get a speed boost!</li>
+                <li><strong>Speed-boost swirls:</strong> Now and then, swirling wind patterns appear, mostly during breathers. Fly through one for a speed boost!</li>
             </ul>
 
             <p>Good luck, pilot. The sky is waiting.</p>
 
             <div id="instructions-footer">
-                ARPLN-GM Rev 3<br>
+                ARPLN-GM Rev 4<br>
                 Printed in USA
             </div>
         </div>
@@ -1009,7 +1039,26 @@
         <div id="gameover-stats" style="display: none; color: #00ffff; font-size: 12px; text-align: center; margin-bottom: 30px; font-family: 'Press Start 2P', 'Courier New', monospace; line-height: 2;"></div>
         <button id="resume-button" style="background: rgba(0, 20, 20, 0.6); border: 2px solid rgba(0, 255, 255, 0.5); color: #00ffff; padding: 16px 40px; cursor: pointer; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 13px; letter-spacing: 2px; margin-bottom: 15px; transition: all 0.15s; text-transform: uppercase; min-width: 200px;">RESUME</button>
         <button id="pause-retry-button" style="background: rgba(0, 20, 20, 0.6); border: 2px solid rgba(0, 255, 255, 0.5); color: #00ffff; padding: 16px 40px; cursor: pointer; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 13px; letter-spacing: 2px; margin-bottom: 15px; transition: all 0.15s; text-transform: uppercase; min-width: 200px;">RETRY</button>
+        <button type="button" id="pause-settings-button" class="settings-open" style="background: rgba(0, 20, 20, 0.6); border: 2px solid rgba(0, 255, 255, 0.5); color: #00ffff; padding: 16px 40px; cursor: pointer; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 13px; letter-spacing: 2px; transition: all 0.15s; text-transform: uppercase; min-width: 200px; margin-bottom: 15px;">SETTINGS</button>
         <button id="pause-quit-button" style="background: rgba(0, 20, 20, 0.6); border: 2px solid rgba(0, 255, 255, 0.5); color: #00ffff; padding: 16px 40px; cursor: pointer; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 13px; letter-spacing: 2px; transition: all 0.15s; text-transform: uppercase; min-width: 200px;">QUIT</button>
+    </div>
+    <div id="settings-overlay" role="dialog" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title">SETTINGS</h2>
+        <div class="settings-row">
+            <label class="settings-label" for="pixel-filter-slider">PIXEL FILTER</label>
+            <output id="pixel-filter-value" for="pixel-filter-slider" aria-hidden="true">CHUNKY</output>
+        </div>
+        <div class="settings-slider">
+            <input type="range" id="pixel-filter-slider" min="0" max="2" step="1" value="2" aria-valuetext="chunky">
+            <div class="settings-ticks" aria-hidden="true"><span>OFF</span><span>FINE</span><span>CHUNKY</span></div>
+        </div>
+        <p class="settings-note">A low-res look, like a 90s console. Slide left for sharper lines.</p>
+        <div class="settings-row">
+            <span class="settings-label" id="assisted-label">ASSISTED MODE</span>
+            <button type="button" id="assisted-toggle" class="settings-toggle" role="switch" aria-checked="false" aria-labelledby="assisted-label">OFF</button>
+        </div>
+        <p class="settings-note">No game over, a gentler pace, no bosses. Great for younger pilots.</p>
+        <button type="button" id="settings-back" style="background: rgba(0, 20, 20, 0.6); border: 2px solid rgba(0, 255, 255, 0.5); color: #00ffff; padding: 16px 40px; cursor: pointer; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 13px; letter-spacing: 2px; transition: all 0.15s; text-transform: uppercase; min-width: 200px;">BACK</button>
     </div>
     <div style="position: absolute; top: 20px; left: 20px; z-index: 10;">
         <button id="pause-button" style="display: none; background: rgba(0, 20, 20, 0.85); border: 2px solid #00ffff; color: #00ffff; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 13px; letter-spacing: 2px; padding: 10px 24px; cursor: pointer; font-weight: bold; transition: all 0.2s;">PAUSE</button>
@@ -1045,8 +1094,6 @@
 </script>
 
 <script type="module" src="./game.js"></script>
-<script data-goatcounter="https://kartooner.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 <style>
     #back-to-experiments {
         position: fixed;
@@ -1070,12 +1117,136 @@
         white-space: nowrap;
         pointer-events: all;
     }
+    /* In-game messages (hits, level ups): a solid plate so the text keeps the
+       same contrast over moving wireframe. Cyan on this plate is about 15:1. */
+    #center-message {
+        background: #000a0a; /* Solid: no wireframe showing through the text */
+        border: 1px solid rgba(0, 255, 255, 0.4);
+        padding: 12px 18px;
+        line-height: 1.6;
+        box-sizing: border-box;
+        max-width: calc(100vw - 32px);
+    }
+    #center-message:empty { display: none; }
+
+    /* Pixel filter: the canvas renders at low resolution; scale it up without smoothing */
+    /* Boss fight bar (Sky Leviathan): drains as the fight goes on */
+    #boss-bar {
+        position: fixed; left: 50%; transform: translateX(-50%); z-index: 15;
+        top: calc(env(safe-area-inset-top, 0px) + 112px); /* below lives / level / hearts */
+        width: min(60vw, 360px); pointer-events: none; text-align: center;
+        font-family: 'Press Start 2P', 'Courier New', monospace;
+    }
+    #boss-bar[hidden] { display: none; }
+    #boss-bar .boss-name { font-size: 9px; letter-spacing: 2px; color: #ff2bd6; margin-bottom: 6px; text-shadow: 0 0 6px rgba(255, 43, 214, 0.6); }
+    #boss-bar .boss-track { height: 6px; border: 1px solid rgba(255, 43, 214, 0.7); background: rgba(0, 10, 10, 0.6); }
+    #boss-bar .boss-track i { display: block; height: 100%; width: 100%; background: #ff2bd6; transition: width 0.2s linear; }
+
+    body.pixel-filter #footer-canvas canvas {
+        image-rendering: crisp-edges;
+        image-rendering: pixelated;
+    }
+
+    /* Settings and Feedback: two quiet links side by side under the main buttons. */
+    #start-links { display: flex; justify-content: center; gap: 28px; margin: 4px 0 0; }
+    #settings-button, #feedback-link {
+        font-family: 'Press Start 2P', 'Courier New', monospace;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #888888;
+        background: none;
+        border: none;
+        padding: 12px 0;
+        margin: 0;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+    }
+    #settings-button:hover, #feedback-link:hover,
+    #settings-button:focus-visible, #feedback-link:focus-visible { color: #00ffff; }
+    @media (min-width: 600px), (max-width: 896px) and (max-height: 500px) and (orientation: landscape) {
+        #game-logo { grid-row: 1 / 4 !important; }
+        #start-screen-container > #start-links { grid-column: 2; grid-row: 3; justify-self: center; align-self: start; }
+        #copyright-notice { grid-row: 4 !important; }
+        #fullscreen-hint { grid-row: 5 !important; }
+    }
+
+    #settings-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 250;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 5%;
+        box-sizing: border-box;
+        background: #001a1a; /* Opaque so the pause menu doesn't show through */
+        font-family: 'Press Start 2P', 'Courier New', monospace;
+        color: #00ffff;
+    }
+    #settings-overlay[hidden] { display: none; }
+    #settings-title {
+        font-size: 18px;
+        font-weight: normal;
+        letter-spacing: 3px;
+        margin: 0 0 40px;
+    }
+    .settings-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: 100%;
+        max-width: 420px;
+    }
+    .settings-label { font-size: 12px; letter-spacing: 2px; }
+    #pixel-filter-value { font-size: 12px; letter-spacing: 2px; color: #ffffff; }
+    .settings-slider { width: 100%; max-width: 420px; margin-top: 20px; }
+    #pixel-filter-slider {
+        width: 100%;
+        height: 32px; /* Comfortable touch target */
+        margin: 0;
+        accent-color: #00ffff;
+        cursor: pointer;
+    }
+    .settings-ticks {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; /* Middle label sits under the middle stop */
+        font-size: 8px;
+        letter-spacing: 1px;
+        color: rgba(0, 255, 255, 0.7);
+        margin-top: 6px;
+    }
+    .settings-ticks span:nth-child(2) { text-align: center; }
+    .settings-ticks span:nth-child(3) { text-align: right; }
+    #pixel-filter-slider:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
+    .settings-note {
+        font-size: 8px;
+        line-height: 1.8;
+        color: rgba(0, 255, 255, 0.6);
+        max-width: 420px;
+        width: 100%;
+        margin: 16px 0 40px;
+    }
+    #settings-overlay button:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+    .settings-toggle {
+        font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 12px; letter-spacing: 2px;
+        min-width: 92px; padding: 10px 14px; cursor: pointer;
+        background: rgba(0, 20, 20, 0.6); border: 2px solid rgba(0, 255, 255, 0.5); color: rgba(0, 255, 255, 0.7);
+    }
+    .settings-toggle[aria-checked="true"] { background: #00ffff; border-color: #00ffff; color: #001a1a; }
+    #boss-bar .boss-tip { font-size: 7px; letter-spacing: 1px; color: #00ffe1; margin-top: 6px; }
+
     #back-to-experiments:hover {
         opacity: 1;
         color: rgba(0, 255, 255, 1);
         border-color: rgba(0, 255, 255, 0.6);
     }
 </style>
-<a id="back-to-experiments" href="/experiments">← Experiments</a>
+<a id="back-to-experiments" href="/games">← Games</a>
+    <!-- partial:analytics (generated from partials/, edit there and run npm run build) -->
+    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <!-- /partial:analytics -->
 </body>
 </html>

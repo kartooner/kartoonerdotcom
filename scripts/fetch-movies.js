@@ -39,6 +39,7 @@ function parseRss(xml) {
 
         // Build star rating from memberRating (e.g., "4.0" -> "★★★★", "3.5" -> "★★★½")
         const stars = memberRating ? buildStars(parseFloat(memberRating)) : null;
+        const review = getReview(description);
 
         if (!imageUrl) continue; // Skip items without poster images
 
@@ -49,11 +50,42 @@ function parseRss(xml) {
             imageUrl,
             stars,
             rating: memberRating ? parseFloat(memberRating) : null,
-            date: watchedDate || null
+            date: watchedDate || null,
+            review
         });
     }
 
     return items;
+}
+
+// The review as plain text, or null when the entry is only a log ("Watched on
+// ...") or carries a spoiler warning. Kept to the first sentence: the page
+// shows a preview and links to the full review.
+function getReview(description) {
+    if (!description) return null;
+    const paragraphs = (description.match(/<p>([\s\S]*?)<\/p>/g) || [])
+        .map(p => decodeEntities(p.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    if (paragraphs.length === 0) return null;
+    if (paragraphs.some(p => /may contain spoilers/i.test(p))) return null;
+    if (paragraphs.length === 1 && /^Watched on /.test(paragraphs[0])) return null;
+    // Just the first sentence: it reads like a pull quote and ends on a whole thought
+    const text = paragraphs.join(' ');
+    const first = (text.match(/^.+?[.!?…](?=\s|$)/) || [text])[0];
+    if (first.length <= 280) return first;
+    return first.slice(0, 280).replace(/\s+\S*$/, '') + '…';
+}
+
+function decodeEntities(text) {
+    return text
+        .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(Number(n)))
+        .replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16)))
+        .replace(/&quot;/g, '"')
+        .replace(/&apos;|&#039;/g, "'")
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&');
 }
 
 function getTag(block, tagName) {

@@ -22,7 +22,9 @@
     const isEdge = /Edg/.test(navigator.userAgent); // Detect Edge browser
 
     // Game state
-    let highScore = parseInt(localStorage.getItem('paperPlaneHighScore') || '0');
+    // Storage can throw (private browsing, blocked site data); the game should still load
+    let highScore = 0;
+    try { highScore = parseInt(localStorage.getItem('paperPlaneHighScore') || '0', 10) || 0; } catch (e) {}
     let currentLevel = 1;
     let crashMessage = '';
     let crashMessageTimer = 0;
@@ -269,7 +271,36 @@
     renderer.setSize(container.clientWidth, container.clientHeight);
     // Clamp pixel ratio - lower for Edge, max 2 for mobile
     const maxPixelRatio = isEdge ? 1.5 : 2;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
+    let basePixelRatio = Math.min(window.devicePixelRatio, maxPixelRatio);
+
+    // PIXEL FILTER (PS1 / A Short Hike style). Render the scene with big
+    // pixels and let CSS scale the canvas up without smoothing. Fewer pixels
+    // to draw, so it's cheaper than full resolution, not costlier.
+    // Levels: 0 Off, 1 Fine, 2 Chunky (default). Pixel size is in screen
+    // points so the look matches across devices; phones are small and held
+    // close, so they use smaller pixels. Chunky desktop is ~426x240 at 1280x720.
+    const PIXEL_LEVEL_NAMES = ['off', 'fine', 'chunky'];
+    const PIXEL_SIZES = { desktop: [1, 2, 3], phone: [1, 1.5, 2] };
+    let pixelLevel = 2; // Chunky by default
+    try {
+        const saved = localStorage.getItem('paperPlanePixelFilter');
+        if (saved === 'off') pixelLevel = 0;
+        else if (saved === 'fine') pixelLevel = 1;
+    } catch (e) {}
+
+    function pixelFilterSize() {
+        const isSmall = Math.min(container.clientWidth, container.clientHeight) < 500;
+        return PIXEL_SIZES[isSmall ? 'phone' : 'desktop'][pixelLevel];
+    }
+
+    function applyPixelRatio() {
+        const ratio = pixelLevel > 0
+            ? Math.min(basePixelRatio, 1 / pixelFilterSize())
+            : basePixelRatio;
+        renderer.setPixelRatio(ratio);
+        document.body.classList.toggle('pixel-filter', pixelLevel > 0);
+    }
+    applyPixelRatio();
     // Optimization: ensure efficient clearing
     renderer.autoClear = true;
     renderer.autoClearColor = true;
@@ -285,7 +316,10 @@
         roughness: 0.35,  // Smoother for better reflections
         envMapIntensity: 1.2  // Enhance environment reflections
     });
-    const wireMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, wireframe: true });
+    // Plane outline is white so it reads against the cyan buildings and terrain.
+    // It still flashes red on a hit (see collisionFlash).
+    const PLANE_OUTLINE_COLOR = 0xffffff;
+    const wireMat = new THREE.MeshBasicMaterial({ color: PLANE_OUTLINE_COLOR, wireframe: true });
 
     // Plane type tracking
     let currentPlaneType = 'dart';
@@ -1022,14 +1056,27 @@
     const pyramidGeometry = new THREE.ConeGeometry(2, 5, 12, 4); // 12 radial segments, 4 height segments for better wireframe depth
     const cylinderGeometry = new THREE.CylinderGeometry(1.5, 1.5, 5, 8, 1); // 8 segments, low-poly
 
-    // Shared material for all building types
-    const buildMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, wireframe: true, transparent: true, opacity: 0.5 });
+    // Shared material for all building types. Kept dimmer than the plane's
+    // full-strength cyan wireframe so the player reads first; overlapping
+    // building lines add up, so this needs to sit well below the plane.
+    const BUILDING_OPACITY = 0.35;
+    const buildMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, wireframe: true, transparent: true, opacity: BUILDING_OPACITY });
 
     // InstancedMesh for each geometry type (max 20 instances each for better distribution)
     const MAX_BUILDING_INSTANCES = 20;
     const boxInstancedMesh = new THREE.InstancedMesh(boxGeometry, buildMat, MAX_BUILDING_INSTANCES);
     const pyramidInstancedMesh = new THREE.InstancedMesh(pyramidGeometry, buildMat, MAX_BUILDING_INSTANCES);
     const cylinderInstancedMesh = new THREE.InstancedMesh(cylinderGeometry, buildMat, MAX_BUILDING_INSTANCES);
+
+    // Turn off frustum culling for the building meshes. three.js measures an
+    // InstancedMesh's bounds once, on the first render, and never again. Those
+    // bounds cover the starting positions far down the track, so later the
+    // whole mesh could be culled while its buildings were on screen. Every
+    // building of one shape went invisible but could still be hit. With only
+    // 20 instances per mesh, drawing them every frame costs next to nothing.
+    boxInstancedMesh.frustumCulled = false;
+    pyramidInstancedMesh.frustumCulled = false;
+    cylinderInstancedMesh.frustumCulled = false;
 
     scene.add(boxInstancedMesh);
     scene.add(pyramidInstancedMesh);
@@ -1167,6 +1214,20 @@
 
     // Function to attach rooftop detail to a building
     function attachRooftopDetail(building) {
+        // A recycled building can still hold its previous detail if it was
+        // reused before the cleanup pass ran. Release it first, or it stays
+        // visible in the world and never returns to the pool.
+        if (building.rooftopDetail) {
+            const old = building.rooftopDetail;
+            old.visible = false;
+            old.userData.active = false;
+            old.userData.parentBuilding = null;
+            old.position.set(0, 0, -1000);
+            const idx = rooftopDetails.indexOf(old);
+            if (idx > -1) rooftopDetails.splice(idx, 1);
+            building.rooftopDetail = null;
+        }
+
         // Don't add details to pyramids (they have peaked tops already)
         if (building.geometry === 'pyramid') return null;
 
@@ -1214,9 +1275,9 @@
 
         // Match building opacity for fade out
         if (building.opacity < 1) {
-            detail.material.opacity = building.opacity * 0.6;
+            detail.material.opacity = building.opacity * buildMat.opacity;
         } else {
-            detail.material.opacity = 0.6;
+            detail.material.opacity = buildMat.opacity; // Match the building
         }
 
         // Hide detail if building is inactive or far offscreen
@@ -1352,6 +1413,31 @@
             const idx = windowGrids.indexOf(grid);
             if (idx > -1) windowGrids.splice(idx, 1);
         }
+    }
+
+    // Building hit areas. Each one follows the shape the player sees, then
+    // shrinks by the same amount for every shape so near misses feel fair.
+    // Half-widths at scale 1, from the geometries above: box 2 wide, cylinder
+    // radius 1.5, cone base radius 2 narrowing to a point.
+    const BUILDING_HIT_FORGIVENESS = 0.8; // Hit area is 80% of the visible width
+    const BUILDING_HIT_TOP_MARGIN = 0.2;  // Skimming the roof doesn't count
+
+    // Fill b.box with the building's hit area. atY is the height being tested
+    // (the ship's underside, or a laser's height); cones use their width there.
+    function setBuildingHitBox(b, atY, forgiveness = BUILDING_HIT_FORGIVENESS) {
+        const bottom = b.position.y - 2.5 * b.scale.y;
+        const top = b.position.y + 2.5 * b.scale.y;
+        let half;
+        if (b.geometry === 'pyramid') {
+            const y = Math.min(Math.max(atY, bottom), top);
+            half = 2 * (top - y) / (top - bottom); // 2 at the base, 0 at the tip
+        } else {
+            half = b.geometry === 'cylinder' ? 1.5 : 1;
+        }
+        const halfX = half * b.scale.x * forgiveness;
+        const halfZ = half * b.scale.z * forgiveness;
+        b.box.min.set(b.position.x - halfX, bottom, b.position.z - halfZ);
+        b.box.max.set(b.position.x + halfX, top - BUILDING_HIT_TOP_MARGIN, b.position.z + halfZ);
     }
 
     // Reusable quaternion for matrix updates (prevents garbage collection)
@@ -2464,13 +2550,9 @@
             // RULE 10: Boss Gauntlet triggers at specific milestones (replaces old rotating boss)
             // Trigger at 150 miles, then every 150 miles (300, 450, 600...)
             // Boss gauntlet is EXTREME - nearly unsustainable density, constant dodging
-            if (phaseName === 'boss_gauntlet') {
-                if (milesFlown >= 150 && (milesFlown === 150 || (milesFlown - 150) % 150 === 0)) {
-                    weight *= 1000; // Virtually guarantee boss gauntlet at milestone
-                } else {
-                    weight *= 0.01; // Extremely rare otherwise
-                }
-            }
+            // Boss encounters (Sky Leviathan / gauntlet) are scheduled by maybeStartBoss()
+            // every 100 miles from 150, so never pick the gauntlet at random here.
+            if (phaseName === 'boss_gauntlet') weight = 0;
 
             // RULE 11: Intensity balancing for "extreme" phases (boss gauntlet)
             if (lastIntensity === 'extreme') {
@@ -2733,41 +2815,7 @@
 
     // --- CHRISTMAS SNOW (Seasonal: Until Jan 1st) ---
     const snowflakes = [];
-    const isChristmasSeason = () => {
-        const now = new Date();
-        const month = now.getMonth(); // 0-11
-        const day = now.getDate();
-        // Show snow from Dec 20 through Jan 1
-        return (month === 11 && day >= 20) || (month === 0 && day === 1);
-    };
-
-    if (isChristmasSeason()) {
-        const snowGeometry = new THREE.CircleGeometry(0.15, 6); // Small hexagon
-        const snowMat = new THREE.MeshBasicMaterial({
-            color: 0xffffff,
-            transparent: true,
-            opacity: 0.6,
-            side: THREE.DoubleSide
-        });
-
-        // Pre-create 50 snowflakes for subtle effect
-        for (let i = 0; i < 50; i++) {
-            const snowflake = new THREE.Mesh(snowGeometry, snowMat.clone());
-
-            // Random starting positions spread across view
-            snowflake.position.x = (Math.random() - 0.5) * 40; // Wide spread
-            snowflake.position.y = Math.random() * 20 + 5; // High up
-            snowflake.position.z = (Math.random() - 0.5) * 100 - 50; // Depth variation
-
-            // Random fall speeds and drift
-            snowflake.userData.fallSpeed = Math.random() * 0.02 + 0.01; // 0.01-0.03
-            snowflake.userData.driftSpeed = (Math.random() - 0.5) * 0.01; // Slight horizontal drift
-            snowflake.userData.rotationSpeed = (Math.random() - 0.5) * 0.02; // Gentle rotation
-
-            scene.add(snowflake);
-            snowflakes.push(snowflake);
-        }
-    }
+    // Snow is now part of the weather system below (always on Dec 20 - Jan 1)
 
     // --- CHECKPOINT GATE ---
     const gates = [];
@@ -2811,6 +2859,541 @@
         }
 
         return gate;
+    }
+
+    // --- ASSISTED MODE (Settings): no game over, gentler pace, no bosses, weather is
+    // just scenery. For younger pilots or a relaxed, endless flight.
+    let assistedMode = false;
+    try { assistedMode = localStorage.getItem('paperPlaneAssisted') === 'on'; } catch (e) {}
+
+    // --- WEATHER -------------------------------------------------------------
+    // Rolls at each checkpoint. Snow and storm are one particle system each (one draw
+    // call, a few hundred points moved per frame); aurora is two ribbons in the sky.
+    // Each has a small, announced effect on play.
+    const WEATHER = {
+        clear:  { name: 'CLEAR SKIES', tip: '' },
+        snow:   { name: 'SNOWFALL',    tip: 'LOW VISIBILITY' },
+        storm:  { name: 'NEON STORM',  tip: 'CROSSWINDS' },
+        aurora: { name: 'AURORA',      tip: 'RINGS x2' },
+    };
+    const isHolidaySeason = () => {
+        const n = new Date(), m = n.getMonth(), d = n.getDate();
+        return (m === 11 && d >= 20) || (m === 0 && d <= 1); // Dec 20 - Jan 1: always snow
+    };
+    const weather = { type: 'clear', next: 'clear', level: 0, windDir: 1, windTimer: 4, wind: 0, flash: 0, flashTimer: 6 };
+    const WX = { minX: -22, maxX: 22, minY: -1, maxY: 14, minZ: -110, maxZ: 8 };
+    const wxRand = (a, b) => a + Math.random() * (b - a);
+    const BG_BASE = new THREE.Color(bgColor), BG_FLASH = new THREE.Color(0x2a2050);
+
+    // Snow: soft points that drift down and past you
+    const SNOW_COUNT = isMobile ? 260 : 520;
+    const snowPos = new Float32Array(SNOW_COUNT * 3), snowSeed = new Float32Array(SNOW_COUNT);
+    for (let i = 0; i < SNOW_COUNT; i++) {
+        snowPos[i * 3] = wxRand(WX.minX, WX.maxX); snowPos[i * 3 + 1] = wxRand(WX.minY, WX.maxY); snowPos[i * 3 + 2] = wxRand(WX.minZ, WX.maxZ);
+        snowSeed[i] = Math.random() * 6.283;
+    }
+    const snowGeo = new THREE.BufferGeometry();
+    snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3).setUsage(THREE.DynamicDrawUsage));
+    const snowMat = new THREE.PointsMaterial({ color: 0xdff8ff, size: isMobile ? 0.2 : 0.15, transparent: true, opacity: 0, depthWrite: false });
+    const snowPoints = new THREE.Points(snowGeo, snowMat);
+    snowPoints.frustumCulled = false; snowPoints.visible = false;
+    scene.add(snowPoints);
+
+    // Neon storm: slanted cyan/magenta rain streaks (one LineSegments)
+    const RAIN_COUNT = isMobile ? 160 : 320;
+    const rainPos = new Float32Array(RAIN_COUNT * 6), rainCol = new Float32Array(RAIN_COUNT * 6);
+    const rainHead = new Float32Array(RAIN_COUNT * 3);
+    for (let i = 0; i < RAIN_COUNT; i++) {
+        rainHead[i * 3] = wxRand(WX.minX, WX.maxX); rainHead[i * 3 + 1] = wxRand(WX.minY, WX.maxY + 6); rainHead[i * 3 + 2] = wxRand(WX.minZ, WX.maxZ);
+        const c = new THREE.Color(Math.random() < 0.7 ? 0x00f0ff : 0xff3df2);
+        for (let k = 0; k < 2; k++) { rainCol[i * 6 + k * 3] = c.r; rainCol[i * 6 + k * 3 + 1] = c.g; rainCol[i * 6 + k * 3 + 2] = c.b; }
+    }
+    const rainGeo = new THREE.BufferGeometry();
+    rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3).setUsage(THREE.DynamicDrawUsage));
+    rainGeo.setAttribute('color', new THREE.BufferAttribute(rainCol, 3));
+    const rainMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    const rainLines = new THREE.LineSegments(rainGeo, rainMat);
+    rainLines.frustumCulled = false; rainLines.visible = false;
+    scene.add(rainLines);
+
+    // Aurora: two wavy ribbons high in the sky, unaffected by fog
+    const auroraRibbons = [];
+    for (let r = 0; r < 2; r++) {
+        const geo = new THREE.PlaneGeometry(320, 10, 32, 1);
+        const cols = new Float32Array(geo.attributes.position.count * 3);
+        for (let i = 0; i < geo.attributes.position.count; i++) {
+            const x = geo.attributes.position.getX(i), top = geo.attributes.position.getY(i) > 0;
+            const c = new THREE.Color().setHSL(0.38 + 0.12 * Math.sin(x * 0.02 + r), 1, top ? 0.08 : 0.5);
+            cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+        }
+        geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+        geo.userData.baseY = Float32Array.from({ length: geo.attributes.position.count }, (_, i) => geo.attributes.position.getY(i));
+        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+            vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false,
+            side: THREE.DoubleSide, blending: THREE.AdditiveBlending
+        }));
+        mesh.position.set(0, 36 + r * 10, -170 - r * 30);
+        mesh.rotation.x = 0.25;
+        mesh.visible = false; mesh.frustumCulled = false;
+        scene.add(mesh);
+        auroraRibbons.push(mesh);
+    }
+
+    function rollWeather(milesNow) {
+        if (isHolidaySeason()) { setWeather('snow'); return; }
+        if (milesNow < 50) { setWeather('clear'); return; } // weather is a mid-game thing (from the 2nd checkpoint)
+        const pool = ['clear', 'clear', 'snow', 'storm', 'storm', 'aurora'].filter(t => t !== weather.next);
+        setWeather(pool[Math.floor(Math.random() * pool.length)]);
+    }
+    function setWeather(type, immediate = false) {
+        weather.next = type;
+        if (immediate) { weather.type = type; weather.level = type === 'clear' ? 0 : 1; announceWeather(); }
+    }
+    function announceWeather() {
+        const w = WEATHER[weather.type];
+        if (weather.type === 'clear') return;
+        const effects = !assistedMode && distance / 5280 >= 50;
+        levelUpMessage = w.tip && (effects || weather.type === 'aurora') ? `${w.name} - ${w.tip}` : w.name;
+        levelUpMessageTimer = 150;
+    }
+    // Multiplier the ring code uses for points
+    const weatherRingBonus = () => (weather.type === 'aurora' && weather.level > 0.5 ? 2 : 1);
+
+    function updateWeather(deltaTime, speed) {
+        const sec = deltaTime / 60;
+        // Fade out the old weather, swap, fade in the new one (~2.5s each way)
+        if (weather.next !== weather.type) {
+            weather.level = Math.max(0, weather.level - sec * 0.4);
+            if (weather.level === 0) { weather.type = weather.next; announceWeather(); }
+        } else if (weather.type !== 'clear') {
+            weather.level = Math.min(1, weather.level + sec * 0.4);
+        }
+        const L = weather.level, type = weather.type;
+        // Weather only changes play from mile 50, and never in Assisted Mode (holiday snow
+        // before then is just for looks)
+        const effects = !assistedMode && distance / 5280 >= 50;
+
+        // Snow: shorter visibility
+        const snowL = type === 'snow' ? L : 0;
+        const fogL = effects ? snowL : 0;
+        scene.fog.near = 60 - 22 * fogL;
+        scene.fog.far = 120 - 38 * fogL;
+        snowPoints.visible = snowL > 0.01;
+        if (snowPoints.visible) {
+            snowMat.opacity = 0.85 * snowL;
+            const t = time;
+            for (let i = 0; i < SNOW_COUNT; i++) {
+                const j = i * 3;
+                snowPos[j] += Math.sin(t * 2 + snowSeed[i]) * 0.02 * deltaTime;
+                snowPos[j + 1] -= (0.025 + (snowSeed[i] % 1) * 0.03) * deltaTime;
+                snowPos[j + 2] += speed * 0.55; // drifts past slower than the ground: depth
+                if (snowPos[j + 1] < WX.minY || snowPos[j + 2] > WX.maxZ) {
+                    snowPos[j] = wxRand(WX.minX, WX.maxX); snowPos[j + 1] = WX.maxY; snowPos[j + 2] = wxRand(WX.minZ, WX.maxZ - 20);
+                }
+            }
+            snowGeo.attributes.position.needsUpdate = true;
+        }
+
+        // Storm: rain streaks, gusting crosswind, the odd lightning flash
+        const stormL = type === 'storm' ? L : 0;
+        rainLines.visible = stormL > 0.01;
+        if (stormL > 0) {
+            weather.windTimer -= sec;
+            if (weather.windTimer <= 0) {
+                weather.windDir = Math.random() < 0.5 ? -1 : 1;
+                weather.windTimer = wxRand(5, 9);
+                if (effects && crashMessageTimer <= 0 && levelUpMessageTimer <= 0) {
+                    levelUpMessage = weather.windDir < 0 ? 'WIND <<<' : 'WIND >>>';
+                    levelUpMessageTimer = 60;
+                }
+            }
+            // Ease toward the gust direction; gentle enough to steer against
+            weather.wind += (weather.windDir * stormL - weather.wind) * Math.min(1, 0.02 * deltaTime);
+            if (effects) targetX = Math.max(-8, Math.min(8, targetX + weather.wind * 0.025 * deltaTime));
+            weather.flashTimer -= sec;
+            if (weather.flashTimer <= 0) { weather.flash = 1; weather.flashTimer = wxRand(6, 12); }
+        } else {
+            weather.wind *= 0.9;
+        }
+        if (rainLines.visible) {
+            rainMat.opacity = 0.75 * stormL;
+            const vx = weather.wind * 0.12, vy = -0.9, vz = 0.35 + speed;
+            for (let i = 0; i < RAIN_COUNT; i++) {
+                const j = i * 3, k = i * 6;
+                rainHead[j] += vx * deltaTime; rainHead[j + 1] += vy * deltaTime; rainHead[j + 2] += vz;
+                if (rainHead[j + 1] < WX.minY || rainHead[j + 2] > WX.maxZ) {
+                    rainHead[j] = wxRand(WX.minX, WX.maxX); rainHead[j + 1] = WX.maxY + wxRand(0, 6); rainHead[j + 2] = wxRand(WX.minZ, WX.maxZ - 10);
+                }
+                rainPos[k] = rainHead[j]; rainPos[k + 1] = rainHead[j + 1]; rainPos[k + 2] = rainHead[j + 2];
+                rainPos[k + 3] = rainHead[j] - vx * 2.2; rainPos[k + 4] = rainHead[j + 1] - vy * 1.4; rainPos[k + 5] = rainHead[j + 2] - 0.6;
+            }
+            rainGeo.attributes.position.needsUpdate = true;
+        }
+        // Lightning: brief purple flash of the sky and fog
+        if (weather.flash > 0) {
+            weather.flash = Math.max(0, weather.flash - sec * 4);
+            const f = weather.flash > 0.75 ? 1 : weather.flash; // a sharp flash, then a quick fade
+            scene.background.copy(BG_BASE).lerp(BG_FLASH, f * stormL);
+            scene.fog.color.copy(scene.background);
+        } else if (scene.fog.color.getHex() !== bgColor) {
+            scene.background.copy(BG_BASE); scene.fog.color.copy(BG_BASE);
+        }
+
+        // Aurora: rings worth double while it's out
+        const auroraL = type === 'aurora' ? L : 0;
+        for (let r = 0; r < auroraRibbons.length; r++) {
+            const m = auroraRibbons[r];
+            m.visible = auroraL > 0.01;
+            if (!m.visible) continue;
+            m.material.opacity = 0.55 * auroraL;
+            const pos = m.geometry.attributes.position, baseY = m.geometry.userData.baseY;
+            for (let i = 0; i < pos.count; i++) pos.setY(i, baseY[i] + Math.sin(pos.getX(i) * 0.03 + time * 1.5 + r * 2) * 4);
+            pos.needsUpdate = true;
+        }
+    }
+
+    function resetWeather() {
+        weather.wind = 0; weather.flash = 0; weather.windTimer = 4; weather.flashTimer = 6;
+        setWeather(isHolidaySeason() ? 'snow' : 'clear', true);
+        if (weather.type === 'clear') { weather.level = 0; }
+        scene.background.copy(BG_BASE); scene.fog.color.copy(BG_BASE);
+    }
+
+    // --- BOSS: SKY LEVIATHAN ----------------------------------------------------
+    // A giant wireframe creature far off in the distance, glowing through the fog. The
+    // path is cleared (nothing else spawns) and it drops hazards onto it that come at you
+    // with the world. It also sheds energy orbs: fly through one and your plane fires a
+    // homing pulse back at it. That's how anyone beats it; the laser upgrade adds steady
+    // extra damage. Alternates with the building gauntlet every 100 miles from mile 150.
+    let bossActive = false; // also pauses normal spawning (checked throughout the loop)
+    let nextBossMile = 150, bossEncounters = 0;
+    const BOSS_Z = -125, BOSS_Y = 16, BOSS_MAX_TIME = 75; // seconds before it gives up
+    const ORB_DAMAGE = 14, LASER_DAMAGE = 0.5;
+    const leviathan = { phase: 'off', t: 0, hp: 100, maxHp: 100, attackTimer: 0, attackIdx: 0, hitFlash: 0, group: null, outcome: null };
+    const bossWire = new THREE.MeshBasicMaterial({ color: 0xff2bd6, wireframe: true, transparent: true, opacity: 0.95, fog: false });
+    const bossCoreMat = new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 1, fog: false });
+
+    (function buildLeviathan() {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.OctahedronGeometry(1, 1), bossWire);
+        body.scale.set(3.2, 1.2, 7);
+        g.add(body);
+        const head = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), bossWire);
+        head.scale.set(1.7, 1, 2.4); head.position.z = 7.5;
+        g.add(head);
+        const wingGeo = new THREE.BufferGeometry();
+        wingGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, -3, 15, 0.5, 2, 0, 0, 4, 0, 0, -3, 9, 0, -5, 15, 0.5, 2]), 3));
+        const wings = [];
+        for (const side of [1, -1]) {
+            const pivot = new THREE.Group();
+            pivot.position.x = 2.4 * side;
+            const w = new THREE.Mesh(wingGeo, bossWire);
+            w.scale.x = side;
+            pivot.add(w); g.add(pivot); wings.push(pivot);
+        }
+        const tail = [];
+        for (let i = 0; i < 3; i++) {
+            const s = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), bossWire);
+            s.scale.set(1.3 - i * 0.3, 0.7 - i * 0.15, 2.2 - i * 0.4);
+            s.position.z = -8 - i * 3;
+            g.add(s); tail.push(s);
+        }
+        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 0), bossCoreMat);
+        core.position.set(0, -0.6, 3.5);
+        g.add(core);
+        g.scale.setScalar(2.2); // big, because it's far away
+        g.visible = false;
+        scene.add(g);
+        leviathan.group = g; leviathan.wings = wings; leviathan.tail = tail; leviathan.core = core;
+    })();
+
+    // Everything it drops. Hazards and orbs fly out of it, settle into place on the path,
+    // then come at you with the world. They ignore fog so you can watch them fall.
+    const drops = [];
+    const sporeGeo = new THREE.IcosahedronGeometry(0.7, 0);
+    const SPORE_MAX = 40;
+    const sporeMesh = new THREE.InstancedMesh(sporeGeo, new THREE.MeshBasicMaterial({ color: 0xff7a1a, wireframe: true, fog: false }), SPORE_MAX);
+    sporeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    sporeMesh.frustumCulled = false; sporeMesh.count = 0;
+    scene.add(sporeMesh);
+    const dropDummy = new THREE.Object3D();
+    const makePool = (n, geo, color, opacity = 0.9) => Array.from({ length: n }, () => {
+        const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, fog: false }));
+        m.visible = false; scene.add(m); return m;
+    });
+    const pylonPool = makePool(8, new THREE.BoxGeometry(0.7, 7, 0.7), 0xff2bd6, 0.75);  // full-height pillars
+    const fencePool = makePool(3, new THREE.BoxGeometry(26, 0.45, 0.45), 0xff2bd6, 0.9); // full-width bars
+    const orbPool = makePool(4, new THREE.IcosahedronGeometry(0.75, 1), 0x00ffe1, 0.95); // energy you catch
+    const pulsePool = makePool(4, new THREE.IcosahedronGeometry(0.4, 0), 0x00ffe1, 1);   // fired back at it
+    const pulses = [];
+
+    // Bar at the top of the screen: its health
+    const bossBar = document.createElement('div');
+    bossBar.id = 'boss-bar';
+    bossBar.hidden = true;
+    bossBar.innerHTML = '<div class="boss-name">SKY LEVIATHAN</div><div class="boss-track"><i></i></div><div class="boss-tip">FLY THROUGH ITS ENERGY</div>';
+    (container.parentElement || document.body).appendChild(bossBar);
+    const bossBarFill = bossBar.querySelector('i');
+
+    // A hit from a boss hazard: same rules as crashing into a structure
+    function applyHazardHit(x, y, z) {
+        if (gracePeriodActive) return;
+        spawnCollisionDebris(x, y, z, curX, curY);
+        if (invincibilityActive) { crashMessage = 'INVINCIBLE!'; crashMessageTimer = 40; return; }
+        collisionFlash = 0.5;
+        if (shieldActive && shieldHits < maxShieldHits) {
+            shieldHits++;
+            uiControls.updateShieldBar(shieldActive, shieldHits);
+            crashMessage = `SHIELD HIT ${shieldHits}/${maxShieldHits}`;
+            crashMessageTimer = 50;
+            if (shieldHits >= maxShieldHits) { shieldActive = false; uiControls.updateShieldBar(shieldActive, shieldHits); crashMessage = 'SHIELD DOWN!'; }
+            activateGracePeriod();
+        } else if (currentHealth > 0) {
+            currentHealth--;
+            uiControls.updateHealthBar(currentHealth, maxHealth);
+            crashMessage = currentHealth > 0 ? `HIT! ${currentHealth}♥` : 'HIT!';
+            crashMessageTimer = 50;
+            activateGracePeriod();
+            if (currentHealth === 0) handleDeath();
+        }
+        trackCollision(performance.now());
+    }
+
+    // Clear the path: nothing else ahead of you, and nothing new spawns while it's here
+    function clearArenaForBoss() {
+        buildings.forEach(b => {
+            if (!b.active || b.position.z > -5) return; // anything alongside passes by naturally
+            const mesh = b.geometry === 'box' ? boxInstancedMesh : b.geometry === 'pyramid' ? pyramidInstancedMesh : cylinderInstancedMesh;
+            b.active = false; b.position.z = -500; b.scale.set(0, 0, 0);
+            updateInstanceMatrix(b, mesh, buildingInstances[b.geometry].indexOf(b));
+            if (b.rooftopDetail) { updateRooftopDetail(b.rooftopDetail, b); b.rooftopDetail = null; }
+        });
+        const clearAhead = (list) => {
+            for (let i = list.length - 1; i >= 0; i--) {
+                const o = list[i];
+                if (o.position.z > -5) continue;
+                o.visible = false; o.position.z = -1000;
+                if (o.userData) o.userData.collected = false;
+                list.splice(i, 1);
+            }
+        };
+        clearAhead(walls); clearAhead(barrierWalls); clearAhead(coins); clearAhead(rings);
+        clearAhead(shieldPickups); clearAhead(windGusts);
+    }
+
+    function startBossEncounter() {
+        bossEncounters++;
+        nextBossMile += 100;
+        if (bossEncounters % 2 === 0) {
+            // Every other one is the building gauntlet
+            currentPhase = 'boss_gauntlet';
+            phaseDuration = 30000;
+            phaseStartTime = Date.now();
+            levelUpMessage = 'BOSS GAUNTLET!';
+            levelUpMessageTimer = 120;
+            return;
+        }
+        bossActive = true;
+        clearArenaForBoss();
+        const L = leviathan;
+        L.phase = 'enter'; L.t = 0; L.outcome = null;
+        L.maxHp = 100 + (bossEncounters - 1) * 20; L.hp = L.maxHp; // a bit tougher each time
+        L.attackTimer = 1.5; L.attackIdx = 0; L.hitFlash = 0;
+        L.group.position.set(0, 34, BOSS_Z - 60);
+        L.group.visible = true;
+        bossBarFill.style.width = '100%';
+        bossBar.hidden = false;
+        levelUpMessage = 'SKY LEVIATHAN - CATCH ITS ENERGY';
+        levelUpMessageTimer = 180;
+    }
+
+    function freeDrop(d) {
+        d.alive = false;
+        if (d.mesh) d.mesh.visible = false;
+    }
+
+    function endBossFight(outcome) {
+        const L = leviathan;
+        bossActive = false;
+        L.phase = 'off';
+        L.group.visible = false;
+        bossBar.hidden = true;
+        drops.forEach(freeDrop); drops.length = 0; sporeMesh.count = 0;
+        pulses.forEach(p => { p.mesh.visible = false; }); pulses.length = 0;
+        if (outcome) {
+            const bonus = outcome === 'defeated' ? 1000 : 300;
+            score += bonus;
+            if (outcome === 'defeated' && currentHealth > 0 && currentHealth < maxHealth) { currentHealth++; uiControls.updateHealthBar(currentHealth, maxHealth); }
+            levelUpMessage = outcome === 'defeated' ? `LEVIATHAN DEFEATED +${bonus}` : `IT FLEW OFF +${bonus}`;
+            levelUpMessageTimer = 160;
+        }
+        // A short calm after the fight
+        currentPhase = 'breather';
+        phaseDuration = 8000;
+        phaseStartTime = Date.now();
+        breatherSetup = false;
+    }
+
+    // Spawn one drop. kind: 'spore' | 'pylon' | 'fence' | 'orb'
+    function addDrop(kind, x, y, extra = {}) {
+        let mesh = null;
+        if (kind === 'pylon') mesh = pylonPool.find(m => !m.visible);
+        else if (kind === 'fence') mesh = fencePool.find(m => !m.visible);
+        else if (kind === 'orb') mesh = orbPool.find(m => !m.visible);
+        else if (drops.filter(d => d.kind === 'spore').length >= SPORE_MAX) return;
+        if (kind !== 'spore' && !mesh) return;
+        const g = leviathan.group.position;
+        const d = { kind, alive: true, mesh, x, y, sx: g.x, sy: g.y - 2, z: g.z + 6, age: 0, spin: Math.random() * 6, ...extra };
+        if (mesh) { mesh.visible = true; mesh.position.set(d.sx, d.sy, d.z); }
+        drops.push(d);
+    }
+
+    // Attack patterns (positions are where they settle on the path)
+    function dropSporeRow() {
+        // A full-width row at your height with one gap: find the gap, or go over/under it
+        const rowY = Math.max(0.8, Math.min(5.2, curY));
+        const lanes = [-8, -6, -4, -2, 0, 2, 4, 6, 8];
+        const gap = Math.floor(Math.random() * (lanes.length - 1));
+        lanes.forEach((x, i) => { if (i !== gap && i !== gap + 1) addDrop('spore', x, rowY); });
+    }
+    function dropPylons() {
+        // 2-3 full-height pillars on lanes near you: dodge sideways
+        const near = Math.max(-6, Math.min(6, Math.round(curX / 2) * 2));
+        const picks = [near, near + (Math.random() < 0.5 ? -4 : 4)];
+        if (Math.random() < 0.5) picks.push(near + (picks[1] > near ? -6 : 6));
+        picks.filter(x => x >= -8 && x <= 8).forEach(x => addDrop('pylon', x, 3.5));
+    }
+    function dropFence() {
+        // A full-width bar: fly over a low one, under a high one
+        addDrop('fence', 0, Math.random() < 0.5 ? 1.3 : 4.6);
+    }
+    function dropOrb() {
+        // Somewhere you can reach, away from where hazards just went
+        addDrop('orb', Math.max(-7, Math.min(7, curX + (Math.random() - 0.5) * 8)), 1.5 + Math.random() * 3);
+    }
+
+    function firePulse() {
+        const m = pulsePool.find(x => !x.visible);
+        if (!m) return;
+        m.visible = true; m.position.set(curX, curY, 3.5);
+        pulses.push({ mesh: m, t: 0, x0: curX, y0: curY });
+    }
+
+    function damageBoss(amount, big) {
+        const L = leviathan;
+        if (L.phase !== 'fight') return;
+        L.hp = Math.max(0, L.hp - amount);
+        L.hitFlash = big ? 1 : Math.max(L.hitFlash, 0.4);
+        if (L.hp <= 0) { L.phase = 'leave'; L.t = 0; L.outcome = 'defeated'; }
+    }
+
+    function updateBossFight(deltaTime, speed) {
+        const L = leviathan;
+        if (L.phase === 'off') return;
+        const sec = deltaTime / 60;
+        L.t += sec;
+        const g = L.group;
+        const flap = Math.sin(time * 6) * 0.35;
+        L.wings[0].rotation.z = flap; L.wings[1].rotation.z = -flap;
+        L.tail.forEach((s, i) => { s.position.x = Math.sin(time * 4 - i * 0.8) * (0.6 + i * 0.5); });
+        L.hitFlash = Math.max(0, L.hitFlash - sec * 3);
+        bossCoreMat.color.setHex(L.hitFlash > 0.3 ? 0xffffff : 0xffaa00);
+        bossWire.color.setHex(L.hitFlash > 0.6 ? 0xffffff : 0xff2bd6);
+        L.core.scale.setScalar(1 + Math.sin(time * 10) * 0.12 + L.hitFlash * 0.5);
+
+        if (L.phase === 'enter') {
+            const u = Math.min(1, L.t / 3.5);
+            g.position.z = BOSS_Z - 60 * (1 - u);
+            g.position.y = BOSS_Y + 18 * (1 - u);
+            if (u >= 1) { L.phase = 'fight'; L.t = 0; }
+        } else if (L.phase === 'fight') {
+            g.position.x = Math.sin(L.t * 0.4) * 6;
+            g.position.y = BOSS_Y + Math.sin(L.t * 1.1) * 1.2;
+            g.rotation.z = Math.cos(L.t * 0.4) * -0.12;
+            // Pattern: hazards with an energy orb after most of them; faster when it's hurt
+            const hurt = 1 - L.hp / L.maxHp;
+            L.attackTimer -= sec;
+            if (L.attackTimer <= 0) {
+                const seq = ['row', 'orb', 'pylons', 'orb', 'fence', 'row', 'orb', 'pylons', 'fence', 'orb'];
+                const a = seq[L.attackIdx++ % seq.length];
+                if (a === 'row') dropSporeRow(); else if (a === 'pylons') dropPylons(); else if (a === 'fence') dropFence(); else dropOrb();
+                L.attackTimer = Math.max(1.2, 2.1 - hurt * 0.7 - bossEncounters * 0.03);
+            }
+            // Lasers (if you bought them) fly on and chip at it
+            for (let i = lasers.length - 1; i >= 0; i--) {
+                const lp = lasers[i].position;
+                if (lp.z < -40 && Math.abs(lp.x - g.position.x) < 9) { scene.remove(lasers[i]); lasers.splice(i, 1); damageBoss(LASER_DAMAGE, false); }
+            }
+            if (L.phase === 'fight' && L.t >= BOSS_MAX_TIME) { L.phase = 'leave'; L.t = 0; L.outcome = 'survived'; }
+            bossBarFill.style.width = (L.hp / L.maxHp) * 100 + '%';
+        } else if (L.phase === 'leave') {
+            g.position.y += 0.3 * deltaTime;
+            g.position.z -= 1.2 * deltaTime;
+            if (L.outcome === 'defeated') g.rotation.z += 0.04 * deltaTime; // tumbles away
+            bossBarFill.style.width = (L.hp / L.maxHp) * 100 + '%';
+            if (L.t > 2.5) { endBossFight(L.outcome); return; }
+        }
+
+        // Drops: fly out of it and settle (first ~50 frames), then ride the world toward you
+        let n = 0;
+        for (let i = drops.length - 1; i >= 0; i--) {
+            const d = drops[i];
+            d.age += deltaTime;
+            d.z += speed + 0.25 * deltaTime;
+            const settle = Math.max(0, 1 - d.age / 50), ease = settle * settle;
+            const px = d.x + (d.sx - d.x) * ease, py = d.y + (d.sy - d.y) * ease;
+            const near = Math.abs(d.z - 3.5) < 0.9;
+            if (d.kind === 'spore') {
+                if (near && Math.hypot(px - curX, py - curY) < 0.85) { applyHazardHit(px, py, d.z); drops.splice(i, 1); continue; }
+                d.spin += 0.08 * deltaTime;
+                dropDummy.position.set(px, py, d.z); dropDummy.rotation.set(d.spin, d.spin * 0.7, 0); dropDummy.updateMatrix();
+                if (n < SPORE_MAX) sporeMesh.setMatrixAt(n++, dropDummy.matrix);
+            } else {
+                d.mesh.position.set(d.kind === 'fence' ? 0 : px, d.kind === 'pylon' ? py * (1 - ease) + d.sy * ease : py, d.z);
+                if (d.kind === 'orb') { d.spin += 0.05 * deltaTime; d.mesh.rotation.set(d.spin, d.spin, 0); d.mesh.scale.setScalar(1 + Math.sin(time * 12) * 0.15); }
+                if (near) {
+                    const hit = d.kind === 'pylon' ? Math.abs(px - curX) < 0.8
+                        : d.kind === 'fence' ? Math.abs(py - curY) < 0.6
+                        : Math.hypot(px - curX, py - curY) < 1.4;
+                    if (hit) {
+                        if (d.kind === 'orb') { firePulse(); levelUpMessage = 'ENERGY CAUGHT!'; levelUpMessageTimer = 40; }
+                        else applyHazardHit(px, py, d.z);
+                        freeDrop(d); drops.splice(i, 1); continue;
+                    }
+                }
+            }
+            if (d.z > 14) { freeDrop(d); drops.splice(i, 1); }
+        }
+        sporeMesh.count = n;
+        sporeMesh.instanceMatrix.needsUpdate = true;
+
+        // Homing pulses: arc from your plane to its core
+        for (let i = pulses.length - 1; i >= 0; i--) {
+            const p = pulses[i];
+            p.t += sec / 0.8;
+            const cx = g.position.x, cy = g.position.y - 1.3, cz = g.position.z + 7.7;
+            const u = Math.min(1, p.t);
+            p.mesh.position.set(p.x0 + (cx - p.x0) * u, p.y0 + (cy - p.y0) * u + Math.sin(u * Math.PI) * 6, 3.5 + (cz - 3.5) * u);
+            if (u >= 1) {
+                p.mesh.visible = false; pulses.splice(i, 1);
+                damageBoss(ORB_DAMAGE, true);
+                score += 50;
+                levelUpMessage = leviathan.phase === 'leave' ? levelUpMessage : 'DIRECT HIT!';
+                levelUpMessageTimer = 50;
+            }
+        }
+    }
+
+    // Start a fight when due (not right before a checkpoint, never during one; never in Assisted Mode)
+    function maybeStartBoss(milesNow) {
+        if (assistedMode || bossActive || checkpointActive || gates.length > 0) return;
+        if (milesNow >= nextBossMile && nextCheckpoint - milesNow > 6) startBossEncounter();
+    }
+
+    function resetBosses() {
+        if (leviathan.phase !== 'off') endBossFight(null);
+        bossActive = false;
+        nextBossMile = 150; bossEncounters = 0;
     }
 
     /* --- ROTATING BOSS (MINI-BOSS CHALLENGE) --- COMMENTED OUT - NEEDS REWORK
@@ -2916,11 +3499,31 @@
     }
     END BOSS CODE */
 
-    // Temporary boss replacement: intense building phase
-    let bossActive = false; // Keep flag for phase system compatibility
+
+    // Brief invulnerability after a hit, so one crash can't cost several hearts
+    function activateGracePeriod() {
+        gracePeriodActive = true;
+        gracePeriodEndTime = Date.now() + (assistedMode ? 1500 : 500); // 0.5s grace (1.5s in Assisted Mode)
+    }
+
+    // Record a hit for the hidden difficulty system
+    function trackCollision(timestamp) {
+        difficultyMetrics.collisions.push({ time: timestamp, happened: true });
+        difficultyMetrics.lastHitTime = timestamp;
+    }
 
     // Death and respawn handler
     function handleDeath() {
+        if (assistedMode) {
+            // Assisted Mode: no lives lost, no game over. Hearts refill and you keep flying.
+            currentHealth = maxHealth;
+            uiControls.updateHealthBar(currentHealth, maxHealth);
+            crashMessage = 'KEEP FLYING!';
+            crashMessageTimer = 90;
+            gracePeriodActive = true;
+            gracePeriodEndTime = Date.now() + 3000;
+            return;
+        }
         // Lose a life
         currentLives--;
         uiControls.updateLivesDisplay(currentLives, maxLives);
@@ -2965,6 +3568,8 @@
 
     // Reset game state and start new run (for RETRY button)
     window.resetAndStartNewRun = function() {
+        resetBosses();
+        resetWeather();
         // Reset core game state
         score = 0;
         distance = 0;
@@ -3265,6 +3870,7 @@
         uiControls.closeCheckpointUI();
 
         checkpointActive = false;
+        rollWeather(distance / 5280); // weather can change at each checkpoint
 
         // Activate 3-second grace period when exiting upgrade screen
         gracePeriodActive = true;
@@ -3393,7 +3999,9 @@
         // ESC to pause/unpause
         if (e.key === 'Escape') {
             e.preventDefault();
-            if (isPaused && !checkpointActive) {
+            if (!settingsOverlay.hidden) {
+                closeSettings(); // Back out of Settings first
+            } else if (isPaused && !checkpointActive) {
                 // Resume if already paused
                 document.getElementById('resume-button').click();
             } else if (animationRunning && !checkpointActive) {
@@ -3499,7 +4107,7 @@
     // Set initial colors once
     renderer.setClearColor(0x000000, 1);
     terrainMat.color.setHex(0x00ffff);
-    wireMat.color.setHex(0x00ffff);
+    wireMat.color.setHex(PLANE_OUTLINE_COLOR);
 
     // UI Initialization
     const uiControls = initUI({
@@ -3560,7 +4168,8 @@
             } else {
                 pixelRatio = isFullscreen ? 1.5 : 2;
             }
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatio));
+            basePixelRatio = Math.min(window.devicePixelRatio, pixelRatio);
+            applyPixelRatio();
 
             // Performance optimization: Hide plane shadow in full screen mode
             shadowMesh.visible = !isFullscreen;
@@ -3746,7 +4355,7 @@
         const totalSpeedMultiplier = speedBoostMultiplier + nearMissBoost + ringBoost;
 
         // Apply difficulty scalar and warm-up cap to base speed (hidden systems)
-        const adjustedBaseSpeed = baseSpeed * difficultyScalar * warmupSpeedCap;
+        const adjustedBaseSpeed = baseSpeed * difficultyScalar * warmupSpeedCap * (assistedMode ? 0.85 : 1);
         let speed = adjustedBaseSpeed * totalSpeedMultiplier * deltaTime;
 
         // Enforce minimum forward speed (prevent game from stopping)
@@ -4061,7 +4670,7 @@
 
         if (distFromLastCheck < campingPositionThreshold) {
             campingTimer++;
-            if (campingTimer > campingDetectionThreshold && !campingDetected) {
+            if (campingTimer > campingDetectionThreshold && !campingDetected && !bossActive) { // the boss keeps you moving
                 campingDetected = true;
 
                 // Spawn alternating wall pattern to force movement
@@ -4085,7 +4694,7 @@
         playerLane = getPlayerLane(curX);
         if (playerLane === lastPlayerLane) {
             timeInSameLane += 16.67; // Approximate ms per frame (60fps)
-            if (timeInSameLane > campingThreshold && !antiCampingActive) {
+            if (timeInSameLane > campingThreshold && !antiCampingActive && !bossActive) {
                 antiCampingActive = true;
 
                 // Spawn a super tall building directly in player's lane to prevent camping
@@ -4213,7 +4822,7 @@
         const timeSinceGameStart = timestamp - gameStartTime;
         const orientationPeriodOver = timeSinceGameStart > 2000; // 2 seconds
 
-        if (activeBuildingCount < 10 && canSpawnBuildings && !bossActive && orientationPeriodOver) {
+        if (activeBuildingCount < (assistedMode ? 6 : 10) && canSpawnBuildings && !bossActive && orientationPeriodOver) {
             // Spawn multiple waves to fill the view (spawn 8 distinct pattern sets for denser early game)
             for (let waveNum = 0; waveNum < 8; waveNum++) {
                 const patternName = getWavePattern(levelDifficulty);
@@ -4681,31 +5290,8 @@
                 return;
             }
 
-            // Calculate bounding box manually for instanced mesh
-            // All geometries are centered, so half extents are the same in all directions
-            const halfWidth = (b.geometry === 'box' ? 1 : b.geometry === 'pyramid' ? 1 : 0.75) * b.scale.x;
-            const halfHeight = 2.5 * b.scale.y; // Geometry is 5 units tall, half is 2.5
-            const halfDepth = (b.geometry === 'box' ? 1 : b.geometry === 'pyramid' ? 1 : 0.75) * b.scale.z;
-
-            b.box.min.set(
-                b.position.x - halfWidth,
-                b.position.y - halfHeight,
-                b.position.z - halfDepth
-            );
-            b.box.max.set(
-                b.position.x + halfWidth,
-                b.position.y + halfHeight,
-                b.position.z + halfDepth
-            );
-
-            // Make collision more forgiving - shrink all building hitboxes significantly
-            // Reuse temp vectors to avoid garbage collection
-            b.box.getSize(tempVec3_1);
-            b.box.getCenter(tempVec3_2);
-            // Shrink collision box by 40% for pyramids, 30% for others (more forgiving)
-            const shrinkFactor = b.geometry === 'pyramid' ? 0.60 : 0.70;
-            tempVec3_1.multiplyScalar(shrinkFactor);
-            b.box.setFromCenterAndSize(tempVec3_2, tempVec3_1);
+            // Hit area that matches the building's visible shape (see setBuildingHitBox)
+            setBuildingHitBox(b, shipBox.min.y);
 
             // Track collision checks for debug metrics
             if (DEBUG_ENABLED) debugMetrics.performance.collisionChecks++;
@@ -4801,7 +5387,7 @@
                     const currentMiles = Math.floor(miles);
                     if (currentMiles > highScore) {
                         highScore = currentMiles;
-                        localStorage.setItem('paperPlaneHighScore', highScore.toString());
+                        try { localStorage.setItem('paperPlaneHighScore', highScore.toString()); } catch (e) {}
                     }
                 }
             }
@@ -5138,7 +5724,7 @@
                     if (distSq < ringRadiusSq) {
                         ring.userData.collected = true;
                         ring.userData.collectTime = Date.now(); // Track when collected
-                        const points = ring.userData.points || 25;
+                        const points = (ring.userData.points || 25) * weatherRingBonus(); // aurora doubles
                         score += points;
 
                         // Track ring hit for difficulty system (hidden)
@@ -5383,22 +5969,8 @@
                 // Skip inactive buildings or those too far away (prevents ghost collisions)
                 if (!building.active || building.position.z < -50 || building.position.z > 15) continue;
 
-                // Calculate bounding box manually for instanced mesh
-                // All geometries are centered, so half extents are the same in all directions
-                const halfWidth = (building.geometry === 'box' ? 1 : building.geometry === 'pyramid' ? 1 : 0.75) * building.scale.x;
-                const halfHeight = 2.5 * building.scale.y; // Geometry is 5 units tall, half is 2.5
-                const halfDepth = (building.geometry === 'box' ? 1 : building.geometry === 'pyramid' ? 1 : 0.75) * building.scale.z;
-
-                building.box.min.set(
-                    building.position.x - halfWidth,
-                    building.position.y - halfHeight,
-                    building.position.z - halfDepth
-                );
-                building.box.max.set(
-                    building.position.x + halfWidth,
-                    building.position.y + halfHeight,
-                    building.position.z + halfDepth
-                );
+                // Lasers hit the full visible shape at the laser's height
+                setBuildingHitBox(building, laser.position.y, 1);
 
                 // Check laser-building collision using tempBox
                 tempBox.setFromObject(laser);
@@ -5591,7 +6163,7 @@
         END BOSS SPAWNING TRIGGER */
 
         // Try to spawn shield pickup periodically if player needs it
-        if (Math.random() < 0.01) { // 1% chance per frame when conditions are met
+        if (Math.random() < 0.01 && !bossActive) { // 1% chance per frame when conditions are met
             trySpawnShieldPickup();
         }
 
@@ -5608,7 +6180,7 @@
         const windGustChance = isBreatherMoment ? 0.003 : (isHighIntensityPhase ? 0.0005 : 0);
 
         // Only spawn wind gusts after mile 15 AND if chance triggers
-        if (miles >= 15 && windGusts.length === 0 && Math.random() < windGustChance) {
+        if (miles >= 15 && windGusts.length === 0 && !bossActive && Math.random() < windGustChance) {
             // Breather: sometimes 2-3 gusts, High intensity: always just 1 (rare bonus)
             const gustCount = isBreatherMoment && Math.random() < 0.3 ? (Math.floor(Math.random() * 2) + 2) : 1;
 
@@ -5697,7 +6269,7 @@
         }
 
         // Checkpoint system - spawn gate at checkpoint
-        if (miles >= nextCheckpoint && gates.length === 0 && !checkpointActive) {
+        if (miles >= nextCheckpoint && gates.length === 0 && !checkpointActive && !bossActive) {
             createCheckpointGate();
         }
 
@@ -5729,7 +6301,12 @@
             }
         }
 
-        // Update Christmas snowflakes (seasonal)
+        // Weather and boss fights
+        updateWeather(deltaTime, speed);
+        maybeStartBoss(miles);
+        updateBossFight(deltaTime, speed);
+
+        // (old seasonal snowflakes: none are created any more)
         for (let i = 0; i < snowflakes.length; i++) {
             const snow = snowflakes[i];
 
@@ -6172,7 +6749,7 @@
                 // Collision ended - reset to normal
                 renderer.setClearColor(0x000000, 1);
                 terrainMat.color.setHex(0x00ffff);
-                wireMat.color.setHex(0x00ffff);
+                wireMat.color.setHex(PLANE_OUTLINE_COLOR);
             } else {
                 // Still flashing - use reusable color object
                 tempColor.setRGB(collisionFlash * 0.4, 0, 0);
@@ -6222,6 +6799,56 @@
 
         renderer.render(scene, camera);
     }
+
+    // --- SETTINGS SCREEN ---
+    const settingsOverlay = document.getElementById('settings-overlay');
+    const pixelFilterSlider = document.getElementById('pixel-filter-slider');
+    const pixelFilterValue = document.getElementById('pixel-filter-value');
+    let settingsOpener = null;
+
+    function syncPixelFilterSlider() {
+        const name = PIXEL_LEVEL_NAMES[pixelLevel];
+        pixelFilterSlider.value = String(pixelLevel);
+        pixelFilterSlider.setAttribute('aria-valuetext', name);
+        pixelFilterValue.textContent = name.toUpperCase();
+    }
+
+    function openSettings(e) {
+        settingsOpener = e && e.currentTarget;
+        syncPixelFilterSlider();
+        settingsOverlay.hidden = false;
+        pixelFilterSlider.focus();
+    }
+
+    function closeSettings() {
+        settingsOverlay.hidden = true;
+        if (settingsOpener) settingsOpener.focus();
+    }
+
+    document.querySelectorAll('.settings-open').forEach(btn => btn.addEventListener('click', openSettings));
+    document.getElementById('settings-back').addEventListener('click', closeSettings);
+    pixelFilterSlider.addEventListener('input', () => {
+        pixelLevel = Math.max(0, Math.min(2, parseInt(pixelFilterSlider.value, 10) || 0));
+        try { localStorage.setItem('paperPlanePixelFilter', PIXEL_LEVEL_NAMES[pixelLevel]); } catch (e) {}
+        applyPixelRatio();
+        syncPixelFilterSlider();
+        renderer.render(scene, camera);
+    });
+
+    // Assisted Mode toggle (takes effect immediately, even mid-run from the pause menu)
+    const assistedToggle = document.getElementById('assisted-toggle');
+    function syncAssistedToggle() {
+        assistedToggle.setAttribute('aria-checked', String(assistedMode));
+        assistedToggle.textContent = assistedMode ? 'ON' : 'OFF';
+    }
+    assistedToggle.addEventListener('click', () => {
+        assistedMode = !assistedMode;
+        try { localStorage.setItem('paperPlaneAssisted', assistedMode ? 'on' : 'off'); } catch (e) {}
+        if (assistedMode && leviathan.phase !== 'off') endBossFight(null); // no bosses in Assisted Mode
+        if (assistedMode && currentPhase === 'boss_gauntlet') phaseDuration = 0;
+        syncAssistedToggle();
+    });
+    syncAssistedToggle();
 
     // Render initial frozen frame for start screen background
     renderer.render(scene, camera);

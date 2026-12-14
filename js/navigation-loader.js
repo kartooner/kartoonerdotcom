@@ -1,3 +1,5 @@
+// For speed: the nav is baked into every page at build time. This wires up the
+// mobile menu, and only fetches navigation.html if a page is missing it.
 (function() {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', loadNavigation);

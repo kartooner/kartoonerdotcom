@@ -1,7 +1,5 @@
 .idea/workspace.xml
 /.idea
-/aiadvisor/js-min
-/aiadvisor/dist
 node_modules
 nul
 .claude/settings.local.json
@@ -10,7 +8,6 @@ experiments/paper-plane/screenshot.png
 # Manual backups - review and clean up every 30 days
 backups/
 DEV-GUIDE.md
-AGENTS.md
 
 # Playwright
 /test-results/
@@ -20,3 +17,6 @@ AGENTS.md
 /playwright/.auth/
 package-lock.json
 .claude/settings.local.json
+
+# Draft previews from stories marked Draft: true (local only)
+/drafts/

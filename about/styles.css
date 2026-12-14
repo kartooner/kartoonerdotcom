@@ -17,46 +17,107 @@
 }
 
 .avatar-column {
-    margin: var(--space-6) 0;
+    /* The h1 above already leaves --space-4; together that matches the --space-6 below */
+    margin: var(--space-2) 0 var(--space-6);
     display: flex;
     justify-content: center;
     align-self: center;
     width: 100%;
 }
 
+/* Two explicit columns, so both start on the same line (CSS columns let
+   Safari carry spacing across the break and push the second one down) */
 .bio-columns-flow {
-    column-count: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-8);
+    align-items: start;
     width: 100%;
     text-align: left;
 }
 
 .bio-columns-flow p {
-    break-inside: avoid;
     margin-bottom: var(--space-4);
     font-size: var(--text-base);
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     opacity: 0.9;
 }
 
 @media (max-width: 768px) {
     .bio-columns-flow {
-        column-count: 1;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bio-col + .bio-col {
+        margin-top: var(--space-3);
     }
 }
 
-.author-headshot {
+/* Wrapper carries the hand-drawn ring (::after), since an img can't have pseudo-elements */
+.headshot-sketch {
+    position: relative;
+    display: block;
     width: 100%;
     max-width: 280px;
-    height: auto;
+    line-height: 0; /* the progressive loader wraps the image in an inline-block */
     border-radius: 50%;
-    border: 4px solid var(--accent-color);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
-.author-headshot:hover {
+.headshot-sketch picture {
+    display: block;
+}
+
+/* Plooka's "circled outline": an accent line plus a lighter second pass at 45%,
+   drawn with the pen filters. It boils on hover. */
+.headshot-sketch::before,
+.headshot-sketch::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.headshot-sketch::after {
+    inset: 0;
+    border: 4px solid var(--accent-color);
+    filter: url(#pen-a);
+}
+
+.headshot-sketch::before {
+    inset: -7px -3px -2px -6px;
+    border: 2.5px solid var(--accent-color);
+    opacity: 0.45;
+    transform: rotate(-8deg);
+    filter: url(#pen-c);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .headshot-sketch:hover::after { animation: pen-boil 0.5s steps(1) infinite; }
+    .headshot-sketch:hover::before { animation: pen-boil 0.5s steps(1) infinite reverse; }
+}
+
+@keyframes pen-boil {
+    0% { filter: url(#pen-a); }
+    33% { filter: url(#pen-b); }
+    66% { filter: url(#pen-c); }
+}
+
+.headshot-sketch:hover {
     transform: scale(1.02);
+}
+
+.author-headshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.headshot-sketch:hover .author-headshot {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
@@ -64,17 +125,22 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
-[data-theme="light"] .author-headshot:hover {
+[data-theme="light"] .headshot-sketch:hover .author-headshot {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
 
 /* First bio paragraph uses display font */
+/* Plooka ticks flick out just above the opening line */
+.about-intro .intro-ticks {
+    margin: 0 0 var(--space-2) calc(-1 * var(--space-1));
+}
+
 .about-intro .intro-text {
     font-family: var(--font-secondary);
     font-size: var(--text-2xl);
     font-weight: normal;
     line-height: 1.3;
-    color: var(--heading-color);
+    color: var(--text-color);
     margin-bottom: var(--space-6);
     text-align: left;
     max-width: 900px;
@@ -83,18 +149,65 @@
 /* Remaining bio paragraphs */
 .bio-columns-flow p {
     font-size: var(--text-base);
-    line-height: 1.6;
+    line-height: var(--leading-relaxed);
     margin-bottom: var(--space-3);
     max-width: none;
     color: var(--text-color);
 }
 
-.bio-columns-flow p:last-child {
+.bio-col > p:last-child {
     margin-bottom: 0;
 }
 
+/* For fun: my signature, traced from pen on paper. It takes the text color. */
+.signature {
+    display: block;
+    width: 64px;
+    height: auto;
+    fill: var(--text-color);
+}
+
+/* Signing off the bio */
+.bio-columns-flow .signature {
+    margin-top: var(--space-3);
+}
+
+/* The signature draws itself, in the order Erik signs, once when it scrolls
+   into view and again on hover or tap (js/signature.js adds the classes). A mask of
+   pen strokes reveals the traced ink. Without JS or with reduced motion it
+   just sits there, fully drawn. */
+.signature #sig-ink path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 28;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.signature.is-waiting .signature-ink,
+.signature.is-drawing .signature-ink {
+    mask: url(#sig-ink);
+}
+
+/* One pen-length dash, parked just before the start of each stroke */
+.signature.is-waiting #sig-ink path,
+.signature.is-drawing #sig-ink path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.05;
+}
+
+.signature.is-drawing #sig-ink path {
+    animation: sig-draw var(--t) cubic-bezier(0.45, 0, 0.55, 1) var(--d) forwards;
+}
+
+@keyframes sig-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
 @media (max-width: 768px) {
-    .author-headshot {
+    .headshot-sketch {
         max-width: 220px;
     }
 
@@ -106,21 +219,141 @@
 /* Theme and seasonal text color overrides */
 [data-theme="dark"] .about-intro .intro-text,
 body[data-theme="dark"] .about-intro p:nth-of-type(1) {
-    color: var(--heading-color);
+    color: var(--text-color);
 }
 
 [data-theme="light"] .about-intro .intro-text,
 body[data-theme="light"] .about-intro p:nth-of-type(1) {
-    color: var(--heading-color);
+    color: var(--text-color);
 }
 
 /* Remove redundant typography styles */
 
+.erik-arcade-stand {
+    position: relative;
+    z-index: 1;
+    margin: var(--space-8) auto 0;
+}
+
+/* The horizon grounds the cabinet now, so its hatched shadow can sit back */
+.erik-arcade-stand::after {
+    opacity: 0.3;
+}
+
+/* A pen-drawn horizon behind the cabinet, a little above its feet: grounds it,
+   and closes the bio. The bottom margin makes up the lift. */
+.arcade-horizon {
+    --horizon-lift: 48px;
+    /* Tapers out at both ends instead of stopping short */
+    background: linear-gradient(to right, transparent, var(--rule-ink) 18%, var(--rule-ink) 82%, transparent);
+    width: 100%;
+    margin: calc(-1 * var(--horizon-lift)) auto calc(var(--space-8) + var(--horizon-lift) - 6px);
+}
+
 .erik-arcade {
-    display: block;
-    margin: var(--space-8) auto;
     width: 100px;
     height: auto;
+}
+
+/* Still here? The 1989 Turtles arcade game let four people play at once,
+   which felt like magic then. The Turtles themselves started in 1984 as a
+   black and white comic two friends published on their own. */
+
+/* The cabinet left on: hover (or tap) and the screen blooms, and its light
+   catches the rim of Erik's hair and face. Two layers cut to the art's own
+   pixels (masks in /assets/images/arcade), lit in the art's own screen and
+   rim colors. Left running, the light slowly rises and falls.
+   .arcade-light fades the whole glow in and out; the pulse runs inside it,
+   so turning it on or off is always a smooth fade, never a snap. With
+   reduced motion the light still comes on, steady, with no fade or pulse. */
+.erik-arcade-stand {
+    --arcade-screen: rgb(19, 196, 217);
+    --arcade-screen-lit: rgb(190, 250, 255);
+    --arcade-rim-lit: rgb(255, 246, 190);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.arcade-light,
+.arcade-bloom,
+.arcade-rim,
+.arcade-screen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.arcade-light {
+    opacity: 0;
+}
+
+/* The glow sits on the wrapper so it spreads past the screen's edge,
+   over the bezel and onto Erik */
+.arcade-bloom {
+    filter: drop-shadow(0 0 4px var(--arcade-screen)) drop-shadow(0 0 10px rgba(19, 196, 217, 0.6));
+}
+
+.arcade-screen {
+    background: radial-gradient(ellipse at 52% 35%, var(--arcade-screen-lit) 0, rgba(120, 235, 250, 0.85) 60%, var(--arcade-screen) 100%);
+    -webkit-mask: url("/assets/images/arcade/erik-arcade-screen.png") 0 0 / 100% 100% no-repeat;
+    mask: url("/assets/images/arcade/erik-arcade-screen.png") 0 0 / 100% 100% no-repeat;
+}
+
+.arcade-rim {
+    background: var(--arcade-rim-lit);
+    filter: drop-shadow(0 0 2px rgba(255, 219, 54, 0.9));
+    -webkit-mask: url("/assets/images/arcade/erik-arcade-rim.png") 0 0 / 100% 100% no-repeat;
+    mask: url("/assets/images/arcade/erik-arcade-rim.png") 0 0 / 100% 100% no-repeat;
+}
+
+/* On: mouse hover, or a tap (about.js toggles .is-lit) */
+.erik-arcade-stand.is-lit .arcade-light {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .erik-arcade-stand:hover .arcade-light {
+        opacity: 1;
+    }
+}
+
+/* A touch softer on dark paper, like the cabinet image itself */
+[data-theme="dark"] .erik-arcade-stand.is-lit .arcade-light {
+    opacity: 0.9;
+}
+
+@media (hover: hover) {
+    [data-theme="dark"] .erik-arcade-stand:hover .arcade-light {
+        opacity: 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .arcade-light {
+        transition: opacity 0.5s ease-in-out;
+    }
+
+    /* Screen and rim rise and fall together, gently: nothing flashes.
+       Paused while the light is off, so it costs nothing. */
+    .arcade-bloom,
+    .arcade-rim {
+        animation: arcade-glow 2.6s ease-in-out infinite;
+        animation-play-state: paused;
+    }
+
+    .erik-arcade-stand.is-lit :is(.arcade-bloom, .arcade-rim) {
+        animation-play-state: running;
+    }
+
+    @media (hover: hover) {
+        .erik-arcade-stand:hover :is(.arcade-bloom, .arcade-rim) {
+            animation-play-state: running;
+        }
+    }
+}
+
+@keyframes arcade-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }
 
 .reading-section,
@@ -129,11 +362,65 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     margin-bottom: var(--space-8);
 }
 
-.currently-reading {
-    margin-top: var(--space-8);
-    padding: 0;
-    background: none;
-    border-radius: 0;
+/* Closing sketch: the Viking egg and its line of lettering from Erik's sketchbook,
+   oversized, a faint texture over the bottom of the page and into the footer.
+   --sketch-w is the lettering's width; the egg stands just left of it. */
+main:has(> .about-sketch) {
+    --sketch-w: clamp(340px, 60vw, 700px);
+    position: relative;
+    padding-bottom: var(--space-8);
+}
+
+.about-sketch,
+.about-sketch-egg {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--text-color);
+    opacity: 0.1;
+}
+
+.about-sketch {
+    right: calc(50% - 50vw + 3vw);
+    bottom: 0;
+    width: var(--sketch-w);
+    aspect-ratio: 763 / 445;
+    transform: translateY(70%);
+    -webkit-mask: url("../assets/images/marks/about-lettering.webp") 0 0 / contain no-repeat;
+    mask: url("../assets/images/marks/about-lettering.webp") 0 0 / contain no-repeat;
+}
+
+/* The egg only shows on wider screens, standing left of the line */
+.about-sketch-egg {
+    display: none;
+    height: clamp(160px, 20vw, 250px);
+    aspect-ratio: 524 / 500;
+    -webkit-mask: url("../assets/images/marks/about-egg.webp") 0 0 / contain no-repeat;
+    mask: url("../assets/images/marks/about-egg.webp") 0 0 / contain no-repeat;
+}
+
+[data-theme="dark"] .about-sketch,
+[data-theme="dark"] .about-sketch-egg {
+    opacity: 0.12;
+}
+
+/* Tablets and up: more room under the movies so the line reads clear of the cards,
+   and the egg stands on the footer edge at the left, the line on the right */
+@media (min-width: 640px) {
+    main:has(> .about-sketch) {
+        --sketch-w: clamp(340px, 60vw, 760px);
+        padding-bottom: calc(var(--space-12) + var(--space-8));
+    }
+
+    .about-sketch {
+        transform: translateY(65%);
+    }
+
+    .about-sketch-egg {
+        display: block;
+        left: 0;
+        bottom: calc(-1 * var(--space-4));
+    }
 }
 
 .logo {
@@ -143,30 +430,25 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     color: var(--accent-color);
 }
 
-.career-timeline {
-    margin-top: var(--space-8);
-    padding-top: 0;
-}
-
-.career-timeline h2,
 .reading-section h2,
 .animate-fade-in.recently-watched h2 {
     font-size: var(--text-lg);
     letter-spacing: 0.05em;
     color: var(--accent-color);
-    margin-bottom: var(--space-4);
-    border-bottom: 2px solid rgba(var(--accent-rgb), 0.15);
-    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-1);
+    position: relative;
     display: block;
     font-weight: 700;
 }
 
-.timeline-intro,
+/* Section rhythm on this page: heading, 8px, intro line, 24px, content.
+   With no intro (the book), the heading sits 16px above the content. */
 .section-intro {
     color: var(--skills-color);
     font-size: var(--text-sm);
-    line-height: 1.6;
-    margin-bottom: var(--space-4);
+    line-height: var(--leading-relaxed);
+    margin-top: 0;
+    margin-bottom: var(--space-3);
     max-width: 65ch;
 }
 
@@ -182,112 +464,321 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     color: var(--accent-color);
 }
 
-.book-entry {
+/* Currently reading: one book, given room. It sits on the page's one
+   .sketch-band so it reads as a pause between the lists around it. The band
+   starts --band-drop below the section's top, so the cover, set down at a
+   slight angle like a book on a table, rises out over its edge. The text
+   starts inside the band. */
+.currently-reading {
+    --band-drop: 5rem;
+    margin-top: var(--space-8);
+    padding: 0 0 var(--space-8);
+    background: none;
+    border-radius: 0;
+}
+
+.currently-reading::after {
+    top: var(--band-drop);
+}
+
+.book-feature {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--space-3);
-    align-items: start;
-    margin-bottom: var(--space-4);
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-areas:
+        "art label"
+        "art info";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    max-width: 52rem;
+}
+
+.book-feature > h2 {
+    grid-area: label;
+    padding-top: calc(var(--band-drop) + var(--space-6));
+    margin-bottom: var(--space-2);
+}
+
+/* A little guy holding the cover up over his head. The drawing is two
+   masks, like .sketch-texture but full strength: his ink on top, and under
+   it a fill in the page color so his fingers sit in front of the cover. The
+   cover's place is the board he drew, as a share of the drawing. */
+.book-art {
+    grid-area: art;
+    position: relative;
+    aspect-ratio: 520 / 915;
+}
+
+.book-art picture {
+    display: block;
+    position: absolute;
+    left: 14.6%;
+    top: 1.1%;
+    width: 75%;
+    height: 62.1%;
 }
 
 .book-cover {
-    width: 150px;
-    height: auto;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    border-radius: 2px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
 }
 
-.book-cover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+[data-theme="dark"] .book-cover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
-[data-theme="light"] .book-cover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+.book-buddy {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 }
 
-[data-theme="light"] .book-cover:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+.book-buddy::before,
+.book-buddy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--buddy) 0 0 / 100% 100% no-repeat;
+    mask: var(--buddy) 0 0 / 100% 100% no-repeat;
 }
 
-.book-info h3 {
-    font-size: var(--text-2xl);
-    font-weight: 600;
-    line-height: 1.1;
-    margin-bottom: var(--space-1);
-    color: var(--heading-color);
+.book-buddy::before {
+    --buddy: url("/assets/images/marks/sketch-reader-fill.webp");
+    /* Paper plus the band's tint, so his fingers match what's around them */
+    background: linear-gradient(rgba(var(--accent-rgb), 0.06), rgba(var(--accent-rgb), 0.06)), var(--bg-color);
+}
+
+[data-theme="dark"] .book-buddy::before {
+    background: linear-gradient(rgba(var(--accent-rgb), 0.09), rgba(var(--accent-rgb), 0.09)), var(--bg-color);
+}
+
+.book-buddy::after {
+    --buddy: url("/assets/images/marks/sketch-reader.webp");
+    background: var(--text-color);
+}
+
+.book-feature .book-info {
+    grid-area: info;
+}
+
+.book-feature .book-title {
     font-family: var(--font-secondary);
+    font-size: var(--text-4xl);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 var(--space-2);
 }
 
-.book-info h3 a {
-    color: var(--heading-color);
-    text-decoration: underline;
+.book-feature .book-title a {
+    color: var(--text-color);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
 }
 
-.book-info h3 a:hover {
+.book-feature .book-title a:hover {
     color: var(--accent-color);
 }
 
-.book-author {
-    font-size: var(--text-sm);
-    color: var(--skills-color);
-    opacity: 1;
-    margin-top: 0;
-    margin-bottom: var(--space-6);
-    font-style: normal;
+.book-feature .book-author {
+    font-size: var(--text-lg);
     font-weight: 500;
-    line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.book-info>p:not(.book-author) {
-    margin-top: 0;
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    margin-bottom: 0;
-    opacity: 0.8;
     color: var(--skills-color);
+    margin: 0 0 var(--space-4);
 }
 
-.books-callout {
-    margin-top: var(--space-3);
-    font-size: var(--text-xs);
-}
-
-.books-callout p {
-    margin-bottom: 0;
+.book-feature .book-note {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
     color: var(--text-color);
+    max-width: 46ch;
+    margin: 0 0 var(--space-4);
 }
 
-.books-callout a {
+.book-feature .book-more {
+    font-size: var(--text-sm);
+    color: var(--skills-color);
+    margin: 0;
+}
+
+.book-feature .book-more a {
     font-weight: 700;
     color: var(--accent-color);
     text-decoration: underline;
 }
 
-.books-callout a:hover {
-    color: var(--secondary-color);
+.book-feature .book-more a:hover {
+    color: var(--text-color);
 }
 
 @media (max-width: 768px) {
-    .book-entry {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
+    /* Stacked: the cover leads and hangs over the band's top edge */
+    .currently-reading {
+        --band-drop: 6rem;
     }
 
-    .book-cover {
-        max-width: 200px;
-        margin: 0 auto;
+    .book-feature {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas:
+            "art"
+            "label"
+            "info";
+    }
+
+    .book-feature > h2 {
+        padding-top: var(--space-4);
+    }
+
+    .book-art {
+        width: 190px;
+        justify-self: center;
+    }
+
+    .book-feature .book-title {
+        font-size: var(--text-3xl);
     }
 }
 
+/* Movies: posters set down flat with a pen line around them, and the
+   title, a short preview of the review and drawn stars underneath. The
+   poster and title link to the full review on Letterboxd. */
 .reviews-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-4);
-    margin-top: var(--space-4);
+    margin: 0;
+    padding: 0;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+/* Pinned to the bottom, so a row of stars lines up however long each preview is */
+.review-card .review-stars {
+    margin-top: auto;
+    padding-top: var(--space-1);
+}
+
+.review-card a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+/* The title already says where the link goes */
+.review-card a[target="_blank"]::after {
+    content: none;
+}
+
+.review-poster {
+    --sketch-line: var(--sketch-ink);
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    border-radius: 3px;
+    background: rgba(var(--accent-rgb), 0.08);
+}
+
+/* For the drawn look: a pen line around each poster instead of a shadow.
+   Accent on hover, like the other links. */
+.review-poster::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 2px solid var(--sketch-line);
+    border-radius: 5px;
+    filter: url(#sketch-outline);
+    pointer-events: none;
+}
+
+.review-card a:hover .review-poster {
+    --sketch-line: var(--accent-color);
+}
+
+.review-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    border-radius: inherit;
+}
+
+.review-title {
+    font-family: var(--font-secondary);
+    font-size: var(--text-lg);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.review-card a:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+.review-card a:hover .review-title {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* A taste of what I wrote: the first sentence, four lines at most. The full review is one
+   click away on Letterboxd. */
+.review-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--skills-color);
+}
+
+.review-stars {
+    display: flex;
+    gap: 2px;
+    color: var(--letterboxd-green);
+}
+
+.review-stars svg {
+    width: 20px;
+    height: 20px;
+    overflow: visible;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+}
+
+/* Hand-placed: each star sits at its own small angle, with the site's pen wobble */
+.review-stars path {
+    filter: url(#sketch-outline);
+}
+
+.review-stars svg:nth-child(5n+1) { transform: rotate(-6deg); }
+.review-stars svg:nth-child(5n+2) { transform: rotate(4deg) translateY(-1px); }
+.review-stars svg:nth-child(5n+3) { transform: rotate(-2deg); }
+.review-stars svg:nth-child(5n+4) { transform: rotate(7deg) translateY(1px); }
+.review-stars svg:nth-child(5n+5) { transform: rotate(-4deg); }
+
+.review-stars .star-rest {
+    fill: none;
+    opacity: 0.45;
+}
+
+.reviews-cta {
+    grid-column: 1 / -1;
+    margin: 0;
 }
 
 .reviews-loading {
@@ -298,171 +789,106 @@ body[data-theme="light"] .about-intro p:nth-of-type(1) {
     font-size: var(--text-base);
 }
 
-.timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-    padding-left: 1rem;
-    border-left: 2px solid rgba(var(--accent-rgb), 0.3);
-}
-
-.timeline-item {
-    display: flex;
-    gap: 1rem;
-    padding: 0.75rem 0 0.75rem 1rem;
-    position: relative;
-}
-
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -1.55rem;
-    top: 1rem;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bg-color);
-    border: 2px solid var(--accent-color);
-}
-
-.timeline-item.current::before {
-    background: var(--accent-color);
-}
-
-.timeline-item.personal::before {
-    border-style: dashed;
-}
-
-.timeline-item.personal .timeline-role {
-    font-style: italic;
-}
-
-.timeline-year {
-    font-family: var(--font-secondary);
-    font-size: 1rem;
-    color: var(--accent-color);
-    min-width: 80px;
-    font-weight: 600;
-}
-
-.timeline-role {
-    color: var(--text-color);
-    font-size: 0.95rem;
-    line-height: 1.4;
-}
-
-.timeline-company,
-a.timeline-company {
-    color: var(--skills-color);
-    text-decoration: underline;
-}
-
-a.timeline-company:hover {
-    color: var(--accent-color);
-}
-
-@media (max-width: 500px) {
-    .timeline-item {
-        flex-direction: column;
-        gap: 0.25rem;
-    }
-
-    .timeline-year {
-        min-width: auto;
-    }
-}
-
-/* Recent Writing Section */
+/* Recent writing: plain section like the others, no box */
 .recent-writing-section {
     margin-top: var(--space-8);
-    padding: var(--space-6);
-    background: rgba(var(--accent-rgb), 0.04);
-    border-radius: 12px;
 }
 
 .recent-writing-section h2 {
     font-size: var(--text-lg);
     letter-spacing: 0.05em;
     color: var(--accent-color);
-    margin-bottom: var(--space-4);
-    border-bottom: 2px solid rgba(var(--accent-rgb), 0.15);
-    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-1);
+    position: relative;
     display: block;
     font-weight: 700;
     margin-top: 0;
 }
 
-.writing-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
-    margin-top: var(--space-4);
+/* Recent writing: a short dated list, like the journal index. Date, title,
+   and a chip for where it lives. No excerpts: the title is enough. */
+/* Full width (lists are capped at 70ch site-wide), so the chips end on the
+   arcade horizon line above */
+.writing-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: none;
 }
 
-.writing-column {
-    display: flex;
-    flex-direction: column;
+.writing-row {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    grid-template-areas: "date title source";
+    column-gap: var(--space-4);
+    align-items: baseline;
+    padding: var(--space-3) 0;
+    margin: 0;
+}
+
+.writing-row:first-child {
+    padding-top: 0;
+}
+
+.writing-row + .writing-row {
+    border-top: 1px dashed var(--rule-ink);
+}
+
+/* The script fills the container; its children join the row's grid */
+.writing-container {
+    display: contents;
+}
+
+.writing-date {
+    grid-area: date;
+    font-family: var(--font-secondary);
+    font-size: var(--text-base);
+    color: var(--text-color);
+}
+
+.writing-title {
+    grid-area: title;
+    font-family: var(--font-secondary);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.writing-title a {
+    color: var(--text-color);
+    text-decoration: underline;
+}
+
+.writing-title a:hover {
+    color: var(--accent-color);
 }
 
 .writing-source {
-    display: inline-block;
-    width: fit-content;
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    background: rgba(var(--accent-rgb), 0.15);
-    color: var(--accent-color);
-    border-radius: 12px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-bottom: var(--space-3);
-    text-transform: uppercase;
+    grid-area: source;
+    justify-self: start;
 }
 
-.writing-container {
-    flex: 1;
+.writing-row .article-loading {
+    grid-column: 1 / -1;
+    min-height: 0;
+    padding: var(--space-2);
 }
 
-.article-entry {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+.writing-row .spinner {
+    width: 24px;
+    height: 24px;
+    margin: 0 auto;
 }
 
-.article-info h3 {
-    font-family: var(--font-secondary);
-    font-size: var(--text-xl);
-    font-weight: 500;
-    line-height: 1.2;
-    margin-bottom: var(--space-2);
-    color: var(--heading-color);
-}
-
-.article-info h3 a {
-    color: var(--heading-color);
-    text-decoration: underline;
-    transition: color 0.3s ease;
-}
-
-.article-info h3 a:hover {
-    color: var(--accent-color);
-}
-
-.article-meta {
-    font-size: var(--text-sm);
-    font-weight: 500;
-    color: var(--accent-color);
-    opacity: 0.9;
-    letter-spacing: 0.02em;
-    margin-bottom: var(--space-2);
-}
-
-.article-excerpt {
-    font-size: var(--text-base);
-    line-height: 1.6;
-    color: var(--text-color);
-    opacity: 0.9;
-    margin-bottom: var(--space-2);
+@media (max-width: 600px) {
+    .writing-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "date source"
+            "title title";
+        row-gap: var(--space-1);
+    }
 }
 
 .article-categories {
@@ -475,10 +901,23 @@ a.timeline-company:hover {
 .category-tag {
     font-size: var(--text-xs);
     padding: 4px 12px;
-    background: rgba(var(--accent-rgb), 0.1);
-    border: 1px solid rgba(var(--accent-rgb), 0.2);
     border-radius: 12px;
     color: var(--accent-color);
+    position: relative;
+    isolation: isolate;
+}
+
+/* Hand-drawn chip */
+.category-tag::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(var(--accent-rgb), 0.1);
+    border: 1.5px solid rgba(var(--accent-rgb), 0.35);
+    border-radius: inherit;
+    filter: url(#sketch-outline);
+    pointer-events: none;
 }
 
 .article-loading {
@@ -490,13 +929,9 @@ a.timeline-company:hover {
 }
 
 @media (max-width: 768px) {
-    .writing-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-8);
-    }
-
     .reviews-grid {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-6);
     }
 }
 

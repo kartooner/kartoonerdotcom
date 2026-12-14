@@ -37,13 +37,41 @@ test.describe('About page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('About me');
   });
 
-  test('shows career timeline section', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'The journey so far' })).toBeVisible();
+  test('shows recent writing section', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Recent writing' })).toBeVisible();
   });
 
   test('avatar image loads', async ({ page }) => {
     const avatar = page.getByAltText('Erik Sagen headshot');
     await expect(avatar).toBeVisible();
+  });
+});
+
+// --- Projects page ---
+test.describe('Projects page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/projects/');
+  });
+
+  test('has correct title', async ({ page }) => {
+    await expect(page).toHaveTitle(/Projects - Erik Sagen/);
+  });
+
+  test('shows Projects heading', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Projects');
+  });
+
+  test('lists Viking and the games', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Viking', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Games', exact: true })).toBeVisible();
+  });
+
+  test('is in the main nav', async ({ page }) => {
+    await expect(page.locator('.nav-links a[data-nav="projects"]')).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('skip link is present', async ({ page }) => {
+    await expect(page.locator('.skip-link')).toBeAttached();
   });
 });
 

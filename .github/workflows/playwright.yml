@@ -4,10 +4,15 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+# A newer push cancels the older run on the same branch, so stuck runs don't pile up.
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    timeout-minutes: 60
-    runs-on: ubuntu-latest
+    # A normal run takes a few minutes (more when the browsers aren't cached yet); anything past 15 is hung.
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -15,10 +20,33 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+    - name: Check the style guide matches the CSS
+      run: npm run check:style
+    - name: Check the one-file AI context is current
+      run: npm run check:ai-context
+    # CI tests Chromium and WebKit (Safari's engine). Firefox and Edge stay in the config for local runs.
+    # The browsers are cached by Playwright version; a download that stalls is cut off and tried again.
+    - name: Get the Playwright version
+      id: pw
+      run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+    - name: Cache Playwright browsers
+      id: pw-cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
+    - name: Install Playwright browsers
+      if: steps.pw-cache.outputs.cache-hit != 'true'
+      run: |
+        for try in 1 2; do
+          timeout 240 npx playwright install chromium webkit && exit 0
+          echo "Browser download stalled or failed (try $try), trying again"
+        done
+        exit 1
+    - name: Install the browsers' system libraries
+      run: timeout 300 npx playwright install-deps chromium webkit
     - name: Run Playwright tests
-      run: npx playwright test
+      run: npx playwright test --project=chromium --project=webkit
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:

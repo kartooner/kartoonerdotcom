@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <title>Privacy - Erik Sagen</title>
+    <meta name="description" content="What kartooner.com and its games collect (very little), and why.">
+
+    <link rel="preload" href="/assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link id="pixelify-font" href="/css/pixelify.css" rel="stylesheet" disabled>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" id="seasonal-themes" href="/css/seasonal-themes.css">
+    <script src="/js/seasonal-loader.js"></script>
+
+    <meta property="og:title" content="Privacy - Erik Sagen">
+    <meta property="og:description" content="What kartooner.com and its games collect (very little), and why.">
+    <meta property="og:image" content="https://kartooner.com/assets/images/og-preview.png">
+    <meta property="og:url" content="https://kartooner.com/privacy">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy - Erik Sagen">
+    <meta name="twitter:description" content="What kartooner.com and its games collect (very little), and why.">
+    <meta name="twitter:image" content="https://kartooner.com/assets/images/og-preview.png">
+
+    <style>
+        /* A plain reading page: one readable column, the site's own type. */
+        .privacy { max-width: 42rem; margin: 0 auto; padding-block: 0 var(--space-8); }
+        .privacy .short { font-size: var(--text-lg); line-height: var(--leading-relaxed); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-6); }
+        .privacy h2 { margin-top: var(--space-6); }
+        .privacy p, .privacy li { line-height: var(--leading-relaxed); }
+        .privacy ul { padding-left: 1.25rem; margin: 0 0 var(--space-3); }
+        .privacy li { margin-bottom: var(--space-1); }
+        .privacy a { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    </style>
+</head>
+
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- partial:navigation (generated from partials/, edit there and run npm run build) -->
+    <!-- For accessibility: the link to the page you're on gets aria-current="page"
+         (baked in by scripts/build-partials.js), so screen readers say where you are. -->
+    <nav class="persistent-nav" aria-label="Site navigation">
+        <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="site-nav-links">
+            <span class="menu-text">Menu</span>
+        </button>
+
+        <div class="nav-links" id="site-nav-links">
+            <button class="mobile-close-button" aria-label="Close menu">
+                <span class="close-text">×</span>
+            </button>
+            <a href="/" data-nav="home">Home</a>
+            <a href="/about" data-nav="about">About</a>
+            <a href="/projects" data-nav="projects">Projects</a>
+            <a href="/journal" data-nav="journal">Journal</a>
+            <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
+            <a href="/contact" data-nav="contact">Contact</a>
+        </div>
+    </nav>
+    <!-- /partial:navigation -->
+
+    <!-- partial:theme-toggle (generated from partials/, edit there and run npm run build) -->
+    <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
+    <!-- For accessibility: the icon is decoration, so it's hidden; the words say what the button does. -->
+    <button id="theme-toggle" class="theme-toggle">
+        <span class="theme-toggle-icon" aria-hidden="true">
+            <svg class="icon icon-moon" viewBox="0 0 384 512" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 512 512" focusable="false"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
+        </span>
+        <span class="sr-only">Switch to </span><span class="theme-toggle-text">Dark mode</span>
+    </button>
+    <!-- /partial:theme-toggle -->
+
+    <div class="container">
+        <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
+            <article class="privacy">
+                <header class="page-header">
+                    <h1>Privacy</h1>
+                    <p>Last updated December 11, 2026</p>
+                </header>
+
+                <p class="short sketch-fill"><strong>The short version:</strong> I don't sell or share anything about you. The games don't collect anything about you. If you send feedback, I get your message and your device type. This site counts visits without cookies, and if you write to me, I use your email only to reply.</p>
+
+                <h2 class="section-heading">This website</h2>
+                <p>kartooner.com counts visits with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, a simple, privacy-friendly counter. It doesn't use cookies or follow you around the web. For each visit it records the page, the site that sent you, your browser and screen size, and your country. Your IP address is used to work out the country and isn't stored.</p>
+                <p>The site is hosted on GitHub Pages, so <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> keeps the usual server logs, which include IP addresses. Some pages load fonts or code from Google Fonts, cdnjs, unpkg or jsDelivr. Like any web request, those services see your IP address and browser. I don't get any of that.</p>
+
+                <h2 class="section-heading">The contact form</h2>
+                <p>When you use the <a href="/contact">contact form</a>, your name, email and message are sent to me through <a href="https://web3forms.com/privacy">Web3Forms</a>. I use them only to reply. Ask, and I'll delete our messages.</p>
+
+                <h2 class="section-heading">Games and experiments</h2>
+                <p>Boop! and the other games here save your progress and settings (things like your best depth, a saved run, sound and dark mode) in your browser's storage, on your device. That stays on your device and is never sent to me. Clearing this site's data in your browser removes it.</p>
+                <p>If you turn on Tilt in Boop!, the game reads your phone's motion sensor to tip the water. That reading stays on your phone and is never saved or sent anywhere.</p>
+
+                <h2 class="section-heading">Plooka! for iPhone and iPad</h2>
+                <p>Plooka! collects no data. There are no accounts, no ads, no analytics and no tracking. Your progress and settings are saved on your device. If you turn on Tilt, the motion sensor is read on your device only. The Feedback link opens a form on this site in your browser. If you send it, your message, your email (only if you add one), the app version and your device type and screen size come to me through Web3Forms, the same as the contact form.</p>
+
+                <h2 class="section-heading">Children</h2>
+                <p>The games are made to be fine for all ages, and they don't collect anything from anyone, kids included.</p>
+
+                <h2 class="section-heading">Questions</h2>
+                <p>If you have a question about any of this, or want something deleted, <a href="/contact">get in touch</a>. If this page changes, the date at the top will too.</p>
+            </article>
+        </main>
+    </div>
+
+    <!-- partial:footer (generated from partials/, edit there and run npm run build) -->
+    <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
+        <div class="footer-content">
+            <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
+            <div class="footer-icon">
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="/thanks">Special thanks</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="https://github.com/kartooner/kartoonerdotcom?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            </ul>
+
+            <!-- Fun fact: birds are living dinosaurs. So technically I keep a small flock of them. -->
+            <p class="changelog">&copy; <span id="current-year">2026</span> Erik Sagen. Made in Rochester, NY.</p>
+
+            <!-- For the drawn look: social glyphs drawn by hand to match the webring arrows.
+                 For accessibility: each one's name is there for screen readers. -->
+            <div class="social-icons" role="navigation" aria-label="Social media links">
+                <a href="https://bsky.app/profile/kartooner.bsky.social" target="_blank" rel="noopener noreferrer" class="social-icon bluesky">
+                    <span class="sr-only">Bluesky</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 11.6Q8.5 5.6 4.6 4.4Q2.6 4.1 3.2 7.6Q3.6 11.4 7.4 12.3Q9.8 12.6 11.8 12.1M12 11.6Q15.6 5.4 19.5 4.3Q21.5 4 20.8 7.8Q20.4 11.2 16.7 12.2Q14.2 12.7 12.2 12.1M11.6 12.6Q7.8 13 6.4 15.4Q5.6 18.6 8.3 19.6Q10.6 19.8 11.9 15.1M12.3 12.6Q16.1 13 17.6 15.3Q18.4 18.4 15.8 19.5Q13.4 19.9 12.1 15.2"/><path d="M4.4 6.1Q4.8 10.3 8.6 11.4M19.6 6.2Q19.3 10.1 15.6 11.4" stroke-width="1" stroke-opacity="0.5"/></svg>
+                </a>
+                <a href="https://www.threads.net/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon threads">
+                    <span class="sr-only">Threads</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 11.3Q15.2 8.6 12.4 8.7Q9.3 8.9 9.2 12.2Q9.4 15.1 12.2 15.1Q15.3 14.9 15.4 11.3Q15.6 16.4 18.4 15.6Q20.6 14.6 20.2 11.1Q19.6 4.6 12.3 4.2Q4.4 4.3 3.9 12.1Q4.2 19.8 12.1 20Q15.2 19.9 17.4 18.6"/><path d="M5.3 9.4Q7 5.6 11.6 5.3" stroke-width="1" stroke-opacity="0.5"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/eriksagen" target="_blank" rel="noopener noreferrer" class="social-icon linkedin">
+                    <span class="sr-only">LinkedIn</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.6 4.4Q12.4 3.6 19.4 4.9Q20.1 11.6 19.3 19.6Q12.1 20.4 4.6 19.4Q3.9 12.2 4.8 5.6Q5 4.6 6.4 4.3"/><path d="M6 6.2Q11.8 5.2 18.6 6.4" stroke-width="1" stroke-opacity="0.5"/><path d="M8.3 10.9Q8.1 13.8 8.4 16.7M11.5 16.8Q11.3 13.6 11.6 10.9M11.6 13.3Q12.7 10.9 14.7 11Q16.5 11.3 16.4 13.6Q16.5 15.3 16.3 16.8"/><circle cx="8.3" cy="8.2" r="1.3" class="pip"/></svg>
+                </a>
+                <a href="https://medium.com/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon medium">
+                    <span class="sr-only">Medium</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 7.1Q11.9 7.2 12 12.1Q11.8 17 7 16.9Q2.2 16.8 2.1 11.9Q2.3 7.4 7.8 7.1M15.6 7.4Q17.8 7.6 17.9 12Q17.7 16.6 15.4 16.6Q13.3 16.4 13.2 11.9Q13.4 7.6 16 7.5M20.6 8Q21.5 8.2 21.5 12Q21.4 16 20.6 16Q19.8 15.8 19.8 12Q19.9 8.3 20.9 8.1"/><path d="M3.4 10.2Q4.3 8.2 6.6 8" stroke-width="1" stroke-opacity="0.5"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- For the drawn look: the pen filter. Noise (feTurbulence) nudges every pixel a little
+             (feDisplacementMap), so anything with filter: url(#sketch-outline) gets a wobbly edge. -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="w"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain"/>
+                <feDisplacementMap in="w" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </svg>
+    </footer>
+    <!-- /partial:footer -->
+    <script src="/js/navigation-loader.js"></script>
+    <script src="/js/theme-toggle-loader.js"></script>
+    <script src="/js/footer-loader.js"></script>
+    <script src="/js/app.min.js"></script>
+    <!-- partial:analytics (generated from partials/, edit there and run npm run build) -->
+    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <!-- /partial:analytics -->
+</body>
+
+</html>

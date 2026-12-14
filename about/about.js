@@ -69,5 +69,15 @@
     } else {
         init();
     }
+
+    // The arcade cabinet lights up on hover (CSS). Touch screens have no hover,
+    // so a tap turns it on and another tap turns it off.
+    var cabinet = document.querySelector('.erik-arcade-stand');
+    if (cabinet) {
+        cabinet.addEventListener('pointerup', function (event) {
+            if (event.pointerType === 'mouse') return;
+            cabinet.classList.toggle('is-lit');
+        });
+    }
 })();
 

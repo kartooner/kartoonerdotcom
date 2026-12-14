@@ -1,3 +1,7 @@
+/* For fun: the site changes with the seasons. A season swaps the same color
+   variables the themes use, plus a few small touches like the lights.
+   Add ?theme=christmas (or fall, spring, summer, newyear) to any page. */
+
 /* ==========================================
    Seasonal Themes - Consolidated
    All seasonal theme styles in one file
@@ -101,7 +105,7 @@
 }
 
 [data-fall="true"][data-theme="light"] .nav-links a.current::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23d9541e' stroke-width='3' fill='none' opacity='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23bf4a1a' stroke-width='3' fill='none' opacity='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .footer-icon .icon-pumpkin {
@@ -171,20 +175,37 @@
 
 [data-christmas="true"] .doodle-lines { display: none; }
 
+/* For a steady page: the lights arrive after the first paint
+   (seasonal-loader.js). Their room is reserved under the nav from the
+   start, so nothing jumps when they do:
+   84px tall, pulled 3.5rem up, 1rem below = 84px - 2.5rem of extra room.
+   The nav's 3rem bottom margin grows by that, and the lights' top margin
+   shrinks by the same amount, since the two margins collapse together. */
+[data-christmas="true"] .persistent-nav {
+    margin-bottom: calc(3rem + 84px - 2.5rem);
+}
+
 [data-christmas="true"] .christmas-lights {
     position: relative;
     width: 100%;
     height: 84px;
-    margin: -3.5rem 0 1rem 0;
+    margin: calc(-3.5rem - (84px - 2.5rem)) 0 1rem 0;
     pointer-events: none;
     z-index: 1;
     opacity: 1;
+}
+
+/* Entry pages: keep the fixed "Jump to section" box clear of the lights */
+@media (min-width: 1025px) {
+    [data-christmas="true"] .table-of-contents { top: 10rem; }
 }
 
 [data-christmas="true"] .christmas-lights svg { width: 100%; height: 100%; }
 [data-christmas="true"] .lightrope { stroke: #000; stroke-width: 2; fill: none; }
 [data-christmas="true"] .light { fill: #ffffff; }
 [data-christmas="true"] .light-fixture { fill: #444; }
+[data-christmas="true"][data-theme="dark"] .lightrope { stroke: #8a8f98; }
+[data-christmas="true"][data-theme="dark"] .light-fixture { fill: #8a8f98; }
 
 [data-christmas="true"] .bulb-red { fill: #e74c3c; }
 [data-christmas="true"] .bulb-green { fill: #2ecc71; }
@@ -198,21 +219,45 @@
 [data-christmas="true"][data-theme="light"] .bulb-white { fill: #7f8c8d; }
 [data-christmas="true"][data-theme="light"] .bulb-gold { fill: #d68910; }
 
-@keyframes blink {
-    0%, 100% { fill-opacity: 1; }
-    50% { fill-opacity: 0.2; }
+/* For speed: bulbs stay steady (no blinking): a filtered bulb that animates is redrawn every frame */
+
+/* Bulbs are clickable (the rest of the string ignores the pointer) */
+[data-christmas="true"] .christmas-lights .light {
+    pointer-events: all;
+    cursor: pointer;
 }
 
-[data-christmas="true"] .light:nth-child(10n+1) { animation: blink 1.5s infinite 0s; }
-[data-christmas="true"] .light:nth-child(10n+2) { animation: blink 1.5s infinite 0.3s; }
-[data-christmas="true"] .light:nth-child(10n+3) { animation: blink 1.5s infinite 0.6s; }
-[data-christmas="true"] .light:nth-child(10n+4) { animation: blink 1.5s infinite 0.9s; }
-[data-christmas="true"] .light:nth-child(10n+5) { animation: blink 1.5s infinite 1.2s; }
-[data-christmas="true"] .light:nth-child(10n+6) { animation: blink 1.5s infinite 0.15s; }
-[data-christmas="true"] .light:nth-child(10n+7) { animation: blink 1.5s infinite 0.45s; }
-[data-christmas="true"] .light:nth-child(10n+8) { animation: blink 1.5s infinite 0.75s; }
-[data-christmas="true"] .light:nth-child(10n+9) { animation: blink 1.5s infinite 1.05s; }
-[data-christmas="true"] .light:nth-child(10n+10) { animation: blink 1.5s infinite 1.35s; }
+[data-christmas="true"] .christmas-lights .glint { pointer-events: none; }
+
+/* Dark mode: lit bulbs glow */
+[data-christmas="true"][data-theme="dark"] .christmas-lights .light:not(.bulb-out) {
+    filter: url(#bulb-glow);
+}
+
+/* Clicked on: steady, full brightness, glowing in either mode */
+[data-christmas="true"] .christmas-lights .light.is-on {
+    fill-opacity: 1;
+    filter: url(#bulb-glow);
+}
+
+[data-christmas="true"] .christmas-lights .light.bulb-out.is-on {
+    fill: #f5d76e;
+    fill-opacity: 1;
+    stroke: none;
+}
+
+/* Glint: a small highlight on each bulb's glass */
+[data-christmas="true"] .christmas-lights .glint { fill: #fff; fill-opacity: 0.75; }
+[data-christmas="true"] .christmas-lights .glint-out { fill-opacity: 0.4; }
+
+/* One burned-out bulb: dull glass, no blink */
+[data-christmas="true"] .christmas-lights .light.bulb-out {
+    fill: #9a9a9a;
+    fill-opacity: 0.35;
+    stroke: #9a9a9a;
+    stroke-opacity: 0.6;
+    stroke-width: 1;
+}
 
 /* Mobile menu background for Christmas theme */
 @media (max-width: 768px) {
@@ -280,7 +325,7 @@
     --text-color: #2d3a2e;
     --accent-color: #357a38; /* Darkened for WCAG AA contrast (4.5:1) */
     --accent-rgb: 53, 122, 56;
-    --secondary-color: #e91e63;
+    --secondary-color: #dd1d5e; /* Pink, darkened to pass WCAG AA (4.6:1) */
     --tertiary-color: #e5f3e5;
     --skills-color: #2d4a2f;
     --heading-color: #2d6e30;
@@ -349,7 +394,7 @@
 }
 
 [data-spring="true"][data-theme="light"] .nav-links a.current::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%234caf50' stroke-width='3' fill='none' opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23357a38' stroke-width='3' fill='none' opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* ==========================================
@@ -377,7 +422,7 @@
     --text-color: #2d2520;
     --accent-color: #c34500; /* Darkened for WCAG AA contrast (4.5:1 against both bg-color and white text) */
     --accent-rgb: 195, 69, 0;
-    --secondary-color: #00bcd4;
+    --secondary-color: #007e8e; /* Teal, darkened to pass WCAG AA (4.7:1) */
     --tertiary-color: #fff3e0;
     --skills-color: #5d4a3c;
     --heading-color: #c34500;
@@ -446,8 +491,11 @@
 }
 
 [data-summer="true"][data-theme="light"] .nav-links a.current::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23ff9800' stroke-width='3' fill='none' opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23c34500' stroke-width='3' fill='none' opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
 }
+
+/* A new year, a little time travel: in an early draft of Back to the Future,
+   the time machine was a refrigerator. The DeLorean was the right call. */
 
 /* ==========================================
    NEW YEAR'S THEME
@@ -473,12 +521,12 @@
 [data-newyear="true"][data-theme="light"] {
     --bg-color: #fffdf7;
     --text-color: #2d2520;
-    --accent-color: #B8860B; /* Dark goldenrod for contrast (4.5:1) */
-    --accent-rgb: 184, 134, 11;
-    --secondary-color: #8B7355;
+    --accent-color: #956d09; /* Goldenrod, darkened to pass WCAG AA (4.6:1 on bg and on white) */
+    --accent-rgb: 149, 109, 9;
+    --secondary-color: #877052;
     --tertiary-color: #f5f0e8;
     --skills-color: #4a3f2f;
-    --heading-color: #9b7e3c;
+    --heading-color: #8a7035;
     --experience-text-color: #6d5d4a;
     --light-gray: #7d6f5d;
 }
@@ -494,9 +542,9 @@
 
 [data-newyear="true"][data-theme="light"] body {
     background-image:
-        radial-gradient(circle at 20% 30%, rgba(184, 134, 11, 0.03) 2px, transparent 0),
+        radial-gradient(circle at 20% 30%, rgba(var(--accent-rgb), 0.03) 2px, transparent 0),
         radial-gradient(circle at 60% 70%, rgba(139, 115, 85, 0.02) 1.5px, transparent 0),
-        radial-gradient(circle at 80% 20%, rgba(184, 134, 11, 0.02) 1px, transparent 0);
+        radial-gradient(circle at 80% 20%, rgba(var(--accent-rgb), 0.02) 1px, transparent 0);
     background-size: 50px 50px, 70px 70px, 60px 60px;
 }
 
@@ -526,8 +574,8 @@
 }
 
 [data-newyear="true"][data-theme="light"] .top-skills-box {
-    background-image: radial-gradient(circle, rgba(184, 134, 11, 0.1), rgba(139, 115, 85, 0.05));
-    border: 1px solid rgba(184, 134, 11, 0.2);
+    background-image: radial-gradient(circle, rgba(var(--accent-rgb), 0.1), rgba(139, 115, 85, 0.05));
+    border: 1px solid rgba(var(--accent-rgb), 0.2);
     box-shadow: 0 4px 16px 0 rgba(155, 126, 60, 0.15);
 }
 
@@ -537,8 +585,8 @@
 }
 
 [data-newyear="true"][data-theme="light"] .info-section {
-    background: rgba(184, 134, 11, 0.08);
-    border: 1px solid rgba(184, 134, 11, 0.2);
+    background: rgba(var(--accent-rgb), 0.08);
+    border: 1px solid rgba(var(--accent-rgb), 0.2);
 }
 
 [data-newyear="true"] .nav-links a.current::after {
@@ -546,7 +594,7 @@
 }
 
 [data-newyear="true"][data-theme="light"] .nav-links a.current::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23B8860B' stroke-width='3' fill='none' opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M2,6 Q10,3 20,4.5 Q30,6 40,3.5 Q50,1 60,4 Q70,7 80,3.5 Q90,0 98,5' stroke='%23956d09' stroke-width='3' fill='none' opacity='0.7' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* 3D Disco Ball for New Year's theme (Three.js WebGL)
@@ -561,4 +609,46 @@
     [data-christmas="true"] .light {
         animation: none !important;
     }
+}
+
+/* ============================================
+   Greeting mark: one brush-drawn mark per season
+   ============================================ */
+[data-fall="true"] .greeting-mark,
+[data-christmas="true"] .greeting-mark,
+[data-newyear="true"] .greeting-mark,
+[data-spring="true"] .greeting-mark,
+[data-summer="true"] .greeting-mark {
+    width: 3rem;
+    height: 3rem;
+}
+
+[data-fall="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/pumpkin.svg");
+    mask-image: url("/assets/images/marks/pumpkin.svg");
+}
+
+[data-halloween="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/ghost.svg");
+    mask-image: url("/assets/images/marks/ghost.svg");
+}
+
+[data-christmas="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/tree.svg");
+    mask-image: url("/assets/images/marks/tree.svg");
+}
+
+[data-newyear="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/fireworks.svg");
+    mask-image: url("/assets/images/marks/fireworks.svg");
+}
+
+[data-spring="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/tulip.svg");
+    mask-image: url("/assets/images/marks/tulip.svg");
+}
+
+[data-summer="true"] .greeting-mark {
+    -webkit-mask-image: url("/assets/images/marks/ice-cream.svg");
+    mask-image: url("/assets/images/marks/ice-cream.svg");
 }

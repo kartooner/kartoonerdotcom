@@ -1,3 +1,6 @@
+// For fun: picks the season from today's date (or ?theme= in the URL) and
+// adds its touches: lights at Christmas, a pumpkin in fall, a disco ball for
+// New Year.
 (function () {
     'use strict';
 
@@ -32,6 +35,8 @@
     }
 
     function isHalloweenPeriod() {
+        const themeParam = new URLSearchParams(window.location.search).get('theme');
+        if (themeParam) return themeParam === 'halloween';
         const now = new Date();
         const year = now.getFullYear();
         const startDate = new Date(year, 9, 20);
@@ -111,6 +116,44 @@
         }
     }
 
+    // Draws a light string exactly `width` px wide. The rope repeats the original
+    // hand-tuned arcs (uneven heights, at the original scale), so it spans any width
+    // without stretching. A bulb hangs from each arc's midpoint and each joint.
+    function buildLightsSvg(width) {
+        const w = Math.max(320, width);
+        const h = 84;
+        const scale = 0.7;
+        const seg = 200 * scale;
+        const anchors = [60, 58, 55, 62, 52, 65].map((y) => y * scale);
+        const controls = [35, 75, 40, 78, 38, 80].map((y) => y * scale);
+        const colors = ['red', 'green', 'blue', 'white', 'gold'];
+        const n = Math.ceil(w / seg);
+        const points = [];
+        let d = `M0,${anchors[0].toFixed(1)}`;
+        for (let i = 0; i < n; i++) {
+            const x0 = i * seg, x1 = x0 + seg;
+            const y0 = anchors[i % anchors.length];
+            const y1 = anchors[(i + 1) % anchors.length];
+            const cy = controls[i % controls.length];
+            d += ` Q${(x0 + seg / 2).toFixed(1)},${cy.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+            points.push([x0 + seg / 2, 0.25 * y0 + 0.5 * cy + 0.25 * y1]);
+            if (x1 < w) points.push([x1, y1]);
+        }
+        const burnedOut = Math.floor(points.length * 0.62);
+        let bulbs = '';
+        points.forEach(([fx, fy], b) => {
+            const tilt = (Math.sin(b * 2.7) * 12).toFixed(1);
+            const t = `transform="rotate(${tilt} ${fx.toFixed(1)} ${fy.toFixed(1)})"`;
+            const color = b === burnedOut ? 'out' : colors[b % colors.length];
+            bulbs += `<rect class="light-fixture" x="${(fx - 2.5).toFixed(1)}" y="${(fy - 1).toFixed(1)}" width="5" height="6" rx="1" ${t}></rect>` +
+                `<ellipse class="light bulb-${color}" cx="${fx.toFixed(1)}" cy="${(fy + 10).toFixed(1)}" rx="4" ry="6" ${t}></ellipse>` +
+                `<ellipse class="glint${color === 'out' ? ' glint-out' : ''}" cx="${(fx - 1.4).toFixed(1)}" cy="${(fy + 8).toFixed(1)}" rx="1" ry="1.8" ${t}></ellipse>`;
+        });
+        const glow = '<defs><filter id="bulb-glow" x="-150%" y="-150%" width="400%" height="400%">' +
+            '<feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMinYMid slice">${glow}<g><path class="lightrope" d="${d}"></path>${bulbs}</g></svg>`;
+    }
+
     function addChristmasLights() {
         const addLights = () => {
             if (document.querySelector('.christmas-lights')) return;
@@ -118,41 +161,34 @@
             const lightsContainer = document.createElement('div');
             lightsContainer.className = 'christmas-lights';
             lightsContainer.setAttribute('aria-hidden', 'true');
-            lightsContainer.innerHTML = `
-                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="100%" height="100%" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid meet">
-                    <g>
-                        <path class="lightrope" d="M0,60 Q100,35 200,58 Q300,75 400,55 Q500,40 600,62 Q700,78 800,52 Q900,38 1000,65 Q1100,80 1200,50"></path>
-                        <circle class="light-fixture" cx="100" cy="35" r="2"></circle>
-                        <ellipse class="light bulb-red" cx="100" cy="41" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="200" cy="58" r="2"></circle>
-                        <ellipse class="light bulb-green" cx="200" cy="64" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="300" cy="75" r="2"></circle>
-                        <ellipse class="light bulb-blue" cx="300" cy="81" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="400" cy="55" r="2"></circle>
-                        <ellipse class="light bulb-white" cx="400" cy="61" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="500" cy="40" r="2"></circle>
-                        <ellipse class="light bulb-gold" cx="500" cy="46" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="600" cy="62" r="2"></circle>
-                        <ellipse class="light bulb-red" cx="600" cy="68" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="700" cy="78" r="2"></circle>
-                        <ellipse class="light bulb-green" cx="700" cy="84" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="800" cy="52" r="2"></circle>
-                        <ellipse class="light bulb-blue" cx="800" cy="58" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="900" cy="38" r="2"></circle>
-                        <ellipse class="light bulb-white" cx="900" cy="44" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="1000" cy="65" r="2"></circle>
-                        <ellipse class="light bulb-gold" cx="1000" cy="71" rx="4" ry="6"></ellipse>
-                        <circle class="light-fixture" cx="1100" cy="80" r="2"></circle>
-                        <ellipse class="light bulb-red" cx="1100" cy="86" rx="4" ry="6"></ellipse>
-                    </g>
-                </svg>
-            `;
+            lightsContainer.innerHTML = buildLightsSvg(window.innerWidth);
 
             const themeToggle = document.getElementById('theme-toggle');
             if (themeToggle && themeToggle.nextSibling) {
                 themeToggle.parentNode.insertBefore(lightsContainer, themeToggle.nextSibling);
             } else {
                 document.body.insertBefore(lightsContainer, document.body.firstChild);
+            }
+
+            // Easter egg: click a bulb to switch it on steady (fixes the burned-out one too)
+            lightsContainer.addEventListener('click', (event) => {
+                const bulb = event.target.closest('.light');
+                if (bulb) bulb.classList.toggle('is-on');
+            });
+
+            // Redraw to the container's real width so the string spans edge to edge
+            let lastWidth = 0;
+            const redraw = () => {
+                const w = Math.round(lightsContainer.clientWidth);
+                if (!w || w === lastWidth) return;
+                lastWidth = w;
+                lightsContainer.innerHTML = buildLightsSvg(w);
+            };
+            redraw();
+            if ('ResizeObserver' in window) {
+                new ResizeObserver(redraw).observe(lightsContainer);
+            } else {
+                window.addEventListener('resize', redraw);
             }
         };
 
@@ -178,15 +214,13 @@
     async function addDiscoBall() {
         const addBall = async () => {
             try {
-                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (prefersReducedMotion) return;
-                // three.js is ~600KB, so skip the ball when the visitor has Data Saver on
+                // three.js is ~155KB gzipped, so skip the ball when the visitor has Data Saver on
                 if (navigator.connection && navigator.connection.saveData) return;
                 if (document.querySelector('#discoBallCanvas')) return;
 
-                // jsDelivr's +esm builds resolve both files to the same three.js instance
-                const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.133.1/+esm');
-                const BufferGeometryUtils = await import('https://cdn.jsdelivr.net/npm/three@0.133.1/examples/jsm/utils/BufferGeometryUtils.js/+esm');
+                // Served from the site (three.js r133, MIT), so no third-party request.
+                // If it fails to load, the footer keeps its usual icon.
+                const THREE = await import('/js/vendor/three-r133.min.js');
 
                 const waitForFooter = () => {
                     return new Promise((resolve) => {
@@ -238,19 +272,24 @@
 
                 // The CodePen matcap this used is gone (404), so paint one instead
                 ((texture) => {
-                    const discoBall = createDiscoBall(THREE, BufferGeometryUtils, texture);
+                    const discoBall = createDiscoBall(THREE, texture);
                     scene.add(discoBall);
 
                     let animationFrameId;
                     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+                    // A slight tilt so a still ball (reduced motion) still reads as a sphere of tiles
+                    discoBall.rotation.set(0.35, 0.6, 0);
+
                     const animate = () => {
-                        if (!motionQuery.matches) {
-                            animationFrameId = requestAnimationFrame(animate);
-                            discoBall.rotation.y += 0.005;
-                            discoBall.rotation.x += 0.002;
+                        if (motionQuery.matches) {
                             renderer.render(scene, camera);
+                            return;
                         }
+                        animationFrameId = requestAnimationFrame(animate);
+                        discoBall.rotation.y += 0.005;
+                        discoBall.rotation.x += 0.002;
+                        renderer.render(scene, camera);
                     };
 
                     motionQuery.addEventListener('change', (e) => {
@@ -296,41 +335,43 @@
                     return texture;
                 }
 
-                function createDiscoBall(THREE, BufferGeometryUtils, texture) {
+                function createDiscoBall(THREE, texture) {
                     const dummy = new THREE.Object3D();
                     const mirrorMaterial = new THREE.MeshMatcapMaterial({ matcap: texture });
 
-                    let geometryOriginal = new THREE.IcosahedronGeometry(0.5, 3);
-                    geometryOriginal.deleteAttribute('normal');
-                    geometryOriginal.deleteAttribute('uv');
-                    geometryOriginal = BufferGeometryUtils.mergeVertices(geometryOriginal);
-                    geometryOriginal.computeVertexNormals();
+                    const geometryOriginal = new THREE.IcosahedronGeometry(0.5, 3);
+
+                    // One mirror tile per distinct vertex. The geometry repeats shared
+                    // corners, so drop duplicates; on a sphere the normal is the position.
+                    const raw = geometryOriginal.attributes.position.array;
+                    const seen = new Set();
+                    const tiles = [];
+                    for (let i = 0; i < raw.length; i += 3) {
+                        const key = raw[i].toFixed(4) + ',' + raw[i + 1].toFixed(4) + ',' + raw[i + 2].toFixed(4);
+                        if (seen.has(key)) continue;
+                        seen.add(key);
+                        tiles.push(raw[i], raw[i + 1], raw[i + 2]);
+                    }
 
                     const mirrorSize = 0.11;
                     const mirrorGeometry = new THREE.PlaneGeometry(mirrorSize, mirrorSize);
-                    let instancedMirrorMesh = new THREE.InstancedMesh(
+                    const instancedMirrorMesh = new THREE.InstancedMesh(
                         mirrorGeometry,
                         mirrorMaterial,
-                        geometryOriginal.attributes.position.count
+                        tiles.length / 3
                     );
 
-                    const positions = geometryOriginal.attributes.position.array;
-                    const normals = geometryOriginal.attributes.normal.array;
-                    for (let i = 0; i < positions.length; i += 3) {
-                        dummy.position.set(positions[i], positions[i + 1], positions[i + 2]);
-                        dummy.lookAt(
-                            positions[i] + normals[i],
-                            positions[i + 1] + normals[i + 1],
-                            positions[i + 2] + normals[i + 2]
-                        );
+                    for (let i = 0; i < tiles.length; i += 3) {
+                        // Face each tile straight out from the center
+                        dummy.position.set(tiles[i], tiles[i + 1], tiles[i + 2]);
+                        dummy.lookAt(tiles[i] * 2, tiles[i + 1] * 2, tiles[i + 2] * 2);
                         dummy.updateMatrix();
                         instancedMirrorMesh.setMatrixAt(i / 3, dummy.matrix);
                     }
 
                     const obj = new THREE.Group();
-                    const innerGeometry = geometryOriginal.clone();
                     const ballInnerMaterial = new THREE.MeshBasicMaterial({ color: 0x1a1714 });
-                    const innerMesh = new THREE.Mesh(innerGeometry, ballInnerMaterial);
+                    const innerMesh = new THREE.Mesh(geometryOriginal, ballInnerMaterial);
                     obj.add(innerMesh, instancedMirrorMesh);
 
                     return obj;

@@ -33,6 +33,10 @@ I love tinkering with 3D in the browser. You can find these in the `/experiments
 * **Google Fonts:** Featuring the [Manrope](https://fonts.google.com/specimen/Manrope) typeface.
 * **SVG Icons:** Crisp and scalable visuals.
 
+## 🎨 Design system
+
+The site's design system lives in [`style/`](../style/): [`design-system.md`](../style/design-system.md) for the rules, tokens and components, and [`tokens.json`](../style/tokens.json) for exact values, generated from the CSS with `npm run build:style`. AI agents start at [`AGENTS.md`](../AGENTS.md). Start with [`HOW-IT-WORKS.md`](../HOW-IT-WORKS.md): how it all fits together.
+
 ## 💻 Getting Started
 
 Want to check out the code or make your own tweaks? Here's how to get started:

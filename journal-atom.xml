@@ -5,11 +5,91 @@
   <link href="https://www.kartooner.com/journal-atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://www.kartooner.com/journal" />
   <generator uri="https://www.kartooner.com">Journal CMS</generator>
-  <updated>2026-03-27T12:49:20.878Z</updated>
+  <updated>2026-12-14T00:01:26.603Z</updated>
   <id>https://www.kartooner.com/journal-atom.xml</id>
   
   <entry xml:lang="en">
-    <title><![CDATA[The Serendipity of Noticing]]></title>
+    <title><![CDATA[From ZZT to Plooka!]]></title>
+    <published>2026-12-13T12:00:00.000Z</published>
+    <updated>2026-12-13T12:00:00.000Z</updated>
+    <link href="https://www.kartooner.com/entry/from-zzt-to-plooka.html" type="text/html" />
+    <id>https://www.kartooner.com/entry/from-zzt-to-plooka.html</id>
+    <author>
+      <name><![CDATA[Erik Sagen]]></name>
+    </author>
+    <category term="Journal" />
+    <content type="html"><![CDATA[<p>When I was around 15, I started making small games in ZZT and MegaZeux, these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends. A couple of mine are still archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious, you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" /></span><figcaption>The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor.</figcaption></figure>
+
+<p>What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrapping it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.</p>
+
+<h2 id="plooka">Plooka!</h2>
+
+<p>That love has never really gone away. Today I&#39;m a lead product designer, where a lot of what I do is design thinking in pixels and, these days, passing what I&#39;ve learned on to my team. But my heart still lives in the joy of making things.</p>
+
+<p>So after messing around with Three.js and Rapier, a physics engine that works well with it, I made <a href="/games/plooka/">Plooka!</a>, what I&#39;m calling a cozy block-breaking game. It borrows a little from Crayon Physics, Holedown and other games I&#39;ve loved over the years and bakes them into a cake of my own.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/plooka-boards.webp" alt="Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks" /></span><figcaption>Here&#39;s some shots from the iOS app. The paper gets darker every 10 depths, like digging through layers of dirt.</figcaption></figure>
+
+<h2 id="pen-and-paper">Pen and paper</h2>
+
+<p>It first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, chip away at blocks and their numbers, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi&#39;s Island helped me shape my vision.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/plooka-sketch.webp" alt="A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)”" /></span><figcaption>The first sketch, in pen on printer paper.</figcaption></figure>
+
+<h2 id="where-ux-comes-in">Where UX comes in</h2>
+
+<p>A lot of what I do at work made its way into the game. Nobody wants to read a manual, so Boop teaches you as you go with short little tips, and it only says what you need to know, which is how I think a good product should talk too. I also wanted everyone to be able to play, so every text color passes WCAG AA, Reduce Motion calms the animations down, and a screen reader will tell you your depth and when you&#39;re running low on shots.</p>
+
+<h2 id="how-its-built">How it&#39;s built</h2>
+
+<p>My front-end skills have always come to life through a lot of trial and error, and a lot of working backwards. Plooka! is the result of pairing that with my art background.</p>
+
+<p>The game is mostly JavaScript. Three.js draws the board and the blocks, and Rapier handles the physics. Every block started as something drawn and now has a real physics body, so when you knock it out, it swings on a hinge and falls. <a href="https://capacitorjs.com">Capacitor</a> wraps it into an iOS app, and <a href="https://codemagic.io">Codemagic</a>, a wonderful cloud-based tool, runs Xcode for me and helps me build it.</p>
+
+<p>I also put together a <a href="/games/plooka/style/">style guide</a> with a lot of the game design ideas I was exploring while I made it, like the colors, the wobbly ink and how Boop talks, and it&#39;s there for anyone who wants to poke around.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/plooka-drawings.webp" alt="Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie" /></span><figcaption>Boop and two of its friends. Each was drawn for the instruction booklet.</figcaption></figure>
+
+<h2 id="to-infinity-beyond">To infinity &amp; beyond</h2>
+
+<p>What I learned from all of this is that I&#39;ll never stop creating things, whether they&#39;re games like this one or something else. In fact, I&#39;m thinking about extending this sketchy look to other games and continuing to add features to Plooka!, because I&#39;m not done with it yet. Far from it.</p>
+
+<p class="sketch-ps"><span class="sketch-ps-icon"><img src="/assets/images/plooka-icon-96.webp" alt="" width="96" height="96" loading="lazy"></span><span><strong>Psst.</strong> Plooka! is out now on <a href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757">iPhone and iPad</a>, so give it a go!</span></p>]]></content>
+  </entry>
+  <entry xml:lang="en">
+    <title><![CDATA[Moments like these]]></title>
+    <published>2026-10-30T14:00:00.000Z</published>
+    <updated>2026-10-30T14:00:00.000Z</updated>
+    <link href="https://www.kartooner.com/entry/moments-like-these.html" type="text/html" />
+    <id>https://www.kartooner.com/entry/moments-like-these.html</id>
+    <author>
+      <name><![CDATA[Erik Sagen]]></name>
+    </author>
+    <category term="Journal" />
+    <content type="html"><![CDATA[<p>The first one I remember clearly is my brother&#39;s high school graduation.</p>
+
+<p>My then-girlfriend, now my wife, was there. Afterward I lay down in our old room and thought this was a turning point, not only for me but for my family. I knew the four of us, my grandma who helped raise me, my dad, my brother, and me, would never all be together in that house again. So I captured it like a Polaroid.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/moments-like-these-cover.png" alt="Three faded Polaroid-style photos scattered together: a covered back patio with a blue checkered tablecloth, a light blue house with white gable trim and a front lawn, and a stone birdbath with a small child statue" /></span><figcaption>Images originally taken in 2001 at the house I grew up in. They were not Polaroids, that’s just for effect.</figcaption></figure>
+
+<p>I didn&#39;t know exactly why at the time, but some part of me knew I&#39;d look back someday, reflect, and understand why that moment stuck.</p>
+
+<p>That habit has shown up more than once. Driving to the hospital just before my daughter was born, I saw a shooting star far off in the distance. I was also reading Zeldman&#39;s “Designing with Web Standards” in the cafeteria, eating a lopsided burger.</p>
+
+<p>Some of them are smaller. Camping with my brother and Dad at a lake in California, the tent was wet, our eyes were groggy, and he set up the portable stove to make pancakes and bacon. I can still see that morning.</p>
+
+<p>Others go back further. As a kid, I walked through the orange groves and picked one. Later, I spent nights at a friend&#39;s house watching David Lynch movies and messing around with stop-motion.</p>
+
+<p>Work gave me a few more. I ran the rides at Castle Park, an amusement park in California, pushing the buttons that made them go. Later I cleaned schools, banks, and factories on a floor crew, which is the polite name for janitor. Before that, I was baling newspapers at 5:30 a.m., stripping wax off the floors around the press. Then I got married, and walked out to a car our friends had covered in &quot;Just Married.&quot; They used paint that wouldn&#39;t wash off, so it stayed on the car for weeks, maybe months.</p>
+
+<p>We capture them for reasons that make sense to us, even when we can&#39;t name those reasons at the time. Lately I&#39;m doing it again. My kids are finding their own paths, and that&#39;s okay. Such is life.</p>
+
+<p>Those are the moments I kept. Memory researchers say we rebuild a memory each time we recall it, so the picture I hold is probably not as full as I imagine it. It&#39;s still enough to bring me back.</p>]]></content>
+  </entry>
+  <entry xml:lang="en">
+    <title><![CDATA[The serendipity of noticing]]></title>
     <published>2026-03-23T15:02:00.000Z</published>
     <updated>2026-03-23T15:02:00.000Z</updated>
     <link href="https://www.kartooner.com/entry/the-serendipity-of-noticing.html" type="text/html" />
@@ -57,7 +137,7 @@
 <p>That&#39;s where the real serendipity lives.</p>]]></content>
   </entry>
   <entry xml:lang="en">
-    <title><![CDATA[Delivery Is a Trap]]></title>
+    <title><![CDATA[Delivery is a trap]]></title>
     <published>2026-01-28T19:36:00.000Z</published>
     <updated>2026-01-28T19:36:00.000Z</updated>
     <link href="https://www.kartooner.com/entry/delivery-is-a-trap.html" type="text/html" />
@@ -133,7 +213,7 @@
 <p>And when they do? You&#39;re not making drawings anymore. You&#39;re making decisions.</p>]]></content>
   </entry>
   <entry xml:lang="en">
-    <title><![CDATA[Everyone Creates]]></title>
+    <title><![CDATA[Everyone creates]]></title>
     <published>2025-11-14T18:00:00.000Z</published>
     <updated>2025-11-14T18:00:00.000Z</updated>
     <link href="https://www.kartooner.com/entry/everyone-creates.html" type="text/html" />
@@ -313,7 +393,7 @@
 <p>Looking back now, I think everything just came together perfectly. Movies, games, music; it all felt more magical than anything before or since. Those experiences made me who I am. And now, as a dad myself, I get to share them with my own kids. Just a few months ago, they wanted to watch Back to the Future, and I realized something: the best parts of the &#39;80s aren&#39;t stuck in the past. They&#39;re still here, still working their magic on a whole new generation.</p>]]></content>
   </entry>
   <entry xml:lang="en">
-    <title><![CDATA[The Pole on the Corner]]></title>
+    <title><![CDATA[The pole on the corner]]></title>
     <published>2025-08-29T05:33:01.000Z</published>
     <updated>2025-08-29T05:33:01.000Z</updated>
     <link href="https://www.kartooner.com/entry/the-pole-on-the-corner.html" type="text/html" />

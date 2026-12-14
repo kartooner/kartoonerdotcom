@@ -1,0 +1,9 @@
+# Mirrors .claude/skills/kartooner-style-sync/SKILL.md so Gemini CLI runs the same steps as Claude Code.
+description = "Bring the /style guide and design system back in step with the CSS"
+prompt = """
+Follow these instructions exactly. They are the repo's shared skill for this task.
+
+@{.claude/skills/kartooner-style-sync/SKILL.md}
+
+Task: {{args}}
+"""

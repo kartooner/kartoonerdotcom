@@ -1,3 +1,5 @@
+<!-- For accessibility: the link to the page you're on gets aria-current="page"
+     (baked in by scripts/build-partials.js), so screen readers say where you are. -->
 <nav class="persistent-nav" aria-label="Site navigation">
     <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="site-nav-links">
         <span class="menu-text">Menu</span>
@@ -9,8 +11,9 @@
         </button>
         <a href="/" data-nav="home">Home</a>
         <a href="/about" data-nav="about">About</a>
+        <a href="/projects" data-nav="projects">Projects</a>
         <a href="/journal" data-nav="journal">Journal</a>
-        <a href="/voice-acting" data-nav="voice-acting">Voice Acting</a>
+        <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
         <a href="/contact" data-nav="contact">Contact</a>
     </div>
 </nav>

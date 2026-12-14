@@ -1,0 +1,9 @@
+# Mirrors .claude/skills/kartooner-new-page/SKILL.md so Gemini CLI runs the same steps as Claude Code.
+description = "Add a new page or section to kartooner.com"
+prompt = """
+Follow these instructions exactly. They are the repo's shared skill for this task.
+
+@{.claude/skills/kartooner-new-page/SKILL.md}
+
+Task: {{args}}
+"""

@@ -1,4 +1,5 @@
-// Footer loader - sets up the footer, loading footer.html into the page if it isn't baked in
+// For speed: the footer is baked into every page at build time. This sets it up,
+// and only fetches footer.html if a page is missing it.
 (function () {
     // Wait for DOM to be ready
     if (document.readyState === 'loading') {

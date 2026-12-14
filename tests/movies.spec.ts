@@ -34,8 +34,13 @@ test.describe('Movies — Recently watched section (/about/)', () => {
     for (const card of await cards.all()) {
       const img = card.locator('img');
       await expect(img).toBeVisible();
-      const naturalWidth = await img.evaluate((el) => (el as HTMLImageElement).naturalWidth);
-      expect(naturalWidth, 'poster image should have a positive naturalWidth').toBeGreaterThan(0);
+      // Posters load lazily: bring each into view and wait for it to arrive
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth), {
+          message: 'poster image should have a positive naturalWidth',
+        })
+        .toBeGreaterThan(0);
     }
   });
 
@@ -47,12 +52,13 @@ test.describe('Movies — Recently watched section (/about/)', () => {
     }
   });
 
-  test('each card shows a star rating containing ★ or ½', async ({ page }) => {
+  test('each card shows drawn stars with a spoken rating', async ({ page }) => {
     const cards = await getMovieCards(page);
     for (const card of await cards.all()) {
       const stars = card.locator('.review-stars');
       await expect(stars).toBeVisible();
-      await expect(stars).toContainText(/[★½]/);
+      await expect(stars).toHaveAttribute('aria-label', /^\d(\.5)? out of 5 stars$/);
+      expect(await stars.locator('svg').count()).toBeGreaterThan(0);
     }
   });
 
@@ -66,7 +72,7 @@ test.describe('Movies — Recently watched section (/about/)', () => {
 
   test('section heading is visible', async ({ page }) => {
     await page.goto('/about/');
-    await expect(page.getByRole('heading', { name: /movies i've recently watched/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /recently watched/i })).toBeVisible();
   });
 
 });

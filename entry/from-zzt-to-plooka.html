@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <title>From ZZT to Plooka! - Erik's Journal</title>
+    <meta name="description" content="I&#39;ve been making games since I was 15, starting with ZZT. Here&#39;s how that led to Plooka!, and how I made it.">
+    <meta name="author" content="Erik Sagen">
+    <link rel="canonical" href="https://www.kartooner.com/entry/from-zzt-to-plooka.html">
+    <link rel="alternate" type="application/rss+xml" title="Erik's Journal" href="/journal-feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Erik Sagen">
+    <meta property="og:title" content="From ZZT to Plooka!">
+    <meta property="og:description" content="I&#39;ve been making games since I was 15, starting with ZZT. Here&#39;s how that led to Plooka!, and how I made it.">
+    <meta property="og:url" content="https://www.kartooner.com/entry/from-zzt-to-plooka.html">
+    <meta property="og:image" content="https://www.kartooner.com/assets/share/from-zzt-to-plooka.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Plooka! key art: Boop the smiling blue block over the hand-drawn Plooka! logo and &quot;Bounce. Pop. Dig deeper.&quot;, between two tilted game boards full of numbered blocks">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-13T12:00:00.000Z">
+    <meta property="article:author" content="Erik Sagen">
+    <meta property="article:tag" content="personal">
+    <meta property="article:tag" content="games">
+    <meta property="article:tag" content="projects">
+    <meta property="article:tag" content="longform">
+    <link rel="preload" href="/assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link id="pixelify-font" href="/css/pixelify.css" rel="stylesheet" disabled>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" id="seasonal-themes" href="/css/seasonal-themes.css">
+    <script src="/js/seasonal-loader.js"></script>
+    <link rel="stylesheet" href="/css/entry.css">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": "From ZZT to Plooka!",
+            "datePublished": "2026-12-13T12:00:00Z",
+            "author": {
+                "@type": "Person",
+                "name": "Erik Sagen",
+                "url": "https://www.kartooner.com"
+            },
+            "publisher": {
+                "@type": "Person",
+                "name": "Erik Sagen"
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://www.kartooner.com/entry/from-zzt-to-plooka.html"
+            },
+            "description": "I've been making games since I was 15, starting with ZZT. Here's how that led to Plooka!, and how I made it.",
+            "image": "https://www.kartooner.com/assets/share/from-zzt-to-plooka.jpg"
+        }
+    </script>
+</head>
+<body>
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- partial:navigation (generated from partials/, edit there and run npm run build) -->
+    <!-- For accessibility: the link to the page you're on gets aria-current="page"
+         (baked in by scripts/build-partials.js), so screen readers say where you are. -->
+    <nav class="persistent-nav" aria-label="Site navigation">
+        <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="site-nav-links">
+            <span class="menu-text">Menu</span>
+        </button>
+
+        <div class="nav-links" id="site-nav-links">
+            <button class="mobile-close-button" aria-label="Close menu">
+                <span class="close-text">×</span>
+            </button>
+            <a href="/" data-nav="home">Home</a>
+            <a href="/about" data-nav="about">About</a>
+            <a href="/projects" data-nav="projects">Projects</a>
+            <a href="/journal" data-nav="journal" class="current" aria-current="true">Journal</a>
+            <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
+            <a href="/contact" data-nav="contact">Contact</a>
+        </div>
+    </nav>
+    <!-- /partial:navigation -->
+
+    <!-- partial:theme-toggle (generated from partials/, edit there and run npm run build) -->
+    <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
+    <!-- For accessibility: the icon is decoration, so it's hidden; the words say what the button does. -->
+    <button id="theme-toggle" class="theme-toggle">
+        <span class="theme-toggle-icon" aria-hidden="true">
+            <svg class="icon icon-moon" viewBox="0 0 384 512" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 512 512" focusable="false"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></svg>
+        </span>
+        <span class="sr-only">Switch to </span><span class="theme-toggle-text">Dark mode</span>
+    </button>
+    <!-- /partial:theme-toggle -->
+
+    <main class="entry-container">
+        <header class="entry-header" id="main-content">
+            <a href="/journal" class="entry-back"><span aria-hidden="true">&larr;</span>Back to Journal</a>
+            <h1 class="entry-title">From ZZT to Plooka!</h1>
+            
+            <p class="entry-meta"><time datetime="2026-12-13">Dec 13, 2026</time> &middot; <svg class="icon glyph" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>3 min read</p>
+        </header>
+
+
+        <nav class="table-of-contents collapsed" aria-label="Table of Contents" id="toc">
+            <!-- Desktop version: collapsible jump list -->
+            <div class="toc-desktop">
+                <button class="toc-toggle" aria-expanded="false" aria-controls="toc-content">
+                    <span class="toc-toggle-icon">▼</span>
+                    <span class="toc-toggle-text">Jump to section</span>
+                </button>
+                <div class="toc-content" id="toc-content">
+                    <ul class="toc-list">
+                        <li><a href="#plooka">Plooka!</a></li>
+                    <li><a href="#pen-and-paper">Pen and paper</a></li>
+                    <li><a href="#where-ux-comes-in">Where UX comes in</a></li>
+                    <li><a href="#how-its-built">How it's built</a></li>
+                    <li><a href="#to-infinity-beyond">To infinity & beyond</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Mobile version: collapsible dropdown -->
+            <div class="toc-mobile">
+                <button class="toc-mobile-toggle" aria-expanded="false" aria-controls="toc-mobile-content">
+                    <span class="toc-mobile-toggle-icon">▼</span>
+                    <span class="toc-mobile-toggle-text">Jump to section</span>
+                </button>
+                <div class="toc-mobile-content" id="toc-mobile-content">
+                    <select id="toc-select" class="toc-select">
+                        <option value="">Choose a section...</option>
+                        <option value="plooka">Plooka!</option>
+                    <option value="pen-and-paper">Pen and paper</option>
+                    <option value="where-ux-comes-in">Where UX comes in</option>
+                    <option value="how-its-built">How it's built</option>
+                    <option value="to-infinity-beyond">To infinity & beyond</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    
+        <div class="entry">
+            <div class="entry-content">
+                <div class="entry-hero sketch-band"><picture><source srcset="/assets/images/plooka-key-art-hero-400w.webp 400w, /assets/images/plooka-key-art-hero-800w.webp 800w, /assets/images/plooka-key-art-hero-1200w.webp 1200w, /assets/images/plooka-key-art-hero.webp 1600w" type="image/webp" sizes="(max-width: 1132px) calc(100vw - 32px), 1100px"><img src="/assets/images/plooka-key-art-hero.jpg" alt="The Plooka! key art: Boop the smiling blue block over the hand-drawn Plooka! logo and &quot;Bounce. Pop. Dig deeper.&quot;, between two tilted game boards full of numbered blocks" sizes="(max-width: 1132px) calc(100vw - 32px), 1100px" data-progressive loading="eager" fetchpriority="high" width="1600" height="877" /></picture></div><p>When I was around 15, I started making small games in ZZT and MegaZeux, these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends. A couple of mine are still archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious, you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor.</figcaption></figure>
+
+<p>What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrapping it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.</p>
+
+<h2 id="plooka">Plooka!</h2>
+
+<p>That love has never really gone away. Today I&#39;m a lead product designer, where a lot of what I do is design thinking in pixels and, these days, passing what I&#39;ve learned on to my team. But my heart still lives in the joy of making things.</p>
+
+<p>So after messing around with Three.js and Rapier, a physics engine that works well with it, I made <a href="/games/plooka/">Plooka!</a>, what I&#39;m calling a cozy block-breaking game. It borrows a little from Crayon Physics, Holedown and other games I&#39;ve loved over the years and bakes them into a cake of my own.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-boards.webp" alt="Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>Here&#39;s some shots from the iOS app. The paper gets darker every 10 depths, like digging through layers of dirt.</figcaption></figure>
+
+<h2 id="pen-and-paper">Pen and paper</h2>
+
+<p>It first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, chip away at blocks and their numbers, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi&#39;s Island helped me shape my vision.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-sketch.webp" alt="A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)”" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>The first sketch, in pen on printer paper.</figcaption></figure>
+
+<h2 id="where-ux-comes-in">Where UX comes in</h2>
+
+<p>A lot of what I do at work made its way into the game. Nobody wants to read a manual, so Boop teaches you as you go with short little tips, and it only says what you need to know, which is how I think a good product should talk too. I also wanted everyone to be able to play, so every text color passes WCAG AA, Reduce Motion calms the animations down, and a screen reader will tell you your depth and when you&#39;re running low on shots.</p>
+
+<h2 id="how-its-built">How it&#39;s built</h2>
+
+<p>My front-end skills have always come to life through a lot of trial and error, and a lot of working backwards. Plooka! is the result of pairing that with my art background.</p>
+
+<p>The game is mostly JavaScript. Three.js draws the board and the blocks, and Rapier handles the physics. Every block started as something drawn and now has a real physics body, so when you knock it out, it swings on a hinge and falls. <a href="https://capacitorjs.com">Capacitor</a> wraps it into an iOS app, and <a href="https://codemagic.io">Codemagic</a>, a wonderful cloud-based tool, runs Xcode for me and helps me build it.</p>
+
+<p>I also put together a <a href="/games/plooka/style/">style guide</a> with a lot of the game design ideas I was exploring while I made it, like the colors, the wobbly ink and how Boop talks, and it&#39;s there for anyone who wants to poke around.</p>
+
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-drawings.webp" alt="Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>Boop and two of its friends. Each was drawn for the instruction booklet.</figcaption></figure>
+
+<h2 id="to-infinity-beyond">To infinity &amp; beyond</h2>
+
+<p>What I learned from all of this is that I&#39;ll never stop creating things, whether they&#39;re games like this one or something else. In fact, I&#39;m thinking about extending this sketchy look to other games and continuing to add features to Plooka!, because I&#39;m not done with it yet. Far from it.</p>
+
+<p class="sketch-ps"><span class="sketch-ps-icon"><img src="/assets/images/plooka-icon-96.webp" alt="" width="96" height="96" loading="lazy"></span><span><strong>Psst.</strong> Plooka! is out now on <a href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757">iPhone and iPad</a>, so give it a go!</span></p>
+            </div>
+        </div>
+
+
+        <section class="tags-section" aria-labelledby="tags-heading">
+            <h2 class="section-heading" id="tags-heading">Tagged with</h2>
+            <div class="tags-list">
+                <a href="/journal?tag=personal" class="tag">#personal</a>
+                <a href="/journal?tag=games" class="tag">#games</a>
+                <a href="/journal?tag=projects" class="tag">#projects</a>
+                <a href="/journal?tag=longform" class="tag">#longform</a>
+            </div>
+        </section>
+
+
+        <section class="related-posts-section" aria-labelledby="related-heading">
+            <h2 class="section-heading" id="related-heading">Related posts</h2>
+            <ul class="related-posts-list">
+                
+                <li class="related-post-item">
+                    <h3><a href="/entry/everyone-creates.html">Everyone creates</a></h3>
+                    <p class="related-post-excerpt">You were always creative; you just forgot you didn't need permission to remember</p>
+                </li>
+                
+                <li class="related-post-item">
+                    <h3><a href="/entry/moments-like-these.html">Moments like these</a></h3>
+                    <p class="related-post-excerpt">There are moments that feel important while you're still in them. I've had a few. Most of the time, I only understood why later.</p>
+                </li>
+                
+                <li class="related-post-item">
+                    <h3><a href="/entry/growing-up-in-the-80s.html">Growing up in the 80s</a></h3>
+                    <p class="related-post-excerpt">When movies, music, and games came together perfectly.</p>
+                </li>
+            </ul>
+        </section>
+
+
+        <nav class="entry-pager" aria-label="More posts">
+            <a href="/entry/moments-like-these.html" class="entry-pager-link entry-pager-older" rel="prev">
+                <span class="entry-pager-label"><span aria-hidden="true">&larr;</span> Older</span>
+                <span class="entry-pager-title">Moments like these</span>
+            </a>
+            <span class="entry-pager-link entry-pager-newer" aria-hidden="true"></span>
+        </nav>
+
+        <div class="navigation">
+            <a href="/journal" class="sketch-button">View all posts</a>
+        </div>
+    </main>
+
+    <!-- partial:footer (generated from partials/, edit there and run npm run build) -->
+    <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
+        <div class="footer-content">
+            <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
+            <div class="footer-icon">
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="/thanks">Special thanks</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="https://github.com/kartooner/kartoonerdotcom?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            </ul>
+
+            <!-- Fun fact: birds are living dinosaurs. So technically I keep a small flock of them. -->
+            <p class="changelog">&copy; <span id="current-year">2026</span> Erik Sagen. Made in Rochester, NY.</p>
+
+            <!-- For the drawn look: social glyphs drawn by hand to match the webring arrows.
+                 For accessibility: each one's name is there for screen readers. -->
+            <div class="social-icons" role="navigation" aria-label="Social media links">
+                <a href="https://bsky.app/profile/kartooner.bsky.social" target="_blank" rel="noopener noreferrer" class="social-icon bluesky">
+                    <span class="sr-only">Bluesky</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 11.6Q8.5 5.6 4.6 4.4Q2.6 4.1 3.2 7.6Q3.6 11.4 7.4 12.3Q9.8 12.6 11.8 12.1M12 11.6Q15.6 5.4 19.5 4.3Q21.5 4 20.8 7.8Q20.4 11.2 16.7 12.2Q14.2 12.7 12.2 12.1M11.6 12.6Q7.8 13 6.4 15.4Q5.6 18.6 8.3 19.6Q10.6 19.8 11.9 15.1M12.3 12.6Q16.1 13 17.6 15.3Q18.4 18.4 15.8 19.5Q13.4 19.9 12.1 15.2"/><path d="M4.4 6.1Q4.8 10.3 8.6 11.4M19.6 6.2Q19.3 10.1 15.6 11.4" stroke-width="1" stroke-opacity="0.5"/></svg>
+                </a>
+                <a href="https://www.threads.net/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon threads">
+                    <span class="sr-only">Threads</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 11.3Q15.2 8.6 12.4 8.7Q9.3 8.9 9.2 12.2Q9.4 15.1 12.2 15.1Q15.3 14.9 15.4 11.3Q15.6 16.4 18.4 15.6Q20.6 14.6 20.2 11.1Q19.6 4.6 12.3 4.2Q4.4 4.3 3.9 12.1Q4.2 19.8 12.1 20Q15.2 19.9 17.4 18.6"/><path d="M5.3 9.4Q7 5.6 11.6 5.3" stroke-width="1" stroke-opacity="0.5"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/eriksagen" target="_blank" rel="noopener noreferrer" class="social-icon linkedin">
+                    <span class="sr-only">LinkedIn</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.6 4.4Q12.4 3.6 19.4 4.9Q20.1 11.6 19.3 19.6Q12.1 20.4 4.6 19.4Q3.9 12.2 4.8 5.6Q5 4.6 6.4 4.3"/><path d="M6 6.2Q11.8 5.2 18.6 6.4" stroke-width="1" stroke-opacity="0.5"/><path d="M8.3 10.9Q8.1 13.8 8.4 16.7M11.5 16.8Q11.3 13.6 11.6 10.9M11.6 13.3Q12.7 10.9 14.7 11Q16.5 11.3 16.4 13.6Q16.5 15.3 16.3 16.8"/><circle cx="8.3" cy="8.2" r="1.3" class="pip"/></svg>
+                </a>
+                <a href="https://medium.com/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon medium">
+                    <span class="sr-only">Medium</span>
+                    <span class="sr-only">(opens in new tab)</span>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 7.1Q11.9 7.2 12 12.1Q11.8 17 7 16.9Q2.2 16.8 2.1 11.9Q2.3 7.4 7.8 7.1M15.6 7.4Q17.8 7.6 17.9 12Q17.7 16.6 15.4 16.6Q13.3 16.4 13.2 11.9Q13.4 7.6 16 7.5M20.6 8Q21.5 8.2 21.5 12Q21.4 16 20.6 16Q19.8 15.8 19.8 12Q19.9 8.3 20.9 8.1"/><path d="M3.4 10.2Q4.3 8.2 6.6 8" stroke-width="1" stroke-opacity="0.5"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- For the drawn look: the pen filter. Noise (feTurbulence) nudges every pixel a little
+             (feDisplacementMap), so anything with filter: url(#sketch-outline) gets a wobbly edge. -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="w"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain"/>
+                <feDisplacementMap in="w" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </svg>
+    </footer>
+    <!-- /partial:footer -->
+
+    <script src="/js/navigation-loader.js"></script>
+    <script src="/js/theme-toggle-loader.js"></script>
+    <script src="/js/footer-loader.js"></script>
+    <script src="/js/app.min.js"></script>
+    <script>
+        // Table of Contents toggle (desktop)
+        const tocToggle = document.querySelector('.toc-toggle');
+        const toc = document.getElementById('toc');
+        if (tocToggle && toc) {
+            tocToggle.addEventListener('click', function() {
+                const isCollapsed = toc.classList.toggle('collapsed');
+                this.setAttribute('aria-expanded', !isCollapsed);
+            });
+        }
+
+        // Table of Contents mobile toggle
+        const tocMobileToggle = document.querySelector('.toc-mobile-toggle');
+        const tocMobile = document.querySelector('.toc-mobile');
+        if (tocMobileToggle && tocMobile) {
+            // Start collapsed on mobile
+            tocMobile.classList.add('collapsed');
+
+            tocMobileToggle.addEventListener('click', function() {
+                const isCollapsed = tocMobile.classList.toggle('collapsed');
+                this.setAttribute('aria-expanded', !isCollapsed);
+            });
+        }
+
+        // Table of Contents dropdown navigation (mobile)
+        const tocSelect = document.getElementById('toc-select');
+        if (tocSelect) {
+            tocSelect.addEventListener('change', function() {
+                const targetId = this.value;
+                if (targetId) {
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        // Reset the select after navigation
+                        setTimeout(() => {
+                            this.selectedIndex = 0;
+                        }, 300);
+                    }
+                }
+            });
+        }
+    </script>
+    <!-- partial:analytics (generated from partials/, edit there and run npm run build) -->
+    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <!-- /partial:analytics -->
+</body>
+</html>

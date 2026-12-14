@@ -1,3 +1,5 @@
+// For themes: the dark and light switch. Your choice is saved in this browser
+// (localStorage) and nowhere else.
 (function() {
     // A baked-in toggle sits above this script, so set it up right away
     if (document.getElementById('theme-toggle')) {
@@ -59,7 +61,12 @@
         themeToggle.addEventListener('click', function() {
             const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            // Swap colors at once: with transitions on, every outlined box
+            // and the dotted paper repaint on each frame of the fade
+            htmlElement.classList.add('theme-switching');
             htmlElement.setAttribute('data-theme', newTheme);
+            void document.body.offsetHeight;
+            htmlElement.classList.remove('theme-switching');
             try { localStorage.setItem('theme', newTheme); } catch (e) {}
             updateToggleButton(newTheme);
         });

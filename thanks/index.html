@@ -1,11 +1,19 @@
 <!DOCTYPE html>
+<!--
+  Hei Der! You opened the source and that's good, take a peek.
+  I built this site by hand. The short notes inside say why things are here:
+  for speed, for accessibility, for the drawn look. More in /css/style.css.
+  If you want to learn HTML, go check out https://www.w3schools.com/html/
+  Take any of the code you like; it's MIT licensed. Erik
+-->
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        /* Apply the saved (or system) theme before first paint to avoid a flash */
+        /* For themes: apply the saved (or system) theme before first paint, so there's no flash */
         (function () {
             var theme;
             try { theme = localStorage.getItem('theme'); } catch (e) {}
@@ -15,15 +23,13 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <title>Special Thanks - Erik Sagen</title>
+    <title>Special thanks - Erik Sagen</title>
     <meta name="description"
         content="Special thanks and acknowledgments for the technology, resources, and people that make this website possible.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link id="pixelify-font"
-        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"
+        href="/css/pixelify.css" rel="stylesheet"
         disabled>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="/css/style.css">
@@ -31,7 +37,7 @@
     <script src="/js/seasonal-loader.js"></script>
 
     <!-- Open Graph meta tags -->
-    <meta property="og:title" content="Special Thanks - Erik Sagen">
+    <meta property="og:title" content="Special thanks - Erik Sagen">
     <meta property="og:description"
         content="Special thanks and acknowledgments for the technology, resources, and people that make this website possible.">
     <meta property="og:image" content="https://kartooner.com/assets/images/og-preview.png">
@@ -40,108 +46,31 @@
 
     <!-- Twitter Card meta tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Special Thanks - Erik Sagen">
+    <meta name="twitter:title" content="Special thanks - Erik Sagen">
     <meta name="twitter:description"
         content="Special thanks and acknowledgments for the technology, resources, and people that make this website possible.">
     <meta name="twitter:image" content="https://kartooner.com/assets/images/og-preview.png">
 
     <style>
-        /* Movie poster credits styling */
-        .container {
-            max-width: 1200px;
-        }
-
-        .credits-poster {
-            background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-secondary, var(--bg-color)) 100%);
-            min-height: 80vh;
-            padding: var(--space-6) var(--space-4);
-            /* 48px 32px - consistent 8px grid */
-            position: relative;
-            overflow: hidden;
-        }
-
-        .credits-poster::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background:
-                radial-gradient(circle at 20% 80%, rgba(var(--accent-rgb, 130, 87, 229), 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(var(--accent-rgb, 130, 87, 229), 0.08) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .poster-title {
-            text-align: center;
-            font-family: var(--font-secondary);
-            font-size: clamp(2.5rem, 3.25rem + 4.8vw, 5.516rem);
-            color: var(--accent-color);
-            position: relative;
-            z-index: 1;
-            margin-bottom: 2rem;
-        }
-
+        /* Credits: two columns of plain lists under section headings */
         .credits-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2.5rem;
-            position: relative;
-            z-index: 1;
-            margin-bottom: 3rem;
-        }
-
-        .credit-block {
-            background: rgba(var(--text-rgb, 255, 255, 255), 0.03);
-            border-radius: 8px;
-            padding: var(--space-5) var(--space-4);
-            /* 40px 32px - consistent 8px grid */
-            text-align: center;
-            transition: all 0.3s ease, background-color 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .credit-block:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 32px rgba(var(--accent-rgb, 130, 87, 229), 0.2);
-        }
-
-        .credit-category {
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--accent-color);
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-
-        .credit-category::after {
-            content: '';
-            position: absolute;
-            bottom: -0.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 30px;
-            height: 2px;
-            background: var(--accent-color);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-6) var(--space-8);
+            max-width: 960px;
+            margin: 0 auto;
         }
 
         .credit-list {
             list-style: none;
             padding: 0;
             margin: 0;
+            max-width: none;
         }
 
         .credit-item {
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-            line-height: 1.4;
-        }
-
-        .credit-item:last-child {
-            margin-bottom: 0;
+            margin: 0 0 var(--space-2);
+            line-height: var(--leading-relaxed);
         }
 
         .credit-name {
@@ -150,106 +79,29 @@
         }
 
         .credit-role {
-            font-size: 0.85rem;
-            color: var(--text-color-secondary);
-            font-style: italic;
-        }
-
-        .credit-link {
-            color: var(--text-color);
-            transition: opacity 0.2s ease;
-        }
-
-        .credit-link:hover {
-            opacity: 0.8;
-        }
-
-        .poster-footer {
-            text-align: center;
-            margin-top: 4rem;
-            padding: 2rem;
-            font-size: 0.9rem;
-            color: var(--text-color-secondary);
-            border-top: 1px solid rgba(var(--text-rgb, 255, 255, 255), 0.1);
-            position: relative;
-            z-index: 1;
-        }
-
-        .poster-footer a {
-            color: var(--accent-color);
-            text-decoration: none;
-            transition: opacity 0.2s ease;
-        }
-
-        .poster-footer a:hover {
-            opacity: 0.8;
+            font-size: var(--text-sm);
+            color: var(--skills-color);
         }
 
         @media (max-width: 768px) {
             .credits-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .credits-poster {
-                padding: 2rem 1rem;
-            }
-
-            .poster-title {
-                margin-bottom: 2rem;
-            }
-
-            .credit-block {
-                padding: var(--space-4) var(--space-3);
-                /* 32px 24px on mobile */
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--space-5);
             }
         }
 
-        /* Contact section styling */
-        .contact-section {
-            margin-top: 2rem;
-            margin-bottom: 2.5rem;
+        /* Sketchbook texture (.sketch-texture in style.css) */
+        #main-content {
+            --texture: url("/assets/images/marks/sketch-trophy.webp");
+            --texture-ratio: 450 / 460;
+            --texture-h: clamp(180px, 24vw, 340px);
         }
 
-        .contact-section p {
-            margin-bottom: 1.5rem;
-        }
-
-        .site-navigation {
-            background: rgba(var(--accent-rgb), 0.08);
-            padding: 2rem;
-            border-radius: 8px;
-            margin: 2rem 0;
-        }
-
-        .site-navigation a {
-            margin-right: 1.5rem;
-            margin-bottom: 0.5rem;
-            font-size: 1rem;
-            font-weight: 400;
-            text-decoration: underline;
-            transition: all 0.3s ease;
-        }
-
-        .site-navigation a:hover,
-        .site-navigation a:focus {
-            transform: translateY(-2px);
-        }
-
+        /* On phones the last block runs full width, so make room for the
+           half of the drawing that sits above the footer */
         @media (max-width: 768px) {
-            .site-navigation a {
-                font-size: 0.9rem;
-                display: block;
-                margin-right: 0;
-                margin-bottom: 0.75rem;
-                background: rgba(var(--accent-rgb), 0.08);
-                padding: 0.75rem 1rem;
-                border-radius: 6px;
-                text-align: center;
-            }
-
-            .site-navigation a:last-child {
-                margin-bottom: 0;
+            #main-content {
+                padding-bottom: calc(var(--texture-h) / 2);
             }
         }
     </style>
@@ -259,6 +111,8 @@
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- partial:navigation (generated from partials/, edit there and run npm run build) -->
+    <!-- For accessibility: the link to the page you're on gets aria-current="page"
+         (baked in by scripts/build-partials.js), so screen readers say where you are. -->
     <nav class="persistent-nav" aria-label="Site navigation">
         <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="site-nav-links">
             <span class="menu-text">Menu</span>
@@ -270,8 +124,9 @@
             </button>
             <a href="/" data-nav="home">Home</a>
             <a href="/about" data-nav="about">About</a>
+            <a href="/projects" data-nav="projects">Projects</a>
             <a href="/journal" data-nav="journal">Journal</a>
-            <a href="/voice-acting" data-nav="voice-acting">Voice Acting</a>
+            <a href="/voice-acting" data-nav="voice-acting">Voice acting</a>
             <a href="/contact" data-nav="contact">Contact</a>
         </div>
     </nav>
@@ -279,6 +134,7 @@
 
     <!-- partial:theme-toggle (generated from partials/, edit there and run npm run build) -->
     <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
+    <!-- For accessibility: the icon is decoration, so it's hidden; the words say what the button does. -->
     <button id="theme-toggle" class="theme-toggle">
         <span class="theme-toggle-icon" aria-hidden="true">
             <svg class="icon icon-moon" viewBox="0 0 384 512" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg>
@@ -291,175 +147,173 @@
     <div class="container">
         <main id="main-content" class="animate-fade-in animate-main" tabindex="-1">
 
-            <div class="credits-poster">
-                <h1 class="poster-title">Special Thanks</h1>
+            <header class="page-header">
+                <h1>Special thanks</h1>
+                <p>The tools, people and places that made this site.</p>
+            </header>
 
-                <div class="poster-footer"
-                    style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 3rem;">
-                    This site is a labor of love, built with care and attention to detail.<br>
-                    Here's what makes it all possible.
-                </div>
+            <div class="credits-grid">
+                <section aria-labelledby="credits-0">
+                    <h2 class="section-heading" id="credits-0">Tech and code</h2>
+                    <ul class="credit-list">
+                        <li class="credit-item">
+                            <div class="credit-name">HTML, CSS and JavaScript</div>
+                            <div class="credit-role">Written by hand, no framework</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name">Semantic HTML</div>
+                            <div class="credit-role">So screen readers and search engines can follow along</div>
+                        </li>
+                    </ul>
+                </section>
 
-                <div class="credits-grid">
+                <section aria-labelledby="credits-1">
+                    <h2 class="section-heading" id="credits-1">Typography</h2>
+                    <ul class="credit-list">
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://fonts.google.com/specimen/Manrope" target="_blank" rel="noopener noreferrer">Manrope</a></div>
+                            <div class="credit-role">Body text and labels</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://simplebits.shop/products/cartridge" target="_blank" rel="noopener noreferrer">Cartridge</a></div>
+                            <div class="credit-role">Headings. Made by <a href="https://www.simplebits.com" target="_blank" rel="noopener noreferrer">Dan Cederholm</a></div>
+                        </li>
+                    </ul>
+                </section>
 
-                    <div class="credit-block">
-                        <h2 class="credit-category">Tech & Code</h2>
-                        <ul class="credit-list">
-                            <li class="credit-item">
-                                <div class="credit-name">HTML5, CSS3 & JavaScript</div>
-                                <div class="credit-role">Core foundation, written from scratch</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name">Progressive web app</div>
-                                <div class="credit-role">Enhanced performance & user experience</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name">Semantic HTML</div>
-                                <div class="credit-role">Accessibility & structure</div>
-                            </li>
-                        </ul>
-                    </div>
+                <section aria-labelledby="credits-2">
+                    <h2 class="section-heading" id="credits-2">Services</h2>
+                    <ul class="credit-list">
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://letterboxd.com/" target="_blank" rel="noopener noreferrer">Letterboxd</a></div>
+                            <div class="credit-role">The movies on my About page</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+                            <div class="credit-role">Hosts the code and the site</div>
+                        </li>
+                    </ul>
+                </section>
 
-                    <div class="credit-block">
-                        <h2 class="credit-category">Typography</h2>
-                        <ul class="credit-list">
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://fonts.google.com/specimen/Manrope"
-                                        target="_blank" rel="noopener noreferrer" class="credit-link">Manrope</a></div>
-                                <div class="credit-role">Primary typeface for body text and headings</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://simplebits.shop/products/cartridge"
-                                        target="_blank" rel="noopener noreferrer" class="credit-link">Cartridge</a>
-                                </div>
-                                <div class="credit-role">Display font by <a href="https://www.simplebits.com"
-                                        target="_blank" rel="noopener noreferrer" class="credit-link">Dan Cedarholm</a>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+                <section aria-labelledby="credits-3">
+                    <h2 class="section-heading" id="credits-3">Web standards</h2>
+                    <ul class="credit-list">
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://webri.ng/webring/cssjoy/" target="_blank" rel="noopener noreferrer">CSS Joy webring</a></div>
+                            <div class="credit-role">A ring of sites by people who love CSS</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://www.w3.org/" target="_blank" rel="noopener noreferrer">W3C</a></div>
+                            <div class="credit-role">The standards and accessibility guidelines</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name">Progressive enhancement</div>
+                            <div class="credit-role">Works on every browser and device</div>
+                        </li>
+                    </ul>
+                </section>
 
-                    <div class="credit-block">
-                        <h2 class="credit-category">Services & APIs</h2>
-                        <ul class="credit-list">
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://letterboxd.com/" target="_blank"
-                                        rel="noopener noreferrer" class="credit-link">Letterboxd</a></div>
-                                <div class="credit-role">Movie reviews and watchlist integration</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://github.com/" target="_blank"
-                                        rel="noopener noreferrer" class="credit-link">GitHub</a></div>
-                                <div class="credit-role">Code hosting and version control</div>
-                            </li>
-                        </ul>
-                    </div>
+                <section aria-labelledby="credits-4">
+                    <h2 class="section-heading" id="credits-4">Honorary mentions</h2>
+                    <ul class="credit-list">
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a></div>
+                            <div class="credit-role">Stock photos</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name">My family</div>
+                            <div class="credit-role">For their patience while I tinker</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name">Fellow developers</div>
+                            <div class="credit-role">For sharing what they know</div>
+                        </li>
+                        <li class="credit-item">
+                            <div class="credit-name">You</div>
+                            <div class="credit-role">For reading this far</div>
+                        </li>
+                    </ul>
+                </section>
 
-                    <div class="credit-block">
-                        <h2 class="credit-category">Web Standards</h2>
-                        <ul class="credit-list">
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://webri.ng/webring/cssjoy/" target="_blank"
-                                        rel="noopener noreferrer" class="credit-link">CSS Joy Webring</a></div>
-                                <div class="credit-role">Connecting with fellow web creators</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://www.w3.org/" target="_blank"
-                                        rel="noopener noreferrer" class="credit-link">W3C Standards</a></div>
-                                <div class="credit-role">Accessibility & semantic markup best practices</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name">Progressive enhancement</div>
-                                <div class="credit-role">Building for everyone, every device</div>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="credit-block">
-                        <h2 class="credit-category">Honorary Mentions</h2>
-                        <ul class="credit-list">
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://www.pexels.com/" target="_blank"
-                                        rel="noopener noreferrer" class="credit-link">Pexels</a></div>
-                                <div class="credit-role">High-quality stock photography</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name">My family</div>
-                                <div class="credit-role">Patience while I tinker with code</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name">Fellow developers</div>
-                                <div class="credit-role">Sharing knowledge & inspiring better work</div>
-                            </li>
-                            <li class="credit-item">
-                                <div class="credit-name">You</div>
-                                <div class="credit-role">For visiting and reading this</div>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="credit-block">
-                        <h2 class="credit-category">Open Source</h2>
-                        <ul class="credit-list">
-                            <li class="credit-item">
-                                <div class="credit-name"><a href="https://github.com/kartooner/kartoonerdotcom"
-                                        target="_blank" rel="noopener noreferrer" class="credit-link">Available on
-                                        GitHub</a></div>
-                                <div class="credit-role">MIT License - explore, learn, use in your projects</div>
-                            </li>
-                        </ul>
-                    </div>
-
-                </div>
+                <section aria-labelledby="credits-5">
+                    <h2 class="section-heading" id="credits-5">Open source</h2>
+                    <ul class="credit-list">
+                        <li class="credit-item">
+                            <div class="credit-name"><a href="https://github.com/kartooner/kartoonerdotcom" target="_blank" rel="noopener noreferrer">This site on GitHub</a></div>
+                            <div class="credit-role">MIT license. Take what’s useful</div>
+                        </li>
+                    </ul>
+                </section>
             </div>
 
+
+            <div class="sketch-texture" aria-hidden="true"></div>
         </main>
     </div>
 
     <!-- partial:footer (generated from partials/, edit there and run npm run build) -->
     <footer class="animate-fade-in animate-footer" role="contentinfo" aria-label="Site footer">
         <div class="footer-content">
+            <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
             <div class="footer-icon">
-                <img src="/assets/images/joystiq-icn.gif" loading="lazy" alt="" class="icon-default" />
-                <picture><source srcset="/assets/images/pixel-pumpkin.webp" type="image/webp"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
-            <p class="changelog">
-                &copy; <span id="current-year">2026</span> Erik Sagen. Built with care in Rochester, NY. <a href="https://github.com/kartooner/kartoonerdotcom?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">Code licensed under MIT</a>. <a href="/thanks">Special thanks</a>. <a href="/journal-feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
-            </p>
+            <ul class="footer-links">
+                <li><a href="/thanks">Special thanks</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="https://github.com/kartooner/kartoonerdotcom?tab=MIT-1-ov-file" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            </ul>
 
-            <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
+            <!-- Fun fact: birds are living dinosaurs. So technically I keep a small flock of them. -->
+            <p class="changelog">&copy; <span id="current-year">2026</span> Erik Sagen. Made in Rochester, NY.</p>
+
+            <!-- For the drawn look: social glyphs drawn by hand to match the webring arrows.
+                 For accessibility: each one's name is there for screen readers. -->
             <div class="social-icons" role="navigation" aria-label="Social media links">
                 <a href="https://bsky.app/profile/kartooner.bsky.social" target="_blank" rel="noopener noreferrer" class="social-icon bluesky">
-                    <span class="tooltip">Bluesky</span>
+                    <span class="sr-only">Bluesky</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 11.6Q8.5 5.6 4.6 4.4Q2.6 4.1 3.2 7.6Q3.6 11.4 7.4 12.3Q9.8 12.6 11.8 12.1M12 11.6Q15.6 5.4 19.5 4.3Q21.5 4 20.8 7.8Q20.4 11.2 16.7 12.2Q14.2 12.7 12.2 12.1M11.6 12.6Q7.8 13 6.4 15.4Q5.6 18.6 8.3 19.6Q10.6 19.8 11.9 15.1M12.3 12.6Q16.1 13 17.6 15.3Q18.4 18.4 15.8 19.5Q13.4 19.9 12.1 15.2"/><path d="M4.4 6.1Q4.8 10.3 8.6 11.4M19.6 6.2Q19.3 10.1 15.6 11.4" stroke-width="1" stroke-opacity="0.5"/></svg>
                 </a>
                 <a href="https://www.threads.net/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon threads">
-                    <span class="tooltip">Threads</span>
+                    <span class="sr-only">Threads</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM294.2 244.3c19.5 9.3 33.7 23.5 41.2 40.9c10.4 24.3 11.4 63.9-20.2 95.4c-24.2 24.1-53.5 35-95.1 35.3h-.2c-46.8-.3-82.8-16.1-106.9-46.8C91.5 341.8 80.4 303.7 80 256v-.1-.1c.4-47.7 11.5-85.7 33-113.1c24.2-30.7 60.2-46.5 106.9-46.8h.2c46.9 .3 83.3 16 108.2 46.6c12.3 15.1 21.3 33.3 27 54.4l-26.9 7.2c-4.7-17.2-11.9-31.9-21.4-43.6c-19.4-23.9-48.7-36.1-87-36.4c-38 .3-66.8 12.5-85.5 36.2c-17.5 22.3-26.6 54.4-26.9 95.5c.3 41.1 9.4 73.3 26.9 95.5c18.7 23.8 47.4 36 85.5 36.2c34.3-.3 56.9-8.4 75.8-27.3c21.5-21.5 21.1-47.9 14.2-64c-4-9.4-11.4-17.3-21.3-23.3c-2.4 18-7.9 32.2-16.5 43.2c-11.4 14.5-27.7 22.4-48.4 23.5c-15.7 .9-30.8-2.9-42.6-10.7c-13.9-9.2-22-23.2-22.9-39.5c-1.7-32.2 23.8-55.3 63.5-57.6c14.1-.8 27.3-.2 39.5 1.9c-1.6-9.9-4.9-17.7-9.8-23.4c-6.7-7.8-17.1-11.8-30.8-11.9h-.4c-11 0-26 3.1-35.6 17.6l-23-15.8c12.8-19.4 33.6-30.1 58.5-30.1h.6c41.8 .3 66.6 26.3 69.1 71.8c1.4 .6 2.8 1.2 4.2 1.9l.1 .5zm-71.8 67.5c17-.9 36.4-7.6 39.7-48.8c-8.8-1.9-18.6-2.9-29-2.9c-3.2 0-6.4 .1-9.6 .3c-28.6 1.6-38.1 15.5-37.4 27.9c.9 16.7 19 24.5 36.4 23.6l-.1-.1z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 11.3Q15.2 8.6 12.4 8.7Q9.3 8.9 9.2 12.2Q9.4 15.1 12.2 15.1Q15.3 14.9 15.4 11.3Q15.6 16.4 18.4 15.6Q20.6 14.6 20.2 11.1Q19.6 4.6 12.3 4.2Q4.4 4.3 3.9 12.1Q4.2 19.8 12.1 20Q15.2 19.9 17.4 18.6"/><path d="M5.3 9.4Q7 5.6 11.6 5.3" stroke-width="1" stroke-opacity="0.5"/></svg>
                 </a>
                 <a href="https://linkedin.com/in/eriksagen" target="_blank" rel="noopener noreferrer" class="social-icon linkedin">
-                    <span class="tooltip">LinkedIn</span>
+                    <span class="sr-only">LinkedIn</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.6 4.4Q12.4 3.6 19.4 4.9Q20.1 11.6 19.3 19.6Q12.1 20.4 4.6 19.4Q3.9 12.2 4.8 5.6Q5 4.6 6.4 4.3"/><path d="M6 6.2Q11.8 5.2 18.6 6.4" stroke-width="1" stroke-opacity="0.5"/><path d="M8.3 10.9Q8.1 13.8 8.4 16.7M11.5 16.8Q11.3 13.6 11.6 10.9M11.6 13.3Q12.7 10.9 14.7 11Q16.5 11.3 16.4 13.6Q16.5 15.3 16.3 16.8"/><circle cx="8.3" cy="8.2" r="1.3" class="pip"/></svg>
                 </a>
                 <a href="https://medium.com/@kartooner" target="_blank" rel="noopener noreferrer" class="social-icon medium">
-                    <span class="tooltip">Medium</span>
+                    <span class="sr-only">Medium</span>
                     <span class="sr-only">(opens in new tab)</span>
-                    <svg class="icon" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></svg>
+                    <svg class="icon social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 7.1Q11.9 7.2 12 12.1Q11.8 17 7 16.9Q2.2 16.8 2.1 11.9Q2.3 7.4 7.8 7.1M15.6 7.4Q17.8 7.6 17.9 12Q17.7 16.6 15.4 16.6Q13.3 16.4 13.2 11.9Q13.4 7.6 16 7.5M20.6 8Q21.5 8.2 21.5 12Q21.4 16 20.6 16Q19.8 15.8 19.8 12Q19.9 8.3 20.9 8.1"/><path d="M3.4 10.2Q4.3 8.2 6.6 8" stroke-width="1" stroke-opacity="0.5"/></svg>
                 </a>
             </div>
         </div>
 
+        <!-- For the drawn look: the pen filter. Noise (feTurbulence) nudges every pixel a little
+             (feDisplacementMap), so anything with filter: url(#sketch-outline) gets a wobbly edge. -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <filter id="sketch-outline" x="-5%" y="-10%" width="110%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="4" result="wobble"/>
+                <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="w"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain"/>
+                <feDisplacementMap in="w" in2="grain" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </svg>
     </footer>
     <!-- /partial:footer -->
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
     <script src="/js/app.min.js"></script>
-    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <!-- partial:analytics (generated from partials/, edit there and run npm run build) -->
+    <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <!-- /partial:analytics -->
 </body>
 
 </html>
