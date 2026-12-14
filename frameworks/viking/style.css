@@ -814,6 +814,12 @@ section.dark {
   border-left: 1px solid var(--rule);
 }
 
+/* An odd card out spans the full row, like Thor in the council grid */
+.canon-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  padding-right: 0;
+}
+
 .canon-author {
   font-family: var(--font-body);
   font-size: 11px;
