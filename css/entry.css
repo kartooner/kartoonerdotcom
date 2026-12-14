@@ -393,15 +393,10 @@ a.entry-pager-link:focus .entry-pager-title {
 }
 
 /* Links */
+/* The underline and tint on hover come from the site-wide link rule */
 .entry-content a {
     color: var(--accent-color);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease;
-}
-
-.entry-content a:hover {
-    border-bottom-color: var(--accent-color);
 }
 
 blockquote p.source {
