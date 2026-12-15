@@ -113,7 +113,7 @@ function parseStoryFile(filePath) {
 
         // Footnote definitions ("[^1]: note") are pulled out of the text and kept apart
         const footnotes = {};
-        const bodyLines = lines.slice(contentStart).filter(line => {
+        const bodyLines = lines.slice(contentStart).map(line => line.replace(/\r$/, '')).filter(line => {
             const note = line.trim().match(/^\[\^([^\]]+)\]:\s*(.+)$/);
             if (note) {
                 footnotes[note[1]] = note[2].trim();
@@ -123,7 +123,8 @@ function parseStoryFile(filePath) {
         });
 
         // Get the main content
-        const mainContent = bodyLines.join('\n').trim();
+        // Blank lines left behind by removed footnote lines are collapsed, so blocks still split right
+        const mainContent = bodyLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 
         // Generate ID from filename or title
         const filename = path.basename(filePath, '.txt');

@@ -9,7 +9,7 @@ Image caption:  | The title screen of The Adventures of Bob (1996), a game I mad
 
 When I was around 15 years old, I started making small games in ZZT[^1] and MegaZeux, which are these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends.
 
-Anyways, a couple of my games, believe it or not, are archived over at the [Museum of ZZT](https://museumofzzt.com/file/browse/author/erik-sagen/), and if you're curious you can even [play one in your browser](https://museumofzzt.com/file/play/advofbob/). It's called *The Adventures of BOB* and closely follows Bob, a janitor, who ends up in space. Again, I was 15 years old.
+Anyways, a couple of my games, believe it or not, are archived over at the [Museum of ZZT](https://museumofzzt.com/file/browse/author/erik-sagen/), and if you're curious you can even [play one in your browser](https://museumofzzt.com/file/play/advofbob/). It's called *The Adventures of Bob* and closely follows Bob, a janitor, who ends up in space. Again, I was 15 years old.
 
 [image 2]
 

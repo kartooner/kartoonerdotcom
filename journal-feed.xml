@@ -5,7 +5,7 @@
     <link>https://www.kartooner.com</link>
     <description>Personal journal entries from Erik Sagen</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 15:55:51 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 15:59:20 GMT</lastBuildDate>
     <generator>Journal CMS</generator>
     
     <item>
@@ -16,7 +16,7 @@
       <description><![CDATA[I've been making games since I was 15, starting with ZZT. Here's how that led to Plooka!, and how I made it.]]></description>
       <content:encoded><![CDATA[<p>When I was around 15 years old, I started making small games in ZZT<sup class="footnote-ref"><a href="#fn-1" id="fnref-1">1</a></sup> and MegaZeux, which are these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends.</p>
 
-<p>Anyways, a couple of my games, believe it or not, are archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>. It&#39;s called <em>The Adventures of BOB</em> and closely follows Bob, a janitor, who ends up in space. Again, I was 15 years old.</p>
+<p>Anyways, a couple of my games, believe it or not, are archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>. It&#39;s called <em>The Adventures of Bob</em> and closely follows Bob, a janitor, who ends up in space. Again, I was 15 years old.</p>
 
 <figure class="entry-figure"><span class="entry-figure-art"><img src="https://www.kartooner.com/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" /></span><figcaption>The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor.</figcaption></figure>
 
@@ -56,7 +56,7 @@
 
 <p>What I learned from all of this is that I&#39;ll never stop creating things, whether they&#39;re games like this one or something else. In fact, I&#39;m thinking about extending this sketchy look to other games and continuing to add features to Plooka!, because I&#39;m not done with it yet. Far from it.</p>
 
-<p> [ps /assets/images/plooka-icon-96.webp] <strong>Psst.</strong> Plooka! is out now on <a href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757">iPhone and iPad</a>, so give it a go!</p>
+<p class="sketch-ps"><span class="sketch-ps-icon"><img src="/assets/images/plooka-icon-96.webp" alt="" width="96" height="96" loading="lazy"></span><span><strong>Psst.</strong> Plooka! is out now on <a href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757">iPhone and iPad</a>, so give it a go!</span></p>
         <section class="footnotes" aria-labelledby="footnotes-heading">
             <h2 class="section-heading" id="footnotes-heading">Footnotes</h2>
             <ol>
