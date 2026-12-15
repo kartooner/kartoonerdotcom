@@ -111,8 +111,19 @@ function parseStoryFile(filePath) {
             }
         }
 
+        // Footnote definitions ("[^1]: note") are pulled out of the text and kept apart
+        const footnotes = {};
+        const bodyLines = lines.slice(contentStart).filter(line => {
+            const note = line.trim().match(/^\[\^([^\]]+)\]:\s*(.+)$/);
+            if (note) {
+                footnotes[note[1]] = note[2].trim();
+                return false;
+            }
+            return true;
+        });
+
         // Get the main content
-        const mainContent = lines.slice(contentStart).join('\n').trim();
+        const mainContent = bodyLines.join('\n').trim();
 
         // Generate ID from filename or title
         const filename = path.basename(filePath, '.txt');
@@ -132,6 +143,7 @@ function parseStoryFile(filePath) {
             images: metadata.images,
             imageAlts: metadata.imageAlts,
             imageCaptions: metadata.imageCaptions,
+            footnotes: Object.keys(footnotes).length ? footnotes : null,
             ...(metadata.hero === 'band' && { heroBand: true }),
             ...(metadata.draft && { draft: true })
         };
@@ -560,6 +572,35 @@ function placeEntryImages(html, entry, options = {}) {
     return { html: result, placed };
 }
 
+// Footnotes: "[^1]" in the text marks the spot, and a line "[^1]: The note" anywhere in the
+// story defines it. Notes are numbered in the order they're first used and listed at the end
+function addFootnotes(html, entry) {
+    const notes = entry.footnotes;
+    if (!notes) return html;
+    const used = [];
+    const withMarks = html.replace(/\[\^([^\]]+)\]/g, (match, key) => {
+        if (!Object.prototype.hasOwnProperty.call(notes, key)) {
+            console.warn(`${entry.id}: [^${key}] has no matching footnote`);
+            return match;
+        }
+        if (!used.includes(key)) used.push(key);
+        const number = used.indexOf(key) + 1;
+        return `<sup class="footnote-ref"><a href="#fn-${number}" id="fnref-${number}">${number}</a></sup>`;
+    });
+    Object.keys(notes)
+        .filter(key => !used.includes(key))
+        .forEach(key => console.warn(`${entry.id}: footnote [^${key}] is never used`));
+    if (!used.length) return withMarks;
+    const items = used.map((key, index) => `<li id="fn-${index + 1}">${processInlineMarkdown(notes[key])} <a href="#fnref-${index + 1}" class="footnote-back" aria-label="Back to text">&#8617;</a></li>`).join('\n                ');
+    return `${withMarks}
+        <section class="footnotes" aria-labelledby="footnotes-heading">
+            <h2 class="section-heading" id="footnotes-heading">Footnotes</h2>
+            <ol>
+                ${items}
+            </ol>
+        </section>`;
+}
+
 // Builds a page for each of `pages` (the published entries by default). A draft preview
 // is built as if it were published: it gets related posts and older/newer links
 // among the published entries, which never link back to it
@@ -596,7 +637,7 @@ function generateEntryPages(journal, { pages = journal.entries, dir = ENTRY_DIR 
         // Images placed in the body with [image N] sit there; the rest open the entry.
         // The first opening image is usually the largest thing on screen, so it loads
         // right away at high priority; any others wait until they're scrolled near
-        const { html: bodyHtml, placed } = placeEntryImages(contentHtml, entry);
+        const { html: bodyHtml, placed } = placeEntryImages(addFootnotes(contentHtml, entry), entry);
         const openingHtml = (entry.images || [])
             .map((img, index) => index)
             .filter(index => !placed.has(index))
@@ -974,7 +1015,7 @@ function generateRSSFeed(journal) {
         .slice(0, 10); // Latest 10 entries
 
     const items = entries.map(entry => {
-        const contentHtml = placeEntryImages(convertMarkdownToHtml(entry.content), entry, { absolute: true }).html;
+        const contentHtml = placeEntryImages(addFootnotes(convertMarkdownToHtml(entry.content), entry), entry, { absolute: true }).html;
         return `
     <item>
       <title><![CDATA[${entry.title}]]></title>
@@ -1013,7 +1054,7 @@ function generateAtomFeed(journal) {
         .slice(0, 10); // Latest 10 entries
 
     const atomEntries = entries.map(entry => {
-        const contentHtml = placeEntryImages(convertMarkdownToHtml(entry.content), entry, { absolute: true }).html;
+        const contentHtml = placeEntryImages(addFootnotes(convertMarkdownToHtml(entry.content), entry), entry, { absolute: true }).html;
         return `
   <entry xml:lang="en">
     <title><![CDATA[${entry.title}]]></title>
