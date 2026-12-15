@@ -23,7 +23,7 @@
 
         try {
             // Load all categories for this panel
-            const categories = ['starters', 'components', 'testing'];
+            const categories = ['starters', 'testing'];
             const panelTemplates = {};
 
             for (const category of categories) {
@@ -162,7 +162,7 @@
             if (!response.ok) {
                 throw new Error(`Failed to fetch template: ${response.status}`);
             }
-            const content = await response.text();
+            const content = (await response.text()).replaceAll('{{year}}', new Date().getFullYear());
 
             // Load template content
             editor.value = content;
