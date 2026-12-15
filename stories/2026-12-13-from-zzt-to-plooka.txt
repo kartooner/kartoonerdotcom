@@ -7,15 +7,15 @@ Hero: band
 Image alt: The Plooka! key art: Boop the smiling blue block over the hand-drawn Plooka! logo and "Bounce. Pop. Dig deeper.", between two tilted game boards full of numbered blocks | The title screen of The Adventures of Bob, one of my ZZT games: “E&M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen” | A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)” | Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks | Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie
 Image caption:  | The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor. | The first sketch, in pen on printer paper. | Here's some shots from the iOS app. The paper gets darker every 10 depths, like digging through layers of dirt. | Boop and two of its friends. Each was drawn for the instruction booklet.
 
-When I was around 15, I started making small games in ZZT and MegaZeux, these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends. A couple of mine are still archived over at the [Museum of ZZT](https://museumofzzt.com/file/browse/author/erik-sagen/), and if you're curious, you can even [play one in your browser](https://museumofzzt.com/file/play/advofbob/).
+When I was around 15 years old, I started making small games in ZZT and MegaZeux, which are these ASCII-based game engines with simple, object-oriented scripting languages, and because every game lived right inside the engine, it was really easy to share them with friends. Some trivia: ZZT was developed by Tim Sweeney, of Epic Games, and had a bit of a following back in the day. So much so that I would talk with Tim a couple times on early AOL IM. Anyways, a couple of my games, believe it or not, are archived over at the [Museum of ZZT](https://museumofzzt.com/file/browse/author/erik-sagen/), and if you're curious you can even [play one in your browser](https://museumofzzt.com/file/play/advofbob/). It's called *The Adventures of BOB* and closely follows Bob, a janitor, who ends up in space. Again, I was 15 years old.
 
 [image 2]
 
-What I loved about making them was taking everything I enjoy as a creative person, the drawing, the writing and the storytelling, and wrapping it all up into something interactive that anyone could play. On top of that, I got to share it with my brother and my close friends, who were into coding too.
+What I loved about making these simple games was taking everything I enjoy as a creative person; the drawing, the writing, the storytelling, and wrapping it all up into something interactive that anyone could play. You also didn't need a top of the line system because it's all text-based. On top of that, I got to share it with my brother and my close friends, who were into coding too.
 
 ## Plooka!
 
-That love has never really gone away. Today I'm a lead product designer, where a lot of what I do is design thinking in pixels and, these days, passing what I've learned on to my team. But my heart still lives in the joy of making things.
+That love of creation (like video games) has never really gone away. Today I'm a lead product designer, where a lot of what I do is design thinking in pixels and, these days, passing what I've learned on to my team and hopefully help them grow in what they do. But my heart still lives in the joy of making things.
 
 So after messing around with Three.js and Rapier, a physics engine that works well with it, I made [Plooka!](/games/plooka/), what I'm calling a cozy block-breaking game. It borrows a little from Crayon Physics, Holedown and other games I've loved over the years and bakes them into a cake of my own.
 
@@ -23,19 +23,21 @@ So after messing around with Three.js and Rapier, a physics engine that works we
 
 ## Pen and paper
 
-It first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, chip away at blocks and their numbers, go deeper. The fuzzy blocks, the squashy ball, the toy props and the jelly blocks were all there from day one, and Holedown and Yoshi's Island helped me shape my vision.
+Plooka! first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, chip away at blocks and their numbers, go deeper. The fuzzy blocks, jelly blocks, the squishy-squashy ball, and toy props were all there from day one, inspired by game mechanics from Holedown and looks from Yoshi's Island helped me shape my vision.
 
 [image 3]
 
 ## Where UX comes in
 
-A lot of what I do at work made its way into the game. Nobody wants to read a manual, so Boop teaches you as you go with short little tips, and it only says what you need to know, which is how I think a good product should talk too. I also wanted everyone to be able to play, so every text color passes WCAG AA, Reduce Motion calms the animations down, and a screen reader will tell you your depth and when you're running low on shots.
+A lot of what I do at work made its way into the game. Nobody wants to read a manual, so Boop teaches you as you go with short little unobtrusive tips, and it only says what you need to know, which is how I think a good product should be. I also wanted everyone to be able to play, so every text color passes WCAG AA, Reduce Motion calms the animations down, and a screen reader will tell you your depth and when you're running low on shots.
 
 ## How it's built
 
-My front-end skills have always come to life through a lot of trial and error, and a lot of working backwards. Plooka! is the result of pairing that with my art background.
+For many years I was a front-end designer and that came in handy when I could not only create the UI but help build it. Back when I was working at AOL, I was seen as a bit of a unicorn but it's a skill that I think everyone should have in their proverbial toolbelt.
 
-The game is mostly JavaScript. Three.js draws the board and the blocks, and Rapier handles the physics. Every block started as something drawn and now has a real physics body, so when you knock it out, it swings on a hinge and falls. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool, runs Xcode for me and helps me build it.
+My front-end skills have always come to life through a lot of trial and error, and a lot of working backwards. Plooka! is the result of pairing all of that with my art background.
+
+The game is mostly built in JavaScript because it's a language that works great for a web experience. Meanwhile, Three.js draws the board and the blocks, and Rapier handles the physics. Every block started as something drawn in my sketchpad and now has a real physics body, so when you knock it out, it swings on a hinge and falls. [Capacitor](https://capacitorjs.com) wraps it into an iOS app, and [Codemagic](https://codemagic.io), a wonderful cloud-based tool, runs Xcode for me and helps me build it.
 
 I also put together a [style guide](/games/plooka/style/) with a lot of the game design ideas I was exploring while I made it, like the colors, the wobbly ink and how Boop talks, and it's there for anyone who wants to poke around.
 
