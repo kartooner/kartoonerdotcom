@@ -127,7 +127,17 @@ h1 { margin: 0; font-size: 1rem; }   /* the logo is the heading; its text is for
 .tablet .phone img { border-radius: 22px; }
 .tablet .shot-dark, [data-theme="dark"] .tablet .shot-light { display: none; }   /* show the capture that matches the page's theme */
 [data-theme="dark"] .tablet .shot-dark { display: block; }
+.tablet { position: relative; }
 .tablet figcaption { margin-top: 12px; text-align: center; font-size: 0.875rem; color: var(--soft); }
+/* An arrow from the caption up to Boop, drawn on by the game's own pen (style/js/pen.js): the same
+   mark Boop's first tip draws to the launcher, and the press page's arrow to the photo. */
+.pen-mark { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pen-mark .sheet { display: none; }
+.pen-mark .ink { fill: none; stroke: var(--dot); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; opacity: .9; }
+.pen-mark .lines { filter: url(#pen-a); animation: pen-boil 0.5s steps(1) infinite; }
+.pen-mark .pass { opacity: .45; }
+@keyframes pen-boil { 0% { filter: url(#pen-a); } 33% { filter: url(#pen-b); } 66% { filter: url(#pen-c); } }
+@media (prefers-reduced-motion: reduce) { .pen-mark .lines { animation: none; } }
 
 /* About */
 main section { padding-block: 32px 0; }
@@ -239,7 +249,7 @@ footer a { color: var(--soft); }
     <span class="sr-only">Switch to </span><span class="theme-toggle-text">Dark mode</span>
 </button>
 <!-- /partial:theme-toggle -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-a" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-b" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-c" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header>
   <div class="wrap hero">
@@ -293,7 +303,7 @@ footer a { color: var(--soft); }
         </ul>
       </div>
     </div>
-    <figure class="tablet"><span class="phone"><img class="shot-light" src="img/ipad.webp" width="1400" height="978" loading="lazy" alt="Plooka! on an iPad held sideways: depth and shots on the left, the flooded board in the middle, and Boop resting on a line to the right"><img class="shot-dark" src="img/ipad-dark.webp" width="1400" height="978" loading="lazy" alt="Plooka! on an iPad held sideways: depth and shots on the left, the flooded board in the middle, and Boop resting on a line to the right"></span><figcaption>On iPad, Boop hangs out beside the board.</figcaption></figure>
+    <figure class="tablet"><span class="phone"><img class="shot-light" src="img/ipad.webp" width="1400" height="978" loading="lazy" alt="Plooka! on an iPad held sideways: depth and shots on the left, the flooded board in the middle, and Boop resting on a line to the right"><img class="shot-dark" src="img/ipad-dark.webp" width="1400" height="978" loading="lazy" alt="Plooka! on an iPad held sideways: depth and shots on the left, the flooded board in the middle, and Boop resting on a line to the right"></span><figcaption>On iPad, Boop hangs out beside the board.</figcaption><svg class="pen-mark" aria-hidden="true" focusable="false" hidden><path class="sheet"/><g class="lines"><path class="ink" pathLength="1"/><path class="ink pass" pathLength="1"/></g></svg></figure>
   </section>
 
   <section class="dig" aria-labelledby="new">
@@ -340,6 +350,29 @@ footer a { color: var(--soft); }
     </nav>
   </div>
 </footer>
+<script type="module">
+// The iPad shot: the game's pen draws an arrow from the caption up to Boop once you scroll to it.
+import { makePen } from './style/js/pen.js';
+const fig = document.querySelector('.tablet'), svg = fig.querySelector('.pen-mark');
+const words = document.createRange();
+words.selectNodeContents(fig.querySelector('figcaption'));   // the words, not the full-width caption
+const pen = makePen(svg, matchMedia('(prefers-reduced-motion: reduce)'));
+function place() {
+  const shot = [...fig.querySelectorAll('img')].find((i) => i.offsetWidth);   // the light or dark capture
+  if (!shot) return;
+  const f = fig.getBoundingClientRect(), w = words.getBoundingClientRect(), p = shot.getBoundingClientRect();
+  // Boop stands at about 78% across and 88% down the capture: aim just right of him.
+  const to = { x: p.left - f.left + p.width * 0.835, y: p.top - f.top + p.height * 0.87 };
+  const from = { x: w.right - f.left + 10, y: w.top - f.top + w.height * 0.5 };
+  pen.place({ from, to, head: 11, hole: { ...to, r: 1 } }, 3);
+}
+new IntersectionObserver((es, io) => {
+  if (!es[0].isIntersecting) return;
+  io.disconnect(); pen.show('arrow'); place();
+  addEventListener('resize', place);
+  new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}, { threshold: 0.7 }).observe(fig);
+</script>
 <script src="/js/theme-toggle-loader.js"></script>
 <script>
   // Reduce Motion: the game clip doesn't play on its own; it shows a still with a play button.
