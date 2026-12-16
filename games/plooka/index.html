@@ -166,14 +166,17 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
 .finds li:nth-child(3) svg { transform: rotate(-2deg); }
 .finds h3 { margin: 2px 0 4px; font-size: 1.0625rem; font-weight: 800; }
 .finds p { margin: 0; font-size: 0.9375rem; }
-.treasure { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.treasure p { margin: 0; font-size: 0.9375rem; font-weight: 700; }
-.ach { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.ach li { width: 60px; height: 60px; }
+.treasure { margin-top: 30px; padding-top: 26px; border-top: 2px dotted var(--soft); display: grid; gap: 16px 40px; align-items: center; }
+@media (min-width: 760px) { .treasure { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+.treasure h3 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 800; }
+.treasure p { margin: 0; font-size: 0.9375rem; }
+.ach { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.ach li { width: 76px; height: 76px; }
+@media (max-width: 759px) { .ach { gap: 8px; } .ach li { width: 50px; height: 50px; } }
 .ach li:nth-child(odd) { transform: rotate(-5deg); }
 .ach li:nth-child(even) { transform: rotate(4deg) translateY(3px); }
 .ach img { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2.5px solid var(--line); }
-.ach .secret { display: grid; place-items: center; height: 100%; border: 2.5px dashed var(--line); border-radius: 50%; background: var(--paper); font-size: 1.375rem; font-weight: 800; color: var(--soft); }
+.ach .secret { display: grid; place-items: center; height: 100%; border: 2.5px dashed var(--line); border-radius: 50%; background: var(--paper); font-size: 1.75rem; font-weight: 800; color: var(--soft); }
 @media (max-width: 420px) { .ach { gap: 6px; } .ach li { width: 46px; height: 46px; } }
 
 footer { position: relative; margin-top: 64px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.9375rem; color: var(--soft); }
@@ -292,7 +295,7 @@ footer a { color: var(--soft); }
           <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect x="4" y="5" width="40" height="38" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 22c5-4 8 4 13 0s8 4 13 0 9 4 14 0" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="32" r="2.6" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="23" cy="13" r="2" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="33" cy="34" r="3.2" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/></g></svg><div><h3>Know where you are</h3><p>A quick heads-up when you reach the Flooded Zone or a bonus stage.</p></div></li>
         </ul>
         <div class="treasure">
-          <p>Six achievements to dig up:</p>
+          <div><h3>Six achievements</h3><p>Dig them up as you go. We’re not telling you about the last one.</p></div>
           <ul class="ach" aria-label="The six achievements">
             <li><img src="img/ach/depth25.webp" width="192" height="192" alt="Reach depth 25" loading="lazy"></li>
             <li><img src="img/ach/depth50.webp" width="192" height="192" alt="Reach depth 50" loading="lazy"></li>
