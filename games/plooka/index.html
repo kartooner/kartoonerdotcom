@@ -101,6 +101,7 @@ h1 { margin: 0; font-size: 1rem; }   /* the logo is the heading; its text is for
 .btn:hover { color: var(--paper); }
 .btn:hover::before { background: var(--dot); }
 .note { margin: 8px 0 0; font-size: 0.875rem; color: var(--soft); }
+.buy a { display: block; margin-top: 2px; color: var(--dot); font-weight: 800; }   /* points to What's new; change the number at each release */
 
 /* Shots */
 .shots { margin-top: 36px; display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vw, 28px); padding-inline: 4px; }
@@ -133,6 +134,15 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .good li:nth-child(4) svg { transform: rotate(7deg); }
 .good li:nth-child(5) svg { transform: rotate(-6deg) scale(1.04); }
 .good b { font-weight: 800; }
+
+/* What's new: newest first. Add each release at the top; keep the last two or three. */
+.news { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.news li { display: grid; grid-template-columns: 1fr; gap: 2px 32px; padding-block: 16px; border-top: 2px dotted var(--soft); }
+.news li:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 640px) { .news li { grid-template-columns: 9rem 1fr; } }
+.news .ver { margin: 0; font-weight: 800; }
+.news time { display: block; font-size: 0.875rem; font-weight: 500; color: var(--soft); }
+.news p { margin: 0; }
 
 footer { position: relative; margin-top: 64px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.9375rem; color: var(--soft); }
 /* The rule above the footer is drawn by hand too: a gently wobbling ink line and a faint second pass. */
@@ -191,14 +201,14 @@ footer a { color: var(--soft); }
     <p class="lede">A cozy, hand-drawn game where you bounce balls off numbered blocks and dig as deep as you can.</p>
     <div class="cta">
       <a class="store" href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
-      <p class="buy">Pay once. For iPhone and iPad.</p>
+      <p class="buy">Pay once. For iPhone and iPad. <a href="#new">What’s new in 1.1 ↓</a></p>
     </div>
     <p class="note">Or <a href="/experiments/boop/">try the free web version</a> first. It’s called Boop!, after the little blue block.</p>
   </div>
 
     <div class="shots">
       <figure><span class="phone"><video id="play-video" src="img/play.mp4" poster="img/play-poster.webp" width="640" height="1182" autoplay muted loop playsinline preload="metadata" aria-label="Plooka! being played: a finger slides the dotted aim line, shoots, and balls bounce through hand-drawn blocks, knocking their numbers down"></video></span><figcaption>See every bounce first</figcaption></figure>
-      <figure><span class="phone"><img src="img/golf.webp" width="640" height="1181" alt="A mini golf bonus stage: a green hill with a flag, surrounded by water, and a dotted arc aiming for the hole"></span><figcaption>Surprises along the way</figcaption></figure>
+      <figure><span class="phone"><img src="img/golf.webp" width="640" height="1181" alt="A mini golf bonus stage: a windmill, a mushroom and clouds stand between the ball and the flag on a green hill"></span><figcaption>Surprises along the way</figcaption></figure>
       <figure><span class="phone"><img src="img/paused.webp" width="640" height="1181" alt="The pause screen in dark mode, showing best depth and best zone"></span><figcaption>Dark mode for late nights</figcaption></figure>
     </div>
   </div>
@@ -228,10 +238,25 @@ footer a { color: var(--soft); }
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Relaxed mode</b> for little ones or slow evenings: easier zones, shots that never run out.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Saves itself,</b> so you can put it down any time.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Par</b> for every zone, if you like a challenge.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Game Center,</b> so you can see who digs deepest. Six achievements are hiding along the way.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Easy on the eyes,</b> with dark mode and Reduce Motion support.</span></li>
         </ul>
       </div>
     </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="new">
+    <h2 id="new">What’s new</h2>
+    <ul class="news">
+      <li>
+        <p class="ver">1.1 <time datetime="2026-12">December 2026</time></p>
+        <p>You asked for Game Center, so we’ve added a leaderboard and six achievements. Golf got a windmill, mushrooms and clouds. And Boop gives you a quick heads-up when you reach the Flooded Zone or a bonus stage.</p>
+      </li>
+      <li>
+        <p class="ver">1.0 <time datetime="2026-12-11">December 11, 2026</time></p>
+        <p>Plooka! came out. Thanks to everyone who dug in early.</p>
+      </li>
+    </ul>
   </section>
 </main>
 
