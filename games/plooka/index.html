@@ -102,8 +102,11 @@ h1 { margin: 0; font-size: 1rem; }   /* the logo is the heading; its text is for
 .btn:hover { color: var(--paper); }
 .btn:hover::before { background: var(--dot); }
 .note { margin: 8px 0 0; font-size: 0.875rem; color: var(--soft); }
-.chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 44px; padding: 5px 16px 5px 7px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 0.875rem; font-weight: 700; text-decoration: none; }
-.chip:hover { color: var(--ink); border-color: var(--dot); }
+.chip { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 44px; padding: 5px 16px 5px 7px; color: var(--ink); font-size: 0.875rem; font-weight: 700; text-decoration: none; }
+/* Drawn like Boop's speech bubble: the outline is rough, the words stay crisp. */
+.chip::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--card); border: 2.5px solid var(--line); border-radius: 999px; filter: url(#rough); }
+.chip:hover { color: var(--ink); }
+.chip:hover::before { border-color: var(--dot); }
 .chip .tag { padding: 2px 9px; border-radius: 999px; background: var(--dot); color: var(--paper); font-size: 0.75rem; font-weight: 800; }
 @media (max-width: 420px) { .chip .long { display: none; } }   /* "Version" drops on small phones so the chip stays on one line */
 
@@ -150,7 +153,7 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
 .bubble { position: relative; isolation: isolate; margin: 0; padding: 12px 20px 14px; max-width: 30ch; text-align: center; }
 .bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; filter: url(#rough); }
 .bubble::after { content: ''; position: absolute; left: calc(50% - 8px); bottom: -9px; width: 16px; height: 16px; z-index: -1; background: var(--card); border-left: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(-45deg) skew(8deg, 8deg); filter: url(#rough); }
-.bubble h2 { margin: 0; font-size: clamp(1.375rem, 4vw, 1.75rem); }
+.bubble h2 { margin: 0; }
 .ground { display: block; width: 100%; height: 26px; overflow: visible; }
 .ground .fill { fill: var(--dirt); }
 .ground .edge { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -164,14 +167,14 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
 .finds li:nth-child(1) svg { transform: rotate(-5deg); }
 .finds li:nth-child(2) svg { transform: rotate(3deg); }
 .finds li:nth-child(3) svg { transform: rotate(-2deg); }
-.finds h3 { margin: 2px 0 4px; font-size: 1.0625rem; font-weight: 800; }
-.finds p { margin: 0; font-size: 0.9375rem; }
+.finds h3 { margin: 2px 0 4px; font-size: 1.125rem; font-weight: 800; }
+.finds p { margin: 0; }
 .seam { display: block; width: 100%; height: 8px; margin-top: 28px; overflow: visible; }
 .seam path { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; opacity: 0.4; vector-effect: non-scaling-stroke; }
 .treasure { margin-top: 24px; display: grid; gap: 16px 40px; align-items: center; }
 @media (min-width: 760px) { .treasure { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
-.treasure h3 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 800; }
-.treasure p { margin: 0; font-size: 0.9375rem; }
+.treasure h3 { margin: 0 0 4px; font-size: 1.125rem; font-weight: 800; }
+.treasure p { margin: 0; }
 .ach { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
 .ach li { width: 76px; height: 76px; }
 @media (max-width: 759px) { .ach { gap: 8px; } .ach li { width: 50px; height: 50px; } }
