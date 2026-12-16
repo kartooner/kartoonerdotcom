@@ -145,11 +145,11 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .dig { margin-top: 24px; }
 main section.dig { padding-top: 40px; }
 body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's line */
-.dig-top { display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+.dig-top { display: flex; flex-direction: column-reverse; align-items: center; gap: 14px; }
 .dig-top .boop { flex: none; width: 64px; height: 70px; margin-bottom: -13px; position: relative; z-index: 1; }
-.bubble { position: relative; isolation: isolate; margin: 0 0 40px; padding: 12px 18px 14px; max-width: 30ch; }
+.bubble { position: relative; isolation: isolate; margin: 0; padding: 12px 20px 14px; max-width: 30ch; text-align: center; }
 .bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; filter: url(#rough); }
-.bubble::after { content: ''; position: absolute; left: -9px; bottom: 14px; width: 16px; height: 16px; z-index: -1; background: var(--card); border-left: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(45deg) skew(8deg, 8deg); filter: url(#rough); }
+.bubble::after { content: ''; position: absolute; left: calc(50% - 8px); bottom: -9px; width: 16px; height: 16px; z-index: -1; background: var(--card); border-left: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(-45deg) skew(8deg, 8deg); filter: url(#rough); }
 .bubble p { margin: 0; text-wrap: balance; font-size: 0.9375rem; color: var(--soft); }
 .bubble h2 { margin: 0; font-size: clamp(1.375rem, 4vw, 1.75rem); }
 .ground { display: block; width: 100%; height: 26px; overflow: visible; }
