@@ -146,7 +146,7 @@ p { margin: 0 0 14px; max-width: 62ch; }
 main section.dig { padding-top: 40px; }
 body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's line */
 .dig-top { display: flex; flex-direction: column-reverse; align-items: center; gap: 14px; }
-.dig-top .boop { flex: none; width: 64px; height: 70px; margin-bottom: -13px; position: relative; z-index: 1; }
+.dig-top .boop { flex: none; width: 64px; height: 70px; margin-bottom: -27px; position: relative; z-index: 1; }
 .bubble { position: relative; isolation: isolate; margin: 0; padding: 12px 20px 14px; max-width: 30ch; text-align: center; }
 .bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; filter: url(#rough); }
 .bubble::after { content: ''; position: absolute; left: calc(50% - 8px); bottom: -9px; width: 16px; height: 16px; z-index: -1; background: var(--card); border-left: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(-45deg) skew(8deg, 8deg); filter: url(#rough); }
@@ -160,6 +160,7 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
 @media (min-width: 760px) { .finds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .finds li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
 .finds svg { width: 52px; height: 52px; overflow: visible; }
+.finds svg [stroke] { stroke: var(--line); }   /* outlines stay visible on dark dirt */
 .finds li:nth-child(1) svg { transform: rotate(-5deg); }
 .finds li:nth-child(2) svg { transform: rotate(3deg); }
 .finds li:nth-child(3) svg { transform: rotate(-2deg); }
@@ -284,7 +285,7 @@ footer a { color: var(--soft); }
 
   <section class="dig" aria-labelledby="new">
     <div class="wrap dig-top">
-      <svg class="boop" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect class="boop-shadow" x="8" y="44" width="32" height="4.6" rx="2.3"/></g><g class="boop-body"><g filter="url(#rough)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></g></svg>
+      <svg class="boop" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><g class="boop-body"><g filter="url(#rough)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></g></svg>
       <div class="bubble"><h2 id="new">What’s new in 1.1</h2></div>
     </div>
     <svg class="ground " viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fill" d="M0 10 Q40 7 80 9 Q130 12 180 9 Q240 6 300 10 Q360 13 420 9 Q480 6 540 10 Q600 13 660 9 Q720 6 780 10 Q840 12 900 9 Q950 7 1000 10 L1000 27 L0 27Z"/><path class="edge" d="M0 10 Q40 7 80 9 Q130 12 180 9 Q240 6 300 10 Q360 13 420 9 Q480 6 540 10 Q600 13 660 9 Q720 6 780 10 Q840 12 900 9 Q950 7 1000 10"/><path class="edge edge-2" d="M0 13 Q60 11 120 13 Q200 15 280 12 Q360 10 440 13 Q520 15 600 12 Q680 10 760 13 Q840 15 920 12 Q960 11 1000 13"/></svg>
