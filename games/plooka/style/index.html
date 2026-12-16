@@ -214,6 +214,11 @@ ol.principles span { color: var(--ink-soft); }
 .stack { display: grid; gap: var(--s3); max-width: 460px; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
 figure { margin: 0; }
+.tile img.hat { width: 72px; height: 72px; }
+.tile img.badge { width: 84px; height: 84px; border: 2.5px solid var(--ink); border-radius: 8px; }
+.tile .badge.secret { display: grid; place-items: center; box-sizing: border-box; width: 84px; height: 84px; border: 2.5px dashed var(--ink); border-radius: 8px; background: var(--panel); color: var(--ink-soft); font-size: 2rem; font-weight: 800; }
+.shot-wide { max-width: 640px; margin: var(--s3) 0; }
+.shot-wide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 figcaption { font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); margin-top: var(--s1); }
 .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s3) var(--s2); }
 .first-sketch { max-width: 640px; margin-bottom: var(--s3); }
@@ -483,14 +488,20 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   </table></div>
 
   <h3>Seasons</h3>
-  <p class="muted">Around some holidays, the paper and blocks match the occasion. No gameplay changes though. The device you’re using picks the season and it’s a bit magical. To peek at one, add <code>?season=fall</code>, <code>winter</code> or <code>none</code> to the address.</p>
+  <p class="muted">Around some holidays, the paper and blocks match the occasion. No gameplay changes though. The device you’re using picks the season and it’s a bit magical. To peek at one, add <code>?season=fall</code>, <code>winter</code> or <code>none</code> to the address, and <code>?hat=party</code> for New Year.</p>
   <div class="scroll" role="region" aria-labelledby="cap-3" tabindex="0"><table>
     <caption class="sr" id="cap-3">Season colors</caption>
     <thead><tr><th scope="col">Season</th><th scope="col">When</th><th scope="col">Paper / panel (light)</th><th scope="col">Paper / panel (dark)</th><th scope="col" class="hide-sm">Extras</th></tr></thead>
     <tbody>
       <tr><td><b>Fall</b></td><td>Nov 1 – Sunday after Thanksgiving</td><td><span class="pair" aria-hidden="true"><span class="chip" style="background:#f0e1c4"></span><span class="chip" style="background:#fbf1de"></span></span><span class="sr">#f0e1c4 and #fbf1de</span></td><td><span class="pair" aria-hidden="true"><span class="chip" style="background:#1a1410"></span><span class="chip" style="background:#281e17"></span></span><span class="sr">#1a1410 and #281e17</span></td><td class="hide-sm">Harvest blocks, leaf crumbs, leaf piles, knit hat</td></tr>
       <tr><td><b>Winter</b></td><td>Dec 1 – Jan 1</td><td><span class="pair" aria-hidden="true"><span class="chip" style="background:#eceeea"></span><span class="chip" style="background:#fafbf8"></span></span><span class="sr">#eceeea and #fafbf8</span></td><td><span class="pair" aria-hidden="true"><span class="chip" style="background:#10141a"></span><span class="chip" style="background:#182029"></span></span><span class="sr">#10141a and #182029</span></td><td class="hide-sm">Mint to pine blocks, snow, garland vines, Santa hat</td></tr>
+      <tr><td><b>New Year</b></td><td>Dec 31 – Jan 1</td><td colspan="2">Winter’s colors</td><td class="hide-sm">Party hat instead of the Santa hat, and a short show of crayon fireworks on the home screen</td></tr>
     </tbody></table></div>
+  <div class="tiles-row">
+    <figure><div class="tile"><img class="hat" src="img/props/hat-fall.webp" alt="" width="72" height="72"></div><figcaption><b>Fall</b> Knit hat with a pompom</figcaption></figure>
+    <figure><div class="tile"><img class="hat" src="img/props/hat-winter.webp" alt="" width="72" height="72"></div><figcaption><b>Winter</b> Floppy Santa hat</figcaption></figure>
+    <figure><div class="tile"><img class="hat" src="img/props/hat-party.webp" alt="" width="72" height="72"></div><figcaption><b>New Year</b> Party hat with silver stripes</figcaption></figure>
+  </div>
 </section>
 <section id="type">
   <h2>Type</h2>
@@ -518,7 +529,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td><b>Boil</b></td><td>Switch between the three filters, <code>0.5s steps(1) infinite</code></td><td class="hide-sm">Things that talk, like bubbles and the circled outline. Stops with Reduce Motion</td></tr>
       <tr><td><b>Uneven radius</b></td><td>Four slightly different corners, e.g. <code>15px 17px 14px 16px / 16px 14px 17px 15px</code></td><td class="hide-sm">Anything that moves or redraws a lot, like the switch. Costs nothing to draw</td></tr>
       <tr><td><b>Drawn line</b></td><td>An SVG mask, 400×6: one line plus a lighter second pass at 45%. Color comes from <code>--rule</code></td><td class="hide-sm">Dividers and table rows</td></tr>
-      <tr><td><b>Circled outline</b></td><td>An accent line drawn on at a hand’s pace, plus a lighter second pass at 45%. Filters <code>pen-a/b/c</code> (0.07, scale 3.5) make it boil</td><td class="hide-sm">Circling something new on the board, and Boop’s arrow to the launcher</td></tr>
+      <tr><td><b>Circled outline</b></td><td>An accent line drawn on at a hand’s pace, plus a lighter second pass at 45%. Filters <code>pen-a/b/c</code> (0.07, scale 3.5) make it boil</td><td class="hide-sm">Circling something new on the board, and Boop’s arrow to the launcher. On the website, the same pen draws the arrows to Boop and to the photo of me</td></tr>
     </tbody></table></div>
   <h3>Dividers</h3>
   <div class="stack" aria-hidden="true"><div class="divider"></div><div class="divider" style="-webkit-mask-image:var(--rule-b);mask-image:var(--rule-b)"></div><div class="divider" style="transform:scaleX(-1)"></div></div>
@@ -630,7 +641,12 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <dt>Start / game over</dt><dd>On the start and game over screens, Boop says one line: what’s new, a holiday greeting or “Welcome back!” It’s 0.9375rem at 600, up to 260px wide.</dd>
     <dt>On the board</dt><dd>On the board, Boop’s tips are 0.8125rem at 600, up to 240px wide. The board dims behind it, and its own tips wait for you to tap “Got it”.</dd>
     <dt>Pennant</dt><dd>This is the paper ribbon that drops over the board as you reach a new zone. It cheers you on with things like “New best!”, “Tied your best!”, “Depth 25!” or “+7 shots!” It’s 190px wide, 1.15rem at 800, and it fades in, hangs around for 2.6 seconds and fades out.</dd>
+    <dt>Zone screen</dt><dd>A whole screen of paper with Boop in the middle: “Now entering the Flooded Zone” or “Now entering a Bonus Stage”. The small line is 1.25rem at 700 in soft ink; the name is the display face, up to 3.25rem, tight like the logo. For a flood, water rises over everything (see-through, so Boop is still under it) and a few bubbles come up; it lasts 2.25 seconds. A bonus stage stays dry and lasts 1.5. There’s no button: a tap skips it, and screen readers hear the words and the depth. With Reduce Motion, the water just sits low and there are no bubbles.</dd>
   </dl>
+  <div class="boards">
+    <figure><img src="img/boards/zone-flooded-card.webp" alt="The zone screen: Boop above the words Now entering the Flooded Zone, with water at the bottom" loading="lazy" width="390" height="720"><figcaption>Flooded Zone</figcaption></figure>
+    <figure><img src="img/boards/zone-bonus-card.webp" alt="The zone screen: Boop above the words Now entering a Bonus Stage" loading="lazy" width="390" height="720"><figcaption>Bonus Stage</figcaption></figure>
+  </div>
 </section>
 <section id="hud">
   <h2>HUD</h2>
@@ -661,8 +677,10 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <dt>Relaxed</dt><dd>In Relaxed mode, your shots show ∞ and par is hidden.</dd>
       <dt>Progress</dt><dd>The progress bar is 12px tall, with a 2px sketchy ink frame on its own layer so it never has to redraw. The accent fill slides along in a quarter second.</dd>
       <dt>Size</dt><dd>It all starts from a 16px base and scales up with <code>--ui</code> on big screens. The bar is as wide as the board.</dd>
+      <dt>Sideways</dt><dd>On a wide screen, like an iPad held sideways, the board takes the full height. The HUD moves to a column on its left, one stat per row at a 20px base. Boop gets the same column on the right, 64px wide, standing on a drawn line level with the board’s bottom. Its tips come from there.</dd>
     </dl>
   </div>
+  <figure class="shot-wide"><img src="../img/ipad.webp" alt="iPad held sideways: depth, shots and par in a column on the left, a flooded board in the middle, Boop on a line on the right" loading="lazy" width="1400" height="978"><figcaption class="small muted">iPad, sideways, at depth 41</figcaption></figure>
 </section>
 <section id="board">
   <h2>Board and props</h2>
@@ -690,7 +708,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   </table></div>
   <p class="small muted">Gold-block stages also pay +1 when you clear everything, and their boards have a light crosshatch.</p>
   <div class="boards">
-    <figure><img src="img/boards/rings.webp" alt="Rings bonus stage" loading="lazy" width="390" height="720"><figcaption>Rings</figcaption></figure><figure><img src="img/boards/pinata.webp" alt="Piñata bonus stage" loading="lazy" width="390" height="720"><figcaption>Piñata</figcaption></figure><figure><img src="img/boards/chain.webp" alt="Chain reaction bonus stage" loading="lazy" width="390" height="720"><figcaption>Chain reaction</figcaption></figure><figure><img src="img/boards/pachinko.webp" alt="Pachinko bonus stage" loading="lazy" width="390" height="720"><figcaption>Pachinko</figcaption></figure><figure><img src="img/boards/tower.webp" alt="Tower bonus stage" loading="lazy" width="390" height="720"><figcaption>Tower</figcaption></figure><figure><img src="img/boards/golf.webp" alt="Mini golf bonus stage" loading="lazy" width="390" height="720"><figcaption>Mini golf</figcaption></figure><figure><img src="img/boards/hoops.webp" alt="Hoops bonus stage" loading="lazy" width="390" height="720"><figcaption>Hoops</figcaption></figure>
+    <figure><img src="img/boards/rings.webp" alt="Rings bonus stage" loading="lazy" width="390" height="720"><figcaption>Rings</figcaption></figure><figure><img src="img/boards/pinata.webp" alt="Piñata bonus stage" loading="lazy" width="390" height="720"><figcaption>Piñata</figcaption></figure><figure><img src="img/boards/chain.webp" alt="Chain reaction bonus stage" loading="lazy" width="390" height="720"><figcaption>Chain reaction</figcaption></figure><figure><img src="img/boards/pachinko.webp" alt="Pachinko bonus stage" loading="lazy" width="390" height="720"><figcaption>Pachinko</figcaption></figure><figure><img src="img/boards/tower.webp" alt="Tower bonus stage" loading="lazy" width="390" height="720"><figcaption>Tower</figcaption></figure><figure><img src="img/boards/golf.webp" alt="Mini golf bonus stage: a windmill on a nailed bar, a log, two clouds and the flag on a green hill" loading="lazy" width="390" height="720"><figcaption>Mini golf</figcaption></figure><figure><img src="img/boards/hoops.webp" alt="Hoops bonus stage" loading="lazy" width="390" height="720"><figcaption>Hoops</figcaption></figure>
   </div>
 </section>
 <section id="drawings">
@@ -711,6 +729,16 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <figure><div class="tile"><span class="boops pic puff"><svg viewBox="0 0 46 46"><g filter="url(#sketchy)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 30 Q8 30 9 25 Q8 19 14 19 Q15 13 21 14 Q25 9 30 13 Q36 12 36 18 Q41 21 37 26 Q38 32 32 31 Q28 35 23 32 Q17 35 13 30Z" fill="var(--panel)" stroke-width="2.2"/><path d="M27 29.5 l3 -4 M30.5 29 l3 -4 M33.5 27 l2 -3" fill="none" stroke-width="1" opacity=".6"/><g stroke-width="1.6" fill="var(--block-2)"><path d="M2 8 l6 -1 l1 6 l-6 1Z"/><path d="M38 3 l5 2 l-2 5 l-5 -2Z"/><path d="M40 37 l5 1 l-1 5 l-5 -1Z"/><path d="M4 39 l4 -2 l2 4 l-4 2Z"/></g><path d="M10 13 l2.5 2.5 M35 9.5 l-2.5 2.5 M37 35 l-2.5 -2.5 M10 36 l2.5 -2" fill="none" stroke-width="1.6"/></g></svg></span></div><figcaption><b>Pop</b> A dust puff and a few bits (page 9)</figcaption></figure>
     <figure><div class="tile"><span class="pic bounce"><svg viewBox="0 0 104 96" aria-hidden="true"><g filter="url(#sketchy)" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M7 3 Q6 48 7.5 93"/><path d="M97 3 Q98 50 96.5 93"/></g><g filter="url(#sketchy)"><rect x="54" y="3" width="26" height="12" rx="2" fill="var(--block-4)" stroke="currentColor" stroke-width="2.6"/><path d="M70 13.5 L74 5 M73.5 13.5 L77.5 5 M77 13.5 L79 9" stroke="currentColor" stroke-width="1" opacity=".6" stroke-linecap="round"/></g><path class="guide-line" d="M70 86 L9 61 L95 26 L70 15" style="stroke-dasharray:0 8"/><path d="M9 72 A11 11 0 0 0 19.1 65.3 M9 50 A11 11 0 0 1 19.1 56.7" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="61" r="3.2" fill="var(--accent)"/><circle cx="95" cy="26" r="3.2" fill="var(--accent)"/><circle cx="70" cy="15" r="3.2" fill="var(--accent)"/><circle cx="70" cy="88" r="4.2" fill="currentColor"/><path d="M78 89 L85 92 M76 93.5 L81 95.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#sketchy)"/></svg></span></div><figcaption><b>Bounce</b> Walls, a block, the dotted line and its hits (page 6)</figcaption></figure>
     <figure><div class="tile"><svg class="mascot" viewBox="0 0 48 52" aria-hidden="true" style="width:60px;height:65px"><g filter="url(#sketchy)"><rect x="8" y="44" width="32" height="4.6" rx="2.3" fill="#2b2622"/><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><path d="M13.5 18.5q3.2 3.4 6.4 0M28.1 18.5q3.2 3.4 6.4 0M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></svg></div><figcaption><b>Boop</b> Wiggles when tapped</figcaption></figure>
+  </div>
+  <h3>Achievements</h3>
+  <p class="muted">Six, in Game Center. Each is a small square scene: Boop on a strip of dirt next to the thing you did. They’re drawn at 1024px with 8px corners, in the game’s boxy style. The last one is a secret, here too.</p>
+  <div class="tiles-row">
+    <figure><div class="tile"><img class="badge" src="../img/ach/depth25.webp" alt="" width="84" height="84"></div><figcaption><b>Depth 25</b> Reach depth 25</figcaption></figure>
+    <figure><div class="tile"><img class="badge" src="../img/ach/depth50.webp" alt="" width="84" height="84"></div><figcaption><b>Depth 50</b> Reach depth 50</figcaption></figure>
+    <figure><div class="tile"><img class="badge" src="../img/ach/lap.webp" alt="" width="84" height="84"></div><figcaption><b>80+</b> Dig past depth 80</figcaption></figure>
+    <figure><div class="tile"><img class="badge" src="../img/ach/flooded.webp" alt="" width="84" height="84"></div><figcaption><b>Flooded</b> Reach the Flooded Zone</figcaption></figure>
+    <figure><div class="tile"><img class="badge" src="../img/ach/holeinone.webp" alt="" width="84" height="84"></div><figcaption><b>Hole in one</b> Sink the golf ball on the first try</figcaption></figure>
+    <figure><div class="tile"><span class="badge secret" aria-hidden="true">?</span></div><figcaption><b>Secret</b> We’re not telling</figcaption></figure>
   </div>
   <dl class="kv">
     <dt>Line</dt><dd>Lines are ink, 2.2–2.6px wide with round ends, with <code>#sketchy</code> over the whole drawing. Outlines use <code>--ink</code>, so they turn light on dark paper, but fills stay as drawn. Here they’re shown on light paper in both themes.</dd>
@@ -739,9 +767,9 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td><code>svg/divider-a.svg</code>, <code>-b.svg</code></td><td>The two hand-drawn lines (use as masks)</td></tr>
       <tr><td><code>js/pen.js</code></td><td>The circled outline, as in the game</td></tr>
       <tr><td><code>js/toys.js</code></td><td>The booklet’s drawings and their tap animations</td></tr>
-      <tr><td><code>img/props/</code></td><td>The How to play pictures, plus the hanging bomb</td></tr>
+      <tr><td><code>img/props/</code></td><td>The How to play pictures, the hanging bomb, and Boop’s three hats</td></tr>
       <tr><td><code>img/first-sketch.webp</code></td><td>The first pen sketch, from when it was called Boop!</td></tr>
-      <tr><td><code>img/boards/</code></td><td>Board captures (iPhone, 390×720)</td></tr>
+      <tr><td><code>img/boards/</code></td><td>Board and zone screen captures (iPhone, 390×720)</td></tr>
       <tr><td><code>img/app-icon.png</code></td><td>App icon, 512px</td></tr>
     </tbody></table></div>
 </section>
@@ -756,6 +784,9 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <caption class="sr" id="cap-8">History</caption>
     <thead><tr><th scope="col">Date</th><th scope="col">Build</th><th scope="col">Change</th></tr></thead>
     <tbody>
+      <tr><td>2026-12-16</td><td>1.1 (26)</td><td>Six Game Center achievements, with square badge art (Achievements, under Drawings). New Year: Boop wears a party hat on Dec 31 and Jan 1, and the home screen sets off a short show of crayon fireworks. What’s new copy for 1.1.</td></tr>
+      <tr><td>2026-12-15</td><td>1.1 (25)</td><td>Sideways on iPad, Boop gets its own column right of the board, standing on a drawn line (HUD, Sideways). The zone screen now says “Now entering a Bonus Stage” for every bonus stage, not just the secret ones.</td></tr>
+      <tr><td>2026-12-14</td><td>1.1 (24)</td><td>Game Center leaderboard for best depth. The zone screen: “Now entering the Flooded Zone” (Boop talks). Livelier mini golf: a windmill, mushrooms, a log and clouds. No light strip under the status bar in dark mode.</td></tr>
       <tr><td>2026-12-11</td><td>1.0 (23)</td><td>Words section added. Copy pass: no doubled lines in How to play, one Relaxed mode line everywhere, the error note apologizes and gives a next step. What’s new opens with “Here’s what’s new in Plooka!”. This page rewritten to talk you through things</td></tr>
       <tr><td>2026-12-11</td><td>1.0 (23)</td><td>New game asks first, in place (Asking first). End run saves best depth and counts the game. Pause table: Best depth is just the number, Best zone replaces Your best par, Boop’s count says “blocks popped”, labels don’t wrap</td></tr>
       <tr><td>2026-12-11</td><td>1.0 (23)</td><td>What’s new icons are drawn with no tile behind them. Screen reader status line for depth and low shots. App Store header, search art and video end cards now use the drawn wordmark, with no “Coming soon”. Settings shows the build number (v1.0.23)</td></tr>
