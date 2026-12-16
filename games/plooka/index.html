@@ -47,12 +47,13 @@
   --sky: #8fc3e3;        /* Boop */
   --line: #2b2622;
   --ball: #fffdf7; --ball-edge: #2b2622;   /* same as the game */
+  --dirt: #dcc9a0; --dirt-hatch: rgba(43, 38, 34, 0.07);   /* the ground in the game, for What's new */
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; color-scheme: dark } }
+  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; --dirt: #2e251c; --dirt-hatch: rgba(237, 228, 211, 0.05); color-scheme: dark } }
 :root[data-theme="dark"] {
-  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; color-scheme: dark }
+  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; --dirt: #2e251c; --dirt-hatch: rgba(237, 228, 211, 0.05); color-scheme: dark }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -138,20 +139,42 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .good li:nth-child(5) svg { transform: rotate(-6deg) scale(1.04); }
 .good b { font-weight: 800; }
 
-/* What's new: for people who already play. One framed note, like the game's own What's new screen.
-   At each release, replace what's inside and change the number in the chip. */
-.whatsnew { max-width: 640px; padding: 22px 24px 24px; background: var(--card); border: 3px solid var(--line); border-radius: 22px; }
-.wn-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-.wn-head svg { flex: none; width: 44px; height: 48px; transform: rotate(-6deg); overflow: visible; }
-.wn-head h2 { margin: 0; font-size: 1.375rem; }
-.wn-head p { margin: 2px 0 0; font-size: 0.9375rem; color: var(--soft); }
-.wn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.wn-list b { font-weight: 800; }
-.ach { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.ach li { width: 48px; height: 48px; }
-.ach img { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--line); }
-@media (max-width: 420px) { .whatsnew { padding: 18px 18px 20px; } .ach { gap: 6px; } .ach li { width: 42px; height: 42px; } }
-.ach .secret { display: grid; place-items: center; height: 100%; border: 2px dashed var(--line); border-radius: 50%; font-weight: 800; color: var(--soft); }
+/* What's new: for people who already play. Boop stands on the ground and the news is dug up
+   below it, like the game's own world. At each release, swap the finds and the badges, and change
+   the number in the chip. */
+.dig { margin-top: 24px; }
+main section.dig { padding-top: 40px; }
+body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's line */
+.dig-top { display: flex; align-items: flex-end; gap: 6px; }
+.dig-top .boop { flex: none; width: 64px; height: 70px; margin-bottom: -13px; position: relative; z-index: 1; }
+.bubble { position: relative; isolation: isolate; margin: 0 0 40px; padding: 12px 18px 14px; max-width: 30ch; }
+.bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; filter: url(#rough); }
+.bubble::after { content: ''; position: absolute; left: -9px; bottom: 14px; width: 16px; height: 16px; z-index: -1; background: var(--card); border-left: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(45deg) skew(8deg, 8deg); filter: url(#rough); }
+.bubble p { margin: 0; text-wrap: balance; font-size: 0.9375rem; color: var(--soft); }
+.bubble h2 { margin: 0; font-size: clamp(1.375rem, 4vw, 1.75rem); }
+.ground { display: block; width: 100%; height: 26px; overflow: visible; }
+.ground .fill { fill: var(--dirt); }
+.ground .edge { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ground .edge-2 { stroke-width: 1; opacity: 0.35; }
+.dirt { background: var(--dirt) repeating-linear-gradient(-35deg, transparent 0 9px, var(--dirt-hatch) 9px 10.5px); margin-top: -1px; padding-block: 20px 44px; }
+.finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px 40px; }
+@media (min-width: 760px) { .finds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.finds li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
+.finds svg { width: 52px; height: 52px; overflow: visible; }
+.finds li:nth-child(1) svg { transform: rotate(-5deg); }
+.finds li:nth-child(2) svg { transform: rotate(3deg); }
+.finds li:nth-child(3) svg { transform: rotate(-2deg); }
+.finds h3 { margin: 2px 0 4px; font-size: 1.0625rem; font-weight: 800; }
+.finds p { margin: 0; font-size: 0.9375rem; }
+.treasure { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.treasure p { margin: 0; font-size: 0.9375rem; font-weight: 700; }
+.ach { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ach li { width: 60px; height: 60px; }
+.ach li:nth-child(odd) { transform: rotate(-5deg); }
+.ach li:nth-child(even) { transform: rotate(4deg) translateY(3px); }
+.ach img { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2.5px solid var(--line); }
+.ach .secret { display: grid; place-items: center; height: 100%; border: 2.5px dashed var(--line); border-radius: 50%; background: var(--paper); font-size: 1.375rem; font-weight: 800; color: var(--soft); }
+@media (max-width: 420px) { .ach { gap: 6px; } .ach li { width: 46px; height: 46px; } }
 
 footer { position: relative; margin-top: 64px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.9375rem; color: var(--soft); }
 /* The rule above the footer is drawn by hand too: a gently wobbling ink line and a faint second pass. */
@@ -255,11 +278,21 @@ footer a { color: var(--soft); }
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="new">
-    <div class="whatsnew">
-      <div class="wn-head"><svg  viewBox="0 0 48 52" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect class="boop-shadow" x="8" y="44" width="32" height="4.6" rx="2.3"/></g><g class="boop-body"><g filter="url(#rough)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></g></svg><div><h2 id="new">What’s new in 1.1</h2><p>Hi, it’s me, Boop. Here’s what changed.</p></div></div>
-      <ul class="wn-list">
-        <li><b>Game Center.</b> You asked, so here it is. See who digs deepest, and hunt down six achievements.
+  <section class="dig" aria-labelledby="new">
+    <div class="wrap dig-top">
+      <svg class="boop" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect class="boop-shadow" x="8" y="44" width="32" height="4.6" rx="2.3"/></g><g class="boop-body"><g filter="url(#rough)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></g></svg>
+      <div class="bubble"><p>Hi, it’s me, Boop. Look what we dug up.</p><h2 id="new">What’s new in 1.1</h2></div>
+    </div>
+    <svg class="ground " viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fill" d="M0 10 Q40 7 80 9 Q130 12 180 9 Q240 6 300 10 Q360 13 420 9 Q480 6 540 10 Q600 13 660 9 Q720 6 780 10 Q840 12 900 9 Q950 7 1000 10 L1000 27 L0 27Z"/><path class="edge" d="M0 10 Q40 7 80 9 Q130 12 180 9 Q240 6 300 10 Q360 13 420 9 Q480 6 540 10 Q600 13 660 9 Q720 6 780 10 Q840 12 900 9 Q950 7 1000 10"/><path class="edge edge-2" d="M0 13 Q60 11 120 13 Q200 15 280 12 Q360 10 440 13 Q520 15 600 12 Q680 10 760 13 Q840 15 920 12 Q960 11 1000 13"/></svg>
+    <div class="dirt">
+      <div class="wrap">
+        <ul class="finds">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect x="4" y="5" width="40" height="38" rx="4" fill="#e7b63f" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 13l3.3 6.8 7.4 1-5.4 5.2 1.3 7.4L24 30l-6.6 3.4 1.3-7.4-5.4-5.2 7.4-1z" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/></g></svg><div><h3>Game Center</h3><p>You asked, so here it is. See who digs deepest.</p></div></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M2 43c6-15 14-22 22-22s16 7 22 22z" fill="#6fae6a" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 21V5" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 5l11 4-11 4z" fill="#c8462a" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="35" r="2.6" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/></g></svg><div><h3>Fresh golf</h3><p>A windmill, mushrooms and clouds now get in your way.</p></div></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect x="4" y="5" width="40" height="38" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 22c5-4 8 4 13 0s8 4 13 0 9 4 14 0" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="32" r="2.6" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="23" cy="13" r="2" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="33" cy="34" r="3.2" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/></g></svg><div><h3>Know where you are</h3><p>A quick heads-up when you reach the Flooded Zone or a bonus stage.</p></div></li>
+        </ul>
+        <div class="treasure">
+          <p>Six achievements to dig up:</p>
           <ul class="ach" aria-label="The six achievements">
             <li><img src="img/ach/depth25.webp" width="192" height="192" alt="Reach depth 25" loading="lazy"></li>
             <li><img src="img/ach/depth50.webp" width="192" height="192" alt="Reach depth 50" loading="lazy"></li>
@@ -268,10 +301,8 @@ footer a { color: var(--soft); }
             <li><img src="img/ach/holeinone.webp" width="192" height="192" alt="Get a hole in one on the golf stage" loading="lazy"></li>
             <li><span class="secret" role="img" aria-label="A secret achievement">?</span></li>
           </ul>
-        </li>
-        <li><b>Fresh golf.</b> A windmill, mushrooms and clouds now get in your way.</li>
-        <li><b>Know where you are.</b> A quick heads-up when you reach the Flooded Zone or a bonus stage.</li>
-      </ul>
+        </div>
+      </div>
     </div>
   </section>
 </main>
