@@ -85,7 +85,9 @@ header { padding-block: calc(40px + env(safe-area-inset-top, 0px)) 8px; }
 h1 { margin: 28px 0 16px; font: 800 clamp(2rem, 8vw, 2.5rem)/1.1 var(--font); letter-spacing: -0.01em; text-wrap: balance; }
 .lede { margin: 0; color: var(--soft); max-width: 44ch; }
 .ps { margin: 18px 0 0; max-width: 44ch; color: var(--ink); }
-.ps-tag { display: inline-block; margin-right: 6px; color: var(--dot); font-weight: 800; transform: rotate(-6deg); }
+/* "P.S." stamped like a postmark: a rough square in accent ink, the words crisp inside it. */
+.ps-tag { position: relative; isolation: isolate; display: inline-block; margin-right: 8px; padding: 1px 7px; color: var(--dot); font-size: 0.875rem; font-weight: 800; letter-spacing: 0.04em; transform: rotate(-6deg); }
+.ps-tag::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 2px solid var(--dot); border-radius: 3px; filter: url(#rough); }
 /* Erik's signature, traced from pen on paper; it takes the ink colour, so it works in dark mode. */
 .sig { display: block; width: 56px; height: auto; margin-top: 10px; fill: var(--ink); }
 /* It draws itself in the order Erik signs, once on load and again on hover or tap
