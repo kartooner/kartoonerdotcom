@@ -269,6 +269,7 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 
 - Always run a local server using Node.
 - Use sentence casing on UI labels where it makes sense.
+- Use American spelling everywhere (code, comments, docs, commits, UI text): "color", not "colour".
 - Update build scripts when we make navigation changes.
 - journal-entries.json exists in the /data/ directory.
 - Blog stories are located in `/stories/` directory (not `/scripts/stories/`).
