@@ -158,7 +158,7 @@ main section.band { padding-block: 52px 48px; }
 .me-pen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .me-pen .sheet { display: none; }
 .me-pen .ink { fill: none; stroke: var(--dot); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; opacity: .9; }
-.me-pen .lines { filter: url(#pen-a); animation: pen-boil 0.5s steps(1) infinite; }
+.me-pen .lines { filter: url(#pen-a); animation: pen-boil 0.5s steps(1) 8; }   /* boils for 4 seconds, then holds still */
 .me-pen .pass { opacity: .45; }
 @keyframes pen-boil { 0% { filter: url(#pen-a); } 33% { filter: url(#pen-b); } 66% { filter: url(#pen-c); } }
 @media (prefers-reduced-motion: reduce) { .me-pen .lines { animation: none; } }
