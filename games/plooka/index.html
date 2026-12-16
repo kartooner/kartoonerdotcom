@@ -101,7 +101,10 @@ h1 { margin: 0; font-size: 1rem; }   /* the logo is the heading; its text is for
 .btn:hover { color: var(--paper); }
 .btn:hover::before { background: var(--dot); }
 .note { margin: 8px 0 0; font-size: 0.875rem; color: var(--soft); }
-.buy a { display: block; margin-top: 2px; color: var(--dot); font-weight: 800; }   /* points to What's new; change the number at each release */
+.chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 5px 14px 5px 5px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 0.875rem; font-weight: 700; text-decoration: none; }
+.chip:hover { color: var(--ink); border-color: var(--dot); }
+.chip .tag { padding: 2px 9px; border-radius: 999px; background: var(--dot); color: var(--paper); font-size: 0.75rem; font-weight: 800; }
+@media (max-width: 420px) { .chip .long { display: none; } }   /* "Version" drops on small phones so the chip stays on one line */
 
 /* Shots */
 .shots { margin-top: 36px; display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vw, 28px); padding-inline: 4px; }
@@ -135,14 +138,18 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .good li:nth-child(5) svg { transform: rotate(-6deg) scale(1.04); }
 .good b { font-weight: 800; }
 
-/* What's new: newest first. Add each release at the top; keep the last two or three. */
-.news { list-style: none; margin: 0; padding: 0; max-width: 760px; }
-.news li { display: grid; grid-template-columns: 1fr; gap: 2px 32px; padding-block: 16px; border-top: 2px dotted var(--soft); }
-.news li:first-child { border-top: 0; padding-top: 0; }
-@media (min-width: 640px) { .news li { grid-template-columns: 9rem 1fr; } }
-.news .ver { margin: 0; font-weight: 800; }
-.news time { display: block; font-size: 0.875rem; font-weight: 500; color: var(--soft); }
-.news p { margin: 0; }
+/* What's new: Boop tells you, like it does in the game. At each release, swap the list and the
+   badges, and move the old version into the "before that" line. */
+.say { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 1.125rem; font-weight: 800; }
+.say svg { flex: none; width: 44px; height: 48px; transform: rotate(-6deg); overflow: visible; }
+.ach { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 96px)); gap: 14px 18px; justify-content: start; }
+.ach li { aspect-ratio: 1; }
+.ach img { display: block; width: 100%; height: auto; border-radius: 50%; border: 3px solid var(--line); }
+.ach li:nth-child(odd) { transform: rotate(-4deg); }
+.ach li:nth-child(even) { transform: rotate(3deg) translateY(4px); }
+.ach .secret { display: grid; place-items: center; height: 100%; border: 3px dashed var(--line); border-radius: 50%; background: var(--card); font-size: 2.25rem; font-weight: 800; color: var(--soft); }
+.ach-note { margin: 12px 0 0; font-size: 0.875rem; color: var(--soft); }
+.before { margin: 24px 0 0; font-size: 0.9375rem; color: var(--soft); }
 
 footer { position: relative; margin-top: 64px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.9375rem; color: var(--soft); }
 /* The rule above the footer is drawn by hand too: a gently wobbling ink line and a faint second pass. */
@@ -201,8 +208,9 @@ footer a { color: var(--soft); }
     <p class="lede">A cozy, hand-drawn game where you bounce balls off numbered blocks and dig as deep as you can.</p>
     <div class="cta">
       <a class="store" href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
-      <p class="buy">Pay once. For iPhone and iPad. <a href="#new">What’s new in 1.1 ↓</a></p>
+      <p class="buy">Pay once. For iPhone and iPad.</p>
     </div>
+    <a class="chip" href="#new"><span class="tag">New</span><span><span class="long">Version </span>1.1: Game Center and achievements</span></a>
     <p class="note">Or <a href="/experiments/boop/">try the free web version</a> first. It’s called Boop!, after the little blue block.</p>
   </div>
 
@@ -247,16 +255,29 @@ footer a { color: var(--soft); }
 
   <section class="wrap" aria-labelledby="new">
     <h2 id="new">What’s new</h2>
-    <ul class="news">
-      <li>
-        <p class="ver">1.1 <time datetime="2026-12">December 2026</time></p>
-        <p>You asked for Game Center, so we’ve added a leaderboard and six achievements. Golf got a windmill, mushrooms and clouds. And Boop gives you a quick heads-up when you reach the Flooded Zone or a bonus stage.</p>
-      </li>
-      <li>
-        <p class="ver">1.0 <time datetime="2026-12-11">December 11, 2026</time></p>
-        <p>Plooka! came out. Thanks to everyone who dug in early.</p>
-      </li>
-    </ul>
+    <div class="split">
+      <div>
+        <p class="say"><svg  viewBox="0 0 48 52" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect class="boop-shadow" x="8" y="44" width="32" height="4.6" rx="2.3"/></g><g class="boop-body"><g filter="url(#rough)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></g></svg><span>Hi, it’s me, Boop. Here’s what’s new in 1.1.</span></p>
+        <ul class="good">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Game Center.</b> You asked for it, so we’ve added it. Now you can see who digs deepest.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Six achievements</b> to hunt down along the way.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Fresh golf.</b> A windmill, mushrooms and clouds now get in your way.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>A little heads-up</b> when you reach the Flooded Zone or a bonus stage.</span></li>
+        </ul>
+      </div>
+      <div>
+        <ul class="ach" aria-label="The six achievements">
+          <li><img src="img/ach/depth25.webp" width="192" height="192" alt="Reach depth 25" loading="lazy"></li>
+          <li><img src="img/ach/depth50.webp" width="192" height="192" alt="Reach depth 50" loading="lazy"></li>
+          <li><img src="img/ach/lap.webp" width="192" height="192" alt="Dig past depth 80" loading="lazy"></li>
+          <li><img src="img/ach/flooded.webp" width="192" height="192" alt="Reach the Flooded Zone" loading="lazy"></li>
+          <li><img src="img/ach/holeinone.webp" width="192" height="192" alt="Get a hole in one on the golf stage" loading="lazy"></li>
+          <li><span class="secret" role="img" aria-label="A secret achievement">?</span></li>
+        </ul>
+        <p class="ach-note">Six to find. We’re not telling you about the last one.</p>
+      </div>
+    </div>
+    <p class="before">Before that, 1.0 came out on December 11, 2026. Thanks to everyone who dug in early.</p>
   </section>
 </main>
 
