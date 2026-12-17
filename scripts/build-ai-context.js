@@ -36,6 +36,7 @@ const SOURCES = [
 function build() {
     const parts = SOURCES.map(rel => {
         const body = fs.readFileSync(path.join(ROOT, rel), 'utf8')
+            .replace(/\r\n/g, '\n') // Windows checkouts: build the same file everywhere
             .replace(/^---\n[\s\S]*?\n---\n/, '')          // skill front matter
             .replace(/<!--[\s\S]*?-->\n?/g, '')             // generator markers and comments
             .trim();
@@ -53,7 +54,7 @@ function build() {
 
 const next = build();
 if (process.argv.includes('--check')) {
-    const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
     if (current !== next) {
         console.error('Out of date: docs/ai-context.md. Run npm run build:ai-context.');
         process.exit(1);

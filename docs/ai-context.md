@@ -347,7 +347,6 @@ The hand-drawn inks. Only `--rule-accent` changes with the season, because it fo
 For tints of the accent, use `rgba(var(--accent-rgb), <alpha>)`. Common alphas: 0.07 fills, 0.12 chips, 0.3 to 0.45 lines.
 
 
-
 ### Color
 
 Set on `<html data-theme="dark|light">`. Dark is the default. Seasons override these (below).
@@ -423,7 +422,6 @@ Set by `js/seasonal-loader.js` as `<html data-<season>="true">` (preview any sea
 | `--space-12` | `6rem` |
 
 
-
 ### Typefaces
 
 | Font | Token | Use |
@@ -470,7 +468,6 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
   <span><strong>Psst, I made a game.</strong> <a href="/games/plooka/">Plooka!</a> is out now on iPhone and iPad.</span></p>
 
 <div class="skills-row sketch-band">…</div>
-
 
 <div class="sketch-texture" aria-hidden="true"></div>
 
@@ -697,11 +694,6 @@ The placeholder divs work as they are (the loader scripts fetch the partials), a
 
 <!-- source: .claude/skills/kartooner-design/SKILL.md -->
 
----
-name: kartooner-design
-description: Build or change any visual part of kartooner.com (a section, component, card, divider, color, spacing, layout tweak) so it matches the site's design system and hand-drawn style. Use for any UI or CSS change on this site, however small.
----
-
 # Design work on kartooner.com
 
 The design system is in `style/design-system.md`. Read it before writing UI. Exact values are in `style/tokens.json`. The CSS (`css/style.css`, `css/seasonal-themes.css`) is the source of truth.
@@ -737,11 +729,6 @@ If you changed tokens or kit classes, follow the kartooner-style-sync skill too.
 
 <!-- source: .claude/skills/kartooner-new-page/SKILL.md -->
 
----
-name: kartooner-new-page
-description: Create a new page or section on kartooner.com (for example /now, /uses, a project page) from the site's page skeleton, with the shared nav, theme toggle and footer baked in. Use when adding any new HTML page to the site.
----
-
 # Add a page to kartooner.com
 
 1. **Skeleton.** Copy the page skeleton from "Building a new page" in `style/design-system.md` into `<slug>/index.html`. The site uses clean URLs, so it's served at `/<slug>`. Fill in `<title>` ("Page - Erik Sagen"), the meta description, and Open Graph tags if the page will be shared (copy them from `privacy/index.html`).
@@ -764,11 +751,6 @@ description: Create a new page or section on kartooner.com (for example /now, /u
 ---
 
 <!-- source: .claude/skills/kartooner-style-sync/SKILL.md -->
-
----
-name: kartooner-style-sync
-description: Keep kartooner.com's style guide (/style, style/design-system.md, style/tokens.json) exactly in step with the CSS. Use after changing any token, color, season, type or spacing value, or adding, changing or removing a reusable class in css/style.css.
----
 
 # Keep the style guide in sync
 
@@ -808,11 +790,6 @@ Never edit `tokens.json` or the generated tables by hand.
 ---
 
 <!-- source: .claude/skills/kartooner-design-review/SKILL.md -->
-
----
-name: kartooner-design-review
-description: Review a kartooner.com page, component or diff against the design system and report what's off (hard-coded colors, missing hand-drawn treatment, filters on text, nested cards, contrast, focus, mobile overflow, theme or season breakage). Use when asked to review, audit or "check" the design of a page or change.
----
 
 # Design review for kartooner.com
 
@@ -864,11 +841,6 @@ Say plainly when something looks fine. Don't pad the list.
 ---
 
 <!-- source: .claude/skills/kartooner-ship/SKILL.md -->
-
----
-name: kartooner-ship
-description: Commit, open a pull request, merge and confirm the deploy of a kartooner.com change. Use when the owner says to push, open a PR, merge or check that a change is live on kartooner.com.
----
 
 # Ship a change to kartooner.com
 
