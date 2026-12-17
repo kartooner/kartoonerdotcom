@@ -46,6 +46,7 @@ Not in the nav or footer, but linked from pages:
 | `/games/plooka/` | `games/plooka/` | Plooka! one-pager for the iPhone and iPad game. `feedback/` is the in-app feedback form; `style/` is its style guide and `press/` its press kit (facts, copy, trailer, screenshots, logos), both linked in the footer | On /games | Own: see `games/plooka/style/README.md` |
 | `/experiments/boop/` | `experiments/boop/` | Boop!, the browser game Plooka grew from | On /games | Own |
 | `/experiments/paper-plane` | `experiments/paper-plane/` | Three.js paper airplane game | On /games | Own |
+| `/experiments/paper-plane/music` | `experiments/paper-plane/music.html` | Tweak page for the game's music | Hidden, not linked | Own |
 | `/experiments/slime-game` | `experiments/slime-game/` | Three.js soft-body slime demo | On /games | Own |
 | `/experiments/floaties` | `experiments/floaties/` | Nebula Floaties | On /games | Own |
 | `/frameworks/viking/` | `frameworks/viking/` | Viking Design Framework page: intent-first UX skills for Claude Code and Gemini CLI | From home | Own (rune mark, `#rough` filter) |

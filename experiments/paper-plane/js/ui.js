@@ -3,7 +3,6 @@
 
 let gameStarted = false;
 let isPaused = false;
-let wasPlayingBeforeInstructions = false;
 
 // Track previous orientation for auto-pause
 let previousOrientation = window.innerHeight > window.innerWidth ? 'portrait' : 'landscape';
@@ -13,26 +12,27 @@ let lastWidth = window.innerWidth;
 let lastHeight = window.innerHeight;
 
 // Last updated values for change detection (optimization)
-let lastScore = null;
 let lastHighScore = null;
-let lastLevel = null;
 let lastHealth = null;
-let lastLives = null;
 let lastShieldState = null;
 let lastShieldHits = null;
 let lastDistMiles = null;
+let lastMessage = '';
+
+/** What the rest of the game can do to the screen: hearts, shield, menus. Ready after initUI(). */
+export let uiControls = null;
 
 /**
  * Initialize UI - Set up all DOM elements and event listeners
  * @param {Object} callbacks - Callbacks from game.js
- * @returns {Object} - UI control functions
  */
 export function initUI(callbacks) {
     const {
+        onStartRun,
         onPlayClick,
         onPauseClick,
-        onHowToPlayClick,
-        onCloseInstructions,
+        onMenuChange,
+        getRunStats,
         onCheckpointSkip,
         onAbilityPurchase,
         onResize,
@@ -40,14 +40,10 @@ export function initUI(callbacks) {
     } = callbacks;
 
     // DOM element references
-    const container = document.getElementById('footer-canvas');
     const scoreUI = document.getElementById('score-text');
     const highScoreUI = document.getElementById('high-score');
-    const levelUI = document.getElementById('level-text');
     const healthBarUI = document.getElementById('health-bar');
-    const livesDisplayUI = document.getElementById('lives-display');
     const shieldBarUI = document.getElementById('shield-bar');
-    const scoreDisplayUI = document.getElementById('score-display');
     const scoreBonusUI = document.getElementById('score-bonus');
     const centerMessageUI = document.getElementById('center-message');
 
@@ -56,13 +52,16 @@ export function initUI(callbacks) {
     const pauseButton = document.getElementById('pause-button');
     const playButton = document.getElementById('play-button');
     const howToPlayButton = document.getElementById('how-to-play-button');
-    const howToPlayBottomButton = document.getElementById('how-to-play-bottom');
     const instructionsOverlay = document.getElementById('instructions-overlay');
     const closeInstructionsX = document.getElementById('close-instructions-x');
     const checkpointOverlay = document.getElementById('checkpoint-overlay');
     const pauseOverlay = document.getElementById('pause-overlay');
     const pauseTitle = document.getElementById('pause-title');
-    const gameoverStats = document.getElementById('gameover-stats');
+    const pauseButtons = document.getElementById('pause-buttons');
+    const pauseConfirm = document.getElementById('pause-confirm');
+    const pauseQuestion = document.getElementById('pause-question');
+    const confirmKeep = document.getElementById('confirm-keep');
+    const confirmEnd = document.getElementById('confirm-end');
     const resumeButton = document.getElementById('resume-button');
     const pauseRetryButton = document.getElementById('pause-retry-button');
     const pauseQuitButton = document.getElementById('pause-quit-button');
@@ -75,8 +74,8 @@ export function initUI(callbacks) {
         isPaused = false;
 
         // If starting fresh (after quit or initial load), reset the game
-        if (!gameStarted && window.resetAndStartNewRun) {
-            window.resetAndStartNewRun();
+        if (!gameStarted) {
+            onStartRun();
         }
 
         gameStarted = true;
@@ -93,77 +92,162 @@ export function initUI(callbacks) {
         instructionsOverlay.classList.add('active');
     });
 
-    // Bottom "How to Play" button (during gameplay)
-    howToPlayBottomButton.addEventListener('click', () => {
-        wasPlayingBeforeInstructions = gameStarted && !isPaused;
-        if (wasPlayingBeforeInstructions) {
-            isPaused = true;
-            pauseButton.innerText = 'RESUME';
-            onPauseClick(true);
-        }
-        instructionsOverlay.classList.add('active');
-    });
-
-    // Close instructions handler
-    function closeInstructionsHandler() {
+    // Close instructions (only opened from the start screen)
+    function closeInstructions() {
         instructionsOverlay.classList.remove('active');
-        if (!gameStarted) {
-            playOverlay.classList.remove('hidden');
-        } else if (wasPlayingBeforeInstructions) {
-            isPaused = false;
-            pauseButton.innerText = 'PAUSE';
-            wasPlayingBeforeInstructions = false;
-            onCloseInstructions();
-        }
+        playOverlay.classList.remove('hidden');
     }
-    closeInstructionsX.addEventListener('click', closeInstructionsHandler);
+    closeInstructionsX.addEventListener('click', closeInstructions);
 
-    // Pause button functionality - Show pause menu
-    pauseButton.addEventListener('click', () => {
+    // Pause and game over share a screen. Game over has no "Keep flying".
+    let runIsOver = false;
+    function showRunMenu(isGameOver) {
+        const { distance, score, best, lives, toCheckpoint } = getRunStats();
+        runIsOver = isGameOver;
+        pauseTitle.textContent = isGameOver ? 'Game over' : 'Paused';
+        document.getElementById('stat-distance').textContent = `${distance} mi`;
+        document.getElementById('stat-best').textContent = `${best} mi`;
+        document.getElementById('stat-score').textContent = score;
+        document.getElementById('stat-lives').textContent = lives;
+        document.getElementById('stat-lives-row').hidden = isGameOver;
+        document.getElementById('stat-checkpoint').textContent = `${toCheckpoint} mi`;
+        resumeButton.style.display = isGameOver ? 'none' : '';
+        pauseRetryButton.textContent = isGameOver ? 'Fly again' : 'New run';
+        pauseRetryButton.classList.toggle('primary', isGameOver);
+        hideConfirm();
+        pauseOverlay.classList.add('active');
+    }
+
+    function pauseGame() {
+        if (!gameStarted || isPaused || !getAnimationRunning() || checkpointOverlay.classList.contains('active')) return;
         isPaused = true;
         onPauseClick(true);
-        // Use the showPauseMenu function below
-        setTimeout(() => {
-            pauseTitle.innerText = 'PAUSED';
-            resumeButton.style.display = 'block';
-            gameoverStats.style.display = 'none';
-            pauseOverlay.style.display = 'flex';
-        }, 0);
+        showRunMenu(false);
+    }
+    pauseButton.addEventListener('click', pauseGame);
+
+    // Pause when you switch apps, take a call or change tabs
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pauseGame();
     });
 
-    // Pause menu button functionality
     resumeButton.addEventListener('click', () => {
         isPaused = false;
-        pauseOverlay.style.display = 'none';
+        pauseOverlay.classList.remove('active');
         onPauseClick(false);
     });
 
-    pauseRetryButton.addEventListener('click', () => {
-        pauseOverlay.style.display = 'none';
+    function startNewRun() {
+        pauseOverlay.classList.remove('active');
         isPaused = false;
-        // Unpause the game engine
         onPauseClick(false);
         // Start new run without going to menu (this handles animation restart)
-        if (window.resetAndStartNewRun) {
-            window.resetAndStartNewRun();
-        }
-    });
+        onStartRun();
+    }
 
-    pauseQuitButton.addEventListener('click', () => {
-        // Hide pause/game over overlay
-        pauseOverlay.style.display = 'none';
-        gameoverStats.style.display = 'none';
-
-        // Show start screen
+    function quitToStart() {
+        pauseOverlay.classList.remove('active');
         playOverlay.classList.remove('hidden');
         gameStarted = false;
         isPaused = true; // Keep paused so game stays frozen in background
         pauseButton.style.display = 'none';
-
-        // Call pause handler to ensure game is paused
         onPauseClick(true);
-    });
+    }
 
+    // Ask first when a run is about to be lost. The safe choice is on top and has
+    // focus. "End run" ignores taps for half a second, so a double tap can't hit it.
+    let confirmAction = null;
+    let confirmReadyAt = 0;
+    let confirmOpener = null;
+    function hideConfirm() {
+        pauseConfirm.hidden = true;
+        pauseButtons.hidden = false;
+        confirmAction = null;
+    }
+    function askFirst(opener, action) {
+        const { distance } = getRunStats();
+        if (runIsOver || distance < 1) {
+            action();
+            return;
+        }
+        confirmOpener = opener;
+        confirmAction = action;
+        confirmReadyAt = Date.now() + 500;
+        pauseQuestion.textContent = `End this run at ${distance} ${distance === 1 ? 'mile' : 'miles'}?`;
+        pauseButtons.hidden = true;
+        pauseConfirm.hidden = false;
+        confirmKeep.focus();
+    }
+    function keepRun() {
+        hideConfirm();
+        confirmOpener.focus();
+    }
+    confirmKeep.addEventListener('click', () => {
+        hideConfirm();
+        resumeButton.click();
+    });
+    confirmEnd.addEventListener('click', () => {
+        if (Date.now() < confirmReadyAt || !confirmAction) return;
+        const action = confirmAction;
+        hideConfirm();
+        action();
+    });
+    pauseRetryButton.addEventListener('click', () => askFirst(pauseRetryButton, startNewRun));
+    pauseQuitButton.addEventListener('click', () => askFirst(pauseQuitButton, quitToStart));
+
+    // Only the menu on top can be reached by keyboard or screen reader, and opening
+    // a menu moves focus into it. Front to back:
+    const hasClass = name => el => el.classList.contains(name);
+    const menus = [
+        { el: document.getElementById('settings-overlay'), isOpen: el => !el.hidden, focus: () => null }, // game.js sets focus
+        { el: instructionsOverlay, isOpen: hasClass('active'), focus: () => closeInstructionsX },
+        { el: pauseOverlay, isOpen: hasClass('active'), focus: () => runIsOver ? pauseRetryButton : resumeButton },
+        { el: checkpointOverlay, isOpen: hasClass('active'), focus: () => checkpointOverlay.querySelector('button:not(:disabled)') },
+        { el: playOverlay, isOpen: el => !el.classList.contains('hidden'), focus: () => playButton }
+    ];
+    const hud = document.getElementById('hud');
+    let topMenu = menus[4];
+    let menuReadyAt = 0;
+    function syncMenus() {
+        const top = menus.find(m => m.isOpen(m.el)) || null;
+        menus.forEach(m => { m.el.inert = m !== top; });
+        hud.inert = !!top;
+        document.body.classList.toggle('on-start-screen', !!top && top.el === playOverlay);
+        if (top === topMenu) return;
+        const cameFrom = topMenu;
+        topMenu = top;
+        menuReadyAt = Date.now() + 400;
+        onMenuChange(top && top.el.id);
+        if (top && cameFrom !== menus[0]) { // Settings puts focus back itself
+            const target = cameFrom === menus[1] ? howToPlayButton : top.focus();
+            if (target) target.focus();
+        }
+    }
+    const menuWatcher = new MutationObserver(syncMenus);
+    menus.forEach(m => menuWatcher.observe(m.el, { attributes: true, attributeFilter: ['class', 'hidden'] }));
+    syncMenus();
+
+    // Checkpoints and game over can pop up mid-tap. Ignore taps for a moment so a
+    // steering finger doesn't buy an upgrade or skip the screen.
+    [checkpointOverlay, pauseOverlay].forEach(el => el.addEventListener('click', e => {
+        const isSurprise = el === checkpointOverlay || runIsOver;
+        if (isSurprise && Date.now() < menuReadyAt) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+    }, true));
+
+    // Escape steps back out of How to play and the "End this run?" question
+    window.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !topMenu) return;
+        if (topMenu.el === instructionsOverlay) {
+            closeInstructions();
+            e.stopImmediatePropagation();
+        } else if (topMenu.el === pauseOverlay && (runIsOver || !pauseConfirm.hidden)) {
+            if (!runIsOver) keepRun();
+            e.stopImmediatePropagation();
+        }
+    }, true);
 
     // Skip checkpoint button
     document.getElementById('skip-checkpoint').addEventListener('click', () => {
@@ -172,7 +256,6 @@ export function initUI(callbacks) {
 
     // Fullscreen functionality (desktop only)
     const fullscreenHintStart = document.getElementById('fullscreen-hint');
-    const fullscreenHintGame = document.getElementById('fullscreen-hint-game');
     const gameContainer = document.getElementById('game-container');
     let isFullscreen = false;
 
@@ -185,7 +268,6 @@ export function initUI(callbacks) {
     // Show fullscreen hints on desktop if supported
     if (fullscreenSupported && window.innerWidth >= 768) {
         fullscreenHintStart.style.display = 'block';
-        fullscreenHintGame.style.display = 'block';
     }
 
     function toggleFullscreen() {
@@ -203,7 +285,7 @@ export function initUI(callbacks) {
                 elem.msRequestFullscreen();
             }
             isFullscreen = true;
-            showFeedbackMessage('FULL SCREEN ON');
+            showFeedbackMessage('Full screen on');
         } else {
             // Exit fullscreen
             if (document.exitFullscreen) {
@@ -216,7 +298,7 @@ export function initUI(callbacks) {
                 document.msExitFullscreen();
             }
             isFullscreen = false;
-            showFeedbackMessage('FULL SCREEN OFF');
+            showFeedbackMessage('Full screen off');
         }
 
         // Trigger resize logic after toggle
@@ -279,18 +361,13 @@ export function initUI(callbacks) {
         const currentOrientation = isPortraitNow ? 'portrait' : 'landscape';
 
         // Auto-pause on orientation change (mobile only)
-        if (isMobileNow && currentOrientation !== previousOrientation && gameStarted && !isPaused) {
-            isPaused = true;
-            pauseButton.innerText = 'RESUME';
-            onPauseClick(true);
-        }
+        if (isMobileNow && currentOrientation !== previousOrientation) pauseGame();
         previousOrientation = currentOrientation;
 
         onResize(isPortraitNow, isMobileNow);
     });
 
-    // Return UI control functions
-    return {
+    uiControls = {
         updateHealthBar: (currentHealth, maxHealth) => {
             // Only update if changed
             if (lastHealth === currentHealth) return;
@@ -305,22 +382,7 @@ export function initUI(callbacks) {
                 }
             }
             healthBarUI.innerText = hearts.join(' ');
-        },
-
-        updateLivesDisplay: (currentLives, maxLives) => {
-            // Only update if changed
-            if (lastLives === currentLives) return;
-            lastLives = currentLives;
-
-            const lives = [];
-            for (let i = 0; i < maxLives; i++) {
-                if (i < currentLives) {
-                    lives.push('●');
-                } else {
-                    lives.push('○');
-                }
-            }
-            livesDisplayUI.innerText = 'LIVES: ' + lives.join('');
+            healthBarUI.setAttribute('aria-label', `${currentHealth} of ${maxHealth} hearts`);
         },
 
         updateShieldBar: (shieldActive, shieldHits) => {
@@ -330,16 +392,11 @@ export function initUI(callbacks) {
             lastShieldHits = shieldHits;
 
             if (!shieldActive) {
-                shieldBarUI.style.opacity = '0';
+                shieldBarUI.hidden = true;
             } else {
-                shieldBarUI.style.opacity = '0.9';
-                if (shieldHits === 0) {
-                    shieldBarUI.innerText = '[ | | ]';
-                } else if (shieldHits === 1) {
-                    shieldBarUI.innerText = '[ | ]';
-                } else {
-                    shieldBarUI.innerText = '[ ]';
-                }
+                const hitsLeft = 2 - shieldHits;
+                shieldBarUI.hidden = false;
+                shieldBarUI.innerText = `Shield ${hitsLeft}`;
             }
         },
 
@@ -351,30 +408,7 @@ export function initUI(callbacks) {
             closeCheckpointUI();
         },
 
-        showGameOver: (distance, score, best) => {
-            // Use pause menu but hide Resume button and show stats
-            pauseTitle.innerText = 'GAME OVER';
-            resumeButton.style.display = 'none';
-
-            // Show stats
-            const distMiles = Math.floor(distance / 5280);
-            gameoverStats.innerHTML = `
-                DISTANCE: ${distMiles}mi<br>
-                SCORE: ${score}<br>
-                BEST: ${best}mi
-            `;
-            gameoverStats.style.display = 'block';
-
-            pauseOverlay.style.display = 'flex';
-        },
-
-        showPauseMenu: () => {
-            // Show pause menu with Resume button, hide stats
-            pauseTitle.innerText = 'PAUSED';
-            resumeButton.style.display = 'block';
-            gameoverStats.style.display = 'none';
-            pauseOverlay.style.display = 'flex';
-        },
+        showGameOver: () => showRunMenu(true),
 
         toggleFullscreen: () => {
             if (fullscreenSupported) {
@@ -390,8 +424,6 @@ export function initUI(callbacks) {
         elements: {
             scoreUI,
             highScoreUI,
-            levelUI,
-            scoreDisplayUI,
             scoreBonusUI,
             centerMessageUI,
             pauseButton
@@ -406,9 +438,7 @@ export function initUI(callbacks) {
  */
 export function updateUI(state) {
     const {
-        score,
         highScore,
-        currentLevel,
         distMiles,
         crashMessage,
         crashMessageTimer,
@@ -418,39 +448,27 @@ export function updateUI(state) {
         elements
     } = state;
 
-    // Update score (only if changed)
-    if (lastScore !== score) {
-        lastScore = score;
-        elements.scoreDisplayUI.innerText = `SCORE: ${score}`;
-    }
-
     // Update high score (only if changed)
     if (lastHighScore !== highScore) {
         lastHighScore = highScore;
         elements.highScoreUI.innerText = `BEST: ${highScore}mi`;
     }
 
-    // Update level (only if changed)
-    if (lastLevel !== currentLevel) {
-        lastLevel = currentLevel;
-        elements.levelUI.innerText = `LEVEL ${currentLevel}`;
-    }
-
     // Update miles (only if changed)
     if (lastDistMiles !== distMiles) {
         lastDistMiles = distMiles;
-        elements.scoreUI.innerText = `${distMiles}mi`;
+        elements.scoreUI.innerText = `${distMiles} mi`;
     }
 
     // Update center message
-    if (crashMessageTimer > 0) {
-        elements.centerMessageUI.innerText = `💥 ${crashMessage} 💥`;
-        elements.centerMessageUI.style.opacity = '1';
-    } else if (levelUpMessageTimer > 0) {
-        elements.centerMessageUI.innerText = `⚡ ${levelUpMessage} ⚡`;
-        elements.centerMessageUI.style.opacity = '1';
-    } else {
-        elements.centerMessageUI.style.opacity = '0';
+    const message = crashMessageTimer > 0 ? crashMessage : levelUpMessageTimer > 0 ? levelUpMessage : '';
+    if (message !== lastMessage) {
+        lastMessage = message;
+        if (message) {
+            elements.centerMessageUI.innerText = message;
+            document.getElementById('game-status').textContent = message;
+        }
+        elements.centerMessageUI.style.opacity = message ? '1' : '0';
     }
 
     // Update bonus fade
@@ -474,12 +492,12 @@ function showCheckpointUI(state, abilities, onPurchase) {
     const checkpointOverlay = document.getElementById('checkpoint-overlay');
     const checkpointTitle = document.getElementById('checkpoint-title');
     const checkpointSubtitle = document.getElementById('checkpoint-subtitle');
-    const checkpointWarning = document.getElementById('checkpoint-warning');
     const abilitiesContainer = document.getElementById('abilities-container');
 
-    checkpointTitle.innerText = '= Checkpoint reached =';
-    checkpointSubtitle.innerHTML = `Balance: ${score}<br><br>Please choose an upgrade:`;
-    checkpointWarning.innerText = '(3-4 hits will remove your upgrade)';
+    checkpointTitle.innerText = 'Checkpoint';
+    checkpointSubtitle.innerText = isFirstCheckpoint
+        ? 'Hearts refilled. Your first upgrade is free.'
+        : `Hearts refilled. You have ${score} points to spend.`;
 
     abilitiesContainer.innerHTML = '';
 
@@ -511,25 +529,24 @@ function showCheckpointUI(state, abilities, onPurchase) {
     // Create ability cards
     selectedAbilities.forEach(key => {
         const ability = abilities[key];
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
         card.className = 'ability-card';
 
         const isCosmetic = key === 'randomColor' || key === 'changeShape';
         const canAfford = isFirstCheckpoint ? !ability.owned : (score >= ability.cost && (isCosmetic || !ability.owned));
 
-        if (!canAfford || (ability.owned && !isCosmetic)) {
-            card.classList.add('disabled');
-        }
-
-        const statusIcon = (ability.owned && !isCosmetic) ? '■' : (canAfford ? '□' : '×');
-        const costText = (ability.owned && !isCosmetic) ? 'ACQUIRED' : (isFirstCheckpoint && !ability.owned ? 'FREE' : `${ability.cost} PTS`);
+        const owned = ability.owned && !isCosmetic;
+        card.disabled = !canAfford || owned;
+        const costText = owned ? 'You have this one'
+            : isFirstCheckpoint ? 'Free'
+            : canAfford ? `${ability.cost} points`
+            : `${ability.cost} points. You need ${ability.cost - score} more`;
 
         card.innerHTML = `
-            <div class="ability-inner">
-                <div class="ability-name">${statusIcon} ${ability.name}</div>
-                <div class="ability-description">${ability.description}</div>
-                <div class="ability-cost">${costText}</div>
-            </div>
+            <span class="ability-name">${ability.name}</span>
+            <span class="ability-description">${ability.description}</span>
+            <span class="ability-cost">${costText}</span>
         `;
 
         if (canAfford) {
