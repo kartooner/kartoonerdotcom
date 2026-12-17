@@ -150,6 +150,13 @@ const server = http.createServer((req, res) => {
   // Handle clean URLs - if no extension, try .html
   if (!path.extname(pathname)) {
     if (fs.existsSync(path.join(__dirname, pathname, 'index.html'))) {
+      // Add the missing slash, like GitHub Pages does. Without it, a page's own
+      // files (./game.js) are looked for one folder up and the page breaks.
+      if (!pathname.endsWith('/')) {
+        res.writeHead(302, { 'Location': pathname + '/' + (parsedUrl.search || '') });
+        res.end();
+        return;
+      }
       pathname = path.join(pathname, 'index.html');
     } else if (fs.existsSync(path.join(__dirname, pathname + '.html'))) {
       pathname = pathname + '.html';
