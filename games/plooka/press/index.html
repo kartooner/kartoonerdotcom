@@ -103,7 +103,8 @@ p { margin: 0 0 14px; max-width: 62ch; }
 
 /* At a glance: read like the game's top bar. A small label, a big number, a hand-drawn bar under it. */
 .hud { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
-@media (min-width: 700px) { .hud { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hud .wide { grid-column: 1 / -1; }   /* "iPhone, iPad, Mac" is too long for half a phone: its own row */
+@media (min-width: 820px) { .hud { grid-template-columns: repeat(4, auto); justify-content: space-between; } .hud .wide { grid-column: auto; } }   /* each as wide as its value, spread evenly */
 .hud div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .hud dt { font-size: 0.875rem; font-weight: 700; color: var(--soft); }
 .hud dd { margin: 0; font-size: clamp(1.375rem, 5.6vw, 2rem); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
@@ -122,7 +123,6 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .oneliner { margin: 0 0 40px; max-width: none; font-size: clamp(1.375rem, 4vw, 2.25rem); font-weight: 800; line-height: 1.3; text-wrap: balance; }
 .long { position: relative; padding-left: 26px; }
 .long p { max-width: 64ch; }
-@media (min-width: 820px) { .long { columns: 2; column-gap: 48px; } .long p { max-width: none; } }
 .long::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; border-left: 3px dotted var(--soft); opacity: 0.8; }
 .long::after { content: ''; position: absolute; left: -1px; bottom: -4px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--ink); box-sizing: border-box; }
 .long p:last-child { margin-bottom: 0; }
@@ -131,7 +131,7 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .things { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px 40px; }
 @media (min-width: 700px) { .things { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .things li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; }
-.things img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; }
+.things img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; background: #fbf6ea; box-shadow: 0 0 0 1.5px rgba(43, 38, 34, 0.18); }   /* one light tile for every drawing, in both themes (some come with their own) */
 .things b { display: block; font-weight: 800; }
 .things p { margin: 0; color: var(--soft); }
 
@@ -287,7 +287,7 @@ footer a { color: var(--soft); }
       <div><dt>Price, pay once</dt><dd>$2.99</dd></div>
       <div><dt>Release date</dt><dd>Dec 11, 2026</dd></div>
       <div><dt>Age rating</dt><dd>4+</dd></div>
-      <div><dt>Needs iOS 15 or later</dt><dd>iPhone, iPad, Mac</dd></div>
+      <div class="wide"><dt>Needs iOS 15 or later</dt><dd>iPhone, iPad, Mac</dd></div>
     </dl>
     <span class="hud-bar" aria-hidden="true"></span>
     <p class="more">A casual puzzle game and block breaker by Erik Sagen. No ads, no in-app purchases, no account, and it's happy to play offline. English only, and just over 5 MB to download. On a Mac, it needs Apple silicon and macOS 12 or later.</p>
@@ -305,7 +305,7 @@ footer a { color: var(--soft); }
     <div class="copy-head"><h3 id="long-h">A bit longer</h3><button class="copy-btn" type="button" data-copy="long" hidden>Copy</button></div>
     <div class="long" id="long">
       <p>Plooka! is a cozy, hand-drawn block breaker you dig down through. Aim, let go, and watch the ball ping around. Every block wears a number, and each hit knocks it down by one. Clear the board and you drop to the next. There's no bottom, just more blocks.</p>
-      <p>The deeper you go, the stranger the boards get. Blocks dangle from nails and swing when you knock them loose, vines snap, bombs go off, and some zones flood with water. Turn on Tilt in Settings if you want to play around with it. Bonus games like mini golf pop up along the way. And a small blue block called Boop tags along, explaining new things as you meet them.</p>
+      <p>The deeper you go, the stranger the boards get. Blocks dangle from nails and swing when you knock them loose, vines snap, bombs go off, and some zones flood with water. Turn on Tilt in Settings if you want to play around with it. Bonus stages like mini golf pop up along the way. And a small blue block called Boop tags along, explaining new things as you meet them.</p>
       <p>Everything looks drawn in pen on paper, and the sounds are little chiptune blips. It's made to be calm: no ads, no timers and nothing to buy. If you like a little competition, Game Center has a depth leaderboard and six achievements. Relaxed mode makes it gentler still. Plooka! is made by Erik Sagen, one person in Rochester, NY.</p>
     </div>
   </section>
