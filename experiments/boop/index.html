@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-build="1.6-92">
+<html lang="en" data-build="1.7-93">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -456,12 +456,17 @@
         #over .stats span { display: block; }             /* one stat per line: no dot left hanging at a line's end */
         #over .stats:empty { display: none; }
         #over .best { margin: 0 0 32px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-soft); }
-        /* The free dig's end (depth 40): a short pitch for Plooka! and a link, instead of best depth and Menu. */
+        /* The free dig's end (depth 10): Boop cheers, then a short pitch for Plooka! with the App Store
+           as the main button. No best depth or Menu here: the run is done, not lost. */
         #over .promo, #over #btn-plooka { display: none; }
-        #over.free-end .promo { display: block; margin: 18px auto 28px; max-width: 30ch; font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+        #over.free-end .promo { display: block; margin: 22px auto 24px; max-width: 30ch; text-align: left; }
+        #over .promo h2 { margin: 0 0 8px; font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-weight: normal; font-size: 1.375rem; line-height: 1.15; text-align: center; color: var(--accent); }
+        #over .promo ul { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; }
+        #over .promo li { position: relative; padding-left: 20px; margin-top: 6px; text-wrap: pretty; }
+        #over .promo li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 9px; height: 2.5px; border-radius: 2px; background: var(--accent); transform: rotate(-8deg); }
+        #over .promo .more { margin: 12px 0 0; text-align: center; font-size: 0.875rem; }
         #over.free-end #btn-plooka { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-        #over.free-end .best, #over.free-end #btn-over-menu, #over.free-end .say { display: none; }
-        #over.free-end .over-buddy { margin-top: auto; }   /* the bubble (hidden here) is what centres the screen otherwise */
+        #over.free-end .best, #over.free-end #btn-over-menu { display: none; }
         #over .best.new { color: var(--accent); font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-size: 1.375rem; font-weight: normal; }
         #menu .menu-links .feedback, #over .menu-links .feedback { margin: 0; }
         #over .result { text-wrap: balance; }
@@ -474,6 +479,7 @@
             #over .best { margin-bottom: 18px; }
             #over .actions { gap: 10px; }
             #over .actions .btn { padding: 12px 20px; }
+            #over.free-end .promo { margin: 14px auto 16px; }
         }
         .actions { display: flex; flex-direction: column; gap: 12px; width: 100%; }      /* buttons run the full width of the screen's column */
         /* Buttons are drawn by hand like the board: the border/fill sits on a layer
@@ -826,9 +832,17 @@
             <p class="result" id="over-result"></p>
             <p class="stats" id="over-stats"></p>
             <p class="best" id="over-best"></p>
-            <p class="promo" id="over-promo">Want to play more? <b>Plooka!</b> is the iPhone and iPad version of this game, with even more to dig into. <a href="https://apps.apple.com/app/id6839873757">Get it on the App Store</a>.</p>
+            <div class="promo" id="over-promo">
+                <h2>Plooka! keeps digging</h2>
+                <ul>
+                    <li>Bombs, bonus stages and flooded zones further down</li>
+                    <li>Made for iPhone and iPad</li>
+                    <li>No ads. Nothing to buy. Pay once.</li>
+                </ul>
+                <p class="more"><a href="/games/plooka/">More about Plooka!</a></p>
+            </div>
             <div class="actions">
-                <a class="btn btn-primary" id="btn-plooka" href="/games/plooka/">About Plooka!</a>
+                <a class="btn btn-primary" id="btn-plooka" href="https://apps.apple.com/app/id6839873757">Get it on the App Store</a>
                 <button class="btn btn-primary" id="btn-again" type="button">Play again</button>
                 <button class="btn" id="btn-over-menu" type="button">Menu</button>
             </div>
@@ -946,39 +960,39 @@
             "imports": {
                 "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
                 "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier2d-compat@0.19.3/rapier.mjs",
-                "./sim.js": "./sim.js?v=1.6-92",
-                "./zones.js": "./zones.js?v=1.6-92",
-                "./blockshader.js": "./blockshader.js?v=1.6-92",
-                "./sketch.js": "./sketch.js?v=1.6-92",
-                "./balls.js": "./balls.js?v=1.6-92",
-                "./labels.js": "./labels.js?v=1.6-92",
-                "./audio.js": "./audio.js?v=1.6-92",
-                "./theme.js": "./theme.js?v=1.6-92",
-                "./crumbs.js": "./crumbs.js?v=1.6-92",
-                "./buddy.js": "./buddy.js?v=1.6-92",
-                "./season.js": "./season.js?v=1.6-92",
-                "./leaves.js": "./leaves.js?v=1.6-92",
-                "./water.js": "./water.js?v=1.6-92",
-                "./props.js": "./props.js?v=1.6-92"
+                "./sim.js": "./sim.js?v=1.7-93",
+                "./zones.js": "./zones.js?v=1.7-93",
+                "./blockshader.js": "./blockshader.js?v=1.7-93",
+                "./sketch.js": "./sketch.js?v=1.7-93",
+                "./balls.js": "./balls.js?v=1.7-93",
+                "./labels.js": "./labels.js?v=1.7-93",
+                "./audio.js": "./audio.js?v=1.7-93",
+                "./theme.js": "./theme.js?v=1.7-93",
+                "./crumbs.js": "./crumbs.js?v=1.7-93",
+                "./buddy.js": "./buddy.js?v=1.7-93",
+                "./season.js": "./season.js?v=1.7-93",
+                "./leaves.js": "./leaves.js?v=1.7-93",
+                "./water.js": "./water.js?v=1.7-93",
+                "./props.js": "./props.js?v=1.7-93"
             }
         }
     </script>
     <!-- Fetch every module at once instead of one after another. -->
-    <link rel="modulepreload" href="./game.js?v=1.6-92">
-    <link rel="modulepreload" href="./sim.js?v=1.6-92">
-    <link rel="modulepreload" href="./zones.js?v=1.6-92">
-    <link rel="modulepreload" href="./blockshader.js?v=1.6-92">
-    <link rel="modulepreload" href="./sketch.js?v=1.6-92">
-    <link rel="modulepreload" href="./balls.js?v=1.6-92">
-    <link rel="modulepreload" href="./labels.js?v=1.6-92">
-    <link rel="modulepreload" href="./audio.js?v=1.6-92">
-    <link rel="modulepreload" href="./theme.js?v=1.6-92">
-    <link rel="modulepreload" href="./buddy.js?v=1.6-92">
-    <link rel="modulepreload" href="./crumbs.js?v=1.6-92">
-    <link rel="modulepreload" href="./season.js?v=1.6-92">
-    <link rel="modulepreload" href="./leaves.js?v=1.6-92">
-    <link rel="modulepreload" href="./water.js?v=1.6-92">
-    <link rel="modulepreload" href="./props.js?v=1.6-92">
+    <link rel="modulepreload" href="./game.js?v=1.7-93">
+    <link rel="modulepreload" href="./sim.js?v=1.7-93">
+    <link rel="modulepreload" href="./zones.js?v=1.7-93">
+    <link rel="modulepreload" href="./blockshader.js?v=1.7-93">
+    <link rel="modulepreload" href="./sketch.js?v=1.7-93">
+    <link rel="modulepreload" href="./balls.js?v=1.7-93">
+    <link rel="modulepreload" href="./labels.js?v=1.7-93">
+    <link rel="modulepreload" href="./audio.js?v=1.7-93">
+    <link rel="modulepreload" href="./theme.js?v=1.7-93">
+    <link rel="modulepreload" href="./buddy.js?v=1.7-93">
+    <link rel="modulepreload" href="./crumbs.js?v=1.7-93">
+    <link rel="modulepreload" href="./season.js?v=1.7-93">
+    <link rel="modulepreload" href="./leaves.js?v=1.7-93">
+    <link rel="modulepreload" href="./water.js?v=1.7-93">
+    <link rel="modulepreload" href="./props.js?v=1.7-93">
     <!-- If the game can't start (say, a cache served a mix of old and new files just after an
          update), show a plain message with a Reload button instead of a page that won't respond. -->
     <!-- A phone on its side leaves the board too small to play (Safari's bars take the height),
@@ -1040,7 +1054,7 @@
             };
         })();
     </script>
-    <script type="module" src="./game.js?v=1.6-92"></script>
+    <script type="module" src="./game.js?v=1.7-93"></script>
     <!-- partial:analytics (generated from partials/, edit there and run npm run build) -->
     <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <!-- /partial:analytics -->

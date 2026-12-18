@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.6-92';
+const BUILD = '1.7-93';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -1649,9 +1649,10 @@ let stepAlpha = 1;
 function readBest() { try { return Number(localStorage.getItem('boop-best-depth')) || 0; } catch { return 0; } }
 function writeBest(d) { try { localStorage.setItem('boop-best-depth', String(d)); } catch { /* storage blocked */ } }
 
-// Boop on the web is the free dig: 40 zones. Clearing the 40th ends the run with a screen that
-// says so and points to Plooka!, the paid game, which keeps going (and floods past 41).
-const FREE_DEPTH = 40;
+// Boop on the web is the free dig: 10 zones, a fair taste. Clearing the 10th ends the run with a
+// cheer and a short pitch for Plooka!, the paid game, which keeps going (bombs from 15, bonus
+// stages from 25, floods past 41).
+const FREE_DEPTH = 10;
 function overMode(free) {
     $('over').classList.toggle('free-end', free);
     $('over-title').textContent = free ? 'You made it!' : 'Out of shots';
@@ -1665,9 +1666,10 @@ function freeEnd() {
     audio.clear();
     phase = 'over';
     overMode(true);
-    $('over-result').textContent = "That's the bottom of the free dig.";
+    $('over-result').textContent = 'You dug through the whole free dig.';
     showStats($('over-stats'), runStats().slice(0, 2));
     $('over-best').textContent = '';
+    $('over-say').textContent = 'All 10 zones! You\'re a natural.';
     showScreen('over');
 }
 
@@ -1731,7 +1733,7 @@ function showBanner(text) {
 
 const TIDY_EVERY = 5;           // zones between tidy-ups (see tidyUp)
 function startZone() {
-    // The free dig ends once depth 40 is cleared (and skips the stage that would follow it).
+    // The free dig ends once depth 10 is cleared (and skips the stage that would follow it).
     if (sim.s.depth >= FREE_DEPTH && !TEST_STAGE) { freeEnd(); return; }
     if (runStarted) audio.clear();
     sim.genZone();
@@ -2435,10 +2437,10 @@ const ICON = {
 };
 const WHATS_NEW = [
     {
-        version: '1.6',
-        line: 'New in 1.6: the free dig is 40 zones deep.',
+        version: '1.7',
+        line: 'New in 1.7: the free dig is 10 zones, start to finish.',
         items: [
-            { icon: 'summary', title: 'A 40-zone dig', text: "Clear depth 40 and you've reached the bottom. Plooka! keeps digging, on iPhone and iPad." },
+            { icon: 'summary', title: 'A 10-zone dig', text: "Clear depth 10 and you've finished the free dig. Plooka! keeps going on iPhone and iPad, with bombs, bonus stages and more." },
         ],
     },
     {
