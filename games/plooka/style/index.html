@@ -104,6 +104,8 @@ tbody tr:last-child::after { display: none; }   /* the table just ends; a sectio
 /* Principles: a plain numbered list, two columns when there's room */
 ol.principles { padding: 0 0 var(--s2); list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 var(--s6); }
 ol.principles li { position: relative; padding: var(--s2) 0; }
+ol.principles li.lead { grid-column: 1 / -1; }   /* the one the rest follow from: full width */
+ol.principles li.lead span { max-width: 72ch; }
 ol.principles li::before { content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 6px; background: var(--rule); -webkit-mask: var(--rule-a) 0 0 / 100% 100% no-repeat; mask: var(--rule-a) 0 0 / 100% 100% no-repeat; }
 ol.principles li:nth-child(2n)::before { -webkit-mask-image: var(--rule-b); mask-image: var(--rule-b); }
 ol.principles li:nth-child(3n)::before { transform: scaleX(-1); }
@@ -402,6 +404,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 <section id="principles">
   <h2>Principles</h2>
   <ol class="principles">
+    <li class="lead"><b>Cozy, not competitive</b><span>Plooka! is a cozy game, not a competitive puzzler, and every feature keeps it that way. It’s calm: no timers that rush you, nothing nagging, no fail-state shaming. Just start over and try again. It’s encouraging: Boop cheers, game over leads with what you accomplished, new bests are celebrated, and misses aren’t counted against you. Competition, when there is any, is friendly and optional: compare with friends if you want to, never rankings against strangers, and no win or lose wording. Game feel matters more than scores, and Relaxed mode is there for chill playthroughs.</span></li>
     <li><b>Paper and crayon</b><span>Plooka! should feel like something you drew at the kitchen table: warm paper, dark ink and one red-orange accent. Lines are a little uneven, on purpose. Nothing shiny.</span></li>
     <li><b>The board is loud, the screens are quiet</b><span>All the color lives on the board, in the blocks and props. That’s where your eyes should be. Menus and screens stay calm: ink on paper, with no boxes inside boxes.</span></li>
     <li><b>One font, many weights</b><span>Everything is set in Manrope. Weight does the work: 500 for reading, 600 for small labels, 700 for names and links, and 800 for headings.</span></li>
