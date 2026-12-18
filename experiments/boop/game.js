@@ -20,7 +20,7 @@ import './buddy.js';               // the mascot's blinks and glances
 // Every file stamps its build as it loads, and they all have to match. Right after an update a
 // cache can hand out a mix of old and new files, so we reload once, and if it's still mixed we
 // say so (with a Reload button) instead of running a game that half works.
-const BUILD = '1.7-93';
+const BUILD = '1.7-94';
 let pendingBuild = null, lastUpdateCheck = 0;   // see checkForUpdate
 const MODULES = 14;
 const stamps = globalThis.boopBuilds || [];
@@ -1713,7 +1713,7 @@ function zoneCleared() {
 // over, so "New best!" shows once per run. Relaxed runs just get the milestones.)
 const DEPTH_MARKS = new Set([25, 40, 50, 80]);
 function depthMark(d) {
-    if (d === FREE_DEPTH) return 'Last zone of the free dig!';
+    if (d === FREE_DEPTH) return 'Last free zone!';
     const best = relaxed ? 0 : readBest();
     if (d > LAP && (d - 1) % LAP === 0) return `Lap ${(d - 1) / LAP + 1}!`;
     if (best >= 5 && d === best + 1) return 'New best!';
