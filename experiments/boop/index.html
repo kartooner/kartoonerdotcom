@@ -459,14 +459,16 @@
         /* The free dig's end (depth 10): Boop cheers, then a short pitch for Plooka! with the App Store
            as the main button. No best depth or Menu here: the run is done, not lost. */
         #over .promo, #over #btn-plooka { display: none; }
-        #over.free-end .promo { display: block; margin: 22px auto 24px; max-width: 30ch; text-align: left; }
+        #over.free-end .promo { display: block; margin: 18px auto 20px; max-width: 34ch; text-align: left; }
         #over .promo h2 { margin: 0 0 8px; font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-weight: normal; font-size: 1.375rem; line-height: 1.15; text-align: center; color: var(--accent); }
         #over .promo ul { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; }
         #over .promo li { position: relative; padding-left: 20px; margin-top: 6px; text-wrap: pretty; }
         #over .promo li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 9px; height: 2.5px; border-radius: 2px; background: var(--accent); transform: rotate(-8deg); }
-        #over .promo .more { margin: 12px 0 0; text-align: center; font-size: 0.875rem; }
+        #over .promo .more { margin: 10px 0 0; text-align: center; font-size: 0.875rem; }
+        #over .promo .more .link-btn { font-size: inherit; }
         #over.free-end #btn-plooka { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-        #over.free-end .best, #over.free-end #btn-over-menu { display: none; }
+        #over.free-end .best, #over.free-end .result, #over.free-end #btn-over-menu { display: none; }
+        #over.free-end .stats { margin-top: 8px; }
         #over .best.new { color: var(--accent); font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-size: 1.375rem; font-weight: normal; }
         #menu .menu-links .feedback, #over .menu-links .feedback { margin: 0; }
         #over .result { text-wrap: balance; }
@@ -479,7 +481,11 @@
             #over .best { margin-bottom: 18px; }
             #over .actions { gap: 10px; }
             #over .actions .btn { padding: 12px 20px; }
-            #over.free-end .promo { margin: 14px auto 16px; }
+            #over.free-end .promo { margin: 12px auto 14px; }
+        }
+        @media (max-height: 620px) {     /* an iPhone SE: no room for the bubble at the free dig's end, so the heading does the cheering */
+            #over.free-end .say { display: none; }
+            #over.free-end .over-buddy { margin-top: auto; }
         }
         .actions { display: flex; flex-direction: column; gap: 12px; width: 100%; }      /* buttons run the full width of the screen's column */
         /* Buttons are drawn by hand like the board: the border/fill sits on a layer
@@ -836,13 +842,12 @@
                 <h2>Plooka! keeps digging</h2>
                 <ul>
                     <li>Bombs, bonus stages and flooded zones further down</li>
-                    <li>Made for iPhone and iPad</li>
-                    <li>No ads. Nothing to buy. Pay once.</li>
+                    <li>For iPhone and iPad. No ads, nothing to buy.</li>
                 </ul>
-                <p class="more"><a href="/games/plooka/">More about Plooka!</a></p>
+                <p class="more"><a class="link-btn" href="/games/plooka/">More about Plooka!</a></p>
             </div>
             <div class="actions">
-                <a class="btn btn-primary" id="btn-plooka" href="https://apps.apple.com/app/id6839873757">Get it on the App Store</a>
+                <a class="btn btn-primary" id="btn-plooka" href="https://apps.apple.com/app/id6839873757" aria-label="Get Plooka! on the App Store">Get Plooka!</a>
                 <button class="btn btn-primary" id="btn-again" type="button">Play again</button>
                 <button class="btn" id="btn-over-menu" type="button">Menu</button>
             </div>
