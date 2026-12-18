@@ -33,6 +33,7 @@ css/style.css + css/seasonal-themes.css      ← change things here
 - **Hand-made feel:** drawn lines (`.hand-rule`), pen frames (`.sketch-frame`), rough fills (`.sketch-fill`) and chips (`.sketch-chip`). Text always stays crisp.
 - **Tokens for everything:** colors, type and spacing are CSS variables, so every theme and season just works.
 - **Scope:** the main site pages follow the system. The games, `/coded`, `/frameworks/viking` and the experiments keep their own looks.
+- **The games** (`games/boop/`, `games/paper-plane/`, `games/slime-game/`, `games/floaties/`) are minified builds from the private `kartooner/games` repo, which opens a pull request here with each new build. Don't edit them here. They're all rights reserved; the rest of the site is MIT (`LICENSE`).
 
 Details: [`style/design-system.md`](style/design-system.md). Visual version: `/style` (hidden, not linked).
 

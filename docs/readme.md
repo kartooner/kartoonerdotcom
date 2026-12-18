@@ -21,8 +21,8 @@ Hey there! I'm Erik Sagen, a Lead Product UX Designer with over two decades of e
 
 I love tinkering with 3D in the browser. You can find these in the `/experiments` directory:
 
-* **[Paper plane](./experiments/paper-plane/index.html):** A high-performance 3D flight simulator featuring upgrades, dynamic difficulty, and a sleek 80s aesthetic.
-* **[Slime game](./experiments/slime-game/index.html):** A physics-based experiment where you control a reactive slime through a procedurally influenced cave environment.
+* **[Paper plane](https://www.kartooner.com/games/paper-plane/):** A high-performance 3D flight simulator featuring upgrades, dynamic difficulty, and a sleek 80s aesthetic.
+* **[Slime game](https://www.kartooner.com/games/slime-game/):** A physics-based experiment where you control a reactive slime through a procedurally influenced cave environment.
 
 ## 🛠 Tech Stack
 
@@ -89,7 +89,7 @@ I'm always open to collaboration and new ideas! If you want to contribute or hav
 
 ## 📜 License
 
-This project is [MIT](./LICENSE) licensed. Feel free to use, modify, and distribute it as you see fit!
+The site's own HTML, CSS and scripts are [MIT](./LICENSE) licensed: use them, learn from them, change them. The games (Boop!, Paper Plane, Slime Game, Nebula Floaties) and Plooka!'s art are not: they're all rights reserved. [`LICENSE`](./LICENSE) has the details.
 
 ## 📫 Get in Touch
 

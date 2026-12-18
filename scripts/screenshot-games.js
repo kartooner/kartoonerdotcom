@@ -7,13 +7,13 @@ const path = require('path');
 
 const games = [
     {
-        url: 'http://localhost:8000/experiments/paper-plane',
+        url: 'http://localhost:8000/games/paper-plane/',
         output: path.join(__dirname, '../assets/images/experiment-paper-plane.jpg'),
         name: 'paper-plane',
         waitFor: 3000,
     },
     {
-        url: 'http://localhost:8000/experiments/slime-game',
+        url: 'http://localhost:8000/games/slime-game/',
         output: path.join(__dirname, '../assets/images/experiment-slime-game.jpg'),
         name: 'slime-game',
         waitFor: 4000,

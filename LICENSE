@@ -1,3 +1,22 @@
+What this license covers
+
+The MIT license below covers the website's own code: its HTML, CSS and the small
+scripts that run the site, so you can learn from it and reuse it.
+
+It does not cover the games or their art. These are copyright Erik Sagen, all
+rights reserved, and may not be copied, modified or redistributed without written
+permission:
+
+- The games in games/boop/, games/paper-plane/, games/slime-game/ and
+  games/floaties/ (minified builds of private source).
+- Plooka!, Boop! and the Boop character: their names, artwork, screenshots,
+  video, sound and music, including games/plooka/img/, games/plooka/press/ and
+  the game images in assets/images/.
+
+Fonts in assets/fonts/ keep their own licenses (the -OFL.txt files there).
+
+-------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2024 Erik Sagen

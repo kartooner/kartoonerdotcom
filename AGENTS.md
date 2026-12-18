@@ -6,7 +6,7 @@ A static site served by GitHub Pages. Plain HTML, CSS and a little JavaScript; N
 
 ## What's in the repo
 
-Read [`SITEMAP.md`](SITEMAP.md) for the sitemap, navigation and folder map. Short version: the main site pages follow the design system; the games, `/coded`, `/frameworks/viking` and the experiments keep their own looks. Journal entries in `entry/` are generated from `stories/`.
+Read [`SITEMAP.md`](SITEMAP.md) for the sitemap, navigation and folder map. Short version: the main site pages follow the design system; the games, `/coded`, `/frameworks/viking` and the experiments keep their own looks. The games in `games/boop/`, `games/paper-plane/`, `games/slime-game/` and `games/floaties/` are minified builds from a private repo: never edit them here. Journal entries in `entry/` are generated from `stories/`.
 
 ## Before writing any UI
 
@@ -74,7 +74,6 @@ Every Markdown file in the repo, and what it's for:
 | [`stories/README.md`](stories/README.md) | Story file format for `/stories` |
 | [`assets/images/books/README.md`](assets/images/books/README.md) | Cover images for /recommended-books |
 | [`games/plooka/style/README.md`](games/plooka/style/README.md) | Plooka's own style guide (a separate system from the site's) |
-| [`experiments/boop/ROADMAP.md`](experiments/boop/ROADMAP.md) | Boop! roadmap |
 | [`experiments/lgdesigner/guide.md`](experiments/lgdesigner/guide.md) | LangGraph Designer guide |
 | [`experiments/timesync-demo/conversations.md`](experiments/timesync-demo/conversations.md) | TimeSync demo conversation flows |
 | [`.claude/about-redesign-summary.md`](.claude/about-redesign-summary.md), [`.claude/typography-hierarchy-update.md`](.claude/typography-hierarchy-update.md) | Older notes from past About page work. History, not current rules: the design system wins where they differ |
