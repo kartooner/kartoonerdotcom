@@ -463,8 +463,8 @@
         #over .promo h2 { margin: 0 0 8px; font-family: 'Cartridge Rough', 'Manrope', system-ui, sans-serif; font-weight: normal; font-size: 1.375rem; line-height: 1.15; text-align: center; color: var(--accent); }
         #over .promo p { margin: 0; font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
         #over .promo .price { margin-top: 8px; font-weight: 700; }
-        #over .promo .more { margin: 10px 0 0; text-align: center; font-size: 0.875rem; }
-        #over .promo .more .link-btn { font-size: inherit; }
+        #over .thanks { display: none; }
+        #over.free-end .thanks { display: block; margin: 14px auto 0; max-width: 32ch; font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); text-wrap: balance; }
         #over.free-end #btn-plooka { display: flex; align-items: center; justify-content: center; text-decoration: none; }
         #over.free-end .best, #over.free-end .result, #over.free-end #btn-over-menu { display: none; }
         #over.free-end .stats { margin-top: 8px; }
@@ -480,10 +480,13 @@
             #over .best { margin-bottom: 18px; }
             #over .actions { gap: 10px; }
             #over .actions .btn { padding: 12px 20px; }
-            #over.free-end .promo { margin: 12px auto 14px; }
+            #over.free-end .promo { margin: 12px auto 14px; max-width: none; }
+            #over.free-end .thanks { margin-top: 10px; max-width: none; }
+            #over.free-end .promo h2 { font-size: 1.1875rem; margin-bottom: 6px; }
+            #over.free-end .promo p { font-size: 0.875rem; line-height: 1.4; }
         }
         @media (max-height: 620px) {     /* an iPhone SE: no room for the bubble at the free dig's end, so the heading does the cheering */
-            #over.free-end .say, #over.free-end .stats, #over.free-end .promo .more { display: none; }
+            #over.free-end .say, #over.free-end .stats { display: none; }
             #over.free-end .over-buddy { margin-top: auto; }
         }
         .actions { display: flex; flex-direction: column; gap: 12px; width: 100%; }      /* buttons run the full width of the screen's column */
@@ -841,13 +844,13 @@
                 <h2>Want to keep digging?</h2>
                 <p>Plooka! is the full game for iPhone and iPad, with bombs, bonus stages and flooded zones further down.</p>
                 <p class="price">Only $2.99, once. No ads.</p>
-                <p class="more"><a class="link-btn" href="/games/plooka/">More about Plooka!</a></p>
             </div>
             <div class="actions">
-                <a class="btn btn-primary" id="btn-plooka" href="https://apps.apple.com/app/id6839873757" aria-label="Get Plooka! on the App Store, $2.99">Get Plooka!</a>
+                <a class="btn btn-primary" id="btn-plooka" href="/games/plooka/">Get Plooka!</a>
                 <button class="btn btn-primary" id="btn-again" type="button">Play again</button>
                 <button class="btn" id="btn-over-menu" type="button">Menu</button>
             </div>
+            <p class="thanks" id="over-thanks">Not your cup of tea? That's okay. Thanks for playing!</p>
             <p class="menu-links"><button class="link-btn" id="btn-over-news" type="button">What's new</button><span aria-hidden="true">·</span><button class="link-btn" id="btn-over-settings" type="button">Settings</button><span aria-hidden="true">·</span><a class="link-btn feedback" href="/contact/?about=boop" target="_blank" rel="noopener">Feedback</a></p>
         </div>
     </section>
