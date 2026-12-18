@@ -44,11 +44,12 @@ Not in the nav or footer, but linked from pages:
 | URL | Folder | What it is | Listed? | Design system? |
 | --- | --- | --- | --- | --- |
 | `/games/plooka/` | `games/plooka/` | Plooka! one-pager for the iPhone and iPad game. `feedback/` is the in-app feedback form; `style/` is its style guide and `press/` its press kit (facts, copy, trailer, screenshots, logos), both linked in the footer | On /games | Own: see `games/plooka/style/README.md` |
-| `/experiments/boop/` | `experiments/boop/` | Boop!, the browser game Plooka grew from | On /games | Own |
-| `/experiments/paper-plane` | `experiments/paper-plane/` | Three.js paper airplane game | On /games | Own |
-| `/experiments/paper-plane/music` | `experiments/paper-plane/music.html` | Tweak page for the game's music | Hidden, not linked | Own |
-| `/experiments/slime-game` | `experiments/slime-game/` | Three.js soft-body slime demo | On /games | Own |
-| `/experiments/floaties` | `experiments/floaties/` | Nebula Floaties | On /games | Own |
+| games.kartooner.com/boop/ | Private `kartooner/games` repo | Boop!, the free browser taste of Plooka | On /games | Own |
+| games.kartooner.com/paper-plane/ | Private `kartooner/games` repo | Three.js paper airplane game (`music.html` is its unlinked music tweak page) | On /games | Own |
+| games.kartooner.com/slime-game/ | Private `kartooner/games` repo | Three.js soft-body slime demo | On /games | Own |
+| games.kartooner.com/floaties/ | Private `kartooner/games` repo | Nebula Floaties | On /games | Own |
+| `/experiments/boop/`, `/experiments/paper-plane/` (and `music.html`), `/experiments/slime-game/`, `/experiments/floaties/` | `experiments/…` | Redirects to the games' new home on games.kartooner.com | Hidden (`noindex`) | n/a |
+| `/games/save-bridge.html` | `games/save-bridge.html` | Hands the games' old saves to games.kartooner.com on a player's first visit there (loaded in a hidden frame) | Hidden (`noindex`) | n/a |
 | `/frameworks/viking/` | `frameworks/viking/` | Viking Design Framework page: intent-first UX skills for Claude Code and Gemini CLI | From home | Own (rune mark, `#rough` filter) |
 | `/coded/` | `coded/` | Coded, a small HTML/CSS/JS playground. Templates in `coded/templates/` | Hidden (`noindex`, blocked in `robots.txt`) | Own |
 | `/experiments/` | `experiments/index.html` | Old index; now points to /games | Hidden (`noindex`) | n/a |

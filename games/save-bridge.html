@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Save bridge</title>
+<!-- The games moved from www.kartooner.com/experiments/ to games.kartooner.com, and browsers keep
+     saves per address. Each game loads this page in a hidden frame on a player's first visit
+     there (see save-import.js in the games repo). It hands over the games' saves, and only to
+     games.kartooner.com: postMessage won't deliver to any other page. Nothing else from this
+     site's storage (theme and so on) is sent. -->
+<script>
+(function () {
+    var TO = 'https://games.kartooner.com';
+    var GAME_KEY = /^(boop-|paperPlane|slimeGame|floaties)/;
+    if (window.parent === window) return;              // opened on its own: nothing to do
+    var items = {};
+    try {
+        for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (GAME_KEY.test(k)) items[k] = localStorage.getItem(k);
+        }
+    } catch (e) { /* storage blocked: send nothing */ }
+    window.parent.postMessage({ type: 'kartooner-saves', items: items }, TO);
+})();
+</script>
+</head>
+<body></body>
+</html>

@@ -21,8 +21,8 @@ Hey there! I'm Erik Sagen, a Lead Product UX Designer with over two decades of e
 
 I love tinkering with 3D in the browser. You can find these in the `/experiments` directory:
 
-* **[Paper plane](./experiments/paper-plane/index.html):** A high-performance 3D flight simulator featuring upgrades, dynamic difficulty, and a sleek 80s aesthetic.
-* **[Slime game](./experiments/slime-game/index.html):** A physics-based experiment where you control a reactive slime through a procedurally influenced cave environment.
+* **[Paper plane](https://games.kartooner.com/paper-plane/):** A high-performance 3D flight simulator featuring upgrades, dynamic difficulty, and a sleek 80s aesthetic.
+* **[Slime game](https://games.kartooner.com/slime-game/):** A physics-based experiment where you control a reactive slime through a procedurally influenced cave environment.
 
 ## 🛠 Tech Stack
 

@@ -74,7 +74,6 @@ Every Markdown file in the repo, and what it's for:
 | [`stories/README.md`](stories/README.md) | Story file format for `/stories` |
 | [`assets/images/books/README.md`](assets/images/books/README.md) | Cover images for /recommended-books |
 | [`games/plooka/style/README.md`](games/plooka/style/README.md) | Plooka's own style guide (a separate system from the site's) |
-| [`experiments/boop/ROADMAP.md`](experiments/boop/ROADMAP.md) | Boop! roadmap |
 | [`experiments/lgdesigner/guide.md`](experiments/lgdesigner/guide.md) | LangGraph Designer guide |
 | [`experiments/timesync-demo/conversations.md`](experiments/timesync-demo/conversations.md) | TimeSync demo conversation flows |
 | [`.claude/about-redesign-summary.md`](.claude/about-redesign-summary.md), [`.claude/typography-hierarchy-update.md`](.claude/typography-hierarchy-update.md) | Older notes from past About page work. History, not current rules: the design system wins where they differ |

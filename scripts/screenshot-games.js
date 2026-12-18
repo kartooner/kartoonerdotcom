@@ -1,5 +1,6 @@
 /**
  * Captures screenshots of experiments for the /games index page.
+ * The games live in their own repo at games.kartooner.com; this captures the live pages.
  * Run with: node scripts/screenshot-games.js
  */
 const { chromium } = require('@playwright/test');
@@ -7,13 +8,13 @@ const path = require('path');
 
 const games = [
     {
-        url: 'http://localhost:8000/experiments/paper-plane',
+        url: 'https://games.kartooner.com/paper-plane/',
         output: path.join(__dirname, '../assets/images/experiment-paper-plane.jpg'),
         name: 'paper-plane',
         waitFor: 3000,
     },
     {
-        url: 'http://localhost:8000/experiments/slime-game',
+        url: 'https://games.kartooner.com/slime-game/',
         output: path.join(__dirname, '../assets/images/experiment-slime-game.jpg'),
         name: 'slime-game',
         waitFor: 4000,
