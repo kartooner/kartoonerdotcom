@@ -44,14 +44,14 @@ Not in the nav or footer, but linked from pages:
 | URL | Folder | What it is | Listed? | Design system? |
 | --- | --- | --- | --- | --- |
 | `/games/plooka/` | `games/plooka/` | Plooka! one-pager for the iPhone and iPad game. `feedback/` is the in-app feedback form; `style/` is its style guide and `press/` its press kit (facts, copy, trailer, screenshots, logos), both linked in the footer | On /games | Own: see `games/plooka/style/README.md` |
-| `/experiments/boop/` | `experiments/boop/` | Boop!, the browser game Plooka grew from | On /games | Own |
-| `/experiments/paper-plane` | `experiments/paper-plane/` | Three.js paper airplane game | On /games | Own |
-| `/experiments/paper-plane/music` | `experiments/paper-plane/music.html` | Tweak page for the game's music | Hidden, not linked | Own |
-| `/experiments/slime-game` | `experiments/slime-game/` | Three.js soft-body slime demo | On /games | Own |
-| `/experiments/floaties` | `experiments/floaties/` | Nebula Floaties | On /games | Own |
+| `/games/boop/` | `games/boop/` | Boop!, the free browser taste of Plooka | On /games | Own. Generated: see below |
+| `/games/paper-plane/` | `games/paper-plane/` | Three.js paper airplane game. `music.html` is its music tweak page (hidden, not linked) | On /games | Own. Generated |
+| `/games/slime-game/` | `games/slime-game/` | Three.js soft-body slime demo | On /games | Own. Generated |
+| `/games/floaties/` | `games/floaties/` | Nebula Floaties | On /games | Own. Generated |
 | `/frameworks/viking/` | `frameworks/viking/` | Viking Design Framework page: intent-first UX skills for Claude Code and Gemini CLI | From home | Own (rune mark, `#rough` filter) |
 | `/coded/` | `coded/` | Coded, a small HTML/CSS/JS playground. Templates in `coded/templates/` | Hidden (`noindex`, blocked in `robots.txt`) | Own |
 | `/experiments/` | `experiments/index.html` | Old index; now points to /games | Hidden (`noindex`) | n/a |
+| `/experiments/boop/`, `/experiments/paper-plane/` (and `music.html`), `/experiments/slime-game/`, `/experiments/floaties/` | `experiments/…/index.html` | Redirects to the games' new addresses under `/games/` | Hidden (`noindex`) | n/a |
 | Other `/experiments/…` | `color-lab.html`, `sludge-hero.html`, `ingen/`, `jump-start/`, `lgdesigner/`, `taskflow/`, `timesync-demo/`, `wonderz/` | Older prototypes and demos, reachable by URL only | Unlisted | Own |
 
 ## Hidden reference pages
@@ -89,3 +89,7 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 | `server.js` | Local server on port 8000 with clean URLs (`npm run serve`) |
 | `backups/` | Old manual backups. Don't edit or link |
 | `CNAME`, `.nojekyll`, `robots.txt` | GitHub Pages domain, raw file serving, crawler rules |
+
+## The games are generated
+
+`games/boop/`, `games/paper-plane/`, `games/slime-game/` and `games/floaties/` are minified builds. Their source lives in a private repo (kartooner/games), whose publish workflow opens a pull request here with each new build. Don't edit these folders here: changes are overwritten by the next build. They are all rights reserved, not MIT (see `LICENSE`).

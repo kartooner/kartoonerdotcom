@@ -1,0 +1,1 @@
+import{SONG as o}from"./song.js";import{makeMusic as m}from"./music.js";export const music=m(o);

@@ -22,7 +22,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const PARTIALS_DIR = path.join(ROOT, 'partials');
-const SKIP_DIRS = new Set(['node_modules', 'backups', 'scripts', 'partials', 'playwright-report', 'test-results', '.git']);
+// games/boop etc. are minified builds from the private games repo (they carry their own counter tag).
+const SKIP_DIRS = new Set(['boop', 'paper-plane', 'slime-game', 'floaties', 'node_modules', 'backups', 'scripts', 'partials', 'playwright-report', 'test-results', '.git']);
 
 const PARTIALS = [
     { name: 'navigation', file: 'navigation.html', placeholder: 'navigation-placeholder' },
