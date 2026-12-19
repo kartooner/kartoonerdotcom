@@ -3,10 +3,11 @@ import * as THREE from 'three';
 import { state, maxHealth } from './state.js';
 import { scene } from './scene.js';
 import { uiControls } from './ui.js';
+import { cancelRespawn } from './damage.js';
 import { walls, barrierWalls } from './walls.js';
-import { buildings } from './buildings.js';
+import { clearBuildings, clearFarBuildings } from './buildings.js';
 import { rings, ringMat, fuchsiaRingMat, getRingFromPool, isPositionClear } from './pickups.js';
-import { abilities } from './upgrades.js';
+import { abilities, pickOffers, priceOf } from './upgrades.js';
 
 // --- CHECKPOINT GATE ---
 export const gates = [];
@@ -23,14 +24,7 @@ function createCheckpointGate() {
     gates.push(gate);
 
     // CLEAR ZONE: Remove all obstacles near checkpoint gate for safe approach
-    buildings.forEach(b => {
-        // Clear buildings in front of gate (-250 to -150)
-        if (b.position.z < -150 && b.position.z > -250) {
-            b.position.z = -500;
-            b.active = false;
-            b.scale.set(0, 0, 0);
-        }
-    });
+    clearBuildings(b => b.position.z < -150 && b.position.z > -250);
     // Clear walls in gate approach zone
     for (let i = walls.length - 1; i >= 0; i--) {
         if (walls[i].position.z < -150 && walls[i].position.z > -250) {
@@ -62,15 +56,18 @@ function showCheckpointUI(milesReached) {
         state.checkpointHistory.shift(); // Remove oldest
     }
 
-    // Replenish health at checkpoint
-    state.currentHealth = maxHealth;
-    uiControls.updateHealthBar(state.currentHealth, maxHealth);
+    // Replenish health at checkpoint, even if you lost a life a second ago
+    cancelRespawn();
+    state.currentHealth = Math.max(maxHealth, state.currentHealth); // An extra heart stays
+    uiControls.updateHealthBar(state.currentHealth);
+    abilities.fastLane.stop();
 
     // Call UI module to show checkpoint overlay
     uiControls.showCheckpointUI({
-        score: state.score,
-        isFirstCheckpoint: state.isFirstCheckpoint
-    }, abilities);
+        wallet: state.wallet,
+        isFirstCheckpoint: state.isFirstCheckpoint,
+        offers: pickOffers().map(key => ({ key, ...abilities[key], price: priceOf(key) }))
+    });
 }
 
 export function approachCheckpoint({ miles }) {
@@ -103,17 +100,13 @@ export function approachCheckpoint({ miles }) {
                 // Only spawn if position is clear
                 if (isPositionClear(ringX, ringY, ringZ, 6)) {
                     ring.position.set(ringX, ringY, ringZ);
-                    ring.userData.points = isFuchsia ? 50 : 25;
                     rings.push(ring);
                 }
             }
         }
 
         // Clear all buildings and walls during ring collection
-        buildings.forEach(b => {
-            b.position.z = -500;
-            b.visible = false;
-        });
+        clearFarBuildings();
         // Return all active walls to pool
         walls.forEach(w => {
             w.visible = false;

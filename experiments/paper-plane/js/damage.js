@@ -1,6 +1,6 @@
 // What happens when you hit something: shields, hearts, lives, and the moment of safety after.
 import * as THREE from 'three';
-import { state, maxShieldHits, maxHealth } from './state.js';
+import { state, maxHealth } from './state.js';
 import { reducedMotion, renderer } from './scene.js';
 import { music } from './sound.js';
 import { uiControls } from './ui.js';
@@ -8,34 +8,33 @@ import { shipGroup, PLANE_OUTLINE_COLOR, wireMat, mainMesh, wireMesh, shadowMesh
 import { terrainMat } from './scenery.js';
 import { spawnCollisionDebris } from './effects.js';
 import { difficultyMetrics } from './difficulty.js';
-import { invincibilityActive } from './upgrades.js';
+import { bankWallet, dropCoins, earnCoins, endRingStreak } from './wallet.js';
+import { flashForcefield } from './forcefield.js';
 
-// Every crash goes through here, whatever you hit: a shield takes it first, then a heart,
-// then a life. x, y, z is where the pieces fly from; building is only for building crashes.
+// Right after a hit, or halfway through a barrel roll, things pass right through you.
+// With the shield up you smash into them instead.
+export const isUntouchable = () => state.shieldSeconds <= 0 && (state.gracePeriodActive || state.barrelRollActive);
+
+// Every crash goes through here, whatever you hit: the shield shrugs it off, then it costs
+// a heart, then a life. x, y, z is where the pieces fly from; building is only for building crashes.
 export function takeHit({ x, y, z, building = null }) {
-    if (state.gracePeriodActive) return;
+    if (isUntouchable()) return;
     spawnCollisionDebris(x, y, z, state.curX, state.curY, building);
     music.effect('hit');
-    if (invincibilityActive) {
-        showCrashMessage('INVINCIBLE!', 40);
+    if (state.shieldSeconds > 0) {
+        flashForcefield();
+        if (building) earnCoins(1);
         return;
     }
 
     state.collisionFlash = 0.5;
     trackCollision(performance.now());
     activateGracePeriod();
-
-    if (state.shieldActive && state.shieldHits < maxShieldHits) {
-        state.shieldHits++;
-        state.shieldActive = state.shieldHits < maxShieldHits;
-        uiControls.updateShieldBar(state.shieldActive, state.shieldHits);
-        showCrashMessage(state.shieldActive ? `SHIELD HIT ${state.shieldHits}/${maxShieldHits}` : 'SHIELD DOWN!');
-        return;
-    }
+    endRingStreak();
 
     if (state.currentHealth > 0) {
         state.currentHealth--;
-        uiControls.updateHealthBar(state.currentHealth, maxHealth);
+        uiControls.updateHealthBar(state.currentHealth);
         showCrashMessage(`HIT! ${state.currentHealth}♥`);
     }
     if (state.currentHealth === 0) handleDeath();
@@ -59,7 +58,7 @@ function trackCollision(timestamp) {
 }
 
 let respawnTimer = 0;
-// For a new run: a respawn still waiting from the last one would empty your hearts
+// For checkpoints and new runs: a respawn still waiting would empty your hearts
 export function cancelRespawn() {
     clearTimeout(respawnTimer);
 }
@@ -69,7 +68,7 @@ function handleDeath() {
     if (state.assistedMode) {
         // Assisted Mode: no lives lost, no game over. Hearts refill and you keep flying.
         state.currentHealth = maxHealth;
-        uiControls.updateHealthBar(state.currentHealth, maxHealth);
+        uiControls.updateHealthBar(state.currentHealth);
         state.crashMessage = 'KEEP FLYING!';
         state.crashMessageTimer = 90;
         state.gracePeriodActive = true;
@@ -81,7 +80,7 @@ function handleDeath() {
 
     if (state.currentLives > 0) {
         // Still have lives - respawn at CURRENT position (don't center plane!)
-        state.crashMessage = `LIFE LOST! ${state.currentLives} REMAINING`;
+        state.crashMessage = `LIFE LOST! ${state.currentLives} LEFT. ${dropCoins()}`.trim();
         state.crashMessageTimer = 120; // Show for 2 seconds
 
         // Safe until you respawn, so one crash can't take two lives
@@ -90,7 +89,7 @@ function handleDeath() {
         respawnTimer = setTimeout(() => {
             // No hearts on respawn - must reach checkpoint to refill
             state.currentHealth = 0;
-            uiControls.updateHealthBar(state.currentHealth, maxHealth);
+            uiControls.updateHealthBar(state.currentHealth);
 
             // DON'T reset position - keep player where they were
             // (removed centering to prevent jarring teleport)
@@ -112,6 +111,7 @@ function triggerGameOver() {
     // Stop the game completely
     state.animationRunning = false;
     state.isPaused = true;
+    bankWallet();
 
     // Show Game Over overlay with stats after a brief delay
     setTimeout(() => {

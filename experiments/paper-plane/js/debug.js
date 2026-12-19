@@ -80,7 +80,7 @@ export function trackFrame({ timestamp }) {
         debugMetrics.avgFrameTime = (debugMetrics.avgFrameTime * 0.9) + (frameDelta * 0.1);
         debugMetrics.lastFrameTime = timestamp;
         debugMetrics.performance.activeObjects =
-            buildings.filter(b => b.visible).length +
+            buildings.filter(b => b.active).length +
             walls.filter(w => w.visible).length +
             rings.filter(r => r.visible).length;
         debugMetrics.performance.collisionChecks = 0; // Reset per frame

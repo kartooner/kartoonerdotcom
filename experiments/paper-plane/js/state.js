@@ -1,5 +1,5 @@
 // Everything about the current run that more than one part of the game changes.
-// Read it and set it as state.score, state.distance and so on.
+// Read it and set it as state.wallet, state.distance and so on.
 
 export const state = {
     // Game state
@@ -10,7 +10,17 @@ export const state = {
     crashMessageTimer: 0,
     levelUpMessage: '',
     levelUpMessageTimer: 0,
-    score: 0, // Points from collecting rings
+
+    // Coins (wallet.js)
+    wallet: 0, // What you're carrying this run
+    coinsSaved: 0, // What the last run added to the bank
+    ringStreak: 0, // Rings in a row since you last crashed
+    fastLane: false, // Faster, and coins count double
+    coinsInsured: false, // The next lost life won't cost any
+    nextTrailMile: 2, // Where the next line of coins shows up (FIRST_TRAIL_MILE)
+    nextArchMile: 3, // and the next arch (FIRST_ARCH_MILE)
+    nextRooftopMile: 15, // and the next rooftop run (FIRST_ROOFTOP_MILE)
+    nextWallRunMile: 100, // and the next pink wall run (FIRST_WALL_RUN_MILE)
     bonusFadeTimer: 0, // Timer for fading bonus display
 
     // Checkpoint system
@@ -18,14 +28,15 @@ export const state = {
     checkpointActive: false,
     checkpointCalled: 0, // The checkpoint already announced
     ringsSpawnedForCheckpoint: false, // Track if rings spawned before this checkpoint
-    isFirstCheckpoint: true, // First checkpoint gives free upgrade
+    isFirstCheckpoint: true, // The first upgrade is free
 
     // Grace period and shield mechanics
     gracePeriodActive: false,
     gracePeriodEndTime: 0,
     previousGracePeriodActive: false, // Track state changes to avoid unnecessary material updates
-    shieldActive: false, // Start without shields - must be purchased
-    shieldHits: 0,
+    shieldSeconds: 0, // Smashes through anything while it lasts
+    hasShield: false, // Bought one this run, so capsules turn up
+    nextCapsuleMile: 0,
 
     // Health system
     currentHealth: 4,
@@ -45,7 +56,8 @@ export const state = {
     gameStartTime: 0, // Track when game actually starts
 
     // Upgrades
-    activeUpgrades: [], // Track order of upgrades acquired (for removal)
+    magnetSeconds: 0,
+    canBarrelRoll: false,
 
     // Sitting in one lane
     playerLane: 2, // Center lane (0-4)
@@ -73,6 +85,7 @@ export const state = {
     mixedSpawnedThisPhase: false,
     bonusSpawnedThisPhase: false,
     breatherSetup: false,
+    setPieceStarted: false, // The rooftop or wall run has been set going
 
     // Assisted Mode (in Settings): no game over, gentler pace, no bosses, weather is
     // just scenery. For younger pilots or a relaxed, endless flight.
@@ -112,7 +125,6 @@ export const state = {
 };
 
 try { state.highScore = parseInt(localStorage.getItem('paperPlaneHighScore') || '0', 10) || 0; } catch (e) {}
-export const maxShieldHits = 2;
 export const maxHealth = 4;
 export const maxLives = 3;
 try { state.assistedMode = localStorage.getItem('paperPlaneAssisted') === 'on'; } catch (e) {}

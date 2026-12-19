@@ -196,7 +196,7 @@ export function scrollScenery({ deltaTime, speed }) {
     particleGeom.attributes.position.needsUpdate = true;
 
     // Warp lines effect when speed boost/thrusters active
-    const warpFactor = (state.speedBoostActive || abilities.thrusters.owned) ? 4.0 : 1.0;
+    const warpFactor = (state.speedBoostActive || abilities.thrusters.isOwned()) ? 4.0 : 1.0;
     particles.scale.z = warpFactor;
 
     // Animate ground debris (scroll with terrain)

@@ -30,7 +30,8 @@ export function updateSpeed({ timestamp, deltaTime }) {
     const totalSpeedMultiplier = speedBoostMultiplier + state.nearMissBoost + state.ringBoost;
 
     // Apply difficulty scalar and warm-up cap to base speed (hidden systems)
-    const adjustedBaseSpeed = state.baseSpeed * state.difficultyScalar * warmupSpeedCap * (state.assistedMode ? 0.85 : 1);
+    const adjustedBaseSpeed = state.baseSpeed * state.difficultyScalar * warmupSpeedCap
+        * (state.assistedMode ? 0.85 : 1) * (state.fastLane ? 1.25 : 1);
     let speed = adjustedBaseSpeed * totalSpeedMultiplier * deltaTime;
 
     // Enforce minimum forward speed (prevent game from stopping)

@@ -12,19 +12,27 @@ import { cancelRespawn, updateGracePeriod, updateCrashFlash } from './damage.js'
 import {
     walls, barrierWalls, FIRST_WALL_MILE, spawnWalls, updateWalls, updateBarrierWalls
 } from './walls.js';
-import { buildings, rooftopDetails, updateBuildings } from './buildings.js';
+import { clearBuildings, updateBuildings } from './buildings.js';
+import { updateTrees } from './trees.js';
+import { spawnArches, FIRST_ARCH_MILE } from './arches.js';
 import {
     rings, coins, shieldPickups, windGusts, trySpawnShieldPickup, updateRings, updateShieldPickups, updateWindGusts, updateCoins,
-    spawnStrayCoin, spawnWindGusts, spawnWallPhaseRings
+    spawnCoinTrail, FIRST_TRAIL_MILE, spawnWindGusts, spawnWallPhaseRings
 } from './pickups.js';
-import { advancePhase } from './phases.js';
+import { advancePhase, startSetPiece } from './phases.js';
+import { updateRooftopRun, FIRST_ROOFTOP_MILE } from './rooftoprun.js';
+import { updateWallRun, FIRST_WALL_RUN_MILE } from './wallrun.js';
 import { gates, approachCheckpoint, updateGates } from './checkpoint.js';
-import { abilities, purchaseAbility, removeUpgrade, updateTimedUpgrades } from './upgrades.js';
+import { purchaseAbility, clearUpgrades, updateTimedUpgrades } from './upgrades.js';
+import { bankWallet } from './wallet.js';
+import { nextGoal, refreshHangar } from './hangar.js';
+import { updateForcefield } from './forcefield.js';
 import { rollWeather, updateWeather, resetWeather } from './weather.js';
 import { updateBossFight, maybeStartBoss, resetBosses } from './boss.js';
 import { steerWithKeys } from './controls.js';
 import { trackFrame, drawDebugOverlay } from './debug.js';
 import { updateSpeed } from './speed.js';
+import { warmUp } from './warmup.js';
 import { watchForCamping } from './camping.js';
 import { spawnPhaseItems } from './phaseitems.js';
 
@@ -34,11 +42,15 @@ function startRun() {
     resetBosses();
     resetWeather();
     music.restart();
-    // Every run starts with a plain plane. Upgrades used to carry over on Retry.
-    Object.keys(abilities).forEach(removeUpgrade);
-    state.activeUpgrades = [];
+    bankWallet(); // Whatever the last run was still carrying
+    clearUpgrades();
     // Reset core game state
-    state.score = 0;
+    state.coinsSaved = 0;
+    state.ringStreak = 0;
+    state.nextTrailMile = FIRST_TRAIL_MILE;
+    state.nextArchMile = FIRST_ARCH_MILE;
+    state.nextRooftopMile = FIRST_ROOFTOP_MILE;
+    state.nextWallRunMile = FIRST_WALL_RUN_MILE;
     state.distance = 0;
     state.time = 0;
     state.currentHealth = maxHealth;
@@ -69,6 +81,7 @@ function startRun() {
     state.mixedSpawnedThisPhase = false;
     state.bonusSpawnedThisPhase = false;
     state.breatherSetup = false;
+    state.setPieceStarted = false;
 
     // Reset player position and movement
     shipGroup.position.x = 0;
@@ -82,9 +95,7 @@ function startRun() {
     state.velocityX = 0;
     state.velocityY = 0;
 
-    // Reset shields and grace period
-    state.shieldActive = false;
-    state.shieldHits = 0;
+    // Start with a moment of safety
     state.gracePeriodActive = true; // Start with grace period
     state.gracePeriodEndTime = Date.now() + 3000; // 3 seconds to get oriented
     state.speedBoostActive = false;
@@ -103,18 +114,7 @@ function startRun() {
     state.antiCampingActive = false;
 
     // Clear all game objects
-    buildings.forEach(b => {
-        b.position.z = -1000;
-        b.active = false;
-
-        // Clean up attached details
-        if (b.rooftopDetail) {
-            b.rooftopDetail.visible = false;
-            b.rooftopDetail.userData.active = false;
-            b.rooftopDetail.position.set(0, 0, -1000);
-            b.rooftopDetail = null;
-        }
-    });
+    clearBuildings();
     // Hidden means free to use again. (Rings and walls used to be taken out of the scene
     // here, so every Retry left fewer of them.)
     [walls, barrierWalls, rings, coins, shieldPickups, windGusts].forEach(list => {
@@ -136,12 +136,9 @@ function startRun() {
     });
     collisionDebris.length = 0;
 
-    // Clear rooftop details array (pool is reusable, just clear active tracking)
-    rooftopDetails.length = 0;
-
     // Update UI
-    uiControls.updateHealthBar(state.currentHealth, maxHealth);
-    uiControls.updateShieldBar(state.shieldActive, state.shieldHits);
+    uiControls.updateHealthBar(state.currentHealth);
+    uiControls.updateShieldBar(0);
 
     // Clear messages
     state.crashMessage = '';
@@ -185,8 +182,7 @@ initUI({
     onPlayClick: () => {
         music.setState('playing'); // Right on the tap: browsers won't start sound otherwise
         state.phaseStartTime = Date.now();
-        uiControls.updateHealthBar(state.currentHealth, maxHealth);
-        uiControls.updateShieldBar(state.shieldActive, state.shieldHits);
+        uiControls.updateHealthBar(state.currentHealth);
         if (!state.animationRunning) {
             animate();
         }
@@ -207,11 +203,17 @@ initUI({
     },
     getRunStats: () => ({
         distance: Math.floor(state.distance / 5280),
-        score: state.score,
+        coins: state.wallet,
+        coinsSaved: state.coinsSaved,
+        nextGoal: nextGoal(),
         best: state.highScore,
         lives: state.currentLives,
         toCheckpoint: Math.max(0, Math.ceil(state.nextCheckpoint - state.distance / 5280))
     }),
+    onQuit: () => {
+        bankWallet();
+        refreshHangar();
+    },
     onCheckpointSkip: () => {
         closeCheckpointUI();
     },
@@ -308,11 +310,13 @@ function animate(timestamp = performance.now()) {
     scrollScenery({ deltaTime, speed });
     updateCollisionDebris({ deltaTime });
     updateDust();
-    updateTimedUpgrades();
+    updateTimedUpgrades({ deltaTime, miles });
     twinkleStars();
     const { frameSteps } = glidePlane({ deltaTime, totalSpeedMultiplier });
     watchForCamping();
     const { terrainScale } = posePlane({ frameSteps });
+    updateForcefield({ deltaTime });
+    updateTrees({ speed, terrainScale });
 
     updateBuildings({ timestamp, speed, miles, levelDifficulty, inWarmup, terrainScale });
     spawnWalls({ deltaTime, speed, miles });
@@ -322,13 +326,13 @@ function animate(timestamp = performance.now()) {
     updateShieldPickups({ deltaTime, speed, terrainScale });
     updateWindGusts({ deltaTime, speed });
     updateCoins({ deltaTime, speed, terrainScale });
-    spawnStrayCoin({ miles });
+    spawnCoinTrail({ miles });
+    spawnArches({ miles });
+    updateRooftopRun({ speed, miles, terrainScale });
+    updateWallRun({ speed, deltaTime, miles });
     updateLevel({ newLevel });
 
-    // Try to spawn shield pickup periodically if player needs it
-    if (Math.random() < 0.01 && !state.bossActive) { // 1% chance per frame when conditions are met
-        trySpawnShieldPickup();
-    }
+    trySpawnShieldPickup({ miles });
     spawnWindGusts({ miles });
     spawnWallPhaseRings({ miles });
     approachCheckpoint({ miles });
@@ -341,6 +345,7 @@ function animate(timestamp = performance.now()) {
     updateBossFight(deltaTime, speed);
     advancePhase({ miles });
     spawnPhaseItems();
+    startSetPiece({ miles });
     updateGracePeriod();
     updateSparkles({ speed });
     countDownMessages();
@@ -365,5 +370,4 @@ function animate(timestamp = performance.now()) {
     renderer.render(scene, camera);
 }
 
-// Render initial frozen frame for start screen background
-renderer.render(scene, camera);
+warmUp();

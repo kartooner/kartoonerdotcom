@@ -2,6 +2,8 @@
 import { state } from './state.js';
 import { walls, barrierWalls } from './walls.js';
 import { rings, windGusts, coins } from './pickups.js';
+import { isRooftopRunDue, isRooftopRunDone, startRooftopRun } from './rooftoprun.js';
+import { isWallRunDue, isWallRunDone, startWallRun } from './wallrun.js';
 
 // Phase system for balancing building dodging and ring collection
 // Smart phase configuration with intensity-based balancing
@@ -54,6 +56,18 @@ const phaseConfig = {
         canFollowItself: false,
         description: 'Light buildings + coins'
     },
+    rooftops: {
+        intensity: 'medium',
+        duration: [10000, 14000], // and until the last row is laid (rooftoprun.js)
+        canFollowItself: false,
+        description: 'Low buildings packed close, coins just above the roofs'
+    },
+    wallrun: {
+        intensity: 'high',
+        duration: [8000, 12000], // and until the last wall is up (wallrun.js)
+        canFollowItself: false,
+        description: 'Pink walls one after another, each laid out a different way'
+    },
     boss_gauntlet: {
         intensity: 'extreme',
         duration: [60000, 90000], // 60-90 seconds - NEARLY UNSUSTAINABLE gauntlet
@@ -70,6 +84,8 @@ let phaseLastSeen = {
     bonus: -Infinity,
     breather: -Infinity,
     mixed: -Infinity,
+    rooftops: -Infinity,
+    wallrun: -Infinity,
     boss_gauntlet: -Infinity
 };
 
@@ -192,6 +208,8 @@ function selectNextPhase(milesFlown = 0) {
         // Boss encounters (Sky Leviathan / gauntlet) are scheduled by maybeStartBoss()
         // every 100 miles from 150, so never pick the gauntlet at random here.
         if (phaseName === 'boss_gauntlet') weight = 0;
+        // The rooftop and wall runs come by the mile instead (setPieceIfDue)
+        if (phaseName === 'rooftops' || phaseName === 'wallrun') weight = 0;
 
         // RULE 11: Intensity balancing for "extreme" phases (boss gauntlet)
         if (lastIntensity === 'extreme') {
@@ -294,6 +312,9 @@ function allPhaseItemsCollected() {
             return state.breatherSetup; // Time-based only
         case 'buildings':
             return true; // Time-based with wave spawning
+        case 'rooftops':
+        case 'wallrun':
+            return state.setPieceStarted && SET_PIECES[state.currentPhase].isDone();
         default:
             return true;
     }
@@ -302,12 +323,16 @@ function allPhaseItemsCollected() {
 export function advancePhase({ miles }) {
     // Phase system: Smart phase selection with intensity balancing
     const currentTime = Date.now();
-    const phaseComplete = (currentTime - state.phaseStartTime >= state.phaseDuration) && allPhaseItemsCollected()
+    const timeIsUp = currentTime - state.phaseStartTime >= state.phaseDuration && allPhaseItemsCollected();
+    // A set piece that's due cuts a long stretch of buildings short, so it comes close to its mile
+    const isSetPieceWaiting = dueSetPiece(miles) && currentTime - state.phaseStartTime > 10000
+        && (state.currentPhase === 'buildings' || state.currentPhase === 'mixed');
+    const phaseComplete = (timeIsUp || isSetPieceWaiting)
         && barrierWalls.length === 0; // Let a wall go by first, so the next phase can't crowd it
 
     if (phaseComplete && !state.bossActive) {
         // Select next phase using smart algorithm (pass current miles for difficulty adjustments)
-        const nextPhaseData = selectNextPhase(Math.floor(miles));
+        const nextPhaseData = setPieceIfDue(miles) || selectNextPhase(Math.floor(miles));
 
         state.currentPhase = nextPhaseData.phase;
         state.phaseDuration = nextPhaseData.duration;
@@ -321,5 +346,34 @@ export function advancePhase({ miles }) {
         state.mixedSpawnedThisPhase = false;
         state.bonusSpawnedThisPhase = false;
         state.breatherSetup = false;
+        state.setPieceStarted = false;
     }
+}
+
+// Set pieces come every so many miles, after whatever was going on, instead of at random
+const SET_PIECES = {
+    rooftops: { isDue: isRooftopRunDue, isDone: isRooftopRunDone, start: startRooftopRun },
+    wallrun: { isDue: isWallRunDue, isDone: isWallRunDone, start: startWallRun }
+};
+const dueSetPiece = miles => Object.keys(SET_PIECES).find(name => SET_PIECES[name].isDue(miles));
+
+function setPieceIfDue(miles) {
+    const lastPhase = state.phaseHistory[state.phaseHistory.length - 1];
+    const name = dueSetPiece(miles);
+    // Never right after the boss gauntlet or another set piece: there's a stretch of normal flying in between
+    if (!name || lastPhase === 'boss_gauntlet' || SET_PIECES[lastPhase]) return null;
+    state.phaseHistory.push(name);
+    if (state.phaseHistory.length > 5) state.phaseHistory.shift();
+    phaseLastSeen[name] = state.totalPhasesCompleted;
+    state.totalPhasesCompleted++;
+    const [low, high] = phaseConfig[name].duration;
+    return { phase: name, duration: low + Math.random() * (high - low) };
+}
+
+/** Sets out a set piece once, as its phase starts. */
+export function startSetPiece({ miles }) {
+    const piece = SET_PIECES[state.currentPhase];
+    if (!piece || state.setPieceStarted || state.bossActive) return;
+    piece.start(miles);
+    state.setPieceStarted = true;
 }

@@ -3,7 +3,7 @@ import { state } from './state.js';
 import { container, isMobile } from './scene.js';
 import { uiControls } from './ui.js';
 import { settingsOverlay, closeSettings } from './settings.js';
-import { abilities } from './upgrades.js';
+import { hangarOverlay, closeHangar } from './hangar.js';
 import { toggleDebugOverlay } from './debug.js';
 
 const gameContainer = document.getElementById('game-container');
@@ -87,6 +87,8 @@ window.addEventListener('keydown', e => {
         e.preventDefault();
         if (!settingsOverlay.hidden) {
             closeSettings(); // Back out of Settings first
+        } else if (!hangarOverlay.hidden) {
+            closeHangar();
         } else if (state.isPaused && !state.checkpointActive) {
             // Resume if already paused
             document.getElementById('resume-button').click();
@@ -130,8 +132,11 @@ document.addEventListener('mozfullscreenchange', handleFullscreenChange);
 document.addEventListener('MSFullscreenChange', handleFullscreenChange);
 
 // BARREL ROLL - Double click/tap (requires upgrade)
+const ROLL_REST_MS = 2000; // You're safe while rolling, so you can't roll nonstop
+let nextRollAt = 0;
 const triggerBarrelRoll = () => {
-    if (!state.barrelRollActive && abilities.barrelRollUpgrade.owned) {
+    if (!state.barrelRollActive && state.canBarrelRoll && Date.now() >= nextRollAt) {
+        nextRollAt = Date.now() + ROLL_REST_MS;
         state.barrelRollActive = true;
         state.barrelRollProgress = 0;
     }

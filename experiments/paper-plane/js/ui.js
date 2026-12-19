@@ -1,6 +1,8 @@
 // UI Module - All DOM and UI-related code
 // Handles menus, overlays, HUD updates, and button interactions
 
+import { maxHealth } from './state.js';
+
 let gameStarted = false;
 let isPaused = false;
 
@@ -14,8 +16,7 @@ let lastHeight = window.innerHeight;
 // Last updated values for change detection (optimization)
 let lastHighScore = null;
 let lastHealth = null;
-let lastShieldState = null;
-let lastShieldHits = null;
+let lastShieldSeconds = null;
 let lastDistMiles = null;
 let lastMessage = '';
 
@@ -31,6 +32,7 @@ export function initUI(callbacks) {
         onStartRun,
         onPlayClick,
         onPauseClick,
+        onQuit,
         onMenuChange,
         getRunStats,
         onCheckpointSkip,
@@ -102,12 +104,15 @@ export function initUI(callbacks) {
     // Pause and game over share a screen. Game over has no "Keep flying".
     let runIsOver = false;
     function showRunMenu(isGameOver) {
-        const { distance, score, best, lives, toCheckpoint } = getRunStats();
+        const { distance, coins, coinsSaved, nextGoal, best, lives, toCheckpoint } = getRunStats();
         runIsOver = isGameOver;
         pauseTitle.textContent = isGameOver ? 'Game over' : 'Paused';
         document.getElementById('stat-distance').textContent = `${distance} mi`;
         document.getElementById('stat-best').textContent = `${best} mi`;
-        document.getElementById('stat-score').textContent = score;
+        document.getElementById('stat-coins-label').textContent = isGameOver ? 'Coins saved' : 'Coins';
+        document.getElementById('stat-coins').textContent = isGameOver ? coinsSaved : coins;
+        document.getElementById('run-goal').textContent = isGameOver ? nextGoal : '';
+        document.getElementById('pause-hangar-button').hidden = !isGameOver;
         document.getElementById('stat-lives').textContent = lives;
         document.getElementById('stat-lives-row').hidden = isGameOver;
         document.getElementById('stat-checkpoint').textContent = `${toCheckpoint} mi`;
@@ -152,6 +157,7 @@ export function initUI(callbacks) {
         isPaused = true; // Keep paused so game stays frozen in background
         pauseButton.style.display = 'none';
         onPauseClick(true);
+        onQuit();
     }
 
     // Ask first when a run is about to be lost. The safe choice is on top and has
@@ -165,7 +171,7 @@ export function initUI(callbacks) {
         confirmAction = null;
     }
     function askFirst(opener, action) {
-        const { distance } = getRunStats();
+        const { distance, coins } = getRunStats();
         if (runIsOver || distance < 1) {
             action();
             return;
@@ -173,7 +179,7 @@ export function initUI(callbacks) {
         confirmOpener = opener;
         confirmAction = action;
         confirmReadyAt = Date.now() + 500;
-        pauseQuestion.textContent = `End this run at ${distance} ${distance === 1 ? 'mile' : 'miles'}?`;
+        pauseQuestion.textContent = `End this run at ${distance} ${distance === 1 ? 'mile' : 'miles'}?${coins > 0 ? ` You keep your ${coins} ${coins === 1 ? 'coin' : 'coins'}.` : ''}`;
         pauseButtons.hidden = true;
         pauseConfirm.hidden = false;
         confirmKeep.focus();
@@ -199,14 +205,15 @@ export function initUI(callbacks) {
     // a menu moves focus into it. Front to back:
     const hasClass = name => el => el.classList.contains(name);
     const menus = [
-        { el: document.getElementById('settings-overlay'), isOpen: el => !el.hidden, focus: () => null }, // game.js sets focus
+        { el: document.getElementById('settings-overlay'), isOpen: el => !el.hidden, focus: () => null }, // settings.js sets focus
+        { el: document.getElementById('hangar-overlay'), isOpen: el => !el.hidden, focus: () => null }, // hangar.js sets focus
         { el: instructionsOverlay, isOpen: hasClass('active'), focus: () => closeInstructionsX },
         { el: pauseOverlay, isOpen: hasClass('active'), focus: () => runIsOver ? pauseRetryButton : resumeButton },
         { el: checkpointOverlay, isOpen: hasClass('active'), focus: () => checkpointOverlay.querySelector('button:not(:disabled)') },
         { el: playOverlay, isOpen: el => !el.classList.contains('hidden'), focus: () => playButton }
     ];
     const hud = document.getElementById('hud');
-    let topMenu = menus[4];
+    let topMenu = menus[menus.length - 1];
     let menuReadyAt = 0;
     function syncMenus() {
         const top = menus.find(m => m.isOpen(m.el)) || null;
@@ -216,10 +223,11 @@ export function initUI(callbacks) {
         if (top === topMenu) return;
         const cameFrom = topMenu;
         topMenu = top;
-        menuReadyAt = Date.now() + 400;
+        const isBack = cameFrom === menus[0] || cameFrom === menus[1]; // From Settings or the hangar
+        menuReadyAt = isBack ? 0 : Date.now() + 400;
         onMenuChange(top && top.el.id);
-        if (top && cameFrom !== menus[0]) { // Settings puts focus back itself
-            const target = cameFrom === menus[1] ? howToPlayButton : top.focus();
+        if (top && !isBack) { // Those two put focus back themselves
+            const target = cameFrom === menus[2] ? howToPlayButton : top.focus();
             if (target) target.focus();
         }
     }
@@ -368,13 +376,14 @@ export function initUI(callbacks) {
     });
 
     uiControls = {
-        updateHealthBar: (currentHealth, maxHealth) => {
+        updateHealthBar: (currentHealth) => {
             // Only update if changed
             if (lastHealth === currentHealth) return;
             lastHealth = currentHealth;
 
             const hearts = [];
-            for (let i = 0; i < maxHealth; i++) {
+            const slots = Math.max(maxHealth, currentHealth); // An extra heart gets its own spot
+            for (let i = 0; i < slots; i++) {
                 if (i < currentHealth) {
                     hearts.push('♥');
                 } else {
@@ -382,26 +391,19 @@ export function initUI(callbacks) {
                 }
             }
             healthBarUI.innerText = hearts.join(' ');
-            healthBarUI.setAttribute('aria-label', `${currentHealth} of ${maxHealth} hearts`);
+            healthBarUI.setAttribute('aria-label', `${currentHealth} of ${slots} hearts`);
         },
 
-        updateShieldBar: (shieldActive, shieldHits) => {
-            // Only update if changed
-            if (lastShieldState === shieldActive && lastShieldHits === shieldHits) return;
-            lastShieldState = shieldActive;
-            lastShieldHits = shieldHits;
-
-            if (!shieldActive) {
-                shieldBarUI.hidden = true;
-            } else {
-                const hitsLeft = 2 - shieldHits;
-                shieldBarUI.hidden = false;
-                shieldBarUI.innerText = `Shield ${hitsLeft}`;
-            }
+        // Counts down the seconds, and goes away at zero
+        updateShieldBar: (seconds) => {
+            if (lastShieldSeconds === seconds) return;
+            lastShieldSeconds = seconds;
+            shieldBarUI.hidden = seconds <= 0;
+            shieldBarUI.innerText = `Shield ${seconds}`;
         },
 
-        showCheckpointUI: (state, abilities) => {
-            showCheckpointUI(state, abilities, onAbilityPurchase);
+        showCheckpointUI: (stop) => {
+            showCheckpointUI(stop, onAbilityPurchase);
         },
 
         closeCheckpointUI: () => {
@@ -479,84 +481,31 @@ export function updateUI(state) {
 
 /**
  * Show checkpoint UI overlay
- * @param {Object} state - Game state at checkpoint
- * @param {Object} abilities - Available abilities
- * @param {Function} onPurchase - Callback when ability is purchased
+ * @param {Object} stop - Your wallet and up to three offers
+ * @param {Function} onPurchase - Callback when an offer is picked
  */
-function showCheckpointUI(state, abilities, onPurchase) {
-    const {
-        score,
-        isFirstCheckpoint
-    } = state;
-
-    const checkpointOverlay = document.getElementById('checkpoint-overlay');
-    const checkpointTitle = document.getElementById('checkpoint-title');
-    const checkpointSubtitle = document.getElementById('checkpoint-subtitle');
+function showCheckpointUI({ wallet, isFirstCheckpoint, offers }, onPurchase) {
     const abilitiesContainer = document.getElementById('abilities-container');
-
-    checkpointTitle.innerText = 'Checkpoint';
-    checkpointSubtitle.innerText = isFirstCheckpoint
-        ? 'Hearts refilled. Your first upgrade is free.'
-        : `Hearts refilled. You have ${score} points to spend.`;
+    document.getElementById('checkpoint-subtitle').innerText = isFirstCheckpoint
+        ? 'Your first upgrade is free'
+        : `You have ${wallet} ${wallet === 1 ? 'coin' : 'coins'}`;
 
     abilitiesContainer.innerHTML = '';
-
-    // First checkpoint: Always show Plane Color (free)
-    // Subsequent checkpoints: Show 2 random abilities
-    let selectedAbilities;
-    if (isFirstCheckpoint) {
-        selectedAbilities = ['randomColor'];
-    } else {
-        const abilityKeys = Object.keys(abilities);
-        const shuffled = abilityKeys.sort(() => 0.5 - Math.random());
-        selectedAbilities = shuffled.slice(0, 2);
-    }
-
-    // Check if player can afford at least one ability
-    const canAffordAny = isFirstCheckpoint || selectedAbilities.some(key => {
-        const isCosmetic = key === 'randomColor' || key === 'changeShape';
-        return (isCosmetic || !abilities[key].owned) && score >= abilities[key].cost;
-    });
-
-    if (!canAffordAny && selectedAbilities.every(key => {
-        const isCosmetic = key === 'randomColor' || key === 'changeShape';
-        return abilities[key].owned && !isCosmetic;
-    })) {
-        // All non-cosmetic abilities owned and can't afford cosmetics
-        return;
-    }
-
-    // Create ability cards
-    selectedAbilities.forEach(key => {
-        const ability = abilities[key];
+    offers.forEach(({ key, name, description, price }) => {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'ability-card';
-
-        const isCosmetic = key === 'randomColor' || key === 'changeShape';
-        const canAfford = isFirstCheckpoint ? !ability.owned : (score >= ability.cost && (isCosmetic || !ability.owned));
-
-        const owned = ability.owned && !isCosmetic;
-        card.disabled = !canAfford || owned;
-        const costText = owned ? 'You have this one'
-            : isFirstCheckpoint ? 'Free'
-            : canAfford ? `${ability.cost} points`
-            : `${ability.cost} points. You need ${ability.cost - score} more`;
-
+        card.disabled = wallet < price;
         card.innerHTML = `
-            <span class="ability-name">${ability.name}</span>
-            <span class="ability-description">${ability.description}</span>
-            <span class="ability-cost">${costText}</span>
+            <span class="ability-name">${name}</span>
+            <span class="ability-cost">${price === 0 ? 'Free' : `${price} coins`}</span>
+            <span class="ability-description">${description}</span>
         `;
-
-        if (canAfford) {
-            card.addEventListener('click', () => onPurchase(key));
-        }
-
+        card.addEventListener('click', () => onPurchase(key));
         abilitiesContainer.appendChild(card);
     });
 
-    checkpointOverlay.classList.add('active');
+    document.getElementById('checkpoint-overlay').classList.add('active');
 }
 
 /**

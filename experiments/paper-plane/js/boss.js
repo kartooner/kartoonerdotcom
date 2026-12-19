@@ -4,11 +4,9 @@ import { state, maxHealth } from './state.js';
 import { scene } from './scene.js';
 import { uiControls } from './ui.js';
 import { takeHit } from './damage.js';
+import { earnCoins } from './wallet.js';
 import { walls, barrierWalls } from './walls.js';
-import {
-    boxInstancedMesh, pyramidInstancedMesh, cylinderInstancedMesh, buildings, buildingInstances,
-    updateRooftopDetail, updateInstanceMatrix
-} from './buildings.js';
+import { clearBuildings } from './buildings.js';
 import { rings, shieldPickups, windGusts, coins } from './pickups.js';
 import { gates } from './checkpoint.js';
 
@@ -91,13 +89,7 @@ const bossBarFill = bossBar.querySelector('i');
 
 // Clear the path: nothing else ahead of you, and nothing new spawns while it's here
 function clearArenaForBoss() {
-    buildings.forEach(b => {
-        if (!b.active || b.position.z > -5) return; // anything alongside passes by naturally
-        const mesh = b.geometry === 'box' ? boxInstancedMesh : b.geometry === 'pyramid' ? pyramidInstancedMesh : cylinderInstancedMesh;
-        b.active = false; b.position.z = -500; b.scale.set(0, 0, 0);
-        updateInstanceMatrix(b, mesh, buildingInstances[b.geometry].indexOf(b));
-        if (b.rooftopDetail) { updateRooftopDetail(b.rooftopDetail, b); b.rooftopDetail = null; }
-    });
+    clearBuildings(b => b.position.z <= -5); // Anything alongside passes by naturally
     const clearAhead = (list) => {
         for (let i = list.length - 1; i >= 0; i--) {
             const o = list[i];
@@ -151,10 +143,9 @@ export function endBossFight(outcome) {
     drops.forEach(freeDrop); drops.length = 0; sporeMesh.count = 0;
     pulses.forEach(p => { p.mesh.visible = false; }); pulses.length = 0;
     if (outcome) {
-        const bonus = outcome === 'defeated' ? 1000 : 300;
-        state.score += bonus;
-        if (outcome === 'defeated' && state.currentHealth > 0 && state.currentHealth < maxHealth) { state.currentHealth++; uiControls.updateHealthBar(state.currentHealth, maxHealth); }
-        state.levelUpMessage = outcome === 'defeated' ? `LEVIATHAN DEFEATED +${bonus}` : `IT FLEW OFF +${bonus}`;
+        const bonus = earnCoins(outcome === 'defeated' ? 40 : 10);
+        if (outcome === 'defeated' && state.currentHealth > 0 && state.currentHealth < maxHealth) { state.currentHealth++; uiControls.updateHealthBar(state.currentHealth); }
+        state.levelUpMessage = outcome === 'defeated' ? `LEVIATHAN DEFEATED +${bonus} COINS` : `IT FLEW OFF +${bonus} COINS`;
         state.levelUpMessageTimer = 160;
     }
     // A short calm after the fight
@@ -302,7 +293,7 @@ export function updateBossFight(deltaTime, speed) {
         if (u >= 1) {
             p.mesh.visible = false; pulses.splice(i, 1);
             damageBoss(ORB_DAMAGE, true);
-            state.score += 50;
+            earnCoins(2);
             state.levelUpMessage = leviathan.phase === 'leave' ? state.levelUpMessage : 'DIRECT HIT!';
             state.levelUpMessageTimer = 50;
         }
@@ -314,6 +305,9 @@ export function maybeStartBoss(milesNow) {
     if (state.assistedMode || state.bossActive || state.checkpointActive || gates.length > 0) return;
     if (milesNow >= nextBossMile && state.nextCheckpoint - milesNow > 6) startBossEncounter();
 }
+
+/** Where the next boss fight starts, so other set pieces can keep out of its way. */
+export const nextBossAt = () => nextBossMile;
 
 export function resetBosses() {
     if (leviathan.phase !== 'off') endBossFight(null);

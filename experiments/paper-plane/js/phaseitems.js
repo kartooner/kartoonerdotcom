@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { state } from './state.js';
 import { scene } from './scene.js';
 import { walls } from './walls.js';
-import { buildings } from './buildings.js';
+import { clearFarBuildings } from './buildings.js';
 import {
     rings, ringGeometry, ringMat, fuchsiaRingMat, windGusts, getWindGustFromPool, coins,
     getCoinFromPool, isPositionClear
@@ -28,10 +28,7 @@ function layOutCoins() {
         }
 
         // Clear buildings during coin phase
-        buildings.forEach(b => {
-            b.position.z = -500;
-            b.visible = false;
-        });
+        clearFarBuildings();
 
         state.coinsSpawnedThisPhase = true;
     }
@@ -57,7 +54,6 @@ function layOutRingsAndCoins() {
                 ring.rotation.y = 0;
                 ring.userData.collected = false;
                 ring.userData.missTracked = false;
-                ring.userData.points = isFuchsia ? 50 : 25;
                 ring.userData.originalScale = { x: 1, y: 1, z: 1 };
                 scene.add(ring);
                 rings.push(ring);
@@ -80,10 +76,7 @@ function layOutRingsAndCoins() {
         }
 
         // Clear buildings during rings+coins phase
-        buildings.forEach(b => {
-            b.position.z = -500;
-            b.visible = false;
-        });
+        clearFarBuildings();
 
         state.ringsAndCoinsSpawnedThisPhase = true;
     }
@@ -120,10 +113,7 @@ function layOutBonusRun() {
         }
 
         // Clear buildings during bonus phase
-        buildings.forEach(b => {
-            b.position.z = -500;
-            b.visible = false;
-        });
+        clearFarBuildings();
 
         state.bonusSpawnedThisPhase = true;
     }
@@ -139,7 +129,6 @@ function layOutBreather() {
             ring1.rotation.x = 0;
             ring1.rotation.y = 0;
             ring1.userData.collected = false;
-            ring1.userData.points = 25;
             ring1.userData.originalScale = { x: 1, y: 1, z: 1 };
             scene.add(ring1);
             rings.push(ring1);
@@ -150,18 +139,14 @@ function layOutBreather() {
                 ring2.rotation.x = 0;
                 ring2.rotation.y = 0;
                 ring2.userData.collected = false;
-                ring2.userData.points = 25;
                 ring2.userData.originalScale = { x: 1, y: 1, z: 1 };
                 scene.add(ring2);
                 rings.push(ring2);
             }
         }
 
-        // Clear ALL obstacles for breather (buildings, walls, coins)
-        buildings.forEach(b => {
-            b.position.z = -500;
-            b.visible = false;
-        });
+        // Clear what is ahead for the breather (buildings, walls, coins)
+        clearFarBuildings();
 
         // Clear walls
         walls.forEach(w => {
@@ -231,18 +216,14 @@ function layOutRings() {
                 ring.rotation.y = 0;
                 ring.userData.collected = false;
                 ring.userData.missTracked = false; // For difficulty tracking
-                ring.userData.points = isFuchsia ? 50 : 25; // Track points for each ring
                 ring.userData.originalScale = { x: 1, y: 1, z: 1 }; // Store for parallax
                 scene.add(ring);
                 rings.push(ring);
             }
         }
 
-        // Clear all buildings to create a building-free corridor
-        buildings.forEach(b => {
-            b.position.z = -500; // Move far back
-            b.visible = false;
-        });
+        // No more buildings ahead: a clear corridor
+        clearFarBuildings();
 
         state.ringsSpawnedThisPhase = true; // Mark rings as spawned for this phase
     }

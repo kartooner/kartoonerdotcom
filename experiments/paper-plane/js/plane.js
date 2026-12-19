@@ -6,7 +6,7 @@ import { t1, t2 } from './scenery.js';
 
 // --- 1. THE PAPER AIRPLANE (FACING FORWARD) ---
 export const shipGroup = new THREE.Group();
-export const originalPlaneColor = 0x008080; // Original teal - never select this in random color
+const originalPlaneColor = 0x008080; // Teal, until you pick another plane in the hangar
 export const paperMat = new THREE.MeshStandardMaterial({
     color: originalPlaneColor,
     side: THREE.DoubleSide,
@@ -19,12 +19,17 @@ export const paperMat = new THREE.MeshStandardMaterial({
 export const PLANE_OUTLINE_COLOR = 0xffffff;
 export const wireMat = new THREE.MeshBasicMaterial({ color: PLANE_OUTLINE_COLOR, wireframe: true });
 
+// Each plane in the hangar has its own color
+export function setPlaneColor(color) {
+    paperMat.color.set(color);
+}
+
 // Plane type tracking
 let currentPlaneType = 'dart';
 let planeStats = {
-    dart: { smoothing: 0.10, barrelRollSpeed: 0.025, shadowSize: 0.7 },    // Compact, small shadow
-    glider: { smoothing: 0.15, barrelRollSpeed: 0.020, shadowSize: 1.0 },  // Large wingspan, bigger shadow
-    stunt: { smoothing: 0.08, barrelRollSpeed: 0.035, shadowSize: 0.8 }    // Medium size
+    dart: { smoothing: 0.10, barrelRollSpeed: 0.025, shadowSize: 0.7, hitSize: 0.5 },    // Compact, small shadow
+    glider: { smoothing: 0.15, barrelRollSpeed: 0.020, shadowSize: 1.0, hitSize: 0.6 },  // Large wingspan, bigger shadow
+    stunt: { smoothing: 0.08, barrelRollSpeed: 0.035, shadowSize: 0.8, hitSize: 0.4 }    // Medium size
 };
 
 // Create different plane geometries
@@ -321,7 +326,7 @@ export function posePlane({ frameSteps }) {
     // FIXED: Use fixed-size collision box to prevent ghost hits from rotation
     // Previous bug: setFromObject() created expanded AABB when plane was rotated
     // Now: Create consistent collision box based on plane type, ignoring rotation
-    const planeHalfSize = currentPlaneType === 'glider' ? 0.6 : 0.5; // Glider is slightly larger
+    const planeHalfSize = planeStats[currentPlaneType].hitSize * shipGroup.scale.x; // Small plane really is harder to hit
     tempVec3_1.set(planeHalfSize, planeHalfSize * 0.4, planeHalfSize * 1.2); // Elongated box (plane shape)
     tempVec3_2.set(state.curX, state.curY, 3.5); // Center at plane position
     shipBox.setFromCenterAndSize(tempVec3_2, tempVec3_1);

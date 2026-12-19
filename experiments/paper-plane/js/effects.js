@@ -2,7 +2,6 @@
 import * as THREE from 'three';
 import { isMobile, scene, camera } from './scene.js';
 import { debrisMat, debrisGeometries } from './scenery.js';
-import { pyramidGeometry, cylinderGeometry } from './buildings.js';
 
 // --- 4.5. COLLISION DEBRIS (CHUNKS FROM STRUCTURES) ---
 // Physics-based debris that spawns when hitting buildings/walls
@@ -129,8 +128,8 @@ function spawnDustCloud(x, y, z, velocityX, velocityZ) {
 // Uses pre-calculated fracture patterns based on impact location
 export function spawnCollisionDebris(structureX, structureY, structureZ, shipX, shipY, structureObj = null) {
     // Determine structure type for realistic break pattern
-    const isPyramid = structureObj && (structureObj.geometry === pyramidGeometry);
-    const isCylinder = structureObj && (structureObj.geometry === cylinderGeometry);
+    const isPyramid = structureObj?.shape.breaksLike === 'pyramid';
+    const isCylinder = structureObj?.shape.breaksLike === 'cylinder';
     const isWall = !structureObj; // Walls don't pass structure object
 
     // Calculate impact location relative to structure

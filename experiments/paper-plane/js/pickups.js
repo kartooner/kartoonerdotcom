@@ -3,13 +3,12 @@ import * as THREE from 'three';
 import { state } from './state.js';
 import { scene, camera } from './scene.js';
 import { music } from './sound.js';
-import { uiControls } from './ui.js';
 import { spawnCoinSparkles } from './effects.js';
 import { difficultyMetrics } from './difficulty.js';
 import { walls, barrierWalls } from './walls.js';
 import { buildings } from './buildings.js';
-import { abilities, coinMagnetActive, coinMagnetRadius } from './upgrades.js';
-import { weatherRingBonus } from './weather.js';
+import { isMagnetOn, coinMagnetRadius, chargeShield } from './upgrades.js';
+import { earnCoins, earnRing } from './wallet.js';
 
 // --- 6. BONUS RINGS (RARE) - OBJECT POOLING ---
 export const rings = [];
@@ -28,6 +27,8 @@ export const fuchsiaRingMat = new THREE.MeshBasicMaterial({
     transparent: true,
     opacity: 0.7
 });
+
+const caughtRingMat = new THREE.MeshBasicMaterial({ color: 0xffff00, wireframe: true, transparent: true, opacity: 0.8 });
 
 // Pre-create ring pool (6 rings - enough for 2 sets of 3)
 for (let i = 0; i < 6; i++) {
@@ -143,9 +144,10 @@ export function getWindGustFromPool() {
 }
 
 // Spawn shield pickup if conditions are met
-export function trySpawnShieldPickup() {
-    // Only spawn if player owns shields AND doesn't have full shields (has lost some or all shield)
-    if (abilities.shields.owned && (!state.shieldActive || state.shieldHits >= 1) && shieldPickups.length === 0) {
+export function trySpawnShieldPickup({ miles }) {
+    // Once you've bought a shield, a capsule turns up every so often after it runs out
+    if (state.hasShield && state.shieldSeconds <= 0 && miles >= state.nextCapsuleMile && shieldPickups.length === 0 && !state.bossActive) {
+        state.nextCapsuleMile = miles + 8 + Math.random() * 4; // Missed it? There'll be another
         const pickup = getShieldPickupFromPool();
         if (pickup) {
             pickup.position.set(
@@ -177,8 +179,8 @@ const coinSpinQuat = new THREE.Quaternion();
 const coinLookAtQuat = new THREE.Quaternion();
 const coinZAxis = new THREE.Vector3(0, 0, 1);
 
-// Pre-create coin pool (30 coins - enough for bonus/coins phases with 12-18 coins)
-for (let i = 0; i < 30; i++) {
+// Pre-create coin pool (enough for a coins phase plus a few lines of coins)
+for (let i = 0; i < 50; i++) {
     const coin = new THREE.Mesh(coinGeometry, coinMat.clone());
     coin.userData.collected = false;
     coin.userData.spinSpeed = 0.05; // Rotation speed
@@ -208,8 +210,12 @@ export function isPositionClear(x, y, z, minDistance = 6) {
     // Check against buildings
     for (const building of buildings) {
         if (!building.active) continue;
-        const dx = building.position.x - x;
-        const dy = building.position.y - y;
+        // Measured from the nearest part of it. Tall ones used to count from their middle,
+        // so things could end up inside them near the ground.
+        const reach = building.shape.reach || 0;
+        const right = building.position.x + reach + (building.width - 1) * 4;
+        const dx = Math.max(building.position.x - reach - x, 0, x - right);
+        const dy = Math.max(0, y - building.position.y * 2);
         const dz = building.position.z - z;
         const distSq = dx * dx + dy * dy + dz * dz;
         if (distSq < minDistance * minDistance) {
@@ -307,17 +313,12 @@ export function updateRings({ timestamp, deltaTime, speed, terrainScale }) {
                     ring.userData.collected = true;
                     music.effect('ring');
                     ring.userData.collectTime = Date.now(); // Track when collected
-                    const points = (ring.userData.points || 25) * weatherRingBonus(); // aurora doubles
-                    state.score += points;
+                    earnRing(ring.material === fuchsiaRingMat);
 
                     // Track ring hit for difficulty system (hidden)
                     difficultyMetrics.ringAttempts.push({time: timestamp, success: true});
 
-                    // Show bonus in score display with fade effect
-                    uiControls.elements.scoreBonusUI.innerText = `+${points}`;
-                    uiControls.elements.scoreBonusUI.style.opacity = '1';
-                    state.bonusFadeTimer = 90; // Show for ~1.5 seconds at 60fps
-                    ring.material.color.setHex(0xffff00); // Flash yellow
+                    ring.material = caughtRingMat; // Flash yellow
 
                     // Apply ring boost - temporary speed boost!
                     state.ringBoost = Math.max(state.ringBoost, 0.5); // 0.5x speed multiplier
@@ -371,12 +372,7 @@ export function updateShieldPickups({ deltaTime, speed, terrainScale }) {
 
             if (distSq < collectRadiusSq) {
                 pickup.userData.collected = true;
-                // Restore shield
-                state.shieldActive = true;
-                state.shieldHits = 0;
-                uiControls.updateShieldBar(state.shieldActive, state.shieldHits);
-                state.crashMessage = 'SHIELD RESTORED!';
-                state.crashMessageTimer = 60;
+                chargeShield();
             }
         }
 
@@ -485,20 +481,15 @@ export function updateCoins({ deltaTime, speed, terrainScale }) {
             const dz = coin.position.z - 3.5;
             const distSq = dx * dx + dy * dy + dz * dz;
             const baseRadiusSq = 1.5 * 1.5; // Normal collection radius
-            const magnetRadiusSq = coinMagnetActive ? (coinMagnetRadius * coinMagnetRadius) : baseRadiusSq;
+            const magnetRadiusSq = isMagnetOn() ? (coinMagnetRadius * coinMagnetRadius) : baseRadiusSq;
 
             if (distSq < magnetRadiusSq) {
                 coin.userData.collected = true;
                 music.effect('coin');
-                state.score += 2; // 2 points per coin - small additive bonus
+                earnCoins(1);
 
                 // Spawn sparkle particles at coin position
                 spawnCoinSparkles(coin.position.x, coin.position.y, coin.position.z);
-
-                // Show bonus in score display
-                uiControls.elements.scoreBonusUI.innerText = `+2`;
-                uiControls.elements.scoreBonusUI.style.opacity = '1';
-                state.bonusFadeTimer = 60; // Show briefly
             }
         }
 
@@ -513,32 +504,45 @@ export function updateCoins({ deltaTime, speed, terrainScale }) {
     }
 }
 
-export function spawnStrayCoin({ miles }) {
-    // Spawn coins randomly in the environment (not too many at once)
-    // Don't spawn during boss encounters
-    // RESTRICTION: No coins before mile 15 (early game onboarding)
-    if (miles >= 15 && Math.random() < 0.001 && coins.length < 6 && !state.bossActive) {
+// --- LINES OF COINS ---
+const COINS_PER_LINE = 5;
+const COIN_GAP = 5;
+const TRAIL_START = -230;
+export const FIRST_TRAIL_MILE = 2;
+
+// Coins in a row, from z away into the distance. Returns false when one didn't fit.
+export function layCoinLine(x, y, z, { driftX = 0, driftY = 0, count = COINS_PER_LINE, gap = COIN_GAP } = {}) {
+    for (let i = 0; i < count; i++) {
         const coin = getCoinFromPool();
-        if (coin) {
-            // X position: Only spawn in center 3 lanes (-4, 0, 4)
-            const centerLanes = [-4, 0, 4];
-            const coinX = centerLanes[Math.floor(Math.random() * centerLanes.length)];
-
-            // Random Y heights - up high or down low
-            const coinY = Math.random() < 0.5
-                ? (0.8 + Math.random() * 1.2)   // Low: 0.8-2.0
-                : (4.0 + Math.random() * 1.5);  // High: 4.0-5.5
-            const coinZ = -250 - Math.random() * 50; // Spawn 250-300 units ahead for better visibility
-
-            // Check if coin would overlap with any active building
-            // Check if position is clear of all objects (buildings, rings, wind, etc.)
-            if (isPositionClear(coinX, coinY, coinZ, 5)) {
-                coin.position.set(coinX, coinY, coinZ);
-                coin.rotation.y = Math.random() * Math.PI * 2; // Random initial rotation
-                coins.push(coin);
-            }
-        }
+        if (!coin) return;
+        coin.position.set(x + driftX * i, y + driftY * i, z - i * gap);
+        coins.push(coin);
     }
+}
+
+export const areCoinsNear = z => coins.some(coin => Math.abs(coin.position.z - z) < 45);
+
+// Is there a coin where this building would stand?
+export function areCoinsAt(x, z, width) {
+    const right = x + (width - 1) * 4;
+    return coins.some(coin => Math.abs(coin.position.z - z) < 4 && coin.position.x > x - 2.5 && coin.position.x < right + 2.5);
+}
+
+// A line of coins every few miles, between the buildings. Each one drifts a little,
+// so it's worth steering for.
+export function spawnCoinTrail({ miles }) {
+    const isFlying = state.currentPhase === 'buildings' || state.currentPhase === 'mixed';
+    if (!isFlying || state.bossActive || miles < state.nextTrailMile || state.nextCheckpoint - miles < 1) return;
+    const lane = [-8, -4, 0, 4, 8][Math.floor(Math.random() * 5)];
+    const startY = 1.2 + Math.random() * 3;
+    const length = (COINS_PER_LINE - 1) * COIN_GAP;
+    for (let z = TRAIL_START; z >= TRAIL_START - length; z -= COIN_GAP) {
+        if (!isPositionClear(lane, startY, z, 5) || areCoinsAt(lane, z, 1)) return; // Try again next frame
+    }
+    const driftX = (lane > 0 ? -1 : lane < 0 ? 1 : Math.random() < 0.5 ? 1 : -1) * Math.random() * 0.6;
+    const driftY = (startY > 2.7 ? -1 : 1) * Math.random() * 0.3;
+    layCoinLine(lane, startY, TRAIL_START, { driftX, driftY });
+    state.nextTrailMile = miles + 1.5 + Math.random() * 1.5;
 }
 
 export function spawnWindGusts({ miles }) {
@@ -596,7 +600,6 @@ export function spawnWallPhaseRings({ miles }) {
             // Only spawn if position is clear
             if (isPositionClear(ringX, ringY, ringZ, 6)) {
                 ring.position.set(ringX, ringY, ringZ);
-                ring.userData.points = isFuchsia ? 50 : 25;
                 rings.push(ring);
             }
         }

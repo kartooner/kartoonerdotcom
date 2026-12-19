@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import { state } from './state.js';
 import { scene, tempVec3_1, tempVec3_2 } from './scene.js';
 import { shipBox } from './plane.js';
-import { takeHit } from './damage.js';
-import { buildings } from './buildings.js';
+import { takeHit, isUntouchable } from './damage.js';
+import { clearFarBuildings } from './buildings.js';
 import { gates } from './checkpoint.js';
+import { areCoinsNear, layCoinLine } from './pickups.js';
 
 // --- 5. HIGH WALLS & LOW WALLS (VERTICAL MOVEMENT) - OBJECT POOLING ---
 export const walls = [];
@@ -49,6 +50,16 @@ export function getWallFromPool(type, zPos, yOverride = null) {
         return wall;
     }
     return null;
+}
+
+/** For the start of a set piece: high and low bars still hidden in the fog go away. */
+export function clearFarBars() {
+    for (let i = walls.length - 1; i >= 0; i--) {
+        if (walls[i].position.z >= -120) continue;
+        walls[i].visible = false;
+        walls[i].position.z = -1000;
+        walls.splice(i, 1);
+    }
 }
 
 // --- BARRIER WALLS (STAR FOX STYLE - FULL COVERAGE WITH GAPS) ---
@@ -98,7 +109,7 @@ function createHoleFrame() {
     return frame;
 }
 
-// Each wall uses 6 solid pieces and 2 hole frames. Room for 5 walls at once.
+// A wall uses up to 9 solid pieces and 2 or 3 hole frames. Room for 6 walls at once (a wall run, wallrun.js).
 // Frames are in the same list as the pieces so they move and clear together,
 // but they never count as a hit.
 const holeFramePool = [];
@@ -110,12 +121,12 @@ function addToBarrierPool(object, pool, type) {
     scene.add(object);
     pool.push(object);
 }
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 54; i++) {
     const piece = new THREE.Mesh(barrierPieceGeometry, barrierMat);
     piece.add(new THREE.Mesh(barrierPieceGeometry, barrierFillMat));
     addToBarrierPool(piece, barrierWallPool, 'barrier_segment');
 }
-for (let i = 0; i < 10; i++) addToBarrierPool(createHoleFrame(), holeFramePool, 'hole_frame');
+for (let i = 0; i < 18; i++) addToBarrierPool(createHoleFrame(), holeFramePool, 'hole_frame');
 
 function takeBarrierPart(pool, x, y, z, width, height, depth) {
     const part = pool.find(p => !p.visible);
@@ -128,30 +139,51 @@ function takeBarrierPart(pool, x, y, z, width, height, depth) {
     return part;
 }
 
-// Spawn one wall across the whole road with two holes to fly through.
+/** A hole: its middle across (x), and its bottom and top. Standard holes are a lane wide. */
+export const hole = (x, bottom, top, width = HOLE_WIDTH) => ({ x, bottom, top, width });
+export const LOW = [0, HOLE_HEIGHT];
+export const HIGH = [HOLE_HEIGHT, HOLE_HEIGHT * 2];
+
+// Builds one wall across the whole road, open only at the holes. It's cut into upright
+// columns wherever a hole starts or ends, and each column is solid except for its holes.
 // Returns its parts, or nothing if the pool can't cover a full wall.
-function spawnBarrierWithHoles(zPos) {
+export function buildWall(zPos, holes) {
+    const edges = [...new Set([-BARRIER_HALF_WIDTH, BARRIER_HALF_WIDTH,
+        ...holes.flatMap(h => [h.x - h.width / 2, h.x + h.width / 2])])].sort((a, b) => a - b);
+    const columns = edges.slice(1).map((right, i) => {
+        const left = edges[i];
+        const open = holes.filter(h => h.x - h.width / 2 <= left && h.x + h.width / 2 >= right).sort((a, b) => a.bottom - b.bottom);
+        const solid = [];
+        let bottom = 0;
+        for (const h of open) {
+            if (h.bottom > bottom) solid.push([bottom, h.bottom]);
+            bottom = Math.max(bottom, h.top);
+        }
+        if (bottom < BARRIER_TOP) solid.push([bottom, BARRIER_TOP]);
+        return { left, right, solid };
+    });
+    const pieceCount = columns.reduce((n, c) => n + c.solid.length, 0);
     const free = pool => pool.reduce((n, p) => n + (p.visible ? 0 : 1), 0);
-    if (free(barrierWallPool) < 6 || free(holeFramePool) < 2) return [];
+    if (free(barrierWallPool) < pieceCount || free(holeFramePool) < holes.length) return [];
 
-    const pick = list => list[Math.floor(Math.random() * list.length)];
     const parts = [];
-    const addPiece = (left, right, bottom, top) => parts.push(takeBarrierPart(
-        barrierWallPool, (left + right) / 2, (bottom + top) / 2, zPos, right - left, top - bottom, BARRIER_DEPTH));
-
-    const rowsTop = HOLE_HEIGHT * 2;
-    addPiece(-BARRIER_HALF_WIDTH, BARRIER_HALF_WIDTH, rowsTop, BARRIER_TOP); // Solid strip on top
-    let edge = -BARRIER_HALF_WIDTH;
-    for (const lane of [pick(HOLE_LANES_LEFT), pick(HOLE_LANES_RIGHT)]) {
-        const left = lane - HOLE_WIDTH / 2, right = lane + HOLE_WIDTH / 2;
-        const isLow = Math.random() < 0.5;
-        addPiece(edge, left, 0, rowsTop); // Solid up to this hole
-        addPiece(left, right, isLow ? HOLE_HEIGHT : 0, isLow ? rowsTop : HOLE_HEIGHT); // Above or below it
-        parts.push(takeBarrierPart(holeFramePool, lane, HOLE_HEIGHT * (isLow ? 0.5 : 1.5), zPos, 1, 1, 1));
-        edge = right;
+    for (const { left, right, solid } of columns) {
+        for (const [bottom, top] of solid) {
+            parts.push(takeBarrierPart(barrierWallPool, (left + right) / 2, (bottom + top) / 2, zPos, right - left, top - bottom, BARRIER_DEPTH));
+        }
     }
-    addPiece(edge, BARRIER_HALF_WIDTH, 0, rowsTop); // Solid to the far side
+    for (const h of holes) {
+        // The outline is drawn for a standard hole, so it's stretched to fit this one
+        parts.push(takeBarrierPart(holeFramePool, h.x, (h.bottom + h.top) / 2, zPos, h.width / HOLE_WIDTH, (h.top - h.bottom) / HOLE_HEIGHT, 1));
+    }
     return parts;
+}
+
+// The usual wall: one hole on the left and one on the right, each low or high
+function spawnBarrierWithHoles(zPos) {
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    const side = lanes => hole(pick(lanes), ...(Math.random() < 0.5 ? LOW : HIGH));
+    return buildWall(zPos, [side(HOLE_LANES_LEFT), side(HOLE_LANES_RIGHT)]);
 }
 
 // A wall is one job: pick a hole and fly through. So buildings keep clear of it, with
@@ -159,16 +191,18 @@ function spawnBarrierWithHoles(zPos) {
 // Set in seconds, so it still feels the same when the plane is faster.
 const WALL_LINE_UP_SECONDS = 1.5;
 const WALL_RECOVER_SECONDS = 2.5;
+const WALL_START = -250; // Far ahead, past the fog
 export const FIRST_WALL_MILE = 5; // Learn to dodge buildings first
 
-function addWall(zPos, unitsPerSecond) {
-    const parts = spawnBarrierWithHoles(zPos);
+/** Puts a wall in the road, with room around it kept clear of buildings. Returns its parts. */
+export function addWall(zPos, unitsPerSecond, parts = spawnBarrierWithHoles(zPos)) {
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     parts.forEach(part => {
         part.userData.clearFront = clamp(unitsPerSecond * WALL_LINE_UP_SECONDS, 40, 80);
         part.userData.clearBehind = clamp(unitsPerSecond * WALL_RECOVER_SECONDS, 60, 130);
     });
     barrierWalls.push(...parts);
+    return parts;
 }
 
 // If z is in a wall's clear space, returns the first spot behind it. Otherwise returns z.
@@ -248,18 +282,19 @@ export function spawnWalls({ deltaTime, speed, miles }) {
         }
 
         // Clear all buildings during wall phase
-        buildings.forEach(b => {
-            b.position.z = -500;
-            b.visible = false;
-        });
+        clearFarBuildings();
 
         state.wallsSpawnedThisPhase = true;
     }
 
     // Walls with holes turn up all through a run, one at a time, every few miles
     if ((state.currentPhase === 'buildings' || state.currentPhase === 'mixed') && !state.bossActive && miles >= state.nextWallMile
-        && barrierWalls.length === 0 && gates.length === 0 && state.nextCheckpoint - miles > 2) {
-        addWall(-250, speed / deltaTime * 60); // Far ahead, past the fog
+        && barrierWalls.length === 0 && gates.length === 0 && !areCoinsNear(WALL_START) && state.nextCheckpoint - miles > 2) {
+        addWall(WALL_START, speed / deltaTime * 60);
+        // A line of coins leads into one of the holes
+        const holes = barrierWalls.filter(part => part.userData.type === 'hole_frame');
+        const hole = holes[Math.floor(Math.random() * holes.length)];
+        if (hole) layCoinLine(hole.position.x, hole.position.y, WALL_START + 8);
         state.nextWallMile = miles + 2 + Math.random() * 1.5;
     }
 }
@@ -319,8 +354,7 @@ export function updateWalls({ speed, terrainScale }) {
             wall.userData.box.setFromCenterAndSize(tempVec3_2, tempVec3_1);
 
             if (shipBox.intersectsBox(wall.userData.box)) {
-                // Check grace period
-                if (!state.gracePeriodActive) {
+                if (!isUntouchable()) {
                     takeHit({ x: wall.position.x, y: wall.position.y, z: wall.position.z });
                     wall.visible = false;
                     wall.position.z = -1000;
@@ -370,7 +404,7 @@ export function updateBarrierWalls({ speed, terrainScale }) {
             setBarrierHitBox(barrier);
 
             if (shipBox.intersectsBox(barrier.userData.box)) {
-                if (!state.gracePeriodActive) {
+                if (!isUntouchable()) {
                     takeHit({ x: state.curX, y: state.curY, z: barrier.position.z });
                     barrier.visible = false;
                     barrier.position.z = -1000;

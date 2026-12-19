@@ -117,7 +117,7 @@
     </style>
     <link rel="stylesheet" href="./menus.css">
 </head>
-<body>
+<body class="on-start-screen">
 
 <div id="game-container">
     <div id="play-overlay">
@@ -128,6 +128,7 @@
             </div>
             <button type="button" id="play-button" class="menu-button primary">Play</button>
             <button type="button" id="how-to-play-button" class="menu-button">How to play</button>
+            <button type="button" id="hangar-button" class="menu-button hangar-open">Hangar</button>
             <div id="start-links">
                 <button type="button" id="settings-button" class="menu-link settings-open">Settings</button>
                 <a id="feedback-link" class="menu-link" href="/contact/?about=paper-plane" target="_blank" rel="noopener">Feedback</a>
@@ -147,11 +148,16 @@
             </div>
             <p>You're a pilot on the flight of a lifetime! PAPER AIRPLANE is a game where you fly forever. Test your reflexes and see how far you can go.</p>
 
-            <p>Your job is simple: FLY. Don't crash into things. Collect rings. Earn points. Buy cool upgrades. The game never ends—only YOU decide how far you'll fly!</p>
+            <p>Your job is simple: FLY. Don't crash into things. Collect coins. Fly through rings. Buy cool upgrades. The game never ends—only YOU decide how far you'll fly!</p>
 
-            <p>Fly through a bright neon city full of buildings, walls, changing weather, and a giant Sky Leviathan. Fly through glowing rings to get points. Then spend those points at checkpoints to make your plane better. Get thrusters for speed, shields, a coin magnet, invincibility, and more.</p>
+            <p>Fly through a bright neon city full of buildings, walls, changing weather, and a giant Sky Leviathan. Grab coins and fly through glowing rings. Then spend your coins at checkpoints: a shield that smashes through buildings, a coin magnet, thrusters, and more. Arches are just for fun: go under, over or around. In a rooftop run, skim the low roofs for coins. Further on, pink walls come one after another: fly through the green holes.</p>
 
             <p>Every 25 miles you'll reach a checkpoint. This is your only chance to rest, fill up your hearts, and pick a new upgrade. Choose smart!</p>
+
+            <h3>Coins</h3>
+            <p><strong>Earn:</strong> A coin is a coin. A ring pays 3, and each ring in a row pays one more, up to 8. Crash and you start over at 3.</p>
+            <p><strong>Risk:</strong> Lose a life and you drop half the coins you're carrying.</p>
+            <p><strong>Keep:</strong> Whatever you still have when the run ends goes to your hangar. That's where you get new planes you keep for good. The Glider turns fast but is easier to hit. The Stunt plane is hard to hit but slower to turn. So: spend now to fly farther, or save up?</p>
 
             <h3>Basic controls</h3>
             <p><strong>Desktop:</strong> Move your mouse to fly the plane, or use the arrow keys or WASD. Hold Space for a speed boost. Double-click for a barrel roll (if you bought it).</p>
@@ -171,7 +177,7 @@
             <ul>
                 <li><strong>Breather (12-18 seconds):</strong> A moment to catch your breath and get ready.</li>
                 <li><strong>Building waves:</strong> Buildings coming at you, wave after wave. Dodge left and right constantly! Early on a stretch lasts about a minute. Past 300 miles it can run for several minutes.</li>
-                <li><strong>Variety phases:</strong> Rings for scoring, coins for currency, speed-boost swirls.</li>
+                <li><strong>Variety phases:</strong> Rings, coins and speed-boost swirls.</li>
                 <li><strong>Checkpoint (every 25 miles):</strong> Fly through the checkpoint ring to upgrade your plane. Then the loop repeats, but harder!</li>
                 <li><strong>Bosses (from 150 miles):</strong> Every 100 miles, a boss fight takes over. See Bosses below.</li>
             </ul>
@@ -192,11 +198,11 @@
                 <li><strong>Hearts:</strong> You have 4 hearts of health. Take damage when you crash into obstacles. When all hearts are lost, you lose a life.</li>
                 <li><strong>Losing a life:</strong> You keep flying from where you are, with no hearts and 5 seconds of safety. Reach the next checkpoint to refill your hearts.</li>
                 <li><strong>Game Over:</strong> When you lose all 3 lives, it's Game Over. You can retry for a new run or quit to the main menu. (In Assisted Mode there's no game over: your hearts refill and you keep flying.)</li>
-                <li><strong>Shields:</strong> Buy shields (200 points) to take 2 extra hits. Find green capsules to refill your shields.</li>
+                <li><strong>Shield:</strong> A forcefield that lasts 30 seconds. Smash through anything, and every building you break pays a coin. After it runs out, look for green capsules: each one gives you 10 more seconds.</li>
                 <li><strong>Cool crashes:</strong> When you hit buildings and walls, they break into pieces!</li>
                 <li><strong>Bosses:</strong> At 150 miles, and every 100 miles after, a boss arrives. It alternates between the <strong>Sky Leviathan</strong> and a <strong>building gauntlet</strong>. (No bosses in Assisted Mode.)
                     <ul>
-                        <li><strong>Sky Leviathan:</strong> a giant wireframe creature far off in the distance. The path clears, and it drops hazards onto it: a row of orange spores at your height (find the gap, or go over or under), pink pillars (dodge sideways) and pink bars (fly over a low one, under a high one). It also sheds glowing <strong>cyan energy</strong>. Fly through it and your plane fires it back. About 8 direct hits bring it down: +1000 and a heart back. If it takes too long, it flies off.</li>
+                        <li><strong>Sky Leviathan:</strong> a giant wireframe creature far off in the distance. The path clears, and it drops hazards onto it: a row of orange spores at your height (find the gap, or go over or under), pink pillars (dodge sideways) and pink bars (fly over a low one, under a high one). It also sheds glowing <strong>cyan energy</strong>. Fly through it and your plane fires it back. About 8 direct hits bring it down: 40 coins and a heart back. If it takes too long, it flies off.</li>
                         <li><strong>Gauntlet:</strong> 30 seconds of dense buildings. Survive the barrage!</li>
                     </ul>
                 </li>
@@ -209,8 +215,8 @@
                 </li>
                 <li><strong>Progressive difficulty:</strong> The farther you go, the harder it gets. Buildings spawn closer together, waves come faster, and building stretches last longer. Making it to 200-500 miles means you've truly earned it!</li>
                 <li><strong>Level up:</strong> Every 20 miles you go up a level. The land changes every 3 levels.</li>
-                <li><strong>Upgrades:</strong> Every 25 miles, buy upgrades like thrusters, a coin magnet, invincibility, shields, barrel rolls, different plane shapes, and more!</li>
-                <li><strong>Rings & coins:</strong> Fly through green rings (25 points) or rare pink rings (50 points). Grab coins for 2 points each.</li>
+                <li><strong>Upgrades:</strong> Every 25 miles, pick one of three upgrades. The first one is free. They last for this run, or until they run out.</li>
+                <li><strong>Rings & coins:</strong> Green rings start a streak. Rare pink rings pay double. Lines of coins show you the way, and some lead right through the holes in the walls.</li>
                 <li><strong>Speed-boost swirls:</strong> Now and then, swirling wind patterns appear, mostly during breathers. Fly through one for a speed boost!</li>
             </ul>
 
@@ -239,12 +245,14 @@
                     <tr><th scope="row">Best</th><td id="stat-best"></td></tr>
                     <tr id="stat-lives-row"><th scope="row">Lives</th><td id="stat-lives"></td></tr>
                     <tr><th scope="row">Next checkpoint</th><td id="stat-checkpoint"></td></tr>
-                    <tr><th scope="row">Points</th><td id="stat-score"></td></tr>
+                    <tr><th scope="row" id="stat-coins-label">Coins</th><td id="stat-coins"></td></tr>
                 </tbody>
             </table>
+            <p id="run-goal" class="menu-note"></p>
             <div id="pause-buttons">
                 <button type="button" id="resume-button" class="menu-button primary">Keep flying</button>
                 <button type="button" id="pause-retry-button" class="menu-button">New run</button>
+                <button type="button" id="pause-hangar-button" class="menu-button hangar-open" hidden>Hangar</button>
                 <button type="button" id="pause-settings-button" class="menu-button settings-open">Settings</button>
                 <button type="button" id="pause-quit-button" class="menu-button">Quit</button>
             </div>
@@ -254,6 +262,14 @@
                 <button type="button" id="confirm-keep" class="menu-button primary" aria-describedby="pause-question">Keep flying</button>
                 <button type="button" id="confirm-end" class="menu-button">End run</button>
             </div>
+        </div>
+    </div>
+    <div id="hangar-overlay" role="dialog" aria-labelledby="hangar-title" hidden>
+        <div class="menu-panel">
+            <h2 id="hangar-title" class="menu-title">Hangar</h2>
+            <p id="hangar-balance" role="status"></p>
+            <div id="hangar-planes"></div>
+            <button type="button" id="hangar-back" class="menu-button primary">Back</button>
         </div>
     </div>
     <div id="settings-overlay" role="dialog" aria-labelledby="settings-title" hidden>
@@ -281,7 +297,7 @@
         </div>
     </div>
     <!-- Flight status: only what you need mid-flight. Am I okay (hearts), and how far
-         have I gone (miles). Shield, bonus points and the boss bar show up only while
+         have I gone (miles). Shield, coins and the boss bar show up only while
          they matter, each in its own spot so nothing moves. The rest is in Pause. -->
     <div id="flight-status">
         <div id="hud">
@@ -308,8 +324,28 @@
 <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
 </script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js">
 
-<script type="module" src="./js/game.js"></script>
+<script>
+    // The menu shows before the game has loaded. Tap something early and it says "Loading",
+    // then opens by itself. js/warmup.js takes it from there.
+    window.earlyTap = null;
+    document.getElementById('start-screen-container').addEventListener('click', e => {
+        const button = e.target.closest('button');
+        if (!button || document.body.classList.contains('scene-ready')) return;
+        if (window.loadFailed) return location.reload();
+        if (window.earlyTap) return;
+        window.earlyTap = { button, label: button.textContent };
+        button.textContent = 'Loading';
+    });
+    function gameDidNotLoad() {
+        window.loadFailed = true;
+        const { button, label } = window.earlyTap || {};
+        if (button) button.textContent = label;
+        document.getElementById('play-button').textContent = 'Didn\u2019t load. Try again';
+    }
+</script>
+<script type="module" src="./js/game.js" onerror="gameDidNotLoad()"></script>
 <style>
     /* Pixel filter: the canvas renders at low resolution; scale it up without smoothing */
     body.pixel-filter #footer-canvas canvas {

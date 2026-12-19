@@ -1,252 +1,160 @@
 // What you can buy at a checkpoint, and what each upgrade does.
-import { state } from './state.js';
+// Everything here lasts for this run at most. Things you keep are in hangar.js.
+import { state, maxLives } from './state.js';
 import { isMobile } from './scene.js';
 import { uiControls } from './ui.js';
-import { shipGroup, originalPlaneColor, paperMat, changePlaneShape } from './plane.js';
+import { shipGroup } from './plane.js';
 
-// Abilities system
+const NORMAL_SPEED = isMobile ? 0.33 : 0.48;
+const THRUSTER_SPEED = isMobile ? 0.825 : 1.0;
+const MAGNET_SECONDS = 90;
+const SHIELD_SECONDS = 30;
+const CAPSULE_SECONDS = 10;
+const HEAD_START_STREAK = 4;
+
+export const coinMagnetRadius = 5.0; // Pulls in coins this close
+export const isMagnetOn = () => state.magnetSeconds > 0;
+
+// Each checkpoint offers one of each size: small, power and big.
+// owned: you have it right now, so it isn't offered again until it runs out.
 export const abilities = {
-    thrusters: {
-        name: 'Add Thrusters',
-        cost: 150,
-        owned: false,
-        description: 'Increases flight speed for faster travel'
+    extraHeart: {
+        name: 'Extra heart', size: 'small', cost: 10,
+        description: '+1 heart',
+        start() {
+            state.currentHealth++;
+            uiControls.updateHealthBar(state.currentHealth);
+        }
     },
-    randomColor: {
-        name: 'Random Color',
-        cost: 100,
-        owned: false,
-        description: 'Changes your plane to a random color'
+    ringHeadStart: {
+        name: 'Ring bonus', size: 'small', cost: 12,
+        description: 'Your next ring pays 7 coins',
+        isOwned: () => state.ringStreak >= HEAD_START_STREAK,
+        start() { state.ringStreak = HEAD_START_STREAK; }
     },
-    changeShape: {
-        name: 'Change Plane Shape',
-        cost: 200,
-        owned: false,
-        description: 'Morphs your plane into a different primitive form'
+    fastLane: {
+        name: 'Double coins', size: 'small', cost: 10,
+        description: 'But you fly faster',
+        isOwned: () => state.fastLane,
+        start() { state.fastLane = true; },
+        stop() { state.fastLane = false; }
     },
-    smallPlane: {
-        name: 'Small Plane',
-        cost: 175,
-        owned: false,
-        description: 'Shrinks your plane for tighter maneuvers'
+    shield: {
+        name: 'Shield', size: 'power', cost: 30,
+        description: `Smash anything for ${SHIELD_SECONDS} sec`,
+        isOwned: () => state.shieldSeconds > 0,
+        start() {
+            state.hasShield = true; // Capsules only turn up once you've bought one
+            state.shieldSeconds = SHIELD_SECONDS;
+        },
+        stop() {
+            state.hasShield = false;
+            state.shieldSeconds = 0;
+        }
     },
     coinMagnet: {
-        name: 'Coin Magnet',
-        cost: 250,
-        owned: false,
-        description: 'Auto-collect nearby coins for 90 seconds'
+        name: 'Coin magnet', size: 'power', cost: 25,
+        description: `Pulls in coins for ${MAGNET_SECONDS} sec`,
+        isOwned: isMagnetOn,
+        start() { state.magnetSeconds = MAGNET_SECONDS; },
+        stop() { state.magnetSeconds = 0; }
     },
-    barrelRollUpgrade: {
-        name: 'Barrel Roll',
-        cost: 400,
-        owned: false,
-        description: 'Double-tap to roll'
+    smallPlane: {
+        name: 'Small plane', size: 'power', cost: 25,
+        description: 'Harder to hit',
+        isOwned: () => shipGroup.scale.x < 1,
+        start() { shipGroup.scale.setScalar(0.65); },
+        stop() { shipGroup.scale.setScalar(1); }
     },
-    increaseDifficulty: {
-        name: 'Increase Difficulty',
-        cost: 500,
-        owned: false,
-        description: 'More buildings spawn, fewer rings appear'
+    barrelRoll: {
+        name: 'Barrel roll', size: 'power', cost: 30,
+        description: 'Double-tap to dodge',
+        isOwned: () => state.canBarrelRoll,
+        start() { state.canBarrelRoll = true; },
+        stop() { state.canBarrelRoll = false; }
     },
-    invincibility: {
-        name: 'Invincibility',
-        cost: 250,
-        owned: false,
-        description: 'Become invincible for 2 minutes - flash yellow like Mario'
+    thrusters: {
+        name: 'Thrusters', size: 'power', cost: 25,
+        description: 'Fly twice as fast',
+        isOwned: () => state.baseSpeed > NORMAL_SPEED,
+        start() { state.baseSpeed = THRUSTER_SPEED; },
+        stop() { state.baseSpeed = NORMAL_SPEED; }
     },
-    shields: {
-        name: 'Shields',
-        cost: 200,
-        owned: false,
-        description: 'Adds 2-hit shield protection - collect green capsules to restore'
+    extraLife: {
+        name: 'Extra life', size: 'big', cost: 60,
+        description: '+1 life',
+        isOwned: () => state.currentLives > maxLives,
+        start() { state.currentLives++; }
+    },
+    coinInsurance: {
+        name: 'Coin insurance', size: 'big', cost: 35,
+        description: 'Lose a life, keep coins',
+        isOwned: () => state.coinsInsured,
+        start() { state.coinsInsured = true; },
+        stop() { state.coinsInsured = false; }
     }
 };
 
-// Invincibility system
-export let invincibilityActive = false;
-let invincibilityEndTime = 0;
-let invincibilityPulsePhase = 0;
-
-// Coin magnet timer system (time-limited ability)
-export let coinMagnetActive = false;
-let coinMagnetEndTime = 0;
-export const coinMagnetRadius = 5.0; // Auto-collect coins within this radius
-
-export function purchaseAbility(abilityKey) {
-    const ability = abilities[abilityKey];
-
-    // Cosmetic upgrades (color/shape/size) can be purchased multiple times
-    const isCosmetic = abilityKey === 'randomColor' || abilityKey === 'changeShape' || abilityKey === 'smallPlane';
-
-    // First checkpoint is free, subsequent checkpoints cost points
-    const isFree = state.isFirstCheckpoint && !ability.owned;
-    const canPurchase = isFree || (state.score >= ability.cost && (isCosmetic || !ability.owned));
-
-    if (canPurchase) {
-        if (!isFree) {
-            state.score -= ability.cost;
-        }
-
-        // Mark as owned (cosmetic upgrades stay purchasable via the isCosmetic check above)
-        ability.owned = true;
-
-        // Disable first checkpoint bonus after first upgrade
-        if (state.isFirstCheckpoint) {
-            state.isFirstCheckpoint = false;
-        }
-
-        // Apply ability effect
-        applyAbilityEffect(abilityKey);
-
-        // Track upgrade for potential loss (risk/reward) - but not cosmetics multiple times
-        if (!isCosmetic || !state.activeUpgrades.includes(abilityKey)) {
-            state.activeUpgrades.push(abilityKey);
-        }
-
-    }
-    return canPurchase;
+/** Caught a green capsule: a little more shield. */
+export function chargeShield() {
+    state.shieldSeconds += CAPSULE_SECONDS;
+    state.crashMessage = `SHIELD +${CAPSULE_SECONDS} SECONDS`;
+    state.crashMessageTimer = 60;
 }
 
-function applyAbilityEffect(abilityKey) {
-    switch(abilityKey) {
-        case 'thrusters':
-            state.baseSpeed = isMobile ? 0.825 : 1.0;
-            break;
-        case 'randomColor':
-            // 8 colors - NEVER includes original teal (0x008080)
-            const colors = [
-                0xff0000,  // Red
-                0x00ff00,  // Green
-                0x0000ff,  // Blue
-                0xffff00,  // Yellow
-                0xff00ff,  // Magenta
-                0x00ffff,  // Cyan
-                0xff8800,  // Orange
-                0xff1493   // Deep Pink
-            ];
-            const randomColor = colors[Math.floor(Math.random() * colors.length)];
-            paperMat.color.setHex(randomColor);
-            break;
-        case 'changeShape':
-            // Change to random plane shape
-            const planeTypes = ['dart', 'glider', 'stunt'];
-            const randomType = planeTypes[Math.floor(Math.random() * planeTypes.length)];
-            changePlaneShape(randomType);
-            break;
-        case 'smallPlane':
-            // Scale plane to 0.65x size (smaller for tighter maneuvers)
-            shipGroup.scale.set(0.65, 0.65, 0.65);
-            break;
-        case 'coinMagnet':
-            coinMagnetActive = true;
-            coinMagnetEndTime = Date.now() + 90000; // 90 seconds
-            break;
-        case 'barrelRollUpgrade':
-            // Barrel roll is now enabled (already exists in code)
-            break;
-        case 'increaseDifficulty':
-            // Increase difficulty (handled in spawn logic)
-            break;
-        case 'invincibility':
-            invincibilityActive = true;
-            invincibilityEndTime = Date.now() + 120000; // 2 minutes (120 seconds)
-            invincibilityPulsePhase = 0;
-            break;
-        case 'shields':
-            state.shieldActive = true;
-            state.shieldHits = 0;
-            uiControls.updateShieldBar(state.shieldActive, state.shieldHits);
-            break;
-    }
+const isOwned = key => !!abilities[key].isOwned && abilities[key].isOwned();
+
+// Assisted Mode never takes lives or coins, so there's nothing to insure
+const isUseful = key => !(state.assistedMode && abilities[key].size === 'big');
+
+/** Three things to pick from. The first checkpoint is a gift, so it's the three easiest to like. */
+export function pickOffers() {
+    if (state.isFirstCheckpoint) return ['extraHeart', 'shield', 'coinMagnet'];
+    const pick = keys => keys[Math.floor(Math.random() * keys.length)];
+    const open = Object.keys(abilities).filter(key => !isOwned(key) && isUseful(key));
+    const offers = ['small', 'power', 'big'].map(size => pick(open.filter(key => abilities[key].size === size)));
+    return offers.filter(Boolean);
 }
 
-export function removeUpgrade(abilityKey) {
-    if (!abilities[abilityKey]) return;
+export const priceOf = key => state.isFirstCheckpoint ? 0 : abilities[key].cost;
 
-    // Revert the upgrade effect
-    switch(abilityKey) {
-        case 'thrusters':
-            state.baseSpeed = isMobile ? 0.33 : 0.48; // Revert to base speed
-            break;
-        case 'randomColor':
-            paperMat.color.setHex(originalPlaneColor); // Revert to original teal
-            break;
-        case 'changeShape':
-            changePlaneShape('dart'); // Revert to dart shape
-            break;
-        case 'smallPlane':
-            // Restore normal plane size
-            shipGroup.scale.set(1.0, 1.0, 1.0);
-            break;
-        case 'coinMagnet':
-            coinMagnetActive = false;
-            coinMagnetEndTime = 0;
-            break;
-        case 'barrelRollUpgrade':
-            // Can't really disable barrel roll mid-animation,
-            // but we can mark it as not owned
-            break;
-        case 'increaseDifficulty':
-            // Difficulty changes are applied during spawn,
-            // so just marking as not owned will revert it
-            break;
-        case 'invincibility':
-            invincibilityActive = false;
-            invincibilityEndTime = 0;
-            paperMat.color.setHex(originalPlaneColor); // Revert to original teal
-            break;
-        case 'shields':
-            state.shieldActive = false;
-            state.shieldHits = 0;
-            uiControls.updateShieldBar(state.shieldActive, state.shieldHits);
-            break;
-    }
-
-    // Mark ability as not owned
-    abilities[abilityKey].owned = false;
-
-    // Remove from active upgrades
-    const index = state.activeUpgrades.indexOf(abilityKey);
-    if (index > -1) {
-        state.activeUpgrades.splice(index, 1);
-    }
-
-    // Update flag
-
-    // Show message
-    state.crashMessage = `UPGRADE LOST: ${abilities[abilityKey].name.toUpperCase()}`;
-    state.crashMessageTimer = 90;
+/** Returns false when you can't afford it. */
+export function purchaseAbility(key) {
+    const price = priceOf(key);
+    if (state.wallet < price || isOwned(key)) return false;
+    state.wallet -= price;
+    state.isFirstCheckpoint = false;
+    abilities[key].start();
+    return true;
 }
 
-export function updateTimedUpgrades() {
-    // Invincibility pulsating yellow effect (like Mario)
-    if (invincibilityActive) {
-        // Check if invincibility expired
-        if (Date.now() >= invincibilityEndTime) {
-            invincibilityActive = false;
-            paperMat.color.setHex(originalPlaneColor); // Revert to original teal
-        } else {
-            // Pulsate between yellow and original color
-            invincibilityPulsePhase += 0.15; // Speed of pulsing
-            const pulseValue = Math.sin(invincibilityPulsePhase) * 0.5 + 0.5; // 0 to 1
+/** Back to a plain plane. */
+export function clearUpgrades() {
+    Object.values(abilities).forEach(ability => ability.stop && ability.stop());
+}
 
-            // Blend between teal (0x008080) and yellow (0xffff00)
-            const tealR = 0x00, tealG = 0x80, tealB = 0x80;
-            const yellowR = 0xff, yellowG = 0xff, yellowB = 0x00;
-
-            const r = Math.floor(tealR + (yellowR - tealR) * pulseValue);
-            const g = Math.floor(tealG + (yellowG - tealG) * pulseValue);
-            const b = Math.floor(tealB + (yellowB - tealB) * pulseValue);
-
-            paperMat.color.setRGB(r / 255, g / 255, b / 255);
+// Counted in flying time, so they don't run out while the game is paused
+export function updateTimedUpgrades({ deltaTime, miles }) {
+    const seconds = deltaTime / 60;
+    if (state.magnetSeconds > 0) {
+        state.magnetSeconds -= seconds;
+        if (state.magnetSeconds <= 0) sayRanOut('COIN MAGNET');
+    }
+    if (state.shieldSeconds > 0) {
+        state.shieldSeconds -= seconds;
+        if (state.shieldSeconds <= 0) {
+            state.shieldSeconds = 0;
+            state.nextCapsuleMile = miles + 8 + Math.random() * 4;
+            sayRanOut('SHIELD');
+            // It can run out halfway through a building
+            state.gracePeriodActive = true;
+            state.gracePeriodEndTime = Date.now() + 1000;
         }
     }
+    uiControls.updateShieldBar(Math.ceil(state.shieldSeconds));
+}
 
-    // Check if coin magnet expired
-    if (coinMagnetActive && Date.now() >= coinMagnetEndTime) {
-        coinMagnetActive = false;
-        abilities.coinMagnet.owned = false;
-        state.crashMessage = 'COIN MAGNET EXPIRED';
-        state.crashMessageTimer = 60;
-    }
+function sayRanOut(what) {
+    state.crashMessage = `${what} RAN OUT`;
+    state.crashMessageTimer = 60;
 }
