@@ -47,12 +47,13 @@
   --sky: #8fc3e3;        /* Boop */
   --line: #2b2622;
   --ball: #fffdf7; --ball-edge: #2b2622;   /* same as the game */
+  --dirt: #dcc9a0; --dirt-hatch: rgba(43, 38, 34, 0.07);   /* the ground in the game, for What's new */
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; color-scheme: dark } }
+  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; --dirt: #2e251c; --dirt-hatch: rgba(237, 228, 211, 0.05); color-scheme: dark } }
 :root[data-theme="dark"] {
-  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; color-scheme: dark }
+  --paper: #15120f; --card: #221e1a; --ink: #ede4d3; --soft: #b5ac9f; --dot: #ff9466; --line: #ede4d3; --ball: #f6efe2; --ball-edge: #0f0c0a; --dirt: #2e251c; --dirt-hatch: rgba(237, 228, 211, 0.05); color-scheme: dark }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -101,6 +102,13 @@ h1 { margin: 0; font-size: 1rem; }   /* the logo is the heading; its text is for
 .btn:hover { color: var(--paper); }
 .btn:hover::before { background: var(--dot); }
 .note { margin: 8px 0 0; font-size: 0.875rem; color: var(--soft); }
+.chip { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 44px; padding: 5px 16px 5px 7px; color: var(--ink); font-size: 0.875rem; font-weight: 700; text-decoration: none; }
+/* Drawn like Boop's speech bubble: the outline is rough, the words stay crisp. */
+.chip::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--card); border: 2.5px solid var(--line); border-radius: 999px; filter: url(#rough); }
+.chip:hover { color: var(--ink); }
+.chip:hover::before { border-color: var(--dot); }
+.chip .tag { padding: 2px 9px; border-radius: 999px; background: var(--dot); color: var(--paper); font-size: 0.75rem; font-weight: 800; }
+@media (max-width: 420px) { .chip .long { display: none; } }   /* "Version" drops on small phones so the chip stays on one line */
 
 /* Shots */
 .shots { margin-top: 36px; display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vw, 28px); padding-inline: 4px; }
@@ -112,6 +120,24 @@ h1 { margin: 0; font-size: 1rem; }   /* the logo is the heading; its text is for
 .phone img, .phone video { display: block; width: 100%; height: auto; border-radius: 20px; }
 .shots figcaption { margin-top: 10px; text-align: center; text-wrap: balance; font-size: 0.875rem; color: var(--soft); }
 @media (max-width: 520px) { .shots figure:nth-child(3) { display: none; } .shots figure { flex-basis: 46%; } }
+
+/* iPad: the same frame as the phones, turned sideways */
+.tablet { margin: 40px auto 0; max-width: 760px; transform: rotate(-1deg); }
+.tablet .phone { padding: 8px; border-radius: 30px; }
+.tablet .phone img { border-radius: 22px; }
+.tablet .shot-dark, [data-theme="dark"] .tablet .shot-light { display: none; }   /* show the capture that matches the page's theme */
+[data-theme="dark"] .tablet .shot-dark { display: block; }
+.tablet { position: relative; }
+.tablet figcaption { margin-top: 12px; text-align: center; font-size: 0.875rem; color: var(--soft); }
+/* An arrow from the caption up to Boop, drawn on by the game's own pen (style/js/pen.js): the same
+   mark Boop's first tip draws to the launcher, and the press page's arrow to the photo. */
+.pen-mark { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pen-mark .sheet { display: none; }
+.pen-mark .ink { fill: none; stroke: var(--dot); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; opacity: .9; }
+.pen-mark .lines { filter: url(#pen-a); animation: pen-boil 0.5s steps(1) 8; }   /* boils for 4 seconds, then holds still */
+.pen-mark .pass { opacity: .45; }
+@keyframes pen-boil { 0% { filter: url(#pen-a); } 33% { filter: url(#pen-b); } 66% { filter: url(#pen-c); } }
+@media (prefers-reduced-motion: reduce) { .pen-mark .lines { animation: none; } }
 
 /* About */
 main section { padding-block: 32px 0; }
@@ -132,7 +158,50 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .good li:nth-child(3) svg { transform: rotate(-1deg) scale(0.94); }
 .good li:nth-child(4) svg { transform: rotate(7deg); }
 .good li:nth-child(5) svg { transform: rotate(-6deg) scale(1.04); }
+.good li:nth-child(6) svg { transform: rotate(3deg) translateY(1px); }
 .good b { font-weight: 800; }
+
+/* What's new: for people who already play. Boop stands on the ground and the news is dug up
+   below it, like the game's own world. At each release, swap the finds and the badges, and change
+   the number in the chip. */
+.dig { margin-top: 24px; }
+main section.dig { padding-top: 40px; }
+body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's line */
+.dig-top { display: flex; flex-direction: column-reverse; align-items: center; gap: 14px; }
+.dig-top .boop { flex: none; width: 64px; height: 70px; margin-bottom: -21px; position: relative; z-index: 1; }
+.bubble { position: relative; isolation: isolate; margin: 0; padding: 12px 20px 14px; max-width: 30ch; text-align: center; }
+.bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; filter: url(#rough); }
+.bubble::after { content: ''; position: absolute; left: calc(50% - 8px); bottom: -9px; width: 16px; height: 16px; z-index: -1; background: var(--card); border-left: 2.5px solid var(--line); border-bottom: 2.5px solid var(--line); transform: rotate(-45deg) skew(8deg, 8deg); filter: url(#rough); }
+.bubble h2 { margin: 0; }
+.ground { display: block; width: 100%; height: 26px; overflow: visible; }
+.ground .fill { fill: var(--dirt); }
+.ground .edge { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ground .edge-2 { stroke-width: 1; opacity: 0.35; }
+.dirt { background: var(--dirt) repeating-linear-gradient(-35deg, transparent 0 9px, var(--dirt-hatch) 9px 10.5px); margin-top: -1px; padding-block: 20px 44px; }
+.finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px 40px; }
+@media (min-width: 760px) { .finds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.finds li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
+.finds svg { width: 52px; height: 52px; overflow: visible; }
+.finds svg [stroke] { stroke: var(--line); }   /* outlines stay visible on dark dirt */
+.finds li:nth-child(1) svg { transform: rotate(-5deg); }
+.finds li:nth-child(2) svg { transform: rotate(3deg); }
+.finds li:nth-child(3) svg { transform: rotate(-2deg); }
+.finds h3 { margin: 2px 0 4px; font-size: 1.125rem; font-weight: 800; }
+.finds p { margin: 0; }
+.seam { display: block; width: 100%; height: 8px; margin-top: 28px; overflow: visible; }
+.seam path { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; opacity: 0.4; vector-effect: non-scaling-stroke; }
+.treasure { margin-top: 24px; display: grid; gap: 16px 40px; align-items: center; }
+@media (min-width: 760px) { .treasure { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+.treasure h3 { margin: 0 0 4px; font-size: 1.125rem; font-weight: 800; }
+.treasure p { margin: 0; }
+.ach { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.ach li { width: 76px; height: 76px; }
+@media (max-width: 759px) { .ach { gap: 8px; } .ach li { width: 50px; height: 50px; } }
+.ach li:nth-child(odd) { transform: rotate(-5deg); }
+.ach li:nth-child(even) { transform: rotate(4deg) translateY(3px); }
+.ach img { display: block; width: 100%; height: 100%; border-radius: 8px; border: 2.5px solid var(--line); }
+.ach .secret { display: grid; place-items: center; height: 100%; border: 2.5px dashed var(--line); border-radius: 8px; background: var(--paper); font-size: 1.75rem; font-weight: 800; color: var(--soft); }
+@media (max-width: 420px) { .ach { gap: 6px; } .ach li { width: 46px; height: 46px; } }
 
 footer { position: relative; margin-top: 64px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.9375rem; color: var(--soft); }
 /* The rule above the footer is drawn by hand too: a gently wobbling ink line and a faint second pass. */
@@ -180,7 +249,7 @@ footer a { color: var(--soft); }
     <span class="sr-only">Switch to </span><span class="theme-toggle-text">Dark mode</span>
 </button>
 <!-- /partial:theme-toggle -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-a" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-b" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-c" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header>
   <div class="wrap hero">
@@ -193,12 +262,13 @@ footer a { color: var(--soft); }
       <a class="store" href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
       <p class="buy">Pay once. For iPhone, iPad and Mac.</p>
     </div>
+    <a class="chip" href="#new"><span class="tag">New</span><span><span class="long">Version </span>1.1: Game Center and achievements</span></a>
     <p class="note">Or <a href="/games/boop/">try the free web version</a> first. It’s called Boop!, after the little blue block.</p>
   </div>
 
     <div class="shots">
       <figure><span class="phone"><video id="play-video" src="img/play.mp4" poster="img/play-poster.webp" width="640" height="1182" autoplay muted loop playsinline preload="metadata" aria-label="Plooka! being played: a finger slides the dotted aim line, shoots, and balls bounce through hand-drawn blocks, knocking their numbers down"></video></span><figcaption>See every bounce first</figcaption></figure>
-      <figure><span class="phone"><img src="img/golf.webp" width="640" height="1181" alt="A mini golf bonus stage: a green hill with a flag, surrounded by water, and a dotted arc aiming for the hole"></span><figcaption>Surprises along the way</figcaption></figure>
+      <figure><span class="phone"><img src="img/golf.webp" width="640" height="1181" alt="A mini golf bonus stage: a windmill, a mushroom and clouds stand between the ball and the flag on a green hill"></span><figcaption>Surprises along the way</figcaption></figure>
       <figure><span class="phone"><img src="img/paused.webp" width="640" height="1181" alt="The pause screen in dark mode, showing best depth and best zone"></span><figcaption>Dark mode for late nights</figcaption></figure>
     </div>
   </div>
@@ -228,8 +298,39 @@ footer a { color: var(--soft); }
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Relaxed mode</b> for little ones or slow evenings: easier zones, shots that never run out.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Saves itself,</b> so you can put it down any time.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Par</b> for every zone, if you like a challenge.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Game Center,</b> if you like a little friendly competition.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tick" d="M2.8 13.1c.9-.4 1.9.3 2.7 1.3.9 1.1 1.6 2.4 2.4 3.9.2.4.6.4.8 0 1.4-2.9 3.2-5.9 5.4-8.6 1.7-2.1 3.6-4 6-5.8"/><path class="tick tick-2" d="M4.1 12.4c1.5.5 2.6 2.1 3.9 4.6 2.2-4.4 5.2-8.6 9.4-11.6 1-.7 2-1.4 3.2-2"/></svg><span><b>Easy on the eyes,</b> with dark mode and Reduce Motion support.</span></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dig" aria-labelledby="new">
+    <div class="wrap dig-top">
+      <svg class="boop" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><g class="boop-body"><g filter="url(#rough)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5" fill="#2b2622"/><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></g></svg>
+      <div class="bubble"><h2 id="new">What’s new in 1.1</h2></div>
+    </div>
+    <svg class="ground " viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fill" d="M0 10 Q40 7 80 9 Q130 12 180 9 Q240 6 300 10 Q360 13 420 9 Q480 6 540 10 Q600 13 660 9 Q720 6 780 10 Q840 12 900 9 Q950 7 1000 10 L1000 27 L0 27Z"/><path class="edge" d="M0 10 Q40 7 80 9 Q130 12 180 9 Q240 6 300 10 Q360 13 420 9 Q480 6 540 10 Q600 13 660 9 Q720 6 780 10 Q840 12 900 9 Q950 7 1000 10"/><path class="edge edge-2" d="M0 13 Q60 11 120 13 Q200 15 280 12 Q360 10 440 13 Q520 15 600 12 Q680 10 760 13 Q840 15 920 12 Q960 11 1000 13"/></svg>
+    <div class="dirt">
+      <div class="wrap">
+        <ul class="finds">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect x="4" y="5" width="40" height="38" rx="4" fill="#e7b63f" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 13l3.3 6.8 7.4 1-5.4 5.2 1.3 7.4L24 30l-6.6 3.4 1.3-7.4-5.4-5.2 7.4-1z" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/></g></svg><div><h3>Game Center</h3><p>You asked, so here it is. Now there’s a leaderboard to climb.</p></div></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#rough)"><path d="M2 43c6-15 14-22 22-22s16 7 22 22z" fill="#6fae6a" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 21V5" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 5l11 4-11 4z" fill="#c8462a" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="35" r="2.6" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/></g></svg><div><h3>Fresh golf</h3><p>A windmill, mushrooms and clouds now get in your way.</p></div></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g filter="url(#rough)"><rect x="4" y="5" width="40" height="38" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 22c5-4 8 4 13 0s8 4 13 0 9 4 14 0" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="32" r="2.6" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="23" cy="13" r="2" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/><circle cx="33" cy="34" r="3.2" fill="#fffdf7" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/></g></svg><div><h3>Know where you are</h3><p>A quick heads-up when you reach the Flooded Zone or a bonus stage.</p></div></li>
+        </ul>
+        <figure class="tablet"><span class="phone"><img class="shot-light" src="img/ipad.webp" width="1400" height="978" loading="lazy" alt="Plooka! on an iPad held sideways: depth and shots on the left, the flooded board in the middle, and Boop resting on a line to the right"><img class="shot-dark" src="img/ipad-dark.webp" width="1400" height="978" loading="lazy" alt="Plooka! on an iPad held sideways: depth and shots on the left, the flooded board in the middle, and Boop resting on a line to the right"></span><figcaption>On iPad and Mac, Boop hangs out beside the board.</figcaption><svg class="pen-mark" aria-hidden="true" focusable="false" hidden><path class="sheet"/><g class="lines"><path class="ink" pathLength="1"/><path class="ink pass" pathLength="1"/></g></svg></figure>
+        <svg class="seam" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 4 Q60 2.6 120 4.2 Q200 5.8 280 4 Q360 2.4 440 4.4 Q520 5.6 600 3.8 Q680 2.6 760 4.3 Q840 5.7 920 3.9 Q960 3.2 998 4.4"/></svg>
+        <div class="treasure">
+          <div><h3>Six achievements</h3><p>Dig them up as you go. I’m not telling you about the last one.</p></div>
+          <ul class="ach" aria-label="The six achievements">
+            <li><img src="img/ach/depth25.webp" width="192" height="192" alt="Reach depth 25" loading="lazy"></li>
+            <li><img src="img/ach/depth50.webp" width="192" height="192" alt="Reach depth 50" loading="lazy"></li>
+            <li><img src="img/ach/lap.webp" width="192" height="192" alt="Dig past depth 80" loading="lazy"></li>
+            <li><img src="img/ach/flooded.webp" width="192" height="192" alt="Reach the Flooded Zone" loading="lazy"></li>
+            <li><img src="img/ach/holeinone.webp" width="192" height="192" alt="Get a hole in one on the golf stage" loading="lazy"></li>
+            <li><span class="secret" role="img" aria-label="A secret achievement">?</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -249,6 +350,32 @@ footer a { color: var(--soft); }
     </nav>
   </div>
 </footer>
+<script type="module">
+// The iPad shot: the game's pen draws an arrow from the caption up to Boop once you scroll to it.
+import { makePen } from './style/js/pen.js';
+const fig = document.querySelector('.tablet'), svg = fig.querySelector('.pen-mark');
+const words = document.createRange();
+words.selectNodeContents(fig.querySelector('figcaption'));   // the words, not the full-width caption
+const pen = makePen(svg, matchMedia('(prefers-reduced-motion: reduce)'));
+function place() {
+  const shot = [...fig.querySelectorAll('img')].find((i) => i.offsetWidth);   // the light or dark capture
+  if (!shot) return;
+  const f = fig.getBoundingClientRect(), w = words.getBoundingClientRect(), p = shot.getBoundingClientRect();
+  // Boop stands at about 78% across and 88% down the capture: aim at his lower right corner.
+  // Always come up at him from below and to his right, so the arrow has the same angle at every width.
+  const to = { x: p.left - f.left + p.width * 0.825, y: p.top - f.top + p.height * 0.9 };
+  let from = { x: Math.max(w.right - f.left + 10, to.x + 44), y: w.top - f.top + w.height * 0.5 };
+  // On a phone the caption runs to the edge: start just above its end instead.
+  if (from.x > f.width - 12) from = { x: Math.min(w.right - f.left - 6, f.width - 12), y: w.top - f.top - 4 };
+  pen.place({ from, to, head: 11, hole: { ...to, r: 1 } }, 3);
+}
+new IntersectionObserver((es, io) => {
+  if (!es[0].isIntersecting) return;
+  io.disconnect(); pen.show('arrow'); place();
+  addEventListener('resize', place);
+  new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}, { threshold: 0.7 }).observe(fig);
+</script>
 <script src="/js/theme-toggle-loader.js"></script>
 <script>
   // Reduce Motion: the game clip doesn't play on its own; it shows a still with a play button.

@@ -103,7 +103,8 @@ p { margin: 0 0 14px; max-width: 62ch; }
 
 /* At a glance: read like the game's top bar. A small label, a big number, a hand-drawn bar under it. */
 .hud { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
-@media (min-width: 700px) { .hud { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hud .wide { grid-column: 1 / -1; }   /* "iPhone, iPad, Mac" is too long for half a phone: its own row */
+@media (min-width: 820px) { .hud { grid-template-columns: repeat(4, auto); justify-content: space-between; } .hud .wide { grid-column: auto; } }   /* each as wide as its value, spread evenly */
 .hud div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .hud dt { font-size: 0.875rem; font-weight: 700; color: var(--soft); }
 .hud dd { margin: 0; font-size: clamp(1.375rem, 5.6vw, 2rem); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
@@ -122,7 +123,6 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .oneliner { margin: 0 0 40px; max-width: none; font-size: clamp(1.375rem, 4vw, 2.25rem); font-weight: 800; line-height: 1.3; text-wrap: balance; }
 .long { position: relative; padding-left: 26px; }
 .long p { max-width: 64ch; }
-@media (min-width: 820px) { .long { columns: 2; column-gap: 48px; } .long p { max-width: none; } }
 .long::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; border-left: 3px dotted var(--soft); opacity: 0.8; }
 .long::after { content: ''; position: absolute; left: -1px; bottom: -4px; width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 3px solid var(--ink); box-sizing: border-box; }
 .long p:last-child { margin-bottom: 0; }
@@ -131,7 +131,7 @@ p { margin: 0 0 14px; max-width: 62ch; }
 .things { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px 40px; }
 @media (min-width: 700px) { .things { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .things li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; }
-.things img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; }
+.things img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; background: #fbf6ea; box-shadow: 0 0 0 1.5px rgba(43, 38, 34, 0.18); }   /* one light tile for every drawing, in both themes (some come with their own) */
 .things b { display: block; font-weight: 800; }
 .things p { margin: 0; color: var(--soft); }
 
@@ -153,6 +153,15 @@ main section.band { padding-block: 52px 48px; }
 @media (max-width: 699px) { .me { max-width: 160px; } }
 .me img { display: block; width: 100%; height: auto; border-radius: 18px; border: 3px solid var(--line); transform: rotate(-2deg); }
 .me .dl { margin-top: 12px; }
+/* An arrow from the heading to the photo, drawn on by the game's own pen (../style/js/pen.js),
+   the same mark Boop's first tip draws to the launcher. */
+.me-pen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.me-pen .sheet { display: none; }
+.me-pen .ink { fill: none; stroke: var(--dot); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; opacity: .9; }
+.me-pen .lines { filter: url(#pen-a); animation: pen-boil 0.5s steps(1) 8; }   /* boils for 4 seconds, then holds still */
+.me-pen .pass { opacity: .45; }
+@keyframes pen-boil { 0% { filter: url(#pen-a); } 33% { filter: url(#pen-b); } 66% { filter: url(#pen-c); } }
+@media (prefers-reduced-motion: reduce) { .me-pen .lines { animation: none; } }
 .maker p { max-width: 58ch; }
 .maker p:first-of-type { max-width: none; font-size: clamp(1.125rem, 2.4vw, 1.375rem); line-height: 1.5; text-wrap: pretty; }
 .sig { display: block; width: 112px; height: auto; margin-top: 6px; color: var(--ink); }
@@ -169,6 +178,7 @@ main section.band { padding-block: 52px 48px; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 700px) { .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; } }
 .shots.ipad { margin-top: 32px; }
+.shots .sideways { grid-column: 1 / -1; }
 @media (min-width: 700px) { .shots.ipad { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; } }
 
 /* Logo and art: big tiles, the way the style guide shows its drawings. */
@@ -232,7 +242,7 @@ footer a { color: var(--soft); }
     <span class="sr-only">Switch to </span><span class="theme-toggle-text">Dark mode</span>
 </button>
 <!-- /partial:theme-toggle -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-a" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-b" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="pen-c" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header>
   <div class="wrap">
@@ -242,7 +252,7 @@ footer a { color: var(--soft); }
     <p class="lede">Plooka! is a cozy, hand-drawn block breaker for iPhone, iPad and Mac, made by one person. Take anything you like from this page. It's all free to use in your coverage.</p>
     <div class="actions">
       <a class="btn" href="mailto:erik@kartooner.com?subject=Plooka!%20review%20code">Ask for a review code</a>
-      <a class="get" href="img/plooka-press-kit.zip" download>Download the press kit (.zip, 11 MB)</a>
+      <a class="get" href="img/plooka-press-kit.zip" download>Download the press kit (.zip, 12 MB)</a>
     </div>
     <p class="hint zip-note">The zip has the logos, app icon, Boop, key art, screenshots, both trailers and a photo of me. Review codes usually go out within a day.</p>
     <ul class="jump" aria-label="On this page">
@@ -277,7 +287,7 @@ footer a { color: var(--soft); }
       <div><dt>Price, pay once</dt><dd>$2.99</dd></div>
       <div><dt>Release date</dt><dd>Dec 11, 2026</dd></div>
       <div><dt>Age rating</dt><dd>4+</dd></div>
-      <div><dt>Needs iOS 15 or later</dt><dd>iPhone, iPad, Mac</dd></div>
+      <div class="wide"><dt>Needs iOS 15 or later</dt><dd>iPhone, iPad, Mac</dd></div>
     </dl>
     <span class="hud-bar" aria-hidden="true"></span>
     <p class="more">A casual puzzle game and block breaker by Erik Sagen. No ads, no in-app purchases, no account, and it's happy to play offline. English only, and just over 5 MB to download. On a Mac, it needs Apple silicon and macOS 12 or later.</p>
@@ -295,8 +305,8 @@ footer a { color: var(--soft); }
     <div class="copy-head"><h3 id="long-h">A bit longer</h3><button class="copy-btn" type="button" data-copy="long" hidden>Copy</button></div>
     <div class="long" id="long">
       <p>Plooka! is a cozy, hand-drawn block breaker you dig down through. Aim, let go, and watch the ball ping around. Every block wears a number, and each hit knocks it down by one. Clear the board and you drop to the next. There's no bottom, just more blocks.</p>
-      <p>The deeper you go, the stranger the boards get. Blocks dangle from nails and swing when you knock them loose, vines snap, bombs go off, and some zones flood with water. Turn on Tilt in Settings if you want to play around with it. Bonus games like mini golf pop up along the way. And a small blue block called Boop tags along, explaining new things as you meet them.</p>
-      <p>Everything looks drawn in pen on paper, and the sounds are little chiptune blips. It's made to be calm: no ads, no timers and nothing to buy. Relaxed mode makes it gentler still. Plooka! is made by Erik Sagen, one person in Rochester, NY.</p>
+      <p>The deeper you go, the stranger the boards get. Blocks dangle from nails and swing when you knock them loose, vines snap, bombs go off, and some zones flood with water. Turn on Tilt in Settings if you want to play around with it. Bonus stages like mini golf pop up along the way. And a small blue block called Boop tags along, explaining new things as you meet them.</p>
+      <p>Everything looks drawn in pen on paper, and the sounds are little chiptune blips. It's made to be calm: no ads, no timers and nothing to buy. If you like a little competition, Game Center has a depth leaderboard and six achievements. Relaxed mode makes it gentler still. Plooka! is made by Erik Sagen, one person in Rochester, NY.</p>
     </div>
   </section>
 
@@ -309,12 +319,15 @@ footer a { color: var(--soft); }
       <li><img src="../style/img/props/cup.webp" width="48" height="48" alt=""><div><b>Bonus stages</b><p>Mini golf, hoops and pachinko show up when you least expect them.</p></div></li>
       <li><img src="../style/img/props/ring.webp" width="48" height="48" alt=""><div><b>+1 rings and par</b><p>Fly through a ring for a bonus shot. Beat par if you're feeling fancy.</p></div></li>
       <li><img src="../style/img/props/jelly.webp" width="48" height="48" alt=""><div><b>Relaxed mode</b><p>Easier zones and shots that never run out, for when you just want to bounce.</p></div></li>
+      <li><img src="../img/ach/depth50.webp" width="48" height="48" alt=""><div><b>Game Center</b><p>A leaderboard for the deepest dig, and six achievements to find. One is a secret.</p></div></li>
+      <li><img src="../style/img/props/hat-party.webp" width="48" height="48" alt=""><div><b>Seasons</b><p>Fall, winter and New Year looks. Boop gets a knit hat, a Santa hat, then a party hat.</p></div></li>
     </ul>
-    <p class="more">Plus: a dotted aim line that shows every bounce before you shoot, dark mode, Reduce Motion support, fall and winter looks (Boop gets a knit hat), and your game saves itself.</p>
+    <p class="more">Plus: a dotted aim line that shows every bounce before you shoot, dark mode, Reduce Motion support, and your game saves itself.</p>
   </section>
 
   <section class="wrap maker band" aria-labelledby="maker-h">
     <h2 id="maker-h">Who made it</h2>
+    <svg class="me-pen" aria-hidden="true" focusable="false" hidden><path class="sheet"/><g class="lines"><path class="ink" pathLength="1"/><path class="ink pass" pathLength="1"/></g></svg>
     <div class="maker-grid">
       <figure class="me"><img src="img/thumb-erik.webp" width="440" height="440" alt="Erik Sagen in a cap at the Colosseum in Rome"><figcaption class="dl"><b>Erik Sagen</b>1020 × 1020 · <a href="img/erik-sagen-photo.jpg" download>JPG</a></figcaption></figure>
       <div>
@@ -345,12 +358,13 @@ footer a { color: var(--soft); }
     <ul class="shots">
       <li><span class="phone"><img src="img/thumb-iphone-aim.webp" width="360" height="665" loading="lazy" alt="Lining up a shot at depth 9: a dotted line bounces off the walls toward colorful numbered blocks"></span><p class="dl"><b>Aiming</b>iPhone, 1170 × 2160 · <a href="img/plooka-iphone-aim.png" download>PNG</a></p></li>
       <li><span class="phone"><img src="img/thumb-iphone-nails-vines.webp" width="360" height="665" loading="lazy" alt="A deeper board at depth 22 with nailed blocks, a vine, a bomb and big numbers"></span><p class="dl"><b>Nails and vines</b>iPhone, 1170 × 2160 · <a href="img/plooka-iphone-nails-vines.png" download>PNG</a></p></li>
-      <li><span class="phone"><img src="img/thumb-iphone-golf.webp" width="360" height="665" loading="lazy" alt="The mini golf bonus stage: a dotted arc aims for the flag on a green hill beside water"></span><p class="dl"><b>Mini golf bonus</b>iPhone, 1170 × 2160 · <a href="img/plooka-iphone-golf.png" download>PNG</a></p></li>
+      <li><span class="phone"><img src="img/thumb-iphone-golf.webp" width="360" height="665" loading="lazy" alt="The mini golf bonus stage: a dotted arc curves past a windmill toward the flag on a green hill, with a log, clouds and water in the way"></span><p class="dl"><b>Mini golf bonus</b>iPhone, 1170 × 2160 · <a href="img/plooka-iphone-golf.png" download>PNG</a></p></li>
       <li><span class="phone"><img src="img/thumb-iphone-paused-dark.webp" width="360" height="665" loading="lazy" alt="The pause screen in dark mode with Boop, the Plooka! logo, best depth and best zone"></span><p class="dl"><b>Paused, dark mode</b>iPhone, 1170 × 2160 · <a href="img/plooka-iphone-paused-dark.png" download>PNG</a></p></li>
     </ul>
     <ul class="shots ipad">
       <li><span class="phone tablet"><img src="img/thumb-ipad-aim.webp" width="480" height="640" loading="lazy" alt="Aiming at depth 9 on iPad"></span><p class="dl"><b>Aiming</b>iPad, 2132 × 2842 · <a href="img/plooka-ipad-aim.png" download>PNG</a></p></li>
       <li><span class="phone tablet"><img src="img/thumb-ipad-nails-vines.webp" width="480" height="640" loading="lazy" alt="Nails, vines and a bomb at depth 22 on iPad"></span><p class="dl"><b>Nails and vines</b>iPad, 2132 × 2842 · <a href="img/plooka-ipad-nails-vines.png" download>PNG</a></p></li>
+      <li class="sideways"><span class="phone tablet"><img src="img/thumb-ipad-sideways.webp" width="760" height="531" loading="lazy" alt="On iPad held sideways: depth and shots on the left, a flooded board in the middle and Boop on the right"></span><p class="dl"><b>Sideways, flooded zone</b>iPad, 2388 × 1668 · <a href="img/plooka-ipad-sideways.png" download>PNG</a></p></li>
     </ul>
   </section>
 
@@ -392,6 +406,26 @@ footer a { color: var(--soft); }
     </nav>
   </div>
 </footer>
+<script type="module">
+// Who made it: the game's pen draws an arrow from the heading to the photo once you scroll to it.
+import { makePen } from '../style/js/pen.js';
+const box = document.querySelector('.maker'), svg = box.querySelector('.me-pen');
+const head = document.createRange(), photo = box.querySelector('.me img');
+head.selectNodeContents(box.querySelector('h2'));   // the words, not the whole-width heading
+const pen = makePen(svg, matchMedia('(prefers-reduced-motion: reduce)'));
+function place() {
+  const b = box.getBoundingClientRect(), h = head.getBoundingClientRect(), p = photo.getBoundingClientRect();
+  // From the W of "Who made it", down the left side to the photo's left edge, a third of the way down.
+  const to = { x: p.left - b.left - 8, y: p.top - b.top + p.height * 0.34 };
+  const from = { x: h.left - b.left - 5, y: h.top - b.top + h.height * 0.62 };
+  pen.place({ from, to, head: 12, hole: { ...to, r: 1 } }, 3.2);
+}
+new IntersectionObserver((es, io) => {
+  if (!es[0].isIntersecting) return;
+  io.disconnect(); pen.show('arrow'); place();
+  addEventListener('resize', place);
+}, { threshold: 0.6 }).observe(photo);
+</script>
 <script src="/js/theme-toggle-loader.js"></script>
 <script>
   // Copy buttons show only where the browser can copy; the text stays selectable either way.
