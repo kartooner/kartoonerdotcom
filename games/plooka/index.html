@@ -42,7 +42,7 @@
   --paper: #f1e8d2;      /* the game's paper */
   --card: #fbf6ea;       /* the board inside the frame */
   --ink: #2b2622;
-  --soft: #5f564e;
+  --soft: #554c45;
   --dot: #a8381c;        /* the ! and links */
   --sky: #8fc3e3;        /* Boop */
   --line: #2b2622;
@@ -199,6 +199,16 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
 .treasure p { margin: 0; }
 .ach { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
 .ach li { width: 76px; height: 76px; }
+/* Earlier updates: closed by default, one line per version. At each release, the old What's new
+   moves down here as a line. */
+.earlier { margin-top: 28px; }
+.earlier summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; cursor: pointer; list-style: none; }
+.earlier summary::-webkit-details-marker { display: none; }
+.earlier summary::before { content: ''; width: 0; height: 0; border-left: 7px solid currentColor; border-block: 5px solid transparent; transition: transform 0.15s; }
+.earlier[open] summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .earlier summary::before { transition: none; } }
+.earlier ul { margin: 6px 0 0; padding: 0 0 0 20px; display: grid; gap: 8px; max-width: 62ch; }
+.earlier b { font-weight: 800; }
 @media (max-width: 759px) { .ach { gap: 8px; } .ach li { width: 50px; height: 50px; } }
 .ach li:nth-child(odd) { transform: rotate(-5deg); }
 .ach li:nth-child(even) { transform: rotate(4deg) translateY(3px); }
@@ -336,6 +346,13 @@ footer a { color: var(--soft); }
             <li><span class="secret" role="img" aria-label="A secret achievement">?</span></li>
           </ul>
         </div>
+        <details class="earlier">
+          <summary>Earlier updates</summary>
+          <ul>
+            <li><b>1.1:</b> Game Center with a depth leaderboard and six achievements, livelier mini golf, and a heads-up when you reach the Flooded Zone or a bonus stage.</li>
+            <li><b>1.0:</b> The first release, on Dec 11, 2026.</li>
+          </ul>
+        </details>
       </div>
     </div>
   </section>
