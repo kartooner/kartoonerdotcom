@@ -204,11 +204,17 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
 .earlier { margin-top: 28px; }
 .earlier summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; cursor: pointer; list-style: none; }
 .earlier summary::-webkit-details-marker { display: none; }
-.earlier summary::before { content: ''; width: 0; height: 0; border-left: 7px solid currentColor; border-block: 5px solid transparent; transition: transform 0.15s; }
-.earlier[open] summary::before { transform: rotate(90deg); }
-@media (prefers-reduced-motion: reduce) { .earlier summary::before { transition: none; } }
-.earlier ul { margin: 6px 0 0; padding: 0 0 0 20px; display: grid; gap: 8px; max-width: 62ch; }
-.earlier b { font-weight: 800; }
+.earlier .chev { width: 16px; height: 16px; overflow: visible; filter: url(#pen-a); transition: transform 0.15s; }
+.earlier .chev path { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.earlier[open] .chev { transform: rotate(90deg); }
+.earlier summary:hover .chev path { stroke: var(--dot); }
+@media (prefers-reduced-motion: reduce) { .earlier .chev { transition: none; } }
+.earlier ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; max-width: 66ch; }
+.earlier li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+.earlier li p { margin: 0; padding-top: 2px; }
+.ver { position: relative; isolation: isolate; display: inline-grid; place-items: center; min-width: 48px; padding: 3px 10px; font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ver svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; }
+.ver path { fill: var(--card); stroke: var(--line); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 @media (max-width: 759px) { .ach { gap: 8px; } .ach li { width: 50px; height: 50px; } }
 .ach li:nth-child(odd) { transform: rotate(-5deg); }
 .ach li:nth-child(even) { transform: rotate(4deg) translateY(3px); }
@@ -347,10 +353,10 @@ footer a { color: var(--soft); }
           </ul>
         </div>
         <details class="earlier">
-          <summary>Earlier updates</summary>
+          <summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>Earlier updates</summary>
           <ul>
-            <li><b>1.1:</b> Game Center with a depth leaderboard and six achievements, livelier mini golf, and a heads-up when you reach the Flooded Zone or a bonus stage.</li>
-            <li><b>1.0:</b> The first release, on Dec 11, 2026.</li>
+            <li><span class="ver"><svg viewBox="0 0 52 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 3.5 Q26 2 49 3 Q50.5 14 49.5 25 Q26 26.5 2.5 25.5 Q1.5 14 3 3.5 Z"/></svg>1.1</span><p>Game Center with a depth leaderboard and six achievements, livelier mini golf, and a heads-up when you reach the Flooded Zone or a bonus stage.</p></li>
+            <li><span class="ver"><svg viewBox="0 0 52 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 3.5 Q26 2 49 3 Q50.5 14 49.5 25 Q26 26.5 2.5 25.5 Q1.5 14 3 3.5 Z"/></svg>1.0</span><p>The first release, on Dec 11, 2026.</p></li>
           </ul>
         </details>
       </div>
