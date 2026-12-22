@@ -69,6 +69,11 @@ h1 { margin: 0; font-size: 1rem; }   /* the logo is the heading; its text is for
 .store { display: inline-flex; border-radius: 10px; }
 .store img { display: block; }
 .store img { width: 162px; height: 54px; }
+.soon { position: relative; isolation: isolate; display: inline-flex; margin: 0; flex-direction: column; justify-content: center; width: 162px; height: 54px; padding: 0 14px; color: var(--ink-soft); line-height: 1.2; text-align: left; }   /* Android's placeholder: the App Store badge's size, drawn, no Google artwork. On launch, swap for Google's badge */
+.soon > svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; filter: url(#rough); }
+.soon > svg rect { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; }
+.soon small { font-size: 0.75rem; font-weight: 600; }
+.soon b { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
 .buy { margin: 0; font-size: 0.9375rem; font-weight: 700; color: var(--ink-soft); }
 .note a { color: var(--ink); font-weight: 700; }
 .note { margin: 8px 0 0; font-size: 0.875rem; color: var(--ink-soft); }
@@ -220,6 +225,7 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
     <p class="lede">A cozy, hand-drawn game where you bounce balls off numbered blocks and dig as deep as you can.</p>
     <div class="cta">
       <a class="store" href="https://apps.apple.com/app/plooka-bounce-dig/id6839873757"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
+      <p class="soon"><svg viewBox="0 0 162 54" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="159" height="51" rx="10"/></svg><small>Coming soon to</small> <b>Google Play</b></p>
       <p class="buy">Pay once. For iPhone, iPad and Mac.</p>
     </div>
     <p class="note">Or <a href="/games/boop/">try the free web version</a> first. It’s called Boop!, after the little blue block.</p>
