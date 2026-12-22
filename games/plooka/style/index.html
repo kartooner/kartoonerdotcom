@@ -23,6 +23,10 @@
 <link rel="stylesheet" href="tokens.css">
 <style>
 @font-face { font-family: 'Manrope'; src: url('/assets/fonts/Manrope-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+/* This page's headings use Cartridge Rough, the font the logo started from (licensed for kartooner.com). The game itself is all Manrope. */
+@font-face { font-family: 'Cartridge Rough'; src: url('/assets/fonts/Cartridge-Rough.woff2') format('woff2'), url('/assets/fonts/Cartridge-Rough.woff') format('woff'); font-display: swap; }
+@font-face { font-family: 'Pixelify Sans'; src: url('/assets/fonts/PixelifySans-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Press Start 2P'; src: url('/assets/fonts/PressStart2P-latin.woff2') format('woff2'); font-display: swap; }
 :root {
   /* 8px grid, as on kartooner.com */
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s6: 3rem; --s8: 4rem; --s10: 5rem; --s12: 6rem;
@@ -79,8 +83,8 @@ h1 .wm { display: block; width: min(100%, 280px); }
 h1 .title-pennant { display: inline-grid; align-items: center; height: 44px; padding: 0 40px 0 16px; margin-top: var(--s2); position: relative; }   /* sized to the words; the notch takes the right 40px */
 h1 .title-pennant svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: url(#sketchy); }
 h1 .title-pennant path { fill: var(--panel); stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-h1 .title-pennant span { position: relative; font-size: 1.125rem; font-weight: 800; line-height: 1; color: var(--ink); }
-h2 { font-size: 1.953rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+h1 .title-pennant span { position: relative; font-family: 'Cartridge Rough', var(--font); font-size: 1.375rem; font-weight: 400; line-height: 1; color: var(--ink); }
+h2 { font-family: 'Cartridge Rough', var(--font); font-size: 2.25rem; font-weight: 400; line-height: 1.1; }
 h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.3; letter-spacing: -0.015em; }
 h4 { font-size: 0.875rem; font-weight: 800; line-height: 1.5; }
 .lede { font-size: 1.125rem; color: var(--ink-soft); max-width: 62ch; }
@@ -109,7 +113,7 @@ ol.principles li.lead span { max-width: 72ch; }
 ol.principles li::before { content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 6px; background: var(--rule); -webkit-mask: var(--rule-a) 0 0 / 100% 100% no-repeat; mask: var(--rule-a) 0 0 / 100% 100% no-repeat; }
 ol.principles li:nth-child(2n)::before { -webkit-mask-image: var(--rule-b); mask-image: var(--rule-b); }
 ol.principles li:nth-child(3n)::before { transform: scaleX(-1); }
-ol.principles b { display: block; font-size: 1.125rem; line-height: 1.4; margin-bottom: 4px; }
+ol.principles b { display: block; font-family: 'Cartridge Rough', var(--font); font-size: 1.375rem; font-weight: 400; line-height: 1.25; margin-bottom: 4px; }
 ol.principles span { color: var(--ink-soft); }
 /* Block ladder */
 .ladder { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; border: 2px solid var(--ink); border-radius: 10px 12px 9px 11px / 11px 9px 12px 10px; overflow: hidden; }
@@ -152,6 +156,42 @@ ol.principles span { color: var(--ink-soft); }
 .say::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; filter: url(#sketchy); animation: boil 0.5s steps(1) infinite; }
 .say::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 12px; height: 12px; margin-left: -6px; background: var(--panel); border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); filter: url(#sketchy); animation: boil 0.5s steps(1) infinite; }
 .say.still::before { animation: none; }
+/* "How it's made": the exact numbers, folded away so the page reads like a tour */
+details.how { margin-top: var(--s2); max-width: 72ch; font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); }
+details.how > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
+details.how > summary::-webkit-details-marker { display: none; }
+details.how .chev { width: 14px; height: 14px; overflow: visible; filter: url(#pen-a); transition: transform 0.15s; }   /* the drawn chevron from the home page's Earlier updates */
+details.how .chev path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+details.how[open] .chev { transform: rotate(90deg); }
+details.how > summary:hover .chev path { stroke: var(--accent); }
+@media (prefers-reduced-motion: reduce) { details.how .chev { transition: none; } }
+details.how > :not(summary) { margin-top: 0; }
+details.how dl.kv { margin-top: var(--s1); }
+/* Music volume, as in the game: a drawn capsule filled with accent up to a lopsided knob */
+.level-wrap { display: block; width: 180px; max-width: 100%; position: relative; --f: 0.7; }
+.level-wrap::before, .level-wrap::after { content: ''; position: absolute; left: 0; top: 50%; height: 16px; margin-top: -8px; pointer-events: none; }
+.level-wrap::before { left: 3px; width: calc(13px + (100% - 26px) * var(--f)); height: 10px; margin-top: -5px; background: var(--accent); border-radius: 5px 3px 3px 5px / 5px 3px 3px 5px; }
+.level-wrap::after { right: 0; border: 2.5px solid var(--ink); border-radius: 9px 7px 8px 9px / 8px 9px 7px 8px; }
+.level { display: block; width: 100%; height: 44px; margin: 0; position: relative; z-index: 1; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.level::-webkit-slider-runnable-track { height: 16px; background: transparent; border: 0; }
+.level::-moz-range-track { height: 16px; background: transparent; border: 0; }
+.level::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -5px; border: 0; background: var(--ink); border-radius: 52% 48% 50% 50% / 48% 52% 50% 50%; transform: rotate(-8deg); }
+.level::-moz-range-thumb { width: 26px; height: 26px; border: 0; background: var(--ink); border-radius: 52% 48% 50% 50% / 48% 52% 50% 50%; }
+.level:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+/* Notices: whole-screen messages, paper and plain words */
+.notices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
+.notices figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.notices .notice { flex: 1; }
+.notice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 180px; padding: var(--s3); text-align: center; background: var(--paper); border: 1px solid var(--rule); }
+.notice p { margin: 0; max-width: 28ch; font-size: 0.9375rem; line-height: 1.5; }
+.notice .btn { min-width: 0; font-size: 0.9375rem; padding: 10px 18px; }
+.notice .link-btn { font-size: 0.875rem; }
+/* Retro Zone */
+.sheet-wrap { overflow-x: auto; padding: var(--s2); background: var(--panel); border: 1px solid var(--rule); }
+.sheet-wrap img { display: block; width: 582px; max-width: none; height: auto; image-rendering: pixelated; }
+.retro-type { display: flex; flex-direction: column; gap: 6px; padding: var(--s3); background: var(--paper); border: 1px solid var(--rule); text-align: center; }
+.retro-type .px-small { font-family: 'Pixelify Sans', var(--font); font-weight: 600; font-size: 1.375rem; color: var(--ink-soft); }
+.retro-type .px-big { font-family: 'Press Start 2P', monospace; font-size: 1.5rem; line-height: 1.3; }
 @keyframes boil { 0% { filter: url(#sketchy); } 33% { filter: url(#sketchy-b); } 66% { filter: url(#sketchy-c); } }
 @media (prefers-reduced-motion: reduce) { .say::before, .say::after, .boil { animation: none !important; } .switch::before { transition: none; } }
 .boil { animation: boil 0.5s steps(1) infinite; }
@@ -277,7 +317,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   nav.toc li a { padding: 12px 0; }
   main { padding: var(--s4) var(--s2) var(--s10); }
   section { padding-top: var(--s6); }
-  h2 { font-size: 1.563rem; }
+  h2 { font-size: 1.875rem; }
   .split { grid-template-columns: 1fr; }
   .ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .spec thead { display: none; }
@@ -381,6 +421,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <ul aria-labelledby="g-game">
       <li><a href="#board">Board and props</a></li>
       <li><a href="#bonus">Bonus stages</a></li>
+      <li><a href="#retro">Retro Zone</a></li>
       <li><a href="#drawings">Drawings</a></li>
     </ul>
     <p class="grp" id="g-reference">Reference</p>
@@ -411,18 +452,18 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 <section id="principles">
   <h2>Principles</h2>
   <ol class="principles">
-    <li class="lead"><b>Cozy, not competitive</b><span>Plooka! is a cozy game, not a competitive puzzler, and every feature keeps it that way. It’s calm: no timers that rush you, nothing nagging, no fail-state shaming. Just start over and try again. It’s encouraging: Boop cheers, game over leads with what you accomplished, new bests are celebrated, and misses aren’t counted against you. Competition, when there is any, is friendly and optional: compare with friends if you want to, never rankings against strangers, and no win or lose wording. Game feel matters more than scores, and Relaxed mode is there for chill playthroughs.</span></li>
+    <li class="lead"><b>Cozy, not competitive</b><span>Plooka! is calm. Nothing rushes you, nothing nags, and running out just means starting over. Boop cheers you on, game over leads with what you did, and comparing with friends is up to you. How it feels to play matters more than the score, and Relaxed mode is there for slow evenings.</span></li>
     <li><b>Paper and crayon</b><span>Plooka! should feel like something you drew at the kitchen table: warm paper, dark ink and one red-orange accent. Lines are a little uneven, on purpose. Nothing shiny.</span></li>
     <li><b>The board is loud, the screens are quiet</b><span>All the color lives on the board, in the blocks and props. That’s where your eyes should be. Menus and screens stay calm: ink on paper, with no boxes inside boxes.</span></li>
-    <li><b>One font, many weights</b><span>Everything is set in Manrope. Weight does the work: 500 for reading, 600 for small labels, 700 for names and links, and 800 for headings.</span></li>
-    <li><b>Drawn by hand, wobbled by a filter</b><span>Boop, the props and the booklet drawings are drawn by hand. Everything else, from blocks to buttons, gets its wobble from one SVG filter, so any shape at any size matches them for free.</span></li>
+    <li><b>One font, many weights</b><span>The game is set in Manrope, and weight does the work: regular for reading, bold for names, extra bold for headings. The Retro Zone borrows two pixel fonts.</span></li>
+    <li><b>Drawn by hand, wobbled by a filter</b><span>Boop, the props and the booklet drawings are drawn by hand. Everything else, from blocks to buttons, gets its wobble from one filter, so it all matches.</span></li>
     <li><b>Boop explains, the game doesn’t lecture</b><span>When something new shows up, Boop tells you about it once, in a line or two. You learn by playing, not by reading.</span></li>
     <li><b>No hidden rules</b><span>If you can earn a shot, you can see it on the board. And the top bar always tells you how you’re doing, so nothing sneaks up on you.</span></li>
   </ol>
 </section>
 <section id="logo">
   <h2>Logo</h2>
-  <p class="lede">Here’s the logo for Plooka! The original font it’s made of is called <a href="https://simplebits.shop/products/cartridge">Cartridge Rough</a>, by Dan Cederholm. It’s hand-lettered, a bit chunky and has a little ink trap in the exclamation point.</p>
+  <p class="lede">Here’s the logo for Plooka! The original font it’s made of is called <a href="https://simplebits.shop/products/cartridge">Cartridge Rough</a>, by Dan Cederholm. It’s hand-lettered and a bit chunky, and I added a little notch to the exclamation point.</p>
   <div class="surface hero"><svg class="wm logo-hero" viewBox="0 0 2.9728 0.8086" role="img" aria-label="Plooka! wordmark"><use href="#wordmark"/></svg></div>
   <div class="split">
     <div>
@@ -431,13 +472,11 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <p class="small muted">Whenever you’re using the logo, it likes a little breathing room. Keep a third of its height clear on every side, like the hatched area here.</p>
     </div>
     <dl class="kv">
-      <dt>Shape</dt><dd>It’s about 3.7 times as wide as it is tall (viewBox <code>0.038 0.173 2.973 0.809</code>).</dd>
-      <dt>Smallest</dt><dd>Keep it at least 24px tall, about 88px wide. Any smaller and the “!” starts to look like a smudge.</dd>
-      <dt>Colors</dt><dd>The letters and the line of the “!” are ink, and the dot is accent. Both flip on their own in dark mode.</dd>
-      <dt>The bang</dt><dd>See the little ink trap just above the dot? The “!” is one shape in two colors, split <code>0.63</code> of the way down, so a bit of accent peeks up like ink pooling at the end of a pen stroke. That’s on purpose, so leave it be.</dd>
-      <dt>One color</dt><dd>When you can only use one color, like embossing or one-color print, make it all ink.</dd>
-      <dt>Always the drawing</dt><dd>Always use <code>svg/logo.svg</code> or the game’s own copy, App Store art and video too. Please don’t type “Plooka!” in Cartridge Rough or any other font. The font’s “!” doesn’t have the ink trap.</dd>
-      <dt>Files</dt><dd><code>svg/logo.svg</code> uses the light colors. In the game the logo is inline and picks up <code>currentColor</code> and <code>var(--accent)</code>, so it follows the theme for you.</dd>
+      <dt>Smallest</dt><dd>At least 24px tall. Any smaller and the “!” looks like a smudge.</dd>
+      <dt>Colors</dt><dd>The letters are ink and the dot is accent. Both flip on their own in dark mode.</dd>
+      <dt>The notch</dt><dd>See the notch just above the dot? A bit of accent peeks up, like ink pooling at the end of a pen stroke. That’s on purpose.</dd>
+      <dt>One color</dt><dd>When you only get one color, like embossing, make it all ink.</dd>
+      <dt>Always the drawing</dt><dd>Use the drawing (<code>svg/logo.svg</code>), never type it. The font’s own “!” doesn’t have the notch.</dd>
     </dl>
   </div>
   <h3>Variants</h3>
@@ -464,9 +503,9 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <figure><div class="tile"><span class="sig" role="img" aria-label="Erik’s signature" style="width:96px"></span></div><figcaption>Signature</figcaption></figure>
     </div>
     <dl class="kv">
-      <dt>Boop</dt><dd>Say hi to Boop! It’s a little blue block (<code>#8fc3e3</code>), leaning back at −7°. It breathes every 3.2 seconds, blinks, looks around and wiggles when you tap it. Its eyes are mostly shut because it’s happy, and it wears a hat for the season.</dd>
-      <dt>Voice</dt><dd>It never says more than it needs to, which is usually a couple of sentences. You know why? It knows you’re busy playing the game. It talks as “I” (“Trust me on this one.”), warm and a little cheeky.</dd>
-      <dt>Signature</dt><dd>That’s Erik’s real signature, traced and tidied up. It uses <code>currentColor</code> at 56–64px wide. You’ll spot it in How to play, on the feedback page and on /about. On the web pages it writes itself out in Erik’s own stroke order (<code>/js/signature.js</code>), which is a nice touch.</dd>
+      <dt>Boop</dt><dd>Say hi to Boop! It’s a little blue block that leans back a bit. It breathes, blinks, looks around and wiggles when you tap it. Its eyes are mostly shut because it’s happy, and it wears a hat for the season.</dd>
+      <dt>Voice</dt><dd>A couple of sentences at most, because you’re busy playing. It talks as “I”, warm and a little cheeky: “Trust me on this one.”</dd>
+      <dt>Signature</dt><dd>My real signature, traced and tidied up. It’s in How to play, on the feedback page and on /about, where it writes itself out in the order I sign it.</dd>
       <dt>App icon</dt><dd>The 1024px original ships with the iOS app.</dd>
     </dl>
   </div>
@@ -483,11 +522,11 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     </tbody></table></div>
 
   <h3>Blocks</h3>
-  <p class="muted">Blocks show their toughness on the outside as numbers, colors and textures. They go from light (easy) to dark (tough) for the depth you’re at, and the textures mean you don’t have to rely on color alone. The numbers are inked in every color (at least 5.5:1), except brown, where the ink flips to the opposite color (4.9:1). And sometimes a block flips upside down, so its number does too.</p>
+  <p class="muted">Blocks wear their toughness on the outside: a number, a color and a texture. They go from light (easy) to dark (tough), and the textures mean you never have to rely on color alone. Numbers are dark ink, except on brown, where they flip to light.</p>
   <ul class="ladder" aria-label="Block colors, fewest hits to most">
     <li class="p-dots" style="background-color:var(--block-2)"><b>2</b>Green<br><span class="small">dots</span></li><li class="p-diag" style="background-color:var(--block-4)"><b>4</b>Sky<br><span class="small">diagonal stripes</span></li><li class="p-plus" style="background-color:var(--block-6)"><b>6</b>Teal<br><span class="small">plus signs</span></li><li class="p-dash" style="background-color:var(--block-9)"><b>9</b>Yellow<br><span class="small">dashes</span></li><li class="p-hatch" style="background-color:var(--block-14)"><b>14</b>Apricot<br><span class="small">crosshatch</span></li><li class="p-ring" style="background-color:var(--block-24)"><b>24</b>Coral<br><span class="small">rings</span></li><li class="p-zig" style="background-color:var(--block-39)"><b>39</b>Rose<br><span class="small">zigzag</span></li><li class="max p-vert" style="background-color:var(--block-max)"><b>40+</b>Brown<br><span class="small">vertical stripes, light numbers</span></li>
   </ul>
-  <p class="small muted">Each number is the top of its band before scaling. To pick a color, the game divides a block’s number by a scale, so the same number looks easier the deeper you go. The scale grows with depth, from 1.6 at depth 1 to 5.5 at depth 11 and deeper. Extra balls raise it again: ×1.35 for 2 balls, ×1.7 for 3, ×2.05 for 4. So a 141 at depth 9 (2 balls) is coral. Tower blocks skip the scale. The patterns here are close copies of the ones in the game.</p>
+  <details class="how"><summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>How it’s made</summary><p>Each number above is the top of its band. The game divides a block’s number by a scale before picking a color, so the same number looks easier the deeper you go: 1.6 at depth 1, up to 5.5 from depth 11. Extra balls raise it again (×1.35 for 2, ×1.7 for 3, ×2.05 for 4), so a 141 at depth 9 with 2 balls is coral. Tower blocks skip the scale. Numbers pass 5.5:1 on every color, 4.9:1 on brown.</p></details>
 
   <h3>Props</h3>
   <p class="muted">Little toys that show up on each board. They add a bit of whimsy, but they count as gameplay too.</p>
@@ -498,7 +537,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   </table></div>
 
   <h3>Seasons</h3>
-  <p class="muted">Around some holidays, the paper and blocks match the occasion. No gameplay changes though. The device you’re using picks the season and it’s a bit magical. To peek at one, add <code>?season=fall</code>, <code>winter</code> or <code>none</code> to the address, and <code>?hat=party</code> for New Year.</p>
+  <p class="muted">Around some holidays, the paper and blocks dress up for the occasion. The game plays the same. Your device’s date picks the season, so it just shows up one day.</p>
   <div class="scroll" role="region" aria-labelledby="cap-3" tabindex="0"><table>
     <caption class="sr" id="cap-3">Season colors</caption>
     <thead><tr><th scope="col">Season</th><th scope="col">When</th><th scope="col">Paper / panel (light)</th><th scope="col">Paper / panel (dark)</th><th scope="col" class="hide-sm">Extras</th></tr></thead>
@@ -515,23 +554,39 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 </section>
 <section id="type">
   <h2>Type</h2>
-  <p class="lede">Plooka! uses Manrope throughout, and it’s also hosted with the game. Numbers that change, like your shots and depth, give every digit the same width, so they don’t jiggle while you play.</p>
-  <p>Heavy type is set tight, like the logo, so it looks designed and not typed. Manrope at 800 sets a little loose at size, so the tighter the bigger: the game over depth closes up by 0.03em, screen titles by 0.02em, sections and the top bar numbers by 0.015em, and the tagline, buttons and stat values by 0.01em. Body text stays as drawn, the small group labels open up a touch, and the pixel type in the retro zone keeps its own spacing.</p>
+  <p class="lede">The game uses Manrope everywhere, and it ships with the game. Numbers that change, like shots and depth, use digits that are all the same width, so they don’t jiggle while you play.</p>
+  <p>Big, heavy type is set a little tighter, like the logo, so it looks drawn and not typed. The headings on this page use Cartridge Rough, the font the logo started from. The game doesn’t use it.</p>
   <div class="scroll" role="region" aria-labelledby="cap-4" tabindex="0"><table class="spec">
     <caption class="sr" id="cap-4">Type styles</caption>
     <thead><tr><th scope="col">Sample</th><th scope="col">Style</th><th scope="col">Size</th><th scope="col">Weight / line</th><th scope="col">Tracking</th><th scope="col" class="hide-sm">Where</th></tr></thead>
     <tbody><tr><td><span class="sample" style="font-size:2.25rem;font-weight:800;letter-spacing:-0.02em;line-height:1.1;">Settings</span></td><td><b>Screen title</b></td><td><code>2.25rem</code></td><td><code>800 / 1.1</code></td><td><code>-0.02em</code></td><td class="hide-sm">Settings, How to play, What’s new</td></tr><tr><td><span class="sample" style="font-size:clamp(2.5rem, 12vw, 3.5rem);font-weight:800;letter-spacing:-0.03em;line-height:1.05;">Depth 16</span></td><td><b>Game over</b></td><td><code>clamp(2.5rem, 12vw, 3.5rem)</code></td><td><code>800 / 1.05</code></td><td><code>-0.03em</code></td><td class="hide-sm">Game over: how deep you dug</td></tr><tr><td><span class="sample" style="font-size:1.375rem;font-weight:800;letter-spacing:-0.015em;line-height:1.25;">Things you’ll meet</span></td><td><b>Section</b></td><td><code>1.375rem</code></td><td><code>800 / 1.25</code></td><td><code>-0.015em</code></td><td class="hide-sm">How to play sections</td></tr><tr><td><span class="sample" style="font-size:1.25rem;font-weight:700;letter-spacing:-0.01em;line-height:1.3;">Bounce balls, dig deeper.</span></td><td><b>Tagline</b></td><td><code>1.25rem</code></td><td><code>700 / 1.3</code></td><td><code>-0.01em</code></td><td class="hide-sm">Start screen, under the logo</td></tr><tr><td><span class="sample" style="font-size:1.125rem;font-weight:500;line-height:1.5;">You dug to depth 23.</span></td><td><b>Lead</b></td><td><code>1.125rem</code></td><td><code>500 / 1.5</code></td><td><code>0</code></td><td class="hide-sm">How to play intro, game over result</td></tr><tr><td><span class="sample" style="font-size:1.0625rem;font-weight:800;letter-spacing:-0.01em;line-height:1.2;">Continue</span></td><td><b>Button</b></td><td><code>1.0625rem</code></td><td><code>800 / 1.2</code></td><td><code>-0.01em</code></td><td class="hide-sm">Play, Continue, How to play</td></tr><tr><td><span class="sample" style="font-size:1.0625rem;font-weight:700;line-height:1.3;">Relaxed mode</span></td><td><b>Item title</b></td><td><code>1.0625rem</code></td><td><code>700 / 1.3</code></td><td><code>0</code></td><td class="hide-sm">Setting names, things you’ll meet</td></tr><tr><td><span class="sample" style="font-size:0.9375rem;font-weight:500;line-height:1.5;">Balls go right through, just slower.</span></td><td><b>Body</b></td><td><code>0.9375rem</code></td><td><code>500 / 1.5</code></td><td><code>0</code></td><td class="hide-sm">Descriptions, stats</td></tr><tr><td><span class="sample" style="font-size:0.9375rem;font-weight:700;line-height:1.2;;text-decoration:underline 1.5px;text-underline-offset:3px">What’s new</span></td><td><b>Link</b></td><td><code>0.9375rem</code></td><td><code>700 / 1.2</code></td><td><code>0</code></td><td class="hide-sm">What’s new · Settings · Feedback</td></tr><tr><td><span class="sample" style="font-size:0.8125rem;font-weight:600;line-height:1.35;">Ooh, see the gold one?</span></td><td><b>Bubble</b></td><td><code>0.8125rem</code></td><td><code>600 / 1.35</code></td><td><code>0</code></td><td class="hide-sm">Boop’s notes on the board</td></tr><tr><td><span class="sample" style="font-size:0.8125rem;font-weight:500;line-height:1.4;color:var(--ink-soft)">Soft notes on every hit.</span></td><td><b>Small</b></td><td><code>0.8125rem</code></td><td><code>500 / 1.4</code></td><td><code>0</code></td><td class="hide-sm">Setting descriptions, version</td></tr><tr><td><span class="sample" style="font-size:0.8125rem;font-weight:800;letter-spacing:0.02em;line-height:1.3;color:var(--ink-soft)">Sound and feel</span></td><td><b>Group label</b></td><td><code>0.8125rem</code></td><td><code>800 / 1.3</code></td><td><code>0.02em</code></td><td class="hide-sm">Settings groups</td></tr><tr><td><span class="sample" style="font-size:1.375rem;font-weight:800;line-height:1.2;letter-spacing:-0.015em;font-variant-numeric:tabular-nums">22</span></td><td><b>HUD number</b></td><td><code>1.375em</code></td><td><code>800 / 1.2</code></td><td><code>-0.015em</code></td><td class="hide-sm">Shots left, depth, par</td></tr><tr><td><span class="sample" style="font-size:0.9375rem;font-weight:800;line-height:1.5;letter-spacing:-0.01em;font-variant-numeric:tabular-nums">2 in a row</span></td><td><b>Stat value</b></td><td><code>0.9375rem</code></td><td><code>800 / 1.5</code></td><td><code>-0.01em</code></td><td class="hide-sm">Game over and start screen stats</td></tr></tbody>
   </table></div>
+  <h3>Retro Zone fonts</h3>
+  <div class="split">
+    <div class="retro-type" aria-hidden="true"><span class="px-small">Now entering the</span><span class="px-big">Retro Zone</span></div>
+    <dl class="kv">
+      <dt>Pixelify Sans</dt><dd>The small line on the Retro Zone screen, and its pixel numbers.</dd>
+      <dt>Press Start 2P</dt><dd>The zone’s name. Big, blocky and only used once.</dd>
+      <dt>Spacing</dt><dd>Pixel fonts keep their own spacing; they’re built on a grid.</dd>
+    </dl>
+  </div>
 </section>
 <section id="sketch">
   <h2>Sketchy style</h2>
-  <p class="lede">Everything has a hand-drawn look and that’s on purpose. There are three kinds of styles: wobble, uneven corners and drawn lines. The game uses the best one that does the job.</p>
+  <p class="lede">Everything looks hand-drawn, on purpose. There are a few ways to get there, and the game picks whichever is cheapest for the job.</p>
   <div class="row">
     <figure><div class="swatchbox"></div><figcaption>Plain</figcaption></figure>
     <figure><div class="swatchbox" style="filter:url(#sketchy)"></div><figcaption><code>#sketchy</code></figcaption></figure>
     <figure><div class="swatchbox boil"></div><figcaption>Boil (three versions)</figcaption></figure>
     <figure><div class="swatchbox" style="border-radius:12px 15px 10px 14px / 14px 10px 15px 12px"></div><figcaption>Uneven radius</figcaption></figure>
   </div>
+  <dl class="kv">
+    <dt>Wobble</dt><dd>One filter roughs up the edges of buttons, bubbles and Boop.</dd>
+    <dt>Boil</dt><dd>Flicking between three wobbles, like a cartoon. Only for things that talk. It holds still with Reduce Motion.</dd>
+    <dt>Uneven corners</dt><dd>Four slightly different corners. For things that move a lot, like the switch, because it costs nothing to draw.</dd>
+    <dt>Drawn lines</dt><dd>A hand-drawn line for dividers and table rows.</dd>
+  </dl>
+  <details class="how"><summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>How it’s made</summary>
   <div class="scroll" role="region" aria-labelledby="cap-5" tabindex="0"><table>
     <caption class="sr" id="cap-5">Sketchy tools</caption>
     <thead><tr><th scope="col">Tool</th><th scope="col">Recipe</th><th scope="col" class="hide-sm">Use on</th></tr></thead>
@@ -542,15 +597,17 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td><b>Drawn line</b></td><td>An SVG mask, 400×6: one line plus a lighter second pass at 45%. Color comes from <code>--rule</code></td><td class="hide-sm">Dividers and table rows</td></tr>
       <tr><td><b>Circled outline</b></td><td>An accent line drawn on at a hand’s pace, plus a lighter second pass at 45%. Filters <code>pen-a/b/c</code> (0.07, scale 3.5) make it boil</td><td class="hide-sm">Circling something new on the board, and Boop’s arrow to the launcher. On the website, the same pen draws the arrows to Boop and to the photo of me</td></tr>
     </tbody></table></div>
+  </details>
   <h3>Dividers</h3>
   <div class="stack" aria-hidden="true"><div class="divider"></div><div class="divider" style="-webkit-mask-image:var(--rule-b);mask-image:var(--rule-b)"></div><div class="divider" style="transform:scaleX(-1)"></div></div>
-  <p class="small muted">There are three versions: A, B and A flipped. In use they’re ink at 30%. Table header lines are full ink.</p>
+  <p class="small muted">Three versions take turns, so two lines next to each other never match.</p>
   <h3>The circled outline</h3>
   <div class="row">
     <svg class="pen" id="pen" viewBox="0 0 220 160" aria-hidden="true"><image href="img/props/ring.webp" x="80" y="50" width="60" height="60"/><g class="lines"><path class="ink" pathLength="1" stroke-width="4"/><path class="ink pass" pathLength="1" stroke-width="2.4"/></g></svg>
     <button class="link-btn" type="button" id="pen-again">Draw it again</button>
   </div>
-  <p>When something new shows up on the board, Boop circles it for you, like a teacher marking up a page. The rest of the board dims a little so you can’t miss it. On your very first tip, Boop draws an arrow to the launcher instead.</p>
+  <p>When something new shows up on the board, Boop circles it for you, like a teacher marking up a page. No two circles are the same: each is a little lopsided, runs past where it started and gets a lighter second pass, like going over it again with a crayon. It’s drawn at the speed a hand would draw it.</p>
+  <details class="how"><summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>How it’s made</summary>
   <dl class="kv">
     <dt>No two alike</dt><dd>No two circles are ever the same. The pen lands somewhere random, a little up and left of the top, and two wobbles get laid over the oval, so every loop is lopsided in its own way.</dd>
     <dt>Overshoot</dt><dd>The loop goes about 1.12 times around and opens out as it goes, so the end passes the start instead of closing neatly.</dd>
@@ -559,6 +616,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <dt>Hand speed</dt><dd>It takes 0.7 seconds, and the speed changes like a real hand would: slow to start, quick around the side, easing off at the end. If you use Reduce Motion, it just appears.</dd>
     <dt>Fits the thing</dt><dd>It’s an oval around the thing, turned to match it. Small things get a circle. A cup gets one oval around all three pieces.</dd>
   </dl>
+  </details>
 </section>
 <section id="words">
   <h2>Words</h2>
@@ -578,7 +636,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 </section>
 <section id="components">
   <h2>Components</h2>
-  <p class="lede">These come straight from the game’s CSS. Here’s the neat part: the outline sits on its own layer behind the label, so the edge can wobble while the text stays nice and sharp.</p>
+  <p class="lede">These are copied straight from the game. The neat part: the outline sits on its own layer behind the words, so the edge can wobble while the text stays sharp.</p>
   <h3>Buttons and links</h3>
   <div class="row surface">
     <button class="btn btn-primary" type="button">Play</button>
@@ -586,9 +644,9 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <button class="link-btn" type="button">What’s new</button>
   </div>
   <dl class="kv">
-    <dt>Button</dt><dd>Buttons are 1.0625rem at 800, with 14px by 20px of padding, a 2.5px ink outline, 10px corners and <code>filter: url(#sketchy)</code>. The main button is filled with ink. When you press one, the outline drops 1px.</dd>
-    <dt>Link</dt><dd>Links are 0.9375rem at 700, with a 1.5px underline 3px below the text. An <code>::after</code> grows the tap area to 44pt, so they’re easy to hit.</dd>
-    <dt>Focus</dt><dd>Everything you can tap gets a 3px accent outline, 3px away, when it has focus.</dd>
+    <dt>Button</dt><dd>A wobbly ink outline. The main one is filled with ink. Press it and the outline dips a pixel.</dd>
+    <dt>Link</dt><dd>Bold and underlined. It’s easier to hit than it looks: the tap area is 44pt tall.</dd>
+    <dt>Focus</dt><dd>Anything you can tap gets a red-orange ring when it has keyboard focus.</dd>
   </dl>
 
   <h3>Asking first</h3>
@@ -599,12 +657,11 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <button class="btn" type="button">End run</button>
     </div>
     <dl class="kv">
-      <dt>When</dt><dd>Only ask when someone is about to lose something. Right now that’s just one place: tapping New game in the middle of a run.</dd>
-      <dt>Where</dt><dd>Ask right where they are. The question and its two buttons slide into the button row. No pop-ups.</dd>
-      <dt>Question</dt><dd>The question is 0.9375rem at 700, centered. It says what will happen, with the number.</dd>
-      <dt>Safe choice</dt><dd>“Keep playing” is the main button. It sits on top and gets focus, so the safe choice is always the easy one.</dd>
-      <dt>Risky choice</dt><dd>“End run” is outline only. It isn’t red, because in this game accent means good news. It also ignores taps for half a second after the question shows up. It sits right where New game was, so a quick double tap would land on it otherwise.</dd>
-      <dt>After</dt><dd>Ending a run counts the same as running out, so your best depth and games played are saved. Leave the screen and the question goes away.</dd>
+      <dt>When</dt><dd>Only when you’re about to lose something. Right now that’s one place: New game in the middle of a run.</dd>
+      <dt>Where</dt><dd>Right where you are. The question slides into the button row. No pop-ups.</dd>
+      <dt>Safe choice</dt><dd>“Keep playing” is the main button and gets focus, so the safe choice is the easy one.</dd>
+      <dt>Risky choice</dt><dd>“End run” is outline only, and not red, because red-orange means good news here. It ignores taps for half a second, so a quick double tap can’t hit it by mistake.</dd>
+      <dt>After</dt><dd>Ending a run counts like running out: your best depth is saved.</dd>
     </dl>
   </div>
 
@@ -614,14 +671,17 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <h4>Sound and feel</h4>
       <div class="setting"><div><b>Sound</b><span>Soft notes on every hit.</span></div><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Sound"></button></div>
       <div class="setting"><div><b>Haptics</b><span>A little tap on pops and booms.</span></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Haptics"></button></div>
+      <div class="setting"><div><b>Music</b><span>A quiet tune in the background.</span></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Music"></button></div>
+      <div class="setting"><div><b><label for="demo-level">Music volume</label></b></div><span class="level-wrap"><input class="level" id="demo-level" type="range" min="0" max="100" step="5" value="70" aria-valuetext="70%"></span></div>
       <h4>Look</h4>
       <div class="setting"><div><b>Theme</b></div><fieldset class="seg"><legend class="sr">Theme (example)</legend><label><input type="radio" name="demo-theme" checked><span>Auto</span></label><label><input type="radio" name="demo-theme"><span>Light</span></label><label><input type="radio" name="demo-theme"><span>Dark</span></label></fieldset></div>
     </div>
     <dl class="kv">
-      <dt>Groups</dt><dd>Settings has three groups: Game, Sound and feel, and Look. Group labels are 0.8125rem at 800 in soft ink. A drawn line goes between groups, not between rows.</dd>
-      <dt>Row</dt><dd>Each row has 14px of padding top and bottom. The name is 1.0625rem at 700, and the note under it is 0.8125rem in soft ink. The note shouldn’t repeat the name.</dd>
-      <dt>Switch</dt><dd>The switch is 52×30 with a 2.5px ink outline. It uses uneven corners instead of the filter, because iPhones are slow to redraw filtered things. When it’s on, the fill is accent and the knob is paper.</dd>
-      <dt>Segmented</dt><dd>Same outline. The option you pick fills with ink. It works like radio buttons, so arrow keys change your pick.</dd>
+      <dt>Groups</dt><dd>Three groups: Game, Sound and feel, and Look, with a drawn line between groups, not rows.</dd>
+      <dt>Row</dt><dd>A name, and sometimes a short note under it that doesn’t repeat the name.</dd>
+      <dt>Switch</dt><dd>Uneven corners instead of the wobble, because iPhones are slow to redraw wobbly things. On fills with red-orange.</dd>
+      <dt>Volume</dt><dd>New in 1.2, and only there while Music is on. A drawn track that fills with red-orange up to a lopsided ink knob. Arrow keys move it in steps of 5, and at 0 it reads “Silent”.</dd>
+      <dt>Segmented</dt><dd>The option you pick fills with ink. Arrow keys change it, like radio buttons.</dd>
     </dl>
   </div>
 
@@ -633,11 +693,10 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <li>Clear a zone for <b>+5</b> (a bit less the deeper you go)</li>
     </ul>
     <dl class="kv">
-      <dt>Tags</dt><dd>One item per line, each with a 6px accent dot and 10px of padding.</dd>
-      <dt>Dividers</dt><dd>A drawn line in ink at 30%. Rows take turns with A, B and A flipped, so two lines next to each other never match.</dd>
-      <dt>Meet list</dt><dd>It works like Board and props: a 44px picture with the title beside it and the words underneath at full width.</dd>
-      <dt>What’s new</dt><dd>Same layout, with a drawn icon (30px, ink, <code>#sketchy</code>) in the 44px spot. Nothing sits behind the icon.</dd>
-      <dt>Stat table</dt><dd>This is the little table on the pause screen. Labels sit on the left in soft ink (600), and values on the right (800). Labels stay on one line. If one needs explaining, a small line goes under it, like “Boop’s count” with “blocks popped”. Values are just the number. No fuss.</dd>
+      <dt>Tags</dt><dd>One item per line, each with a small red-orange dot.</dd>
+      <dt>Meet list</dt><dd>A picture with the name beside it and the words underneath, like under Board and props.</dd>
+      <dt>What’s new</dt><dd>The same, with a small drawn icon. Nothing sits behind the icon.</dd>
+      <dt>Stat table</dt><dd>The little table on the pause screen: labels on the left, numbers on the right. Just the number, no fuss.</dd>
     </dl>
   </div>
 
@@ -648,24 +707,38 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <div class="banner"><svg viewBox="0 0 260 72" aria-hidden="true"><path d="M4 8H256L222 36L256 64H4Z"/></svg><span>New best!</span></div>
   </div>
   <dl class="kv">
-    <dt>Bubble</dt><dd>Boop’s bubble has a panel fill, a 2px ink outline and 10px corners. The outline boils, flicking between three versions every half second like a cartoon, and holds still with Reduce Motion. The tail is a 12px square turned 45°, inked on two sides and tucked 5px into the edge so it looks like one shape. It boils too.</dd>
-    <dt>Start / game over</dt><dd>On the start and game over screens, Boop says one line: what’s new, a holiday greeting or “Welcome back!” It’s 0.9375rem at 600, up to 260px wide.</dd>
-    <dt>On the board</dt><dd>On the board, Boop’s tips are 0.8125rem at 600, up to 240px wide. The board dims behind it, and its own tips wait for you to tap “Got it”.</dd>
-    <dt>Pennant</dt><dd>This is the paper ribbon that drops over the board as you reach a new zone. It cheers you on with things like “New best!”, “Tied your best!”, “Depth 25!” or “+7 shots!” It’s 190px wide, 1.15rem at 800, and it fades in, hangs around for 2.6 seconds and fades out.</dd>
-    <dt>Zone screen</dt><dd>A whole screen of paper with Boop in the middle: “Now entering the Flooded Zone” or “Now entering a Bonus Stage”. The small line is 1.25rem at 700 in soft ink; the name is the display face, up to 3.25rem, tight like the logo. For a flood, water rises over everything (see-through, so Boop is still under it) and a few bubbles come up; it lasts 2.25 seconds. A bonus stage stays dry and lasts 1.5. There’s no button: a tap skips it, and screen readers hear the words and the depth. With Reduce Motion, the water just sits low and there are no bubbles.</dd>
-    <dt>Retro Zone screen</dt><dd>The same screen for the Retro Zone (depths 21 to 25 on each lap), in the old-console faces: “Now entering the” in Pixelify Sans 600 at 22px, soft ink, and “Retro Zone” in Press Start 2P at 30px. It comes in like the Flooded Zone screen and leaves in a pixel dissolve: 16px squares in an 8 × 8 dither order, 8 steps of 50ms. A tap or any key skips it. With Reduce Motion it shows whole for 1.8 seconds, then cuts. It’s silent, and leaving the zone has no screen.</dd>
-    <dt>Retro look</dt><dd>Inside the Retro Zone the board switches over: pixel numbers, a straight frame, sprite props in place of the drawings, and the tune on old-console sounds. Everything else, from the HUD to the menus, stays as it is.</dd>
-    <dt>Share card</dt><dd>After a game, “Share your dig” makes a 1080 × 1350 picture (4:5, the shape Messages shows whole), always on the light paper so every card looks the same: Boop, a gold trophy on a block in the depth’s own color and pattern, the depth, the par streak and the date. The message is in Boop’s voice and reads as an invitation, not a boast: “I dug to 41 with a 6-zone par streak in Plooka! Your turn!” The link only shows where the device can share.</dd>
+    <dt>Bubble</dt><dd>Panel paper, an ink outline and a little tail. The outline boils like a cartoon, and holds still with Reduce Motion.</dd>
+    <dt>Start / game over</dt><dd>Boop says one line: what’s new, a holiday hello or “Welcome back!”</dd>
+    <dt>On the board</dt><dd>The first time you meet something, Boop tells you about it in a line or two.</dd>
+    <dt>Pennant</dt><dd>The paper ribbon that drops over the board at a new zone, cheering you on: “New best!”, “Depth 25!” or “+7 shots!” It hangs around for a few seconds, then fades.</dd>
+    <dt>Zone screen</dt><dd>A whole screen of paper with Boop in the middle: “Now entering the Flooded Zone” or “Now entering a Bonus Stage”. For a flood, water rises over everything and a few bubbles come up. A tap skips it, and screen readers hear the words and the depth.</dd>
+    <dt>Share card</dt><dd>After a game, “Share your dig” makes a picture with Boop, a trophy, your depth and par streak. The message is an invitation, not a boast: “I dug to 41 with a 6-zone par streak in Plooka! Your turn!”</dd>
   </dl>
   <div class="boards">
     <figure><img src="img/boards/zone-flooded-card.webp" alt="The zone screen: Boop above the words Now entering the Flooded Zone, with water at the bottom" loading="lazy" width="390" height="720"><figcaption>Flooded Zone</figcaption></figure>
     <figure><img src="img/boards/zone-bonus-card.webp" alt="The zone screen: Boop above the words Now entering a Bonus Stage" loading="lazy" width="390" height="720"><figcaption>Bonus Stage</figcaption></figure>
   </div>
+  <details class="how"><summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>How it’s made</summary>
+  <dl class="kv">
+    <dt>Bubble</dt><dd>Panel fill, 2px ink outline, 10px corners, boiling every half second. The tail is a 12px square turned 45°, inked on two sides and tucked 5px into the edge. Start and game over lines are 0.9375rem at 600, up to 260px wide; board tips are 0.8125rem, up to 290px.</dd>
+    <dt>Pennant</dt><dd>190px wide, 1.15rem at 800. Fades in, stays 2.6 seconds, fades out.</dd>
+    <dt>Zone screen</dt><dd>The small line is 1.25rem at 700 in soft ink; the name is up to 3.25rem, set tight like the logo. A flood lasts 2.25 seconds, a bonus stage 1.5. The water is see-through, so Boop is still under it. With Reduce Motion the water just sits low.</dd>
+    <dt>Share card</dt><dd>1080 × 1350 (4:5, the shape Messages shows whole), always on light paper. The trophy sits on a block in the depth’s own color and pattern. The link only shows where the device can share.</dd>
+  </dl>
+  </details>
+
+  <h3>Notices</h3>
+  <p class="muted">When something gets in the way, the game says so in plain words and gives one next step.</p>
+  <div class="notices">
+    <figure><div class="notice"><svg class="boop" style="width:44px;height:48px" viewBox="0 0 48 52" aria-hidden="true"><g class="shadow" filter="url(#sketchy)"><rect x="8" y="44" width="32" height="4.6" rx="2.3"/></g><g filter="url(#sketchy)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><g fill="#2b2622"><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5"/></g><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></svg><p><b>Plooka plays best upright.</b><br>Turn your phone to keep going.</p></div><figcaption class="small muted">A phone on its side pauses the game</figcaption></figure>
+    <figure><div class="notice"><p><b>Plooka couldn’t start.</b> Reloading may help. If it doesn’t, a screenshot of this helps me fix it.</p><button class="btn btn-primary" type="button">Reload</button></div><figcaption class="small muted">The game didn’t load</figcaption></figure>
+    <figure><div class="notice"><p><b>Plooka can’t draw here.</b> This device wouldn’t give it graphics (WebGL). Closing a few apps or restarting usually fixes it.</p><button class="btn btn-primary" type="button">Reload</button></div><figcaption class="small muted">No graphics on this device</figcaption></figure>
+    <figure><div class="notice"><p class="small">Plooka hit a snag once (last at depth 14). Copy the details and send them with your feedback so I can fix it. <button class="link-btn" type="button">Copy details</button></p></div><figcaption class="small muted">In Settings, after something broke</figcaption></figure>
+  </div>
 </section>
 <section id="hud">
   <h2>HUD</h2>
-  <p class="lede">This is your top bar. On the left you can see how deep you’ve dug, as Depth. In the middle is Shots left, the biggest number, because that’s what you spend. On the right is how this zone is going against par. And underneath, a bar fills up as you clear the zone.</p>
-  <p class="small muted">Screen readers skip the bar itself. Instead, a hidden status line says “Depth 4” when you reach a new zone and “3 shots left” once you’re down to 3. The progress bar reports its value from 0 to 100.</p>
+  <p class="lede">The top bar. Depth on the left, Shots left in the middle (the biggest, because that’s what you spend), and par on the right. Underneath, a bar fills as you clear the zone.</p>
   <div class="split">
     <div>
       <h3>Normal zone</h3>
@@ -684,16 +757,15 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       </div>
     </div>
     <dl class="kv">
-      <dt>Labels</dt><dd>Labels are small (0.75em) and semibold (600), in soft ink, so the numbers stand out.</dd>
-      <dt>Numbers</dt><dd>Numbers are 1.375em at 800, in ink, and every digit the same width, so they don’t wiggle as they change.</dd>
-      <dt>Shots left</dt><dd>Shots left is the big one, 2em at 800. When you earn shots it grows and flashes accent, a little “nice!” If you use Reduce Motion, it only flashes.</dd>
-      <dt>Par</dt><dd>Par turns soft ink once you go over. In a bonus stage it shows your free shots left instead, in accent.</dd>
-      <dt>Relaxed</dt><dd>In Relaxed mode, your shots show ∞ and par is hidden.</dd>
-      <dt>Progress</dt><dd>The progress bar is 12px tall, with a 2px sketchy ink frame on its own layer so it never has to redraw. The accent fill slides along in a quarter second.</dd>
-      <dt>Size</dt><dd>It all starts from a 16px base and scales up with <code>--ui</code> on big screens. The bar is as wide as the board.</dd>
-      <dt>Sideways</dt><dd>On a wide screen, like an iPad held sideways, the board takes the full height. The HUD moves to a column on its left, one stat per row at a 20px base. Boop gets the same column on the right, 64px wide, standing on a drawn line level with the board’s bottom. Its tips come from there.</dd>
+      <dt>Labels and numbers</dt><dd>Small soft labels, big bold numbers.</dd>
+      <dt>Shots left</dt><dd>When you earn shots it grows and flashes red-orange, a little “nice!”</dd>
+      <dt>Par</dt><dd>Goes soft once you’re over. In a bonus stage it shows your free shots instead.</dd>
+      <dt>Relaxed</dt><dd>Shots show ∞ and par is hidden.</dd>
+      <dt>Sideways</dt><dd>On an iPad held sideways, the HUD moves to a column left of the board and Boop gets one on the right.</dd>
+      <dt>Screen readers</dt><dd>They hear “Depth 4” at a new zone and “3 shots left” when you’re running low.</dd>
     </dl>
   </div>
+  <details class="how"><summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>How it’s made</summary><p>Labels are 0.75em at 600, numbers 1.375em at 800, Shots left 2em. It all starts from a 16px base and scales with <code>--ui</code> on big screens (20px sideways). The progress bar is 12px tall with a wobbly ink frame on its own layer, so it never redraws; the fill slides in a quarter second. Sideways, Boop’s column is 64px wide, standing on a drawn line level with the board’s bottom.</p></details>
   <figure class="shot-wide"><img src="../img/ipad.webp" alt="iPad held sideways: depth, shots and par in a column on the left, a flooded board in the middle, Boop on a line on the right" loading="lazy" width="1400" height="978"><figcaption class="small muted">iPad, sideways, at depth 41</figcaption></figure>
 </section>
 <section id="board">
@@ -725,6 +797,19 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <figure><img src="img/boards/rings.webp" alt="Rings bonus stage" loading="lazy" width="390" height="720"><figcaption>Rings</figcaption></figure><figure><img src="img/boards/pinata.webp" alt="Piñata bonus stage" loading="lazy" width="390" height="720"><figcaption>Piñata</figcaption></figure><figure><img src="img/boards/chain.webp" alt="Chain reaction bonus stage" loading="lazy" width="390" height="720"><figcaption>Chain reaction</figcaption></figure><figure><img src="img/boards/pachinko.webp" alt="Pachinko bonus stage" loading="lazy" width="390" height="720"><figcaption>Pachinko</figcaption></figure><figure><img src="img/boards/tower.webp" alt="Tower bonus stage" loading="lazy" width="390" height="720"><figcaption>Tower</figcaption></figure><figure><img src="img/boards/golf.webp" alt="Mini golf bonus stage: a windmill on a nailed bar, a log, two clouds and the flag on a green hill" loading="lazy" width="390" height="720"><figcaption>Mini golf</figcaption></figure><figure><img src="img/boards/hoops.webp" alt="Hoops bonus stage" loading="lazy" width="390" height="720"><figcaption>Hoops</figcaption></figure>
   </div>
 </section>
+<section id="retro">
+  <h2>Retro Zone</h2>
+  <p class="lede">Depths 21 to 25 on every lap, the board turns into an old console game: pixel props, pixel numbers, a straight frame and the tune on chiptune sounds. The HUD and menus stay as they are.</p>
+  <div class="sheet-wrap" role="region" aria-label="Retro sprite sheet" tabindex="0"><img src="img/retro-sprites.png" alt="The retro sprite sheet: pixel windmills, mushrooms, vines and leaves, rings, cups, bombs and water jars, in light, dark, fall and winter colors" width="194" height="59"></div>
+  <dl class="kv">
+    <dt>One sheet</dt><dd>Every pixel prop lives on one small picture, drawn on a 16px grid and scaled up without smoothing.</dd>
+    <dt>Light and dark</dt><dd>Each sprite has a dark-paper version next to it.</dd>
+    <dt>Seasons</dt><dd>Vines, leaves, mushroom caps and windmill arms get fall and winter colors, like the drawn ones.</dd>
+    <dt>Water jar</dt><dd>Drawn as a sprite, then filled with pixel water that sloshes and tips like the real one.</dd>
+    <dt>Coming and going</dt><dd>“Now entering the Retro Zone” comes in like the other zone screens and leaves in a pixel dissolve. Leaving the zone is quiet.</dd>
+  </dl>
+  <details class="how"><summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>How it’s made</summary><p>The sheet is <code>sprites/retro.png</code> in the game, with a list of where each sprite sits. The game asks for a name, like <code>vine-stem</code>, and gets the winter one in December or the dark one at night. The dissolve uses 16px squares in an 8 × 8 dither order, 8 steps of 50ms; with Reduce Motion the screen shows whole for 1.8 seconds, then cuts.</p></details>
+</section>
 <section id="drawings">
   <h2>Drawings</h2>
   <p class="lede">These were drawn for the instruction booklet, with the same colors, ink and wobble as the board. Go ahead, tap one. Each does its own little thing.</p>
@@ -745,7 +830,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <figure><div class="tile"><svg class="mascot" viewBox="0 0 48 52" aria-hidden="true" style="width:60px;height:65px"><g filter="url(#sketchy)"><rect x="8" y="44" width="32" height="4.6" rx="2.3" fill="#2b2622"/><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><path d="M13.5 18.5q3.2 3.4 6.4 0M28.1 18.5q3.2 3.4 6.4 0M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></svg></div><figcaption><b>Boop</b> Wiggles when tapped</figcaption></figure>
   </div>
   <h3>Achievements</h3>
-  <p class="muted">Six, in Game Center. Each is a small square scene: Boop on a strip of dirt next to the thing you did. They’re drawn at 1024px with 8px corners, in the game’s boxy style. The last one is a secret, here too.</p>
+  <p class="muted">Six, in Game Center. Each is a small scene: Boop on a strip of dirt next to the thing you did. The last one is a secret, here too.</p>
   <div class="tiles-row">
     <figure><div class="tile"><img class="badge" src="../img/ach/depth25.webp" alt="" width="84" height="84"></div><figcaption><b>Depth 25</b> Reach depth 25</figcaption></figure>
     <figure><div class="tile"><img class="badge" src="../img/ach/depth50.webp" alt="" width="84" height="84"></div><figcaption><b>Depth 50</b> Reach depth 50</figcaption></figure>
@@ -755,6 +840,12 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <figure><div class="tile"><span class="badge secret" aria-hidden="true">?</span></div><figcaption><b>Secret</b> We’re not telling</figcaption></figure>
   </div>
   <dl class="kv">
+    <dt>Lines and fills</dt><dd>Ink lines with the wobble, fills from the game’s colors, and crayon hatching for shade. No blur, no gradients.</dd>
+    <dt>Tap one</dt><dd>Each does what the real thing would. Pictures get a squishy boop, and Boop wiggles. With Reduce Motion they just pulse.</dd>
+    <dt>Placement</dt><dd>On a page’s edge or tucked into a corner, never over the words. One or two per page is plenty.</dd>
+  </dl>
+  <details class="how"><summary><svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2.5 L11.5 8.2 L4.6 13.6"/></svg>How it’s made</summary>
+  <dl class="kv">
     <dt>Line</dt><dd>Lines are ink, 2.2–2.6px wide with round ends, with <code>#sketchy</code> over the whole drawing. Outlines use <code>--ink</code>, so they turn light on dark paper, but fills stay as drawn. Here they’re shown on light paper in both themes.</dd>
     <dt>Fill</dt><dd>Fills use tokens only: the block colors, <code>--mushroom</code>, <code>--stem</code>, <code>--windmill</code>, <code>--vine</code> and <code>--leaf</code>, plus <code>--water</code> and <code>--glass</code> for the jar.</dd>
     <dt>Shading</dt><dd>Shading is crayon hatching: short 1px diagonal strokes at about 60% ink. No blur and no gradients.</dd>
@@ -762,12 +853,14 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <dt>Tap a picture</dt><dd>Tap a picture and it gets a boop: it stretches to 1.08 × 1.16, squashes to 1.1 × 0.92, then settles, over 380ms from the bottom. Vines don’t boop.</dd>
     <dt>Tap Boop</dt><dd>Tap Boop and it wiggles: 0, −9, 8, −6, 3, then 0°, over 700ms from its base.</dd>
     <dt>Reduce Motion</dt><dd>With Reduce Motion, toys pulse to 1.08 once (220ms), and boops and wiggles don’t play.</dd>
-    <dt>Placement</dt><dd>Toys sit on a page’s edge or tuck into a corner, never over the words. Mushrooms grow out of an edge with the cap facing out. One or two per page is plenty.</dd>
+    <dt>Mushrooms</dt><dd>They grow out of an edge with the cap facing out.</dd>
+    <dt>Achievements</dt><dd>Drawn at 1024px with 8px corners, in the game’s boxy style.</dd>
   </dl>
+  </details>
 </section>
 <section id="files">
   <h2>Files</h2>
-  <p class="lede">These files live right next to this page. They’re plain files, so there’s nothing to build. Just grab what you need.</p>
+  <p class="lede">Plain files that live next to this page. Grab what you need.</p>
   <div class="scroll" role="region" aria-labelledby="cap-7" tabindex="0"><table class="files">
     <caption class="sr" id="cap-7">Files</caption>
     <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
@@ -785,6 +878,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
       <tr><td><code>img/first-sketch.webp</code></td><td>The first pen sketch, from when it was called Boop!</td></tr>
       <tr><td><code>img/boards/</code></td><td>Board and zone screen captures (iPhone, 390×720)</td></tr>
       <tr><td><code>img/app-icon.png</code></td><td>App icon, 512px</td></tr>
+      <tr><td><a href="img/retro-sprites.png"><code>img/retro-sprites.png</code></a></td><td>The Retro Zone sprite sheet</td></tr>
     </tbody></table></div>
 </section>
 <section id="history">
@@ -798,7 +892,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
     <caption class="sr" id="cap-8">History</caption>
     <thead><tr><th scope="col">Date</th><th scope="col">Build</th><th scope="col">Change</th></tr></thead>
     <tbody>
-      <tr><td>1.2</td><td>1.2</td><td>Music: a soft tune that plays along and steps aside for other audio, with its own volume. The Retro Zone, its screen and look (Components). Par streaks, with a Best par streak leaderboard. Share your dig and its card (Components). Bigger numbers and the menu button on either side, in Settings. Heavy type set tighter (Type). Smoother aiming, calmer windmills, smoother jelly.</td></tr>
+      <tr><td>1.2</td><td>1.2</td><td>Music: a soft tune that plays along and steps aside for other audio, with its own volume. The Retro Zone, its screen and look (Components). Par streaks, with a Best par streak leaderboard. Share your dig and its card (Components). Bigger numbers and the menu button on either side, in Settings. Heavy type set tighter (Type). Smoother aiming, calmer windmills, smoother jelly. This page: shorter, with the numbers folded into “How it’s made”, headings in Cartridge Rough, and new parts for the volume slider, notices and the Retro Zone sprites.</td></tr>
       <tr><td>2026-12-16</td><td>1.1 (26)</td><td>Six Game Center achievements, with square badge art (Achievements, under Drawings). New Year: Boop wears a party hat on Dec 31 and Jan 1, and the home screen sets off a short show of crayon fireworks. What’s new copy for 1.1.</td></tr>
       <tr><td>2026-12-15</td><td>1.1 (25)</td><td>Sideways on iPad, Boop gets its own column right of the board, standing on a drawn line (HUD, Sideways). The zone screen now says “Now entering a Bonus Stage” for every bonus stage, not just the secret ones.</td></tr>
       <tr><td>2026-12-14</td><td>1.1 (24)</td><td>Game Center leaderboard for best depth. The zone screen: “Now entering the Flooded Zone” (Boop talks). Livelier mini golf: a windmill, mushrooms, a log and clouds. No light strip under the status bar in dark mode.</td></tr>
@@ -814,6 +908,9 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
 (() => {
   // Demo controls just toggle
   document.querySelectorAll('.switch').forEach((s) => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
+  // The volume demo fills up to its knob, like the game's
+  const lv = document.getElementById('demo-level');
+  lv.addEventListener('input', () => { lv.parentElement.style.setProperty('--f', lv.value / 100); lv.setAttribute('aria-valuetext', lv.value === '0' ? 'Silent' : lv.value + '%'); });
   // Jump list: mark the section in view
   const links = new Map([...document.querySelectorAll('nav.toc a')].map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.removeAttribute('aria-current')); links.get(e.target.id)?.setAttribute('aria-current', 'location'); } }), { rootMargin: '-20% 0px -70% 0px' });
