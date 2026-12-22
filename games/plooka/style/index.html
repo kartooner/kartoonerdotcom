@@ -137,7 +137,7 @@ ol.principles span { color: var(--ink-soft); }
 .btn-primary { color: var(--paper); }
 .btn-primary::before { background: var(--ink); }
 .btn:active::before { transform: translateY(1px); }
-.link-btn { font: inherit; font-size: 0.9375rem; font-weight: 700; padding: 6px 0; background: none; border: 0; color: var(--ink); text-decoration: underline 1.5px; text-underline-offset: 3px; cursor: pointer; }
+.link-btn { position: relative; font: inherit; font-size: 0.9375rem; font-weight: 700; padding: 6px 0; background: none; border: 0; color: var(--ink); text-decoration: underline 1.5px; text-underline-offset: 3px; cursor: pointer; }
 .switch { flex: none; position: relative; width: 52px; height: 30px; padding: 0; border: 2.5px solid var(--ink); background: var(--paper); cursor: pointer; border-radius: 15px 17px 14px 16px / 16px 14px 17px 15px; }
 .switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: var(--ink); transition: transform 0.15s; forced-color-adjust: none; border-radius: 52% 48% 50% 50% / 48% 52% 50% 50%; }
 .switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
@@ -147,12 +147,13 @@ ol.principles span { color: var(--ink-soft); }
 .seg legend { padding: 0; }
 .seg label { position: relative; display: block; cursor: pointer; }
 .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.seg label span { display: block; font-size: 0.875rem; font-weight: 700; line-height: 1.5; color: var(--ink); padding: 5px 11px; border-radius: 8px 10px 7px 9px / 9px 7px 10px 8px; }
+.seg label span { display: block; font-size: 0.875rem; font-weight: 700; line-height: 1.5; color: var(--ink); padding: 6px 11px; border-radius: 8px 10px 7px 9px / 9px 7px 10px 8px; }
 .seg input:checked + span { background: var(--ink); color: var(--paper); }
 .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (forced-colors: active) { .seg input:checked + span { outline: 2px solid CanvasText; } }
 .say { position: relative; isolation: isolate; display: inline-block; max-width: 260px; margin: 0 0 14px; padding: 10px 14px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
-.say.note { font-size: 0.8125rem; padding: 8px 12px; max-width: 240px; line-height: 1.35; }
+.say.note { font-size: 0.8125rem; padding: 8px 12px; max-width: 290px; line-height: 1.35; }
+.link-btn::after { content: ''; position: absolute; inset: -12px -8px; }   /* 44pt to tap, as in the game */
 .say::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; filter: url(#sketchy); animation: boil 0.5s steps(1) infinite; }
 .say::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 12px; height: 12px; margin-left: -6px; background: var(--panel); border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); filter: url(#sketchy); animation: boil 0.5s steps(1) infinite; }
 .say.still::before { animation: none; }
@@ -183,16 +184,21 @@ details.how dl.kv { margin-top: var(--s1); }
 .notices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
 .notices figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .notices .notice { flex: 1; }
-.notice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 180px; padding: var(--s3); text-align: center; background: var(--paper); border: 1px solid var(--rule); }
-.notice p { margin: 0; max-width: 28ch; font-size: 0.9375rem; line-height: 1.5; }
-.notice .btn { min-width: 0; font-size: 0.9375rem; padding: 10px 18px; }
-.notice .link-btn { font-size: 0.875rem; }
+.notice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 180px; padding: var(--s3); text-align: center; background: var(--paper); border: 1px solid var(--rule); }
+/* as the game's #rotate and #updating panels */
+.notice p { margin: 0; max-width: 280px; font-size: 1rem; line-height: 1.5; }
+.notice .btn { min-width: 0; }
+.notice.small p { max-width: 36ch; font-size: 0.8125rem; color: var(--ink-soft); }   /* as the game's #problem-note, under the version line */
+.notice.small .link-btn { font-size: inherit; line-height: 1; padding: 0; }
 /* Retro Zone */
 .sheet-wrap { overflow-x: auto; padding: var(--s2); background: var(--panel); border: 1px solid var(--rule); }
 .sheet-wrap img { display: block; width: 582px; max-width: none; height: auto; image-rendering: pixelated; }
-.retro-type { display: flex; flex-direction: column; gap: 6px; padding: var(--s3); background: var(--paper); border: 1px solid var(--rule); text-align: center; }
+.retro-type { display: flex; flex-direction: column; align-items: center; padding: var(--s3); background: var(--paper); border: 1px solid var(--rule); text-align: center; color: var(--ink); }
+.retro-type p { margin: 0; }
 .retro-type .px-small { font-family: 'Pixelify Sans', var(--font); font-weight: 600; font-size: 1.375rem; color: var(--ink-soft); }
-.retro-type .px-big { font-family: 'Press Start 2P', monospace; font-size: 1.5rem; line-height: 1.3; }
+/* as the game's #zonecard.retro .zc-small / .zc-big / .zc-stripes */
+.retro-type .px-big { margin-top: 14px; font-family: 'Press Start 2P', var(--font); font-size: min(30px, 7.6vw); line-height: 1.2; white-space: nowrap; }
+.retro-type .px-stripes { margin-top: 12px; font-family: 'Press Start 2P', var(--font); font-size: min(30px, 7.6vw); line-height: 1; letter-spacing: -0.125em; }
 @keyframes boil { 0% { filter: url(#sketchy); } 33% { filter: url(#sketchy-b); } 66% { filter: url(#sketchy-c); } }
 @media (prefers-reduced-motion: reduce) { .say::before, .say::after, .boil { animation: none !important; } .switch::before { transition: none; } }
 .boil { animation: boil 0.5s steps(1) infinite; }
@@ -205,7 +211,8 @@ details.how dl.kv { margin-top: var(--s1); }
 @keyframes breathe { 0%, 100% { translate: 0 0; scale: 1 1; } 50% { translate: 0 -1px; scale: 1.012 1.03; } }
 @media (prefers-reduced-motion: reduce) { .boop { animation: none; } }
 .banner { position: relative; width: 190px; aspect-ratio: 260 / 72; display: grid; place-items: center; }
-.banner svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: url(#sketchy); }
+.banner svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: url(#sketchy); animation: boil 0.5s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .banner svg { animation: none; } }
 .banner path { fill: var(--panel); stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .banner span { position: relative; margin-right: 13%; font-weight: 800; font-size: 1.15rem; line-height: 1; white-space: nowrap; }
 /* Settings rows */
@@ -564,7 +571,7 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   </table></div>
   <h3>Retro Zone fonts</h3>
   <div class="split">
-    <div class="retro-type" aria-hidden="true"><span class="px-small">Now entering the</span><span class="px-big">Retro Zone</span></div>
+    <div class="retro-type" aria-hidden="true"><p class="px-small">Now entering the</p><p class="px-big">Retro Zone</p><p class="px-stripes">///</p></div>
     <dl class="kv">
       <dt>Pixelify Sans</dt><dd>The small line on the Retro Zone screen, and its pixel numbers.</dd>
       <dt>Press Start 2P</dt><dd>The zone’s name. Big, blocky and only used once.</dd>
@@ -731,10 +738,10 @@ dl.kv dd { margin: 0; color: var(--ink-soft); }
   <h3>Notices</h3>
   <p class="muted">When something gets in the way, the game says so in plain words and gives one next step.</p>
   <div class="notices">
-    <figure><div class="notice"><svg class="boop" style="width:44px;height:48px" viewBox="0 0 48 52" aria-hidden="true"><g class="shadow" filter="url(#sketchy)"><rect x="8" y="44" width="32" height="4.6" rx="2.3"/></g><g filter="url(#sketchy)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><g fill="#2b2622"><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5"/></g><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></svg><p><b>Plooka plays best upright.</b><br>Turn your phone to keep going.</p></div><figcaption class="small muted">A phone on its side pauses the game</figcaption></figure>
+    <figure><div class="notice"><svg class="boop" style="width:56px;height:61px" viewBox="0 0 48 52" aria-hidden="true"><g class="shadow" filter="url(#sketchy)"><rect x="8" y="44" width="32" height="4.6" rx="2.3"/></g><g filter="url(#sketchy)"><rect x="5" y="5" width="38" height="34" rx="4" fill="#8fc3e3" stroke="#2b2622" stroke-width="2.6"/><g fill="#2b2622"><ellipse cx="16.7" cy="18.6" rx="1.9" ry="2.5"/><ellipse cx="31.3" cy="18.6" rx="1.9" ry="2.5"/></g><path d="M19.5 26.5q4.5 4 9 0" fill="none" stroke="#2b2622" stroke-width="2" stroke-linecap="round"/></g></svg><p><b>Plooka plays best upright.</b><br>Turn your phone to keep going.</p></div><figcaption class="small muted">A phone on its side pauses the game</figcaption></figure>
     <figure><div class="notice"><p><b>Plooka couldn’t start.</b> Reloading may help. If it doesn’t, a screenshot of this helps me fix it.</p><button class="btn btn-primary" type="button">Reload</button></div><figcaption class="small muted">The game didn’t load</figcaption></figure>
     <figure><div class="notice"><p><b>Plooka can’t draw here.</b> This device wouldn’t give it graphics (WebGL). Closing a few apps or restarting usually fixes it.</p><button class="btn btn-primary" type="button">Reload</button></div><figcaption class="small muted">No graphics on this device</figcaption></figure>
-    <figure><div class="notice"><p class="small">Plooka hit a snag once (last at depth 14). Copy the details and send them with your feedback so I can fix it. <button class="link-btn" type="button">Copy details</button></p></div><figcaption class="small muted">In Settings, after something broke</figcaption></figure>
+    <figure><div class="notice small"><p>Plooka hit a snag once (last at depth 14). Copy the details and send them with your feedback so I can fix it. <button class="link-btn" type="button">Copy details</button></p></div><figcaption class="small muted">In Settings, after something broke</figcaption></figure>
   </div>
 </section>
 <section id="hud">
