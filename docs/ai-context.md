@@ -207,7 +207,7 @@ Not in the nav or footer, but linked from pages:
 | `/voice-acting` | `voice-acting/` | Voice demos | Yes |
 | `/contact` | `contact/` | Contact form (Web3Forms) | Yes |
 | `/recommended-books` | `recommended-books/` | Book list with covers from `assets/images/books/` | Yes |
-| `/projects` | `projects/` | Things Erik makes outside of work: Viking under Design tools, then Plooka! and Paper Plane and a link to `/games`. Links to `/frameworks/viking/` | Yes |
+| `/projects` | `projects/` | Things Erik makes outside of work: Viking under Design tools, then Plooka! and Paper Airplane and a link to `/games`. Links to `/frameworks/viking/` | Yes |
 | `/games` | `games/index.html` | Index of games, links to each one | Yes |
 | `/thanks` | `thanks/` | Credits | Yes |
 | `/privacy` | `privacy/` | What the site and games collect | Yes |
@@ -316,7 +316,7 @@ Everything on the site sounds like one person talking.
 - **Specific over general.** Say what's actually there: "a demo reel and a campaign I narrated," not "a collection of voice-over work, character voices and narration samples."
 - **A little dry, never salesy.** Small jokes are fine ("Ain't happening"). Skip clichés: "labor of love," "explore the world of," "elevate," "seamless," stacked questions like "Have a project? Want to collaborate?"
 - **Durable.** Avoid counts and lists that go stale ("See more games," not "See all five games").
-- **Sentence case** for headings, nav, buttons and labels. Proper names keep their capitals (Plooka!, Paper Plane, United Way).
+- **Sentence case** for headings, nav, buttons and labels. Proper names keep their capitals (Plooka!, Paper Airplane, United Way).
 - **True.** Don't credit or promise what isn't there.
 - **Notes in the source** are for whoever opens view-source. Keep them short and start with what the thing is for: "For speed:", "For accessibility:", "For themes:", "For the drawn look:". Say why, not what. Now and then a fun one ("Still reading?") with a true bit of trivia.
 
@@ -444,7 +444,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | --- | --- | --- |
 | `.hand-rule` | A drawn horizontal line, 6px tall, in `--rule-ink`. Add `.is-b` for the second stroke and `.is-flip` to mirror it. Recolor with `--hand-rule-color` | Rarely (see Dividers). Alternate A and B so lines don't repeat |
 | `.sketch-frame` | A 2px pen frame drawn over the element's edge in `--sketch-ink`. On a link or button it turns accent on hover. Override `--sketch-line` to recolor | Cards, image tiles |
-| `.sketch-fill` | A rough tinted fill with a 4px drawn accent edge on the left, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
+| `.sketch-fill` | A rough tinted fill, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
 | `.sketch-chip` | A small rough pill: text color on an accent-tinted fill, drawn accent edge. Accent text on the tint falls under AA, so the text stays `--text-color` | Labels, statuses, counts |
 | `.sketch-button` | A pill with a pen outline, 44px tall. Accent on hover. Add `.is-primary` for a filled accent pill | Every button and button-like link. `.is-primary` only for the one main action on a page, like a form's submit |
 | `.sketch-ticks` | Three short accent pen strokes, 32px: the motion lines that flick out when you boop a drawing in Plooka, drawn still. Put it on an empty `div` with `aria-hidden="true"` | A break between big side-by-side sections where space alone isn't enough. On /projects, and as an opener above the first line of /about |

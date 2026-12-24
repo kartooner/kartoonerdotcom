@@ -89,7 +89,7 @@ I'm always open to collaboration and new ideas! If you want to contribute or hav
 
 ## 📜 License
 
-The site's own HTML, CSS and scripts are [MIT](../LICENSE) licensed: use them, learn from them, change them. The games (Boop!, Paper Plane, Slime Game, Nebula Floaties) and Plooka!'s art are not: they're all rights reserved. [`LICENSE`](../LICENSE) has the details.
+The site's own HTML, CSS and scripts are [MIT](../LICENSE) licensed: use them, learn from them, change them. The games (Boop!, Paper Airplane, Slime Game, Nebula Floaties) and Plooka!'s art are not: they're all rights reserved. [`LICENSE`](../LICENSE) has the details.
 
 ## 📫 Get in Touch
 

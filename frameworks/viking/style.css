@@ -37,14 +37,15 @@
 /* === Variables — dark mode first === */
 :root {
   --navy:      #1a1a2e;   /* fixed dark surface (CTA, install pill) */
-  --amber:     #c8773a;
+  --amber:     #c8773a;   /* large text, outlines, and dark surfaces */
 
   --bg:        #0d0d1a;
   --bg-alt:    #111120;
   --heading:   #e8e8f8;
   --body:      #9999bb;
   --muted:     #8888aa;
-  --quiet:     #8080a8;   /* bumped for 4.5:1 on dark bg */
+  --quiet:     #8a8ab2;   /* 4.5:1 or better, including on --tag-bg */
+  --amber-text:#c8773a;   /* small amber text */
   --rule:      #2a2a3e;
   --rule-warm: #2a2a3e;
   --amber-bg:  #1e1208;
@@ -62,7 +63,8 @@
     --heading:   #1a1a2e;
     --body:      #555;
     --muted:     #666;
-    --quiet:     #767676;  /* minimum passing grey for 4.5:1 on white */
+    --quiet:     #666;     /* 4.5:1 or better, including on --tag-bg */
+    --amber-text:#a65a22;  /* the brand amber is only 3.4:1 on white */
     --rule:      #eee;
     --rule-warm: #e2ddd7;
     --amber-bg:  #fdf3ec;
@@ -150,7 +152,7 @@ section.dark {
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
-  color: var(--amber);
+  color: var(--amber-text);
   text-transform: uppercase;
   letter-spacing: 1.5px;
   margin-bottom: 12px;
@@ -160,7 +162,7 @@ section.dark {
 .badge {
   display: inline-block;
   background: var(--amber-bg);
-  color: var(--amber);
+  color: var(--amber-text);
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
@@ -200,7 +202,7 @@ section.dark {
   font-family: var(--font-head);
   font-size: 13px;
   font-weight: 700;
-  color: var(--amber);
+  color: var(--amber-text);
   padding-top: 3px;
 }
 
@@ -250,7 +252,7 @@ section.dark {
 }
 
 .section-footnote a {
-  color: var(--amber);
+  color: var(--amber-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -290,7 +292,7 @@ section.dark {
   margin-top: 10px;
   font-family: var(--font-body);
   font-size: 13px;
-  color: var(--amber);
+  color: var(--amber-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -348,7 +350,7 @@ section.dark {
 }
 
 .nav-cta {
-  color: var(--amber) !important;
+  color: var(--amber-text) !important;
   font-weight: 600;
 }
 
@@ -416,7 +418,7 @@ section.dark {
 }
 
 .hero-brand span {
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .hero-headline {
@@ -452,7 +454,7 @@ section.dark {
 }
 
 .hero-subtext a:hover {
-  color: var(--amber);
+  color: var(--amber-text);
 }
 
 .hero-cta {
@@ -513,8 +515,11 @@ section.dark {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: var(--quiet);
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -12px -9px;     /* 44px target without a taller box */
+  color: #9999bb;         /* the box behind it is dark in both themes */
   padding: 0;
   font-family: var(--font-body);
   font-size: 11px;
@@ -540,25 +545,34 @@ section.dark {
   content: 'Copied!';
   visibility: visible;
   position: absolute;
-  left: 0;
+  left: 50%;
   top: 0;
+  transform: translateX(-50%);
 }
 
-/* Copy button on dark CTA background */
-.copy-btn--dark {
+/* Announced by screen readers. Only a failed copy shows on screen. */
+.copy-status {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.dark .copy-status {
   color: #9999bb;
+  margin: -16px 0 32px;
 }
 
-.copy-btn--dark:hover {
-  color: #9999bb;
-}
-
-.copy-btn--dark.copied {
-  color: #5a9e6f;
+.copy-status:not(.failed) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .learn-link {
-  color: var(--amber);
+  color: var(--amber-text);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
@@ -623,7 +637,7 @@ section.dark {
   font-family: var(--font-head);
   font-size: 13px;
   font-weight: 700;
-  color: var(--amber);
+  color: var(--amber-text);
   padding-top: 2px;
 }
 
@@ -639,7 +653,7 @@ section.dark {
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
-  color: var(--amber);
+  color: var(--amber-text);
   margin-bottom: 8px;
 }
 
@@ -824,7 +838,7 @@ section.dark {
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
-  color: var(--amber);
+  color: var(--amber-text);
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 4px;
