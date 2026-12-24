@@ -59,7 +59,7 @@
       </h2>
       <p class="hero-subtext">
         Viking is a set of design skills for AI intent-first products. Run them in
-        Claude Code or Gemini CLI, or <a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener">take what you need from the repo</a>.
+        Claude Code or Gemini CLI, or <a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener">read them in the repo</a>.
         They walk you from "should this even be AI?" to an engineering handoff, so
         you build the right thing before you build the thing.
       </p>
@@ -70,6 +70,7 @@
             <span class="copy-label" aria-hidden="true">Copy</span>
           </button>
         </div>
+        <p class="copy-status" role="status"></p>
         <a href="#commands" class="learn-link">See the skills ↓</a>
       </div>
     </div>
@@ -113,9 +114,9 @@
   <section id="commands" class="off-white">
     <div class="container">
       <p class="section-label">The skills</p>
-      <h2>Ten commands. Start anywhere.</h2>
+      <h2>Ten commands. The gates come first.</h2>
       <p class="section-intro">
-        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Viking checks for design tools in your environment (Figma, Pencil, Miro) and uses them when they're connected. Otherwise it writes Markdown.
+        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Skip ahead to the UI and Viking takes you back to the gates. Viking checks for design tools in your environment (Figma, Pencil, Miro) and uses them when they're connected. Otherwise it writes Markdown.
       </p>
       <div class="commands-list">
         <div class="command-item">
@@ -250,7 +251,7 @@
       <p class="section-label">The methodology</p>
       <h2>Five steps. In order. Every time.</h2>
       <p class="section-intro">
-        Viking is a sequence, not a toolkit. Each step builds on the last.
+        Viking is a sequence. Each step builds on the last.
         You don't skip to screens until the thinking is done.
       </p>
       <div class="numbered-list">
@@ -469,10 +470,11 @@
       </p>
       <div class="cta-install sketch-box">
         <span class="cta-cmd">npx skills add <span class="nowrap">kartooner/viking-design</span></span>
-        <button class="copy-btn copy-btn--dark" data-copy="npx skills add kartooner/viking-design" aria-label="Copy install command to clipboard">
+        <button class="copy-btn" data-copy="npx skills add kartooner/viking-design" aria-label="Copy install command to clipboard">
           <span class="copy-label" aria-hidden="true">Copy</span>
         </button>
       </div>
+      <p class="copy-status" role="status"></p>
       <div class="cta-links">
         <a href="#methodology">Read the methodology →</a>
         <a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener">View on GitHub →</a>
@@ -487,11 +489,25 @@
 
   <script>
     document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        navigator.clipboard.writeText(btn.dataset.copy).then(() => {
-          btn.classList.add('copied');
-          setTimeout(() => btn.classList.remove('copied'), 2000);
-        });
+      const status = btn.closest('.container').querySelector('.copy-status');
+      btn.addEventListener('click', async () => {
+        let copied = true;
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+        } catch {
+          copied = false;
+          // Select the command so it can be copied by hand.
+          getSelection().selectAllChildren(btn.previousElementSibling);
+        }
+        btn.classList.toggle('copied', copied);
+        status.classList.toggle('failed', !copied);
+        status.textContent = copied
+          ? 'Install command copied.'
+          : "Couldn't copy it. The command is selected, so you can copy it yourself.";
+        if (copied) setTimeout(() => {
+          btn.classList.remove('copied');
+          status.textContent = '';
+        }, 2000);
       });
     });
   </script>
