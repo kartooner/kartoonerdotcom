@@ -1,0 +1,74 @@
+/* What every Plooka! page shares: the page, links, buttons, Boop, the aim line, the footer and the
+   theme switch. Colors come from style/tokens.css (the game's own values), linked just before this.
+   Each page keeps only its own layout in a <style> block. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 1.0625rem/1.6 var(--font); }
+a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 10px 14px; background: var(--ink); color: var(--paper); border-radius: 8px; font-weight: 800; }
+.skip:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.lede { margin: 0; max-width: 44ch; color: var(--ink-soft); text-wrap: balance; }
+
+/* Button: ink fill with a rough edge; the words stay crisp. */
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px;
+  border: 0; border-radius: 12px; background: none; color: var(--paper); font-family: var(--font); font-size: 1.0625rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: 12px; filter: url(#rough); }
+.btn:hover { color: var(--paper); }
+.btn:hover::before { background: var(--accent); }
+
+/* Boop, breathing */
+.boop { overflow: visible; }
+.boop-shadow { fill: var(--ink); opacity: 0.85; }
+.boop-body { transform-origin: 50% 88%; animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-1.5px) scale(1.02, 0.98); } }
+.logo { display: block; height: auto; }
+.logo .ink { fill: var(--ink); }
+
+/* The game's dotted aim line with a ball on it. Just decoration. */
+.guide { margin-top: 8px; }
+.guide svg { display: block; width: 100%; height: clamp(84px, 12vw, 120px); overflow: hidden; }
+.guide-line { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 13; opacity: 0.8; }
+.guide-hits circle { fill: var(--accent); }
+.ball { fill: var(--ball); stroke: var(--edge); stroke-width: 3; }
+
+/* An arrow drawn on by the game's own pen (style/js/pen.js) */
+.pen-mark { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pen-mark .sheet { display: none; }
+.pen-mark .ink { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; opacity: 0.9; }
+.pen-mark .lines { filter: url(#pen-a); animation: pen-boil 0.5s steps(1) 8; }   /* boils for 4 seconds, then holds still */
+.pen-mark .pass { opacity: 0.45; }
+@keyframes pen-boil { 0% { filter: url(#pen-a); } 33% { filter: url(#pen-b); } 66% { filter: url(#pen-c); } }
+
+/* Footer, under a hand-drawn line */
+footer { position: relative; margin-top: 64px; padding-block: 24px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.9375rem; color: var(--ink-soft); }
+.rule { position: absolute; left: 0; top: -5px; width: 100%; height: 10px; overflow: visible; pointer-events: none; }
+.rule path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rule .rule-2 { stroke-width: 1; opacity: 0.35; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer a { color: var(--ink-soft); }
+
+/* The site's light/dark switch (same button and script as the rest of kartooner.com) */
+.theme-toggle { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 8px 14px;
+  background: var(--panel); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; font: 700 0.875rem var(--font); cursor: pointer; }
+.theme-toggle:not([data-initialized]) { visibility: hidden; }
+.theme-toggle:hover { border-color: var(--accent); }
+/* Way back to the rest of the site, across from the theme toggle. It scrolls away with the page */
+.back { position: absolute; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px));
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; box-sizing: border-box;
+  background: var(--panel); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; font: 700 0.875rem var(--font); text-decoration: none; }
+.back:hover { border-color: var(--accent); color: var(--ink); }
+.back svg { width: 1em; height: 1em; }
+.theme-toggle .icon { width: 1em; height: 1em; fill: currentColor; display: block; }
+.theme-toggle-icon { display: flex; }
+.theme-toggle-icon .icon-moon, [data-theme="light"] .theme-toggle-icon .icon-sun { display: none; }
+[data-theme="light"] .theme-toggle-icon .icon-moon { display: block; }
+@media (max-width: 600px) { .theme-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .theme-toggle { padding: 8px; } }
+
+@media (prefers-reduced-motion: reduce) { .boop-body, .pen-mark .lines { animation: none; } html { scroll-behavior: auto; } }

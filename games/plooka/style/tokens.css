@@ -9,6 +9,7 @@
   --accent: #a8381c;     /* the ! in the logo, switches on, focus, new best */
   --hit: #d2492a;        /* a ball's hit flash on the board */
   --ball: #fffdf7;
+  --edge: #2b2622;       /* the ball's outline; near black in dark mode */
   --guide-end: #a59d92;  /* where the dotted aim line fades to */
   --boop: #8fc3e3;       /* Boop's body */
 
@@ -44,12 +45,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #15120f; --panel: #221e1a; --ink: #ede4d3; --ink-soft: #b3a998; --accent: #ff9466;
-    --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c; --glass: #9db6c1;
+    --hit: #ff9466; --ball: #f6efe2; --edge: #0f0c0a; --guide-end: #6f685f; --block-grey: #6e665c; --glass: #9db6c1;
     --paper-fall: #1a1410; --panel-fall: #281e17; --paper-winter: #10141a; --panel-winter: #182029;
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #15120f; --panel: #221e1a; --ink: #ede4d3; --ink-soft: #b3a998; --accent: #ff9466;
-  --hit: #ff9466; --ball: #f6efe2; --guide-end: #6f685f; --block-grey: #6e665c; --glass: #9db6c1;
+  --hit: #ff9466; --ball: #f6efe2; --edge: #0f0c0a; --guide-end: #6f685f; --block-grey: #6e665c; --glass: #9db6c1;
   --paper-fall: #1a1410; --panel-fall: #281e17; --paper-winter: #10141a; --panel-winter: #182029;
+  color-scheme: dark;
 }
