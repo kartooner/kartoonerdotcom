@@ -116,7 +116,7 @@
       <p class="section-label">The skills</p>
       <h2>Ten commands. The gates come first.</h2>
       <p class="section-intro">
-        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Viking checks for design tools in your environment (Figma, Pencil, Miro) and uses them when they're connected. Otherwise it writes Markdown.
+        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Viking works alongside the tools, skills, and plugins you already have. It uses connected tools that fit the job, including ones your own company built, and asks before it writes to them. None are required. Without them, it writes Markdown. Paper, Storybook, and the other tools new in 1.3.0 are still being tested.
       </p>
       <div class="commands-list">
         <div class="command-item">
@@ -131,6 +131,7 @@
           <div>
             <p class="cmd-desc">Run the 5 Gates assessment. Determines whether AI is the right tool before you build anything.</p>
             <p class="cmd-example">e.g. "Should we use AI to auto-categorize incoming support tickets?"</p>
+            <p class="cmd-tools">Reads past findings from a research library like Dovetail if connected.</p>
           </div>
         </div>
         <div class="command-item">
@@ -138,6 +139,7 @@
           <div>
             <p class="cmd-desc">Problem framing. Translate business direction into a design brief, define user hats, and size the opportunity.</p>
             <p class="cmd-example">e.g. "We want to reduce support ticket volume by 30%. Frame the design problem."</p>
+            <p class="cmd-tools">Sizes the problem with Amplitude or PostHog numbers if connected.</p>
           </div>
         </div>
         <div class="command-item">
@@ -145,7 +147,7 @@
           <div>
             <p class="cmd-desc">Logic mapping. Walk through Things, States, and Rules for your product.</p>
             <p class="cmd-example">e.g. "Map the object model for a ticket that can be open, pending, escalated, or resolved."</p>
-            <p class="cmd-tools">Draws the map in Miro or FigJam if connected. Always gives a Markdown map too.</p>
+            <p class="cmd-tools">Offers to draw the map in Miro or FigJam if connected. Always gives a Markdown map too.</p>
           </div>
         </div>
         <div class="command-item">
@@ -153,7 +155,7 @@
           <div>
             <p class="cmd-desc">UI recipes. Build task flows and surfaces from the system map, with the unhappy paths designed first.</p>
             <p class="cmd-example">e.g. "Design the flow for when the AI isn't sure which team a ticket belongs to."</p>
-            <p class="cmd-tools">Uses Pencil or Figma MCP if available.</p>
+            <p class="cmd-tools">Offers to draw the recipes in Paper, Pencil, or Figma if connected. Can look up patterns in Mobbin. The written recipe always comes first.</p>
           </div>
         </div>
         <div class="command-item">
@@ -168,7 +170,7 @@
           <div>
             <p class="cmd-desc">Handoff specs. Component contracts, acceptance criteria, and QA checklists engineering can build from.</p>
             <p class="cmd-example">e.g. "Write the handoff spec for the triage review card."</p>
-            <p class="cmd-tools">Hands off tokens through DESIGN.md. If Figma is connected, offers to sync them to Figma variables and asks first.</p>
+            <p class="cmd-tools">Specs against your real components if Storybook is connected. Hands off tokens through DESIGN.md, and offers to sync them to Figma variables.</p>
           </div>
         </div>
         <div class="command-item">
@@ -183,7 +185,7 @@
           <div>
             <p class="cmd-desc">Run the AI Slop Test. Quality audit for aesthetics and design judgment before you ship.</p>
             <p class="cmd-example">e.g. "Review these screens before we hand off to engineering."</p>
-            <p class="cmd-tools">Runs the slop detector on your CSS and HTML first.</p>
+            <p class="cmd-tools">Runs the slop detector on your CSS and HTML first. Checks the live page with Chrome DevTools or axe if connected, and says so if it can't.</p>
           </div>
         </div>
         <div class="command-item">
@@ -194,7 +196,7 @@
           </div>
         </div>
       </div>
-      <p class="section-footnote">No CLI? Browse the <a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener">agents and skills on GitHub</a> and paste any prompt into Claude, Copilot, or ChatGPT. Prefer to clone? Run <code>npm run setup</code> to copy the skill into <code>~/.claude/skills</code>.</p>
+      <p class="section-footnote">No CLI? Browse the <a href="https://github.com/kartooner/viking-design" target="_blank" rel="noopener">agents and skills on GitHub</a> and paste any prompt into Claude, Copilot, or ChatGPT. Prefer to clone? Run <code>npm run setup</code> to copy the skill into <code>~/.claude/skills</code>. Want a plugin? Point Claude at the repo and say "Make this a plugin." In Gemini, say "Take this repo and make a skill."</p>
     </div>
   </section>
 
