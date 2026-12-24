@@ -444,7 +444,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | --- | --- | --- |
 | `.hand-rule` | A drawn horizontal line, 6px tall, in `--rule-ink`. Add `.is-b` for the second stroke and `.is-flip` to mirror it. Recolor with `--hand-rule-color` | Rarely (see Dividers). Alternate A and B so lines don't repeat |
 | `.sketch-frame` | A 2px pen frame drawn over the element's edge in `--sketch-ink`. On a link or button it turns accent on hover. Override `--sketch-line` to recolor | Cards, image tiles |
-| `.sketch-fill` | A rough tinted fill with a 4px drawn accent edge on the left, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
+| `.sketch-fill` | A rough tinted fill, padded `--space-3` by `--space-4` | Callouts, summaries, asides |
 | `.sketch-chip` | A small rough pill: text color on an accent-tinted fill, drawn accent edge. Accent text on the tint falls under AA, so the text stays `--text-color` | Labels, statuses, counts |
 | `.sketch-button` | A pill with a pen outline, 44px tall. Accent on hover. Add `.is-primary` for a filled accent pill | Every button and button-like link. `.is-primary` only for the one main action on a page, like a form's submit |
 | `.sketch-ticks` | Three short accent pen strokes, 32px: the motion lines that flick out when you boop a drawing in Plooka, drawn still. Put it on an empty `div` with `aria-hidden="true"` | A break between big side-by-side sections where space alone isn't enough. On /projects, and as an opener above the first line of /about |

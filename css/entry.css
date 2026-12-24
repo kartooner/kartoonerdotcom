@@ -550,7 +550,7 @@ blockquote p.source::before {
     max-width: 280px;
 }
 
-/* Rough fill and drawn accent edge (the box itself stays clean for the text) */
+/* Rough fill (the box itself stays clean for the text) */
 .table-of-contents::before {
     content: "";
     position: absolute;
@@ -558,7 +558,6 @@ blockquote p.source::before {
     z-index: -1;
     /* Solid underneath so page text and seasonal decorations don't show through */
     background: linear-gradient(rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.08)), var(--bg-color);
-    border-left: 4px solid var(--accent-color);
     border-radius: inherit;
     filter: url(#sketch-outline);
     pointer-events: none;
