@@ -201,47 +201,63 @@
   <section id="example">
     <div class="container">
       <p class="section-label">Worked example</p>
-      <h2>One ask. Four jobs. Two of them aren't AI.</h2>
+      <h2>One ask. Six jobs. Four of them aren't AI.</h2>
       <p class="section-intro">
-        The ask: "Add AI to our expense tool so people can snap a receipt and be done."
-        The 5 Gates split that into four jobs, and each one landed somewhere different.
+        The ask: "Add AI to our app so it builds recipes from what's on the shopper's list."
+        The 5 Gates split that into six jobs. AI does one, helps with one, and stays out of four.
       </p>
       <div class="numbered-list">
         <div class="numbered-item">
           <span class="item-number">01</span>
           <div>
-            <div class="item-title">Suggest a category</div>
-            <p class="item-desc">Fuzzy, low risk, and easy to fix. Passes every gate. If the model isn't sure, the field stays empty instead of guessing.</p>
+            <div class="item-title">Read the list</div>
+            <p class="item-desc">"Chx thighs" and "that good yogurt" become real products. Passes every gate. If the match is unsure, it asks.</p>
             <span class="item-tag">AI</span>
           </div>
         </div>
         <div class="numbered-item">
           <span class="item-number">02</span>
           <div>
-            <div class="item-title">Read the receipt</div>
-            <p class="item-desc">A good AI job, except the total has to be exact. The model fills it in; the person confirms it, and it's matched against the card charge.</p>
+            <div class="item-title">Build a dinner</div>
+            <p class="item-desc">The model fits one of the kitchen team's tested recipes to the list. The shopper checks the swaps before anything goes in the cart.</p>
             <span class="item-tag">AI with a human check</span>
           </div>
         </div>
         <div class="numbered-item">
           <span class="item-number">03</span>
           <div>
-            <div class="item-title">Check the policy</div>
-            <p class="item-desc">"Over $75 needs an itemized receipt" is a checklist. Fails the Logic gate. A rules engine does it every time, for free.</p>
-            <span class="item-tag">Rules, not AI</span>
+            <div class="item-title">Set cooking temperatures and times</div>
+            <p class="item-desc">There's one right answer, and a wrong one can make someone sick. Copied from the tested recipe.</p>
+            <span class="item-tag">Copied, not AI</span>
           </div>
         </div>
         <div class="numbered-item">
           <span class="item-number">04</span>
           <div>
-            <div class="item-title">Pick the project code</div>
-            <p class="item-desc">The data lives in each manager's spreadsheet. Fails the Context gate. It stays manual until the data moves.</p>
-            <span class="item-tag">Not yet</span>
+            <div class="item-title">Check allergens</div>
+            <p class="item-desc">A checklist with real harm if it's wrong. Rules on product label data do it. If the data is missing, that dinner is held back.</p>
+            <span class="item-tag">Rules, not AI</span>
+          </div>
+        </div>
+        <div class="numbered-item">
+          <span class="item-number">05</span>
+          <div>
+            <div class="item-title">Show price and stock</div>
+            <p class="item-desc">Fails the Precision gate. The product catalog already knows.</p>
+            <span class="item-tag">Lookup, not AI</span>
+          </div>
+        </div>
+        <div class="numbered-item">
+          <span class="item-number">06</span>
+          <div>
+            <div class="item-title">Know what's already at home</div>
+            <p class="item-desc">Nobody's pantry is in the data. Fails the Context gate. One tap on "Have it" beats a guess.</p>
+            <span class="item-tag">Ask the shopper</span>
           </div>
         </div>
       </div>
       <p class="section-footnote">
-        Every deliverable from all seven roles, from the brief to the QA checklist: <a href="https://github.com/kartooner/viking-design/blob/master/examples/expense-receipts.md" target="_blank" rel="noopener">read the full run on GitHub →</a>
+        Every deliverable from all seven roles, from the brief to the QA checklist: <a href="https://github.com/kartooner/viking-design/blob/master/examples/grocery-recipes.md" target="_blank" rel="noopener">read the full run on GitHub →</a>
       </p>
     </div>
   </section>
