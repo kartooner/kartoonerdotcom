@@ -537,12 +537,10 @@ blockquote {
     font-size: var(--text-xl);
     /* Larger for emphasis */
     line-height: var(--leading-relaxed);
-    padding: var(--space-4) var(--space-3);
-    padding-left: var(--space-6);
-    border-left: 4px solid var(--accent-color);
+    padding: var(--space-4) var(--space-6);
     margin: var(--space-6) 0;
     background: rgba(var(--accent-rgb), 0.05);
-    border-radius: 0 8px 8px 0;
+    border-radius: 8px;
     color: var(--text-color);
     transition: background-color 0.3s ease;
 }
@@ -3225,7 +3223,7 @@ button.sketch-frame:hover {
     z-index: 2;
 }
 
-/* A rough tinted fill with a drawn accent edge on the left (callouts, asides) */
+/* A rough tinted fill (callouts, asides) */
 .sketch-fill {
     position: relative;
     isolation: isolate;
@@ -3238,7 +3236,6 @@ button.sketch-frame:hover {
     inset: 0;
     z-index: -1;
     background: rgba(var(--accent-rgb), 0.07);
-    border-left: 4px solid var(--accent-color);
     border-radius: inherit;
     filter: url(#sketch-outline);
     pointer-events: none;
