@@ -286,7 +286,7 @@ function generateTableOfContents(h2Headings) {
                     <span class="toc-mobile-toggle-text">Jump to section</span>
                 </button>
                 <div class="toc-mobile-content" id="toc-mobile-content">
-                    <select id="toc-select" class="toc-select">
+                    <select id="toc-select" class="toc-select" aria-label="Jump to section">
                         <option value="">Choose a section...</option>
                         ${tocOptions}
                     </select>
@@ -982,7 +982,7 @@ function generateJournalHtml(journal) {
     <main class="journal-container animate-fade-in animate-main">
         <header class="page-header journal-intro">
             <h1>Journal</h1>
-            <p>Sometimes I like to write things. Pieces of life, half-thoughts, stories I don't want to lose. If you like them, maybe sign up to the <a href="/journal-feed.xml">${ICONS.rss}RSS feed</a>.</p>
+            <p>Sometimes I like to write things. Pieces of life, half-thoughts, stories I don't want to lose. If you like them, maybe subscribe to the <a href="/journal-feed.xml">${ICONS.rss}RSS feed</a>.</p>
         </header>
 
         <div class="journal-archive">${archiveHtml}

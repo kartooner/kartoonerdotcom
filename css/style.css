@@ -656,6 +656,12 @@ a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.
     backdrop-filter: none;
 }
 
+/* Keyboard focus keeps a clear ring on text links; the tint alone is too faint to see */
+a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
 a:active {
     color: var(--accent-color);
 }
