@@ -220,6 +220,12 @@ footer a { color: var(--soft); }
 .theme-toggle { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px));
   display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 8px 14px;
   background: var(--card); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; font: 700 0.875rem var(--font); cursor: pointer; }
+/* Way back to the rest of the site, across from the theme toggle. It scrolls away with the page */
+.back { position: absolute; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px));
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; box-sizing: border-box;
+  background: var(--card); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; font: 700 0.875rem var(--font); text-decoration: none; }
+.back:hover { border-color: var(--dot); color: var(--ink); }
+.back svg { width: 1em; height: 1em; }
 .theme-toggle:not([data-initialized]) { visibility: hidden; }
 .theme-toggle:hover { border-color: var(--dot); }
 .theme-toggle .icon { width: 1em; height: 1em; fill: currentColor; display: block; }
@@ -240,6 +246,7 @@ footer a { color: var(--soft); }
 </head>
 <body>
 <a class="skip" href="#about">Skip to the details</a>
+<a class="back" href="/games/"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Games</a>
 <!-- partial:theme-toggle (generated from partials/, edit there and run npm run build) -->
 <!-- Icons: Font Awesome Free 6.7.1 (CC BY 4.0) https://fontawesome.com/license/free -->
 <!-- For accessibility: the icon is decoration, so it's hidden; the words say what the button does. -->
