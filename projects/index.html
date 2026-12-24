@@ -115,6 +115,16 @@
             margin: 0 0 var(--space-2);
         }
 
+        /* The latest release: when, then what changed */
+        .project-body .project-update {
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-3);
+        }
+
+        .project-update .sketch-chip {
+            margin-right: var(--space-1);
+        }
+
         /* The council: seven roles in order, joined by a drawn line.
            Desktop: spread across the column, Thor at the right edge;
            each role draws the line to the next one. */
@@ -445,6 +455,8 @@
                 </div>
                 <div class="project-body">
                     <h3 class="project-title"><span class="project-mark" aria-hidden="true"></span>Viking</h3>
+                    <!-- Change this line with every Viking release: date, what changed, version -->
+                    <p class="project-update"><span class="sketch-chip">Updated <time datetime="2026-12-24">Dec 24, 2026</time></span> A new grocery app example and a sharper slop detector. <a href="https://github.com/kartooner/viking-design/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">See what changed in 1.2.2</a></p>
                     <p>When I started doing AI intent-first design, I felt behind. So I made Viking: a council of seven design skills for Claude Code and Gemini CLI.</p>
                     <ol class="council" aria-label="The council, in order">
                             <li><span class="council-name">Odin</span><span class="council-role">Creative director</span></li>
