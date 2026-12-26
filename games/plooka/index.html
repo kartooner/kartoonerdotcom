@@ -152,8 +152,9 @@ body:has(.dig) footer { margin-top: 0; }   /* the dirt runs down to the footer's
 @media (min-width: 760px) { .finds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .finds li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
 .finds svg { width: 52px; height: 52px; overflow: visible; }
-.finds svg [stroke] { stroke: var(--ink); }   /* outlines stay visible on dark dirt */
-.finds svg .ink-fill { fill: var(--ink); }   /* the music notes and the pixel ?, light on dark like the outlines */
+.finds svg [stroke] { stroke: var(--edge); }   /* the drawing inside each block stays dark, like the game's blocks, so it reads on the light fill */
+.finds svg .ink-fill { fill: var(--edge); }   /* the music notes and the pixel ? */
+.finds svg rect[stroke] { stroke: var(--ink); }   /* only the block's outline follows the theme, so it shows on dark dirt */
 .finds li:nth-child(1) svg { transform: rotate(-5deg); }
 .finds li:nth-child(2) svg { transform: rotate(3deg); }
 .finds li:nth-child(3) svg { transform: rotate(-2deg); }

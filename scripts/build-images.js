@@ -83,7 +83,9 @@ async function buildPage(page) {
     for (const match of tags) {
         let tag = match[0];
         const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
-        const file = src && /\.(jpe?g|png)$/i.test(src.split(/[?#]/)[0]) ? resolveSrc(src, page) : null;
+        // .webp files get sizes too (journal images are .webp); only .jpg/.png get a <picture>
+        const file = src && /\.(jpe?g|png|webp)$/i.test(src.split(/[?#]/)[0]) ? resolveSrc(src, page) : null;
+        const isWebp = file && /\.webp$/i.test(file);
 
         html += original.slice(last, match.index);
         last = match.index + tag.length;
@@ -100,8 +102,12 @@ async function buildPage(page) {
             tag = tag.replace(/\s*\/?>$/, ` width="${width}" height="${height}"$&`);
         }
 
-        if (!insideOpenPicture(original, match.index) && fs.existsSync(file.replace(/\.(jpe?g|png)$/i, '.webp'))) {
-            const sizes = (tag.match(/\ssizes="([^"]+)"/) || [])[1] || '100vw';
+        if (!isWebp && !insideOpenPicture(original, match.index) && fs.existsSync(file.replace(/\.(jpe?g|png)$/i, '.webp'))) {
+            // Without a sizes="" on the <img>, assume it shows no wider than its width
+            // attribute or the screen, so a 64px icon doesn't fetch a full-screen file
+            const shownWidth = (tag.match(/\swidth="(\d+)"/) || [])[1];
+            const fallbackSizes = shownWidth ? `(max-width: ${shownWidth}px) 100vw, ${shownWidth}px` : '100vw';
+            const sizes = (tag.match(/\ssizes="([^"]+)"/) || [])[1] || fallbackSizes;
             tag = `<picture><source srcset="${await webpSrcset(src, file)}" type="image/webp" sizes="${sizes}">${tag}</picture>`;
         }
 

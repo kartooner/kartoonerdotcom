@@ -393,8 +393,9 @@ a.entry-pager-link:focus .entry-pager-title {
 }
 
 /* Links */
-/* The underline and tint on hover come from the site-wide link rule */
-.entry-content a {
+/* The underline and tint on hover come from the site-wide link rule; :where() keeps
+   this one lighter than that rule so hover still wins */
+.entry-content :where(a) {
     color: var(--accent-color);
     text-decoration: none;
 }

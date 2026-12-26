@@ -513,7 +513,7 @@
 <a href="/recommended-books/" class="book-card sketch-frame" data-title="Laws of UX"
                     data-description="Psychology-backed principles that help designers create intuitive interfaces.">
                     <div class="book-image">
-                        <picture><source srcset="/assets/images/books/laws-of-ux.webp 333w" type="image/webp" sizes="100vw"><img src="/assets/images/books/laws-of-ux.jpg" alt="Laws of UX book cover by Jon Yablonski"
+                        <picture><source srcset="/assets/images/books/laws-of-ux.webp 333w" type="image/webp" sizes="(max-width: 333px) 100vw, 333px"><img src="/assets/images/books/laws-of-ux.jpg" alt="Laws of UX book cover by Jon Yablonski"
                             loading="lazy" width="333" height="500"></picture>
                     </div>
                     <div class="book-info">
@@ -526,7 +526,7 @@
 <a href="/recommended-books/" class="book-card sketch-frame" data-title="The Design of Everyday Things"
                     data-description="The foundational text that teaches you to see design everywhere.">
                     <div class="book-image">
-                        <picture><source srcset="/assets/images/books/design-everyday-things.webp 322w" type="image/webp" sizes="100vw"><img src="/assets/images/books/design-everyday-things.jpg"
+                        <picture><source srcset="/assets/images/books/design-everyday-things.webp 322w" type="image/webp" sizes="(max-width: 322px) 100vw, 322px"><img src="/assets/images/books/design-everyday-things.jpg"
                             alt="The Design of Everyday Things book cover by Don Norman" loading="lazy" width="322" height="500"></picture>
                     </div>
                     <div class="book-info">
@@ -638,12 +638,12 @@
                                 <td>January. Holds still with reduced motion; skipped with Data Saver on</td>
                             </tr>
                             <tr>
-                                <td><img src="/assets/images/pixel-pumpkin.png" alt="" width="20" height="20" class="sg-pixel"></td>
+                                <td><picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="(max-width: 20px) 100vw, 20px"><img src="/assets/images/pixel-pumpkin.png" alt="" width="20" height="20" class="sg-pixel"></picture></td>
                                 <td><strong>Pumpkin.</strong> Pixel pumpkin in place of the footer icon</td>
                                 <td>Fall (October and November)</td>
                             </tr>
                             <tr>
-                                <td><img src="/assets/images/kartooner-crest-160w.png" alt="" width="40" height="34"></td>
+                                <td><picture><source srcset="/assets/images/kartooner-crest-160w.webp 160w" type="image/webp" sizes="(max-width: 40px) 100vw, 40px"><img src="/assets/images/kartooner-crest-160w.png" alt="" width="40" height="34"></picture></td>
                                 <td><strong>Crest.</strong> The <a href="#logo">logo mark</a>, as the footer icon the rest of the year</td>
                                 <td>Spring, summer and no season</td>
                             </tr>
@@ -658,13 +658,13 @@
                                 <td>Always. Shows fully drawn with reduced motion</td>
                             </tr>
                             <tr>
-                                <td><img src="/assets/images/darkwing-sprite.png" alt="" class="sg-darkwing"></td>
+                                <td><picture><source srcset="/assets/images/darkwing-sprite.webp 500w" type="image/webp" sizes="(max-width: 500px) 100vw, 500px"><img src="/assets/images/darkwing-sprite.png" alt="" class="sg-darkwing" width="500" height="500"></picture></td>
                                 <td><strong>Darkwing Duck.</strong> Peeks up from the bottom edge of /contact (bottom right, or bottom center on phones) for a few seconds, then hides</td>
                                 <td>Every 5 to 15 seconds on /contact. Off with reduced motion</td>
                             </tr>
                             <tr>
                                 <td><kbd>↑ ↑ ↓ ↓ ← → ← → B A</kbd></td>
-                                <td><strong>Konami code.</strong> Switches the whole site to a pixel font (<code>css/pixelify.css</code>, in <code>js/app.min.js</code>). Works on this page too. On a phone, type “konami” in a text field</td>
+                                <td><strong>Konami code.</strong> Switches the whole site to a pixel font (<code>css/pixelify.css</code>, in <code>js/app.js</code>). Works on this page too. On a phone, type “konami” in a text field</td>
                                 <td>Any time</td>
                             </tr>
                             <tr>
@@ -703,7 +703,7 @@
                             <tr><td><code>js/seasonal-loader.js</code></td><td>Season by date or <code>?theme=</code>, lights and greetings</td></tr>
                             <tr><td><code>js/theme-toggle-loader.js</code></td><td>Theme toggle behavior</td></tr>
                             <tr><td><code>js/navigation-loader.js</code></td><td>Nav fallback and the mobile menu</td></tr>
-                            <tr><td><code>js/app.min.js</code></td><td>Shared behavior, including progressive images (opt out with <code>data-no-progressive</code>)</td></tr>
+                            <tr><td><code>js/app.js</code></td><td>Shared behavior, including progressive images (opt out with <code>data-no-progressive</code>)</td></tr>
                             <tr><td><code>scripts/build-partials.js</code></td><td>Bakes partials into pages</td></tr>
                             <tr><td><code>scripts/check-pages.js</code></td><td>Screenshots pages in each theme, season and width, and flags problems</td></tr>
                             <tr><td><code>.claude/skills/</code></td><td>Agent skills for design, new pages, style sync, review and shipping</td></tr>
@@ -721,8 +721,8 @@
         <div class="footer-content">
             <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
             <div class="footer-icon">
-                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
-                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp 160w" type="image/webp" sizes="(max-width: 64px) 100vw, 64px"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="(max-width: 20px) 100vw, 20px"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
             <ul class="footer-links">
@@ -776,7 +776,7 @@
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
     <script src="/js/signature.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
     <script>
         (function () {
             var html = document.documentElement;

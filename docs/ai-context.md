@@ -251,13 +251,13 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 | Folder or file | What it holds |
 | --- | --- |
 | `css/` | Site CSS: `style.css` (tokens, base, kit), `seasonal-themes.css`, `entry.css`, and extra font faces (`pixelify.css`, `figtree.css`) |
-| `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, the signature drawing on /about, `app.min.js`, Letterboxd and Medium widgets, journal tag filter. `js/vendor/` holds three.js (MIT) for the New Year disco ball |
+| `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, the signature drawing on /about, `app.js` (theme fallback, image fade-ins, the Konami code), Letterboxd and Medium widgets, journal tag filter. `js/vendor/` holds three.js (MIT) for the New Year disco ball |
 | `partials/` | Nav, theme toggle, footer and `analytics.html` (GoatCounter). Baked into pages by `npm run build:partials`; GoatCounter goes into every public page, not hidden or unlisted ones |
 | `stories/` | Journal entries as text files (format in `stories/README.md`) |
 | `data/` | JSON the pages read: journal index, home page links, Letterboxd and Medium caches with fallbacks |
 | `assets/` | `fonts/`, `images/` (responsive sizes made by `npm run build:images`), `share/` link-preview images |
 | `style/` | Style guide, design system, tokens |
-| `scripts/` | Build and check scripts (journal, partials, images, tokens, AI context, page checks). `scripts/entry/` and `scripts/journal/` are old copies, not used |
+| `scripts/` | Build and check scripts (journal, partials, images, tokens, AI context, page checks). |
 | `tests/` | Playwright tests (`npm test`) |
 | `docs/` | Project readme, working rules, image notes, the one-file AI context. Also `erik-manual.html`, Erik's operating manual for his team: site paper, ink and pen with the theme toggle, no nav or footer, `noindex`. Linked from "How I work" on the home page |
 | `.claude/skills/`, `.gemini/commands/` | AI skills (see `AGENTS.md`) |
@@ -596,7 +596,7 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
 | Arcade Erik | The kid at the arcade cabinet, closing the bio on /about (`.erik-arcade`), standing on a `.sketch-shadow` | Always |
 | Signature | Erik's signature, traced from pen on paper, signs off the bio on /about and the note on the Plooka feedback page. It draws itself in the order Erik signs (the L of the E, its middle, its top, then R, I, K and the dot) once when it scrolls into view, and again on hover or tap. Strokes and timing live in its `#sig-ink` mask; `js/signature.js` runs it | Always. Shows fully drawn with reduced motion |
 | Darkwing Duck | Peeks up from the bottom edge of /contact (bottom right, or bottom center on phones) for a few seconds, then hides | Every 5 to 15 seconds on /contact. Off with reduced motion |
-| Konami code | Switches the whole site to a pixel font (`css/pixelify.css`, in `js/app.min.js`). On a phone, type "konami" in a text field | Any time |
+| Konami code | Switches the whole site to a pixel font (`css/pixelify.css`, in `js/app.js`). On a phone, type "konami" in a text field | Any time |
 | Seasonal greeting | The home page's "Hei Der" becomes "God Jul!" at Christmas and "Boo!" around Halloween | December, and October 20 to 31 |
 
 ## Building a new page
@@ -661,7 +661,7 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
     <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -681,7 +681,7 @@ The placeholder divs work as they are (the loader scripts fetch the partials), a
 | `js/seasonal-loader.js` | Picks the season by date or `?theme=`, adds lights and greetings |
 | `js/theme-toggle-loader.js` | Theme toggle behavior (saves `localStorage.theme`) |
 | `js/navigation-loader.js` | Nav fallback loader and the mobile menu |
-| `js/app.min.js` | Shared behavior, including progressive image loading (opt out with `data-no-progressive`) |
+| `js/app.js` | Shared behavior, including progressive image loading (opt out with `data-no-progressive`) |
 | `scripts/build-partials.js` | Bakes partials into pages |
 | `scripts/build-style-tokens.js` | Generates `style/tokens.json` and the token tables here |
 | `scripts/check-pages.js` | Screenshots pages in each theme, season and width, and flags overflow and errors |

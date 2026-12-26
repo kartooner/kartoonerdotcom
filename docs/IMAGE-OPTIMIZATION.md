@@ -40,7 +40,7 @@ Two base rules in `css/style.css` keep this from changing any layout:
 - The first image in a journal entry loads eagerly with `fetchpriority="high"` (set in the entry template in `scripts/journal-cms.js`), since it's usually the largest thing on screen
 - Everything else is `loading="lazy"`
 
-## Progressive loading (`js/app.min.js`)
+## Progressive loading (`js/app.js`)
 
 `EnhancedProgressiveImageLoader` shows a skeleton shimmer while each image loads, then fades it in. It doesn't fetch anything itself (WebP comes from the `<picture>` markup), so each image downloads once. If a WebP is ever missing, it drops the `<source>` and falls back to the original. Hovering an image served as WebP shows a small "WebP" badge.
 

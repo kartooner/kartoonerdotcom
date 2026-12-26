@@ -642,8 +642,10 @@ a[target="_blank"]:after {
     vertical-align: middle;
 }
 
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):hover,
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus {
+/* Plain text links. :where() keeps this rule low in specificity, so any component
+   link style (nav, tags, buttons) wins without needing !important */
+a:not(:where(.social-icon, .webring-links a, .nav-links a, .view-all, .recent-post-item, .footer-links a, .tag, .sketch-frame, .sketch-button, .review-link)):hover,
+a:not(:where(.social-icon, .webring-links a, .nav-links a, .view-all, .recent-post-item, .footer-links a, .tag, .sketch-frame, .sketch-button, .review-link)):focus {
     color: var(--accent-color);
     text-decoration: underline;
     background: rgba(var(--accent-rgb), 0.1);
@@ -658,7 +660,7 @@ a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.
 }
 
 /* Keyboard focus keeps a clear ring on text links; the tint alone is too faint to see */
-a:not(.social-icon):not(.webring-links a):not(.nav-links a):not(.view-all):not(.recent-post-item):not(.footer-links a):not(.tag):not(.sketch-frame):not(.sketch-button):not(.review-link):focus-visible {
+a:not(:where(.social-icon, .webring-links a, .nav-links a, .view-all, .recent-post-item, .footer-links a, .tag, .sketch-frame, .sketch-button, .review-link)):focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 2px;
 }
@@ -843,8 +845,8 @@ body:has(.doodle-lines) .persistent-nav::after,
     margin: 0;
     font-size: var(--text-lg);
     font-weight: 500;
-    text-decoration: none !important;
-    color: var(--text-color) !important;
+    text-decoration: none;
+    color: var(--text-color);
     position: relative;
     padding: var(--space-xs) var(--space-sm);
     border-radius: 4px;
@@ -853,19 +855,19 @@ body:has(.doodle-lines) .persistent-nav::after,
     justify-content: center;
     min-height: 44px;
     -webkit-tap-highlight-color: transparent;
-    outline: none !important;
+    outline: none;
     background: transparent;
-    transition: none !important;
+    transition: none;
 }
 
 .nav-links a:hover,
 .nav-links a:focus,
 .nav-links a:active {
-    color: var(--accent-color) !important;
+    color: var(--accent-color);
 }
 
 .nav-links a:focus-visible {
-    outline: 3px solid var(--accent-color) !important;
+    outline: 3px solid var(--accent-color);
     outline-offset: 3px;
 }
 
@@ -874,7 +876,7 @@ body:has(.doodle-lines) .persistent-nav::after,
 .nav-links a.current:visited,
 .nav-links a.current:hover,
 .nav-links a.current:active {
-    color: var(--accent-color) !important;
+    color: var(--accent-color);
     font-weight: 600;
     position: relative;
 }
