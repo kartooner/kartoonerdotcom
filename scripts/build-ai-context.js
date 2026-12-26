@@ -30,7 +30,8 @@ const SOURCES = [
     '.claude/skills/kartooner-new-page/SKILL.md',
     '.claude/skills/kartooner-style-sync/SKILL.md',
     '.claude/skills/kartooner-design-review/SKILL.md',
-    '.claude/skills/kartooner-ship/SKILL.md'
+    '.claude/skills/kartooner-ship/SKILL.md',
+    '.claude/skills/erik-voice/SKILL.md'
 ];
 
 function build() {

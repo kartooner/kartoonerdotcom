@@ -12,7 +12,7 @@ Read [`SITEMAP.md`](SITEMAP.md) for the sitemap, navigation and folder map. Shor
 
 Read [`style/design-system.md`](style/design-system.md). It has the principles, tokens, hand-drawn kit, components and a page skeleton. Exact token values are in [`style/tokens.json`](style/tokens.json). The visual version is at `/style` (private, not linked).
 
-- Write copy in the site's voice ("Voice and tone" in the design system): start with why, don't over-explain, plain first person, sentence case.
+- Write copy in the site's voice ("Voice and tone" in the design system, and the `erik-voice` skill): start with why, don't over-explain, plain first person, sentence case.
 - Use tokens (`var(--accent-color)`, `var(--space-3)`, ...), never hard-coded colors or sizes.
 - Reuse the hand-drawn kit (`.hand-rule`, `.sketch-frame`, `.sketch-fill`, `.sketch-chip`) before writing new decoration.
 - Everything must work in dark, light and each season (`?theme=christmas` etc.) and at 390px wide.
@@ -26,7 +26,7 @@ The same rules reach every tool:
 | Tool | What it reads |
 | --- | --- |
 | Claude Code | `CLAUDE.md` (imports `HOW-IT-WORKS.md`, this file and `docs/CLAUDE.md`) and the skills in `.claude/skills/` |
-| Gemini CLI | `GEMINI.md` (imports `HOW-IT-WORKS.md`, this file and `docs/CLAUDE.md`). The skills are Gemini commands in `.gemini/commands/`: `/kartooner-design`, `/kartooner-new-page`, `/kartooner-style-sync`, `/kartooner-design-review`, `/kartooner-ship` |
+| Gemini CLI | `GEMINI.md` (imports `HOW-IT-WORKS.md`, this file and `docs/CLAUDE.md`). The skills are Gemini commands in `.gemini/commands/`: `/kartooner-design`, `/kartooner-new-page`, `/kartooner-style-sync`, `/kartooner-design-review`, `/kartooner-ship`, `/erik-voice` |
 | Codex, Cursor, Copilot and other agents | This file. Point them at a skill file by path when the task matches |
 | Local models and chat UIs | [`docs/ai-context.md`](docs/ai-context.md): the overview, this file, the sitemap, the design system and every skill in one file, overview first. Attach or paste it, plus [`style/tokens.json`](style/tokens.json) for exact values. About 10k tokens; with a small window, the first sections (overview and rules) carry the essentials |
 
@@ -43,6 +43,7 @@ Claude Code loads these from [`.claude/skills/`](.claude/skills/) in this repo. 
 | [`kartooner-style-sync`](.claude/skills/kartooner-style-sync/SKILL.md) | Keep `/style` and the design system in step with the CSS |
 | [`kartooner-design-review`](.claude/skills/kartooner-design-review/SKILL.md) | Review a page or change against the design system |
 | [`kartooner-ship`](.claude/skills/kartooner-ship/SKILL.md) | Commit, open a PR, merge and confirm the deploy |
+| [`erik-voice`](.claude/skills/erik-voice/SKILL.md) | Write anything in Erik's voice: docs, pages, journal entries, game text. Its source is the private `kartooner/erik-voice` repo; copy changes from there |
 
 ## Build
 
