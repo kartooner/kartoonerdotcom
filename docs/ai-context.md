@@ -280,6 +280,7 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 - Blog stories are located in `/stories/` directory (not `/scripts/stories/`).
 - Local server should handle clean URLs so you can navigate to /journal, /voice-acting, /contact, etc. without needing the .html extension.
 - Remember to always use port 8000 for the local server. Not 3000, etc.
+- **Design and words go together.** Pair the `viking-ux-design` skill (UX, accessibility, consistency) with the content skills from github.com/artemnovitckii/content-skills: `dumbify` (simpler words, about a 7th-grade level), `anti-ai-writing` (specific, no filler, no em dashes) and, where they fit, `storytelling` and `viral-hooks`. The goal is to clarify without dumbing down: conversational, grounded, plain words, full sentences with varied length, never clipped fragments. If those skills aren't installed in a session, apply the same rules anyway.
 
 ---
 
