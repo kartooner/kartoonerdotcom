@@ -230,6 +230,8 @@ picture {
     /* Letterboxd green, for the drawn movie stars. Darker on light paper to keep 3:1 */
     --letterboxd-green: #00e054;
     --heading-color: #f0f2ff;
+    /* Form errors. Light on dark paper to keep 4.5:1 */
+    --error-color: #ff8a80;
     --experience-text-color: #c4d0e0;
     --light-gray: #d1d5db;
 
@@ -257,6 +259,7 @@ picture {
     --skills-color: #2d3748;
     --letterboxd-green: #008f36;
     --heading-color: #1a202c;
+    --error-color: #b71c1c;
     --experience-text-color: #4a5568;
     --light-gray: #374151;
 
@@ -814,6 +817,11 @@ body:has(.doodle-lines) .persistent-nav::after,
 }
 
 /* Doodle line animations (slowed down on tablet/mobile below) */
+/* For themes: the default strokes follow the theme's colors */
+.doodle-lines .line-1 { stroke: var(--accent-color); opacity: 0.7; }
+.doodle-lines .line-2 { stroke: var(--secondary-color); opacity: 0.6; }
+.doodle-lines .line-3 { stroke: var(--accent-color); opacity: 0.4; }
+
 .line-1 {
     animation: vertical-float-1 8s ease-in-out infinite;
 }
@@ -3290,6 +3298,11 @@ button.sketch-frame:hover {
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
     color: var(--text-color);
+}
+
+/* Hidden between updates: add the hidden attribute (display: flex would override it) */
+.sketch-ps[hidden] {
+    display: none;
 }
 
 .sketch-ps-icon {
