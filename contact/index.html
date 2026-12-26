@@ -80,21 +80,29 @@
         .form-group textarea {
             width: 100%;
             padding: var(--space-2);
-            border: 1px solid var(--tertiary-color);
+            border: 1px solid var(--secondary-color);
             border-radius: 4px;
             font-family: var(--font-main);
             font-size: 1rem;
-            background: #ffffff;
-            color: #333333;
+            background: var(--bg-color);
+            color: var(--text-color);
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
             box-sizing: border-box;
         }
 
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
+        /* For accessibility: the same focus ring as every link and button */
+        .form-group input:focus-visible,
+        .form-group textarea:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 2px;
             border-color: var(--accent-color);
-            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+        }
+
+        /* For accessibility: the browser's gray hint is too faint on dark paper */
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--secondary-color);
+            opacity: 1;
         }
 
         .form-group textarea {
@@ -136,7 +144,7 @@
 
         .error-message {
             display: block;
-            color: #d32f2f;
+            color: var(--error-color);
             font-size: 0.875rem;
             margin-top: 0.25rem;
             min-height: 1.2em;
@@ -144,22 +152,21 @@
 
         .form-group input.error,
         .form-group textarea.error {
-            border-color: #d32f2f;
-            background-color: rgba(211, 47, 47, 0.05);
+            border-color: var(--error-color);
+            border-width: 2px;
         }
 
         .error-message-box {
             text-align: center;
             padding: 2rem;
-            background: rgba(211, 47, 47, 0.1);
             border-radius: 8px;
-            border: 1px solid rgba(211, 47, 47, 0.3);
+            border: 2px solid var(--error-color);
             margin: 2rem 0;
         }
 
         .error-message-box h2 {
             font-family: var(--font-secondary);
-            color: #d32f2f;
+            color: var(--error-color);
             margin-bottom: 1rem;
             font-size: 2rem;
         }
