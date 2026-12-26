@@ -12,9 +12,9 @@ So I made a [Projects](/projects) page. It's one place for everything I build on
 
 When I started doing AI intent-first design, I felt at a loss, like I was already behind. Everyone seemed to be talking about agents. I wanted something more grounded: a way to think through the work before jumping to screens.
 
-[Viking](/frameworks/viking/) is what came out of that. It's a set of design skills for Claude Code and Gemini CLI. Less about agents, more about skills.
+[Viking](/frameworks/viking/) is what came out of that. It's a set of design skills for Claude Code and Gemini CLI. It's less about agents and more about skills.
 
-It's set up like a Viking council. Seven roles, from creative director to researcher to systems architect, each own a step in the process and hand off to the next. Chained together, they take you from inception to strategy to build: from "should this even be AI?" all the way to an engineering handoff.
+It's set up like a Viking council, where seven roles, from creative director to researcher to systems architect, each own a step in the process and hand off to the next. Chained together, they take you from inception to strategy to build: from "should this even be AI?" all the way to an engineering handoff.
 
 I made it to help other designers, design leaders and product people feel more comfortable with this kind of work.
 
