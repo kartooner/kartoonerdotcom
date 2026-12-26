@@ -114,9 +114,9 @@
   <section id="commands" class="off-white">
     <div class="container">
       <p class="section-label">The skills</p>
-      <h2>Ten commands. The gates come first.</h2>
+      <h2>Ten commands, and the gates come first.</h2>
       <p class="section-intro">
-        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Viking works alongside the tools, skills, and plugins you already have. It uses connected tools that fit the job, including ones your own company built, and asks before it writes to them. None are required. Without them, it writes Markdown. Paper, Storybook, and the other tools new in 1.3.0 are still being tested.
+        Once installed, type these as slash commands at the AI prompt in Claude Code CLI or Gemini CLI. Viking works alongside the tools, skills, and plugins you already have. It uses connected tools that fit the job, including ones your own company built, and asks before it writes to them. None are required, and without them it writes Markdown. Paper, Storybook, and the other tools new in 1.3.0 are still being tested.
       </p>
       <div class="commands-list">
         <div class="command-item">
@@ -129,7 +129,7 @@
         <div class="command-item">
           <code class="cmd-name sketch-box">/viking-design gate</code>
           <div>
-            <p class="cmd-desc">Run the 5 Gates assessment. Determines whether AI is the right tool before you build anything.</p>
+            <p class="cmd-desc">Run the 5 Gates assessment to find out whether AI is the right tool before you build anything.</p>
             <p class="cmd-example">e.g. "Should we use AI to auto-categorize incoming support tickets?"</p>
             <p class="cmd-tools">Reads past findings from a research library like Dovetail if connected.</p>
           </div>
@@ -168,7 +168,7 @@
         <div class="command-item">
           <code class="cmd-name sketch-box">/viking-design craft</code>
           <div>
-            <p class="cmd-desc">Handoff specs. Component contracts, acceptance criteria, and QA checklists engineering can build from.</p>
+            <p class="cmd-desc">Handoff specs: component contracts, acceptance criteria, and QA checklists engineering can build from.</p>
             <p class="cmd-example">e.g. "Write the handoff spec for the triage review card."</p>
             <p class="cmd-tools">Specs against your real components if Storybook is connected. Hands off tokens through DESIGN.md, and offers to sync them to Figma variables.</p>
           </div>
@@ -176,14 +176,14 @@
         <div class="command-item">
           <code class="cmd-name sketch-box">/viking-design chain</code>
           <div>
-            <p class="cmd-desc">Activate the full Council chain. Runs all seven roles in sequence from strategy to handoff.</p>
+            <p class="cmd-desc">Activate the full Council chain, which runs all seven roles in order, from strategy to handoff.</p>
             <p class="cmd-example">e.g. "Run the full design process for our AI inbox triage feature."</p>
           </div>
         </div>
         <div class="command-item">
           <code class="cmd-name sketch-box">/viking-design audit</code>
           <div>
-            <p class="cmd-desc">Run the AI Slop Test. Quality audit for aesthetics and design judgment before you ship.</p>
+            <p class="cmd-desc">Run the AI Slop Test, a quality audit of aesthetics and design judgment before you ship.</p>
             <p class="cmd-example">e.g. "Review these screens before we hand off to engineering."</p>
             <p class="cmd-tools">Runs the slop detector on your CSS and HTML first. Checks the live page with Chrome DevTools or axe if connected, and says so if it can't.</p>
           </div>
@@ -203,7 +203,7 @@
   <section id="example">
     <div class="container">
       <p class="section-label">Worked example</p>
-      <h2>One ask. Six jobs. Four of them aren't AI.</h2>
+      <h2>One ask turns into six jobs, and four of them aren't AI.</h2>
       <p class="section-intro">
         The ask: "Add AI to our app so it builds recipes from what's on the shopper's list."
         The 5 Gates split that into six jobs. AI does one, helps with one, and stays out of four.
@@ -213,7 +213,7 @@
           <span class="item-number">01</span>
           <div>
             <div class="item-title">Read the list</div>
-            <p class="item-desc">"Chx thighs" and "that good yogurt" become real products. Passes every gate. If the match is unsure, it asks.</p>
+            <p class="item-desc">"Chx thighs" and "that good yogurt" become real products. This passes every gate, and if the match is unsure, it asks.</p>
             <span class="item-tag">AI</span>
           </div>
         </div>
@@ -229,7 +229,7 @@
           <span class="item-number">03</span>
           <div>
             <div class="item-title">Set cooking temperatures and times</div>
-            <p class="item-desc">There's one right answer, and a wrong one can make someone sick. Copied from the tested recipe.</p>
+            <p class="item-desc">There's one right answer, and a wrong one can make someone sick, so these are copied from the tested recipe.</p>
             <span class="item-tag">Copied, not AI</span>
           </div>
         </div>
@@ -237,7 +237,7 @@
           <span class="item-number">04</span>
           <div>
             <div class="item-title">Check allergens</div>
-            <p class="item-desc">A checklist with real harm if it's wrong. Rules on product label data do it. If the data is missing, that dinner is held back.</p>
+            <p class="item-desc">It's a checklist with real harm if it's wrong, so rules on product label data handle it. If the data is missing, that dinner is held back.</p>
             <span class="item-tag">Rules, not AI</span>
           </div>
         </div>
@@ -245,7 +245,7 @@
           <span class="item-number">05</span>
           <div>
             <div class="item-title">Show price and stock</div>
-            <p class="item-desc">Fails the Precision gate. The product catalog already knows.</p>
+            <p class="item-desc">This fails the Precision gate, because the product catalog already knows.</p>
             <span class="item-tag">Lookup, not AI</span>
           </div>
         </div>
@@ -253,7 +253,7 @@
           <span class="item-number">06</span>
           <div>
             <div class="item-title">Know what's already at home</div>
-            <p class="item-desc">Nobody's pantry is in the data. Fails the Context gate. One tap on "Have it" beats a guess.</p>
+            <p class="item-desc">Nobody's pantry is in the data, so this fails the Context gate. One tap on "Have it" beats a guess.</p>
             <span class="item-tag">Ask the shopper</span>
           </div>
         </div>
@@ -267,9 +267,9 @@
   <section id="methodology" class="off-white">
     <div class="container">
       <p class="section-label">The methodology</p>
-      <h2>Five steps. In order. Every time.</h2>
+      <h2>Five steps, in order, every time.</h2>
       <p class="section-intro">
-        Viking is a sequence. Each step builds on the last.
+        Viking is a sequence, and each step builds on the last.
         You don't skip to screens until the thinking is done.
       </p>
       <div class="numbered-list">
@@ -302,7 +302,7 @@
           <span class="item-number">04</span>
           <div>
             <div class="item-title">Generative UI Recipes</div>
-            <p class="item-desc">Think procedural generation in video games. You define the rules and the system assembles the right UI for the moment. No fixed screens. Just surfaces that fit the context they appear in.</p>
+            <p class="item-desc">Think of procedural generation in video games: you define the rules, and the system assembles the right UI for the moment. There are no fixed screens, just surfaces that fit the context they appear in.</p>
             <span class="item-tag">Interface design</span>
           </div>
         </div>
@@ -310,7 +310,7 @@
           <span class="item-number">05</span>
           <div>
             <div class="item-title">The AI Slop Test</div>
-            <p class="item-desc">A quality audit to catch generic, AI-generated aesthetics before they ship. Clean typography and real design judgment. Not pattern soup.</p>
+            <p class="item-desc">A quality audit that catches generic, AI-generated looks before they ship, so you end up with clean typography and real design judgment instead of pattern soup.</p>
             <span class="item-tag">Quality audit</span>
           </div>
         </div>
@@ -318,7 +318,7 @@
 
       <div class="principles">
         <p class="section-label">Principles</p>
-        <h3 class="principles-heading">Three rules under every step.</h3>
+        <h3 class="principles-heading">Three rules sit under every step.</h3>
         <div class="principles-grid">
           <div class="principle">
             <div class="item-title">Glassbox</div>
@@ -341,7 +341,7 @@
   <section id="council">
     <div class="container">
       <p class="section-label">The High Council</p>
-      <h2>Seven roles. One sequence.</h2>
+      <h2>Seven roles in one sequence.</h2>
       <p class="section-intro">
         Each council member owns a step in the process. Work flows in one
         direction and nothing ships until every role has signed off.
@@ -352,7 +352,7 @@
           <div>
             <div class="member-name">Odin</div>
             <div class="member-role">Creative Director</div>
-            <p class="item-desc">Sets the creative mandate and business goals. Signs off on the 5 Gates that Mimir runs, and owns the final quality audit. The strategic lead and aesthetic guardian.</p>
+            <p class="item-desc">Sets the creative mandate and business goals. Signs off on the 5 Gates that Mimir runs, and owns the final quality audit as the strategic lead and aesthetic guardian.</p>
           </div>
         </div>
         <div class="council-member">
@@ -392,7 +392,7 @@
           <div>
             <div class="member-name">Bragi</div>
             <div class="member-role">Content Designer</div>
-            <p class="item-desc">Writes the UX copy. Warm, direct, and clear. Uses the Sandwich Pattern to frame AI actions in human terms.</p>
+            <p class="item-desc">Writes UX copy that's warm, direct and clear, using the Sandwich Pattern to frame AI actions in human terms.</p>
           </div>
         </div>
         <div class="council-member council-member--full">
@@ -412,8 +412,7 @@
       <p class="section-label">Intellectual foundation</p>
       <h2>Built on the right shoulders.</h2>
       <p class="section-intro">
-        Every agent in the High Council draws from a shared canon of UX, design, and product
-        thinking. Not as decoration, but as working constraints that shape what gets built and why.
+        Every agent in the High Council draws from a shared canon of UX, design, and product thinking, not as decoration but as working constraints that shape what gets built and why.
       </p>
       <div class="canon-grid">
         <div class="canon-item">
@@ -424,7 +423,7 @@
         <div class="canon-item">
           <div class="canon-author">Jesse James Garrett</div>
           <div class="canon-title">The Elements of User Experience</div>
-          <p class="canon-desc">The five-plane model (Strategy, Scope, Structure, Skeleton, Surface) that governs the council's work sequence. No surface before structure.</p>
+          <p class="canon-desc">The five-plane model (Strategy, Scope, Structure, Skeleton, Surface) that governs the council's work sequence: no surface before structure.</p>
         </div>
         <div class="canon-item">
           <div class="canon-author">Steve Krug</div>
@@ -434,12 +433,12 @@
         <div class="canon-item">
           <div class="canon-author">Jon Yablonski</div>
           <div class="canon-title">Laws of UX</div>
-          <p class="canon-desc">Fitts, Hick, Miller, Peak-End, Zeigarnik, Doherty. Psychological laws applied as hard design constraints, not loose guidelines.</p>
+          <p class="canon-desc">Fitts, Hick, Miller, Peak-End, Zeigarnik and Doherty: psychological laws applied as hard design constraints, not loose guidelines.</p>
         </div>
         <div class="canon-item">
           <div class="canon-author">Laura Klein</div>
           <div class="canon-title">Build Better Products</div>
-          <p class="canon-desc">Hypothesis-driven design and lean UX research. Define success before you design. Segment ruthlessly. Ship the smallest thing that generates real signal.</p>
+          <p class="canon-desc">Hypothesis-driven design and lean UX research: define success before you design, segment ruthlessly, and ship the smallest thing that generates real signal.</p>
         </div>
         <div class="canon-item">
           <div class="canon-author">Tom Greever</div>
@@ -449,7 +448,7 @@
         <div class="canon-item">
           <div class="canon-author">Jakob Nielsen</div>
           <div class="canon-title">10 Usability Heuristics</div>
-          <p class="canon-desc">The baseline quality review at every milestone. Visibility of status and user control are blockers on AI features. No exceptions.</p>
+          <p class="canon-desc">The baseline quality review at every milestone. Visibility of status and user control are blockers on AI features, with no exceptions.</p>
         </div>
         <div class="canon-item">
           <div class="canon-author">Greg Storey</div>
@@ -481,7 +480,7 @@
 
   <section id="install" class="dark">
     <div class="container">
-      <h2 class="cta-heading">Start with thinking. Ship with confidence.</h2>
+      <h2 class="cta-heading">Start with thinking, and ship with confidence.</h2>
       <p class="cta-subtext">
         Add Viking to Claude Code or Gemini CLI. The skills work alongside any
         others you use, with any team and any stack.
