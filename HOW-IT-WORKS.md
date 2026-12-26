@@ -48,7 +48,7 @@ Every tool gets the same rules from the same files:
 | Codex, Cursor, Copilot and others | `AGENTS.md` |
 | Local models and chat UIs | `docs/ai-context.md`: everything in one file to attach or paste, plus `style/tokens.json` |
 
-The five skills: **design** (any UI change), **new page**, **style sync** (keep the guide matching the CSS), **design review** and **ship** (PR, merge, check the deploy). Rules and the docs map: [`AGENTS.md`](AGENTS.md).
+The six skills: **design** (any UI change), **new page**, **style sync** (keep the guide matching the CSS), **design review**, **ship** (PR, merge, check the deploy) and **Erik's voice** (how anything written should sound). Rules and the docs map: [`AGENTS.md`](AGENTS.md).
 
 ## Checks
 

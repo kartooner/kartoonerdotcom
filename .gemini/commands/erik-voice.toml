@@ -1,0 +1,9 @@
+# Mirrors .claude/skills/erik-voice/SKILL.md so Gemini CLI runs the same steps as Claude Code.
+description = "Write anything in Erik's voice: docs, pages, journal, game text"
+prompt = """
+Follow these instructions exactly. They are the repo's shared skill for this task.
+
+@{.claude/skills/erik-voice/SKILL.md}
+
+Task: {{args}}
+"""
