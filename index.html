@@ -81,12 +81,12 @@
             --font-main: "Manrope", sans-serif;
             --font-secondary: "Cartridge Rough", sans-serif;
             --font-display: "Cartridge Regular", sans-serif;
-            --text-base: 1rem;
-            --text-lg: 1.2rem;
-            --text-2xl: 1.728rem;
-            --text-7xl: 4.3rem;
+            --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+            --text-lg: clamp(1.125rem, 1.05rem + 0.37vw, 1.35rem);
+            --text-2xl: clamp(1.563rem, 1.4rem + 0.82vw, 1.953rem);
+            --text-7xl: clamp(4.209rem, 3.25rem + 4.8vw, 5.516rem);
             --space-xs: 0.5rem;
-            --space-sm: 0.75rem;
+            --space-sm: 1rem;
             --space-base: 1rem;
             --space-lg: 1.5rem;
             --space-xl: 2rem;
@@ -343,8 +343,8 @@
         <div class="footer-content">
             <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
             <div class="footer-icon">
-                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
-                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp 160w" type="image/webp" sizes="(max-width: 64px) 100vw, 64px"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="(max-width: 20px) 100vw, 20px"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
             <ul class="footer-links">
@@ -405,7 +405,7 @@
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
 
     <!-- Made it to the end? Curious how this site looked 10 to 15 years ago?
          https://web.archive.org/web/*/kartooner.com -->

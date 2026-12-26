@@ -81,7 +81,7 @@ All JS in `/js/` is vanilla. Files are loaded individually per page as needed:
 - `js/journal-latest.js` — pulls recent entries for the homepage from `data/journal-entries.json`
 - `js/medium.js` / `js/letterboxd.js` — external content widgets, read build-time caches in `data/` (`npm run fetch-medium`, `npm run fetch-movies`)
 - `js/tag-filter.js` — client-side journal tag filtering
-- `js/app.min.js` — readable (not actually minified) site script: theme fallback, progressive image loader, Konami easter egg. Edit it directly
+- `js/app.js` — readable (not actually minified) site script: theme fallback, progressive image loader, Konami easter egg. Edit it directly
 
 ### AI Advisor (`/aiadvisor/`)
 

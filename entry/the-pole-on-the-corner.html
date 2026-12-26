@@ -199,8 +199,8 @@
         <div class="footer-content">
             <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
             <div class="footer-icon">
-                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
-                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp 160w" type="image/webp" sizes="(max-width: 64px) 100vw, 64px"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="(max-width: 20px) 100vw, 20px"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
             <ul class="footer-links">
@@ -254,45 +254,14 @@
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
     <script>
-        // Table of Contents toggle (desktop)
-        const tocToggle = document.querySelector('.toc-toggle');
+        // On a phone the jump list sits above the text, so close it after a jump
         const toc = document.getElementById('toc');
-        if (tocToggle && toc) {
-            tocToggle.addEventListener('click', function() {
-                const isCollapsed = toc.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents mobile toggle
-        const tocMobileToggle = document.querySelector('.toc-mobile-toggle');
-        const tocMobile = document.querySelector('.toc-mobile');
-        if (tocMobileToggle && tocMobile) {
-            // Start collapsed on mobile
-            tocMobile.classList.add('collapsed');
-
-            tocMobileToggle.addEventListener('click', function() {
-                const isCollapsed = tocMobile.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents dropdown navigation (mobile)
-        const tocSelect = document.getElementById('toc-select');
-        if (tocSelect) {
-            tocSelect.addEventListener('change', function() {
-                const targetId = this.value;
-                if (targetId) {
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        // Reset the select after navigation
-                        setTimeout(() => {
-                            this.selectedIndex = 0;
-                        }, 300);
-                    }
+        if (toc) {
+            toc.addEventListener('click', function(event) {
+                if (event.target.closest('.toc-list a') && window.matchMedia('(max-width: 1024px)').matches) {
+                    toc.open = false;
                 }
             });
         }

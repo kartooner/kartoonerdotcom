@@ -120,42 +120,18 @@
         </header>
 
 
-        <nav class="table-of-contents collapsed" aria-label="Table of Contents" id="toc">
-            <!-- Desktop version: collapsible jump list -->
-            <div class="toc-desktop">
-                <button class="toc-toggle" aria-expanded="false" aria-controls="toc-content">
-                    <span class="toc-toggle-icon">▼</span>
-                    <span class="toc-toggle-text">Jump to section</span>
-                </button>
-                <div class="toc-content" id="toc-content">
-                    <ul class="toc-list">
-                        <li><a href="#plooka">Plooka!</a></li>
+        <details class="table-of-contents" id="toc">
+            <summary class="toc-toggle"><span class="toc-toggle-icon" aria-hidden="true">▼</span>Jump to section</summary>
+            <nav aria-label="Jump to section">
+                <ul class="toc-list">
+                    <li><a href="#plooka">Plooka!</a></li>
                     <li><a href="#pen-and-paper">Pen and paper</a></li>
                     <li><a href="#where-ux-comes-in">Where UX comes in</a></li>
                     <li><a href="#how-its-built">How it's built</a></li>
                     <li><a href="#to-infinity-beyond">To infinity & beyond</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Mobile version: collapsible dropdown -->
-            <div class="toc-mobile">
-                <button class="toc-mobile-toggle" aria-expanded="false" aria-controls="toc-mobile-content">
-                    <span class="toc-mobile-toggle-icon">▼</span>
-                    <span class="toc-mobile-toggle-text">Jump to section</span>
-                </button>
-                <div class="toc-mobile-content" id="toc-mobile-content">
-                    <select id="toc-select" class="toc-select" aria-label="Jump to section">
-                        <option value="">Choose a section...</option>
-                        <option value="plooka">Plooka!</option>
-                    <option value="pen-and-paper">Pen and paper</option>
-                    <option value="where-ux-comes-in">Where UX comes in</option>
-                    <option value="how-its-built">How it's built</option>
-                    <option value="to-infinity-beyond">To infinity & beyond</option>
-                    </select>
-                </div>
-            </div>
-        </nav>
+                </ul>
+            </nav>
+        </details>
     
         <div class="entry">
             <div class="entry-content">
@@ -163,7 +139,7 @@
 
 <p>Anyways, a couple of my games, believe it or not, are archived over at the <a href="https://museumofzzt.com/file/browse/author/erik-sagen/">Museum of ZZT</a>, and if you&#39;re curious you can even <a href="https://museumofzzt.com/file/play/advofbob/">play one in your browser</a>. It&#39;s called <em>The Adventures of Bob</em> and closely follows Bob, a janitor, who ends up in space. Again, I was 15 years old.</p>
 
-<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor.</figcaption></figure>
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/zzt-title-screen.webp" alt="The title screen of The Adventures of Bob, one of my ZZT games: “E&amp;M Productions Present:” over a big green “BOB” title, with Bob’s wide-eyed, grinning face below and “Game created by Erik Sagen”" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" width="960" height="700" /></span><figcaption>The title screen of The Adventures of Bob (1996), a game I made about an intergalactic janitor.</figcaption></figure>
 
 <p>What I loved about making these simple games was taking everything I enjoy as a creative person; the drawing, the writing, the storytelling, and wrapping it all up into something interactive that anyone could play. You also didn&#39;t need a top of the line system because it&#39;s all text-based. On top of that, I got to share it with my brother and my close friends, who were into coding too.</p>
 
@@ -173,13 +149,13 @@
 
 <p>So after messing around with Three.js and Rapier, a physics engine that works well with it, I made <a href="/games/plooka/">Plooka!</a>, what I&#39;m calling a cozy block-breaking game. It borrows a little from Crayon Physics, Holedown and other games I&#39;ve loved over the years and bakes them into a cake of my own.</p>
 
-<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-boards.webp" alt="Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>Here are some shots from the iOS app. The paper gets darker every 10 depths, like digging through layers of dirt.</figcaption></figure>
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-boards.webp" alt="Four Plooka! boards: depth 9 and depth 22 on cream paper, depth 24 in dark mode, and depth 41 flooded with blue water. Each is a sketchy frame full of numbered, nailed-down blocks" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" width="1600" height="726" /></span><figcaption>Here are some shots from the iOS app. The paper gets darker every 10 depths, like digging through layers of dirt.</figcaption></figure>
 
 <h2 id="pen-and-paper">Pen and paper</h2>
 
 <p>Plooka! first started as a sketch, which is where I do most of my thinking, or at least the passive kind. Back then it was still called Boop!, and my notes kind of say it all: shoot balls, chip away at blocks and their numbers, go deeper. The fuzzy blocks, jelly blocks, the squishy-squashy ball, and toy props were all there from day one, and the mechanics of Holedown and the look of Yoshi&#39;s Island helped me shape my vision.</p>
 
-<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-sketch.webp" alt="A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)”" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>The first sketch, in pen on printer paper.</figcaption></figure>
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-sketch.webp" alt="A pen sketch on printer paper: a tall game board with numbered blocks, an aim line and a mushroom, next to notes titled “Boop!”: shoot balls, wear blocks down, go deeper. Fuzzy blocks, a ball with squash and stretch, toy props like a spinner and mushroom, jelly blocks, and “inspired by Holedown (gameplay) + Yoshi’s Island (looks)”" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" width="1400" height="1278" /></span><figcaption>The first sketch, in pen on printer paper.</figcaption></figure>
 
 <h2 id="where-ux-comes-in">Where UX comes in</h2>
 
@@ -195,7 +171,7 @@
 
 <p>I also put together a <a href="/games/plooka/style/">style guide</a> with a lot of the game design ideas I was exploring while I made it, like the colors, the wobbly ink and how Boop talks, and it&#39;s there for anyone who wants to poke around.</p>
 
-<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-drawings.webp" alt="Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" /></span><figcaption>Boop and two of its friends. Each was drawn for the instruction booklet.</figcaption></figure>
+<figure class="entry-figure"><span class="entry-figure-art"><img src="/assets/images/plooka-drawings.webp" alt="Hand-drawn pieces from the game: Boop the smiling blue block, a red mushroom and a chocolate chip cookie" sizes="(max-width: 800px) calc(100vw - 56px), 730px" data-progressive loading="lazy" width="1106" height="468" /></span><figcaption>Boop and two of its friends. Each was drawn for the instruction booklet.</figcaption></figure>
 
 <h2 id="to-infinity-beyond">To infinity &amp; beyond</h2>
 
@@ -263,8 +239,8 @@
         <div class="footer-content">
             <!-- For speed: WebP if your browser takes it, PNG if not, loaded only once it's close to view. -->
             <div class="footer-icon">
-                <picture><source srcset="/assets/images/kartooner-crest-160w.webp" type="image/webp"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
-                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="100vw"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
+                <picture><source srcset="/assets/images/kartooner-crest-160w.webp 160w" type="image/webp" sizes="(max-width: 64px) 100vw, 64px"><img src="/assets/images/kartooner-crest-160w.png" loading="lazy" alt="" class="icon-default icon-crest" width="64" height="54" /></picture>
+                <picture><source srcset="/assets/images/pixel-pumpkin.webp 160w" type="image/webp" sizes="(max-width: 20px) 100vw, 20px"><img src="/assets/images/pixel-pumpkin.png" loading="lazy" alt="" class="icon-pumpkin" width="20" height="20" /></picture>
             </div>
 
             <ul class="footer-links">
@@ -318,45 +294,14 @@
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
     <script>
-        // Table of Contents toggle (desktop)
-        const tocToggle = document.querySelector('.toc-toggle');
+        // On a phone the jump list sits above the text, so close it after a jump
         const toc = document.getElementById('toc');
-        if (tocToggle && toc) {
-            tocToggle.addEventListener('click', function() {
-                const isCollapsed = toc.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents mobile toggle
-        const tocMobileToggle = document.querySelector('.toc-mobile-toggle');
-        const tocMobile = document.querySelector('.toc-mobile');
-        if (tocMobileToggle && tocMobile) {
-            // Start collapsed on mobile
-            tocMobile.classList.add('collapsed');
-
-            tocMobileToggle.addEventListener('click', function() {
-                const isCollapsed = tocMobile.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents dropdown navigation (mobile)
-        const tocSelect = document.getElementById('toc-select');
-        if (tocSelect) {
-            tocSelect.addEventListener('change', function() {
-                const targetId = this.value;
-                if (targetId) {
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        // Reset the select after navigation
-                        setTimeout(() => {
-                            this.selectedIndex = 0;
-                        }, 300);
-                    }
+        if (toc) {
+            toc.addEventListener('click', function(event) {
+                if (event.target.closest('.toc-list a') && window.matchMedia('(max-width: 1024px)').matches) {
+                    toc.open = false;
                 }
             });
         }

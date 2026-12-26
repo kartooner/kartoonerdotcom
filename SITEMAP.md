@@ -76,13 +76,13 @@ Plooka's style guide, `/games/plooka/style/` (`games/plooka/style/`), is public 
 | Folder or file | What it holds |
 | --- | --- |
 | `css/` | Site CSS: `style.css` (tokens, base, kit), `seasonal-themes.css`, `entry.css`, and extra font faces (`pixelify.css`, `figtree.css`) |
-| `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, the signature drawing on /about, `app.min.js`, Letterboxd and Medium widgets, journal tag filter. `js/vendor/` holds three.js (MIT) for the New Year disco ball |
+| `js/` | Site scripts: partial loaders and mobile menu, theme toggle, seasonal loader, the signature drawing on /about, `app.js` (theme fallback, image fade-ins, the Konami code), Letterboxd and Medium widgets, journal tag filter. `js/vendor/` holds three.js (MIT) for the New Year disco ball |
 | `partials/` | Nav, theme toggle, footer and `analytics.html` (GoatCounter). Baked into pages by `npm run build:partials`; GoatCounter goes into every public page, not hidden or unlisted ones |
 | `stories/` | Journal entries as text files (format in `stories/README.md`) |
 | `data/` | JSON the pages read: journal index, home page links, Letterboxd and Medium caches with fallbacks |
 | `assets/` | `fonts/`, `images/` (responsive sizes made by `npm run build:images`), `share/` link-preview images |
 | `style/` | Style guide, design system, tokens |
-| `scripts/` | Build and check scripts (journal, partials, images, tokens, AI context, page checks). `scripts/entry/` and `scripts/journal/` are old copies, not used |
+| `scripts/` | Build and check scripts (journal, partials, images, tokens, AI context, page checks). |
 | `tests/` | Playwright tests (`npm test`) |
 | `docs/` | Project readme, working rules, image notes, the one-file AI context. Also `erik-manual.html`, Erik's operating manual for his team: site paper, ink and pen with the theme toggle, no nav or footer, `noindex`. Linked from "How I work" on the home page |
 | `.claude/skills/`, `.gemini/commands/` | AI skills (see `AGENTS.md`) |

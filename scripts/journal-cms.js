@@ -260,39 +260,17 @@ function generateTableOfContents(h2Headings) {
         `<li><a href="#${heading.id}">${heading.text}</a></li>`
     ).join('\n                    ');
 
-    const tocOptions = h2Headings.map(heading =>
-        `<option value="${heading.id}">${heading.text}</option>`
-    ).join('\n                    ');
-
+    // One native <details> for every screen size: a tap opens it, the list
+    // jumps to a section, and the browser handles keyboard and screen readers
     return `
-        <nav class="table-of-contents collapsed" aria-label="Table of Contents" id="toc">
-            <!-- Desktop version: collapsible jump list -->
-            <div class="toc-desktop">
-                <button class="toc-toggle" aria-expanded="false" aria-controls="toc-content">
-                    <span class="toc-toggle-icon">▼</span>
-                    <span class="toc-toggle-text">Jump to section</span>
-                </button>
-                <div class="toc-content" id="toc-content">
-                    <ul class="toc-list">
-                        ${tocItems}
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Mobile version: collapsible dropdown -->
-            <div class="toc-mobile">
-                <button class="toc-mobile-toggle" aria-expanded="false" aria-controls="toc-mobile-content">
-                    <span class="toc-mobile-toggle-icon">▼</span>
-                    <span class="toc-mobile-toggle-text">Jump to section</span>
-                </button>
-                <div class="toc-mobile-content" id="toc-mobile-content">
-                    <select id="toc-select" class="toc-select" aria-label="Jump to section">
-                        <option value="">Choose a section...</option>
-                        ${tocOptions}
-                    </select>
-                </div>
-            </div>
-        </nav>
+        <details class="table-of-contents" id="toc">
+            <summary class="toc-toggle"><span class="toc-toggle-icon" aria-hidden="true">▼</span>Jump to section</summary>
+            <nav aria-label="Jump to section">
+                <ul class="toc-list">
+                    ${tocItems}
+                </ul>
+            </nav>
+        </details>
     `;
 }
 
@@ -780,45 +758,14 @@ ${pagerHtml}
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
     <script>
-        // Table of Contents toggle (desktop)
-        const tocToggle = document.querySelector('.toc-toggle');
+        // On a phone the jump list sits above the text, so close it after a jump
         const toc = document.getElementById('toc');
-        if (tocToggle && toc) {
-            tocToggle.addEventListener('click', function() {
-                const isCollapsed = toc.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents mobile toggle
-        const tocMobileToggle = document.querySelector('.toc-mobile-toggle');
-        const tocMobile = document.querySelector('.toc-mobile');
-        if (tocMobileToggle && tocMobile) {
-            // Start collapsed on mobile
-            tocMobile.classList.add('collapsed');
-
-            tocMobileToggle.addEventListener('click', function() {
-                const isCollapsed = tocMobile.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents dropdown navigation (mobile)
-        const tocSelect = document.getElementById('toc-select');
-        if (tocSelect) {
-            tocSelect.addEventListener('change', function() {
-                const targetId = this.value;
-                if (targetId) {
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        // Reset the select after navigation
-                        setTimeout(() => {
-                            this.selectedIndex = 0;
-                        }, 300);
-                    }
+        if (toc) {
+            toc.addEventListener('click', function(event) {
+                if (event.target.closest('.toc-list a') && window.matchMedia('(max-width: 1024px)').matches) {
+                    toc.open = false;
                 }
             });
         }
@@ -997,7 +944,7 @@ function generateJournalHtml(journal) {
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
     <script src="/js/tag-filter.js" defer></script>
 </body>
 </html>`;

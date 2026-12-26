@@ -166,7 +166,7 @@ Reusable classes in `css/style.css`. They need the `#sketch-outline` SVG filter 
 | `.sketch-ticks` | Three short accent pen strokes, 32px: the motion lines that flick out when you boop a drawing in Plooka, drawn still. Put it on an empty `div` with `aria-hidden="true"` | A break between big side-by-side sections where space alone isn't enough. On /projects, and as an opener above the first line of /about |
 | `.sketch-underline` | A pen stroke in the accent color under a short phrase, with a lighter second pass, like Plooka's circled outline. Put it on a `strong`; it keeps the text's weight and doesn't wrap. Plain underline in high contrast | The one word or short phrase in a section that matters most. Once per section at most: "I default to trust." on home |
 | `.sketch-ps` | One quiet line for something Erik wants people to see right now: a small icon (36px, rounded, optional) with an accent pen line around it, a bold lead-in and a link to that thing's own page. Text-sm | Under the home intro, promoting one thing at a time: a game (Plooka! today), Viking, a new journal post ("**Just posted.** <a>Title</a>", with a crop of its image or no icon). Swap the icon, lead-in and link; don't stack two. When there's nothing worth sharing, add `hidden` to the `<p>` and the bio ends cleanly. Link to the project's page, not a store, and keep it still: no badges, no motion |
-| `.sketch-band` | A soft accent tint behind one section, the full width of the window, with the footer's wobbly edge on top and bottom. A little stronger on dark paper | Grouping one section without boxing it. Once per page at most: the home skills row and the book on /about today |
+| `.sketch-band` | A soft accent tint behind one section, the full width of the window, with the footer's wobbly edge on top and bottom. A little stronger on dark paper | Grouping one section without boxing it. Once per page at most: the home skills row, the book on /about and Design tools on /projects today |
 | `.sketch-shadow` | Wraps an image and draws a band of short diagonal pen strokes under it, like the shading in the Plooka art | A figure or object that should stand on the page instead of floating (Arcade Erik on /about) |
 | `.sketch-texture` | One of Erik's sketchbook drawings, oversized and faint (10%, 12% on dark paper) in `--text-color`, in the bottom-right corner of the page, half over the footer. It bleeds into the footer, so the page keeps its usual gap above it. Set `--texture`, `--texture-ratio` and `--texture-h` on `<main>` | Texture and personality, readable but not content. One per page: the popcorn pals on home, the rat on /contact, the knight on /projects, the taco truck on /voice-acting, the blob family on /games, the wireframes on /recommended-books, the trophy on /thanks, the ghost on 404 (About and Journal have their own versions). A drawing can also hold real content at full strength: on About a little guy holds up the Currently reading cover, his fingers in front of it If the page ends in a full row of content, add `padding-bottom: calc(var(--texture-h) / 2)` to `<main>` so the drawing clears it (as on /recommended-books) |
 
@@ -310,7 +310,7 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
 | Arcade Erik | The kid at the arcade cabinet, closing the bio on /about (`.erik-arcade`), standing on a `.sketch-shadow` | Always |
 | Signature | Erik's signature, traced from pen on paper, signs off the bio on /about and the note on the Plooka feedback page. It draws itself in the order Erik signs (the L of the E, its middle, its top, then R, I, K and the dot) once when it scrolls into view, and again on hover or tap. Strokes and timing live in its `#sig-ink` mask; `js/signature.js` runs it | Always. Shows fully drawn with reduced motion |
 | Darkwing Duck | Peeks up from the bottom edge of /contact (bottom right, or bottom center on phones) for a few seconds, then hides | Every 5 to 15 seconds on /contact. Off with reduced motion |
-| Konami code | Switches the whole site to a pixel font (`css/pixelify.css`, in `js/app.min.js`). On a phone, type "konami" in a text field | Any time |
+| Konami code | Switches the whole site to a pixel font (`css/pixelify.css`, in `js/app.js`). On a phone, type "konami" in a text field | Any time |
 | Seasonal greeting | The home page's "Hei Der" becomes "God Jul!" at Christmas and "Boo!" around Halloween | December, and October 20 to 31 |
 
 ## Building a new page
@@ -375,7 +375,7 @@ The small extras: seasonal touches and easter eggs. They keep their own art and 
     <script src="/js/navigation-loader.js"></script>
     <script src="/js/theme-toggle-loader.js"></script>
     <script src="/js/footer-loader.js"></script>
-    <script src="/js/app.min.js"></script>
+    <script src="/js/app.js"></script>
     <script data-goatcounter="https://kartooner.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -395,7 +395,7 @@ The placeholder divs work as they are (the loader scripts fetch the partials), a
 | `js/seasonal-loader.js` | Picks the season by date or `?theme=`, adds lights and greetings |
 | `js/theme-toggle-loader.js` | Theme toggle behavior (saves `localStorage.theme`) |
 | `js/navigation-loader.js` | Nav fallback loader and the mobile menu |
-| `js/app.min.js` | Shared behavior, including progressive image loading (opt out with `data-no-progressive`) |
+| `js/app.js` | Shared behavior, including progressive image loading (opt out with `data-no-progressive`) |
 | `scripts/build-partials.js` | Bakes partials into pages |
 | `scripts/build-style-tokens.js` | Generates `style/tokens.json` and the token tables here |
 | `scripts/check-pages.js` | Screenshots pages in each theme, season and width, and flags overflow and errors |

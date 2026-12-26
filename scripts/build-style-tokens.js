@@ -123,6 +123,40 @@ function markdown(t) {
     ].join('\n');
 }
 
+// The home page inlines a few tokens so the first screen paints before
+// style.css arrives. Their values are copied from style.css here, so a token
+// change can't leave the home page on an old color.
+const CRITICAL_PAGE = path.join(ROOT, 'index.html');
+
+function syncCritical(html) {
+    const css = stripComments(fs.readFileSync(STYLE_CSS, 'utf8'));
+    const sources = {
+        ':root': block(css, s => s === ':root'),
+        ':root, [data-theme="dark"]': block(css, s => s === ':root, [data-theme="dark"]'),
+        '[data-theme="light"]': block(css, s => s === '[data-theme="light"]')
+    };
+    const start = html.indexOf('<!-- For speed: just enough CSS for the first screen');
+    if (start < 0) return html;
+    const end = html.indexOf('</style>', start);
+    const head = html.slice(0, start);
+    const tail = html.slice(end);
+    const part = html.slice(start, end).replace(/([^{}]+)\{([^{}]*)\}/g, (rule, sel, body) => {
+        const source = sources[sel.trim().replace(/\s+/g, ' ')];
+        if (!source) return rule;
+        return sel + '{' + body.replace(/(--[\w-]+)\s*:\s*([^;]+);/g, (decl, name) => {
+            if (!(name in source)) throw new Error(`index.html inlines ${name}, which style.css doesn't declare under ${sel.trim()}`);
+            // A token that points at another (var(--space-4)) is written out in full,
+            // since the inline block doesn't declare the one it points at
+            let value = source[name];
+            for (let i = 0; i < 5 && /var\(--/.test(value); i++) {
+                value = value.replace(/var\((--[\w-]+)\)/g, (ref, refName) => source[refName] || ref);
+            }
+            return `${name}: ${value};`;
+        }) + '}';
+    });
+    return head + part + tail;
+}
+
 function main() {
     const check = process.argv.includes('--check');
     const tokens = read();
@@ -133,9 +167,12 @@ function main() {
     if (!re.test(md)) throw new Error('style/design-system.md is missing the <!-- tokens:start --> ... <!-- tokens:end --> markers');
     const nextMd = md.replace(re, markdown(tokens));
 
+    const page = fs.readFileSync(CRITICAL_PAGE, 'utf8');
+    const nextPage = syncCritical(page);
+
     const jsonOld = fs.existsSync(OUT_JSON) ? fs.readFileSync(OUT_JSON, 'utf8') : '';
     if (check) {
-        const stale = [jsonOld !== json && 'style/tokens.json', md !== nextMd && 'style/design-system.md'].filter(Boolean);
+        const stale = [jsonOld !== json && 'style/tokens.json', md !== nextMd && 'style/design-system.md', page !== nextPage && 'index.html (inlined tokens)'].filter(Boolean);
         if (stale.length) {
             console.error(`Out of date: ${stale.join(', ')}. Run npm run build:style.`);
             process.exit(1);
@@ -145,7 +182,8 @@ function main() {
     }
     fs.writeFileSync(OUT_JSON, json);
     fs.writeFileSync(OUT_MD, nextMd);
-    console.log('Wrote style/tokens.json and the token tables in style/design-system.md');
+    fs.writeFileSync(CRITICAL_PAGE, nextPage);
+    console.log('Wrote style/tokens.json, the token tables in style/design-system.md and the inlined tokens in index.html');
 }
 
 main();
