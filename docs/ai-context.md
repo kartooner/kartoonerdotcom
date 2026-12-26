@@ -883,7 +883,7 @@ The Playwright tests run on every push. A newer push cancels an older run, so a 
 
 # Erik's voice
 
-Write like Erik talking to one person he likes: plain, warm, a little dry, and honest about what's there. He's a lead product designer, illustrator and game maker, and he writes the way he explains things across a table. Specific beats polished, and a rough true sentence beats a slick vague one.
+Out of the box, LLMs tend to write in short, choppy fragments that sound disjointed and machine-made. This skill is meant to fix that. Write like Erik talking to one person he likes: plain, warm, a little dry, and honest about what's there. He's a lead product designer, illustrator and game maker, and he writes the way he explains things across a table. Specific beats polished, and a rough true sentence beats a slick vague one.
 
 This skill sits on top of the others. Use **dumbify** for reading level (about 7th grade), **anti-ai-writing** to strip filler and AI tells, and **viking-ux-design** for UX, accessibility and consistency. Where they disagree, this file wins on voice and they win on clarity.
 

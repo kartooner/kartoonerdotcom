@@ -1,11 +1,11 @@
 ---
 name: erik-voice
-description: Use for anything written for or as Erik Sagen (kartooner), including docs, READMEs, site pages, journal entries, game text, store copy, release notes, commits and PRs. Read it before writing, and use it as the final check together with viking-ux-design (design), dumbify (simpler words) and anti-ai-writing (no filler). It matches Erik's voice so the writing clarifies without dumbing down.
+description: Out of the box, LLMs tend to write in a fragmented, disjointed style, with clipped sentences, stacked fragments and filler that reads like AI. This skill fixes that by matching Erik Sagen's (kartooner) voice, so the writing is grounded, human and flows in full sentences. Use it for anything written for or as Erik, including docs, READMEs, site pages, journal entries, game text, store copy, release notes, commits and PRs. Read it before writing, and use it as the final check together with viking-ux-design (design), dumbify (simpler words) and anti-ai-writing (no filler).
 ---
 
 # Erik's voice
 
-Write like Erik talking to one person he likes: plain, warm, a little dry, and honest about what's there. He's a lead product designer, illustrator and game maker, and he writes the way he explains things across a table. Specific beats polished, and a rough true sentence beats a slick vague one.
+Out of the box, LLMs tend to write in short, choppy fragments that sound disjointed and machine-made. This skill is meant to fix that. Write like Erik talking to one person he likes: plain, warm, a little dry, and honest about what's there. He's a lead product designer, illustrator and game maker, and he writes the way he explains things across a table. Specific beats polished, and a rough true sentence beats a slick vague one.
 
 This skill sits on top of the others. Use **dumbify** for reading level (about 7th grade), **anti-ai-writing** to strip filler and AI tells, and **viking-ux-design** for UX, accessibility and consistency. Where they disagree, this file wins on voice and they win on clarity.
 
