@@ -621,7 +621,7 @@ blockquote p.source::before {
     text-decoration: none;
     font-size: 0.875rem;
     line-height: 1.4;
-    transition: all 0.2s ease;
+    transition: color 0.15s ease;
     display: inline-block;
     padding-left: 1rem;
     position: relative;
@@ -632,20 +632,25 @@ blockquote p.source::before {
     position: absolute;
     left: 0;
     color: var(--accent-color);
-    transition: transform 0.2s ease;
     font-size: 0.875rem;
 }
 
-.toc-list a:hover,
-.toc-list a:focus {
+/* Hover is a color change and an underline, nothing that moves; the outline is
+   only for keyboard focus, where it shows where you are */
+.toc-list a:hover {
     color: var(--accent-color);
-    transform: translateX(4px);
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    /* skip the site-wide link tint, whose padding and margin nudge the text */
+    background: none;
+    margin: 0;
+    padding: 0 0 0 1rem;
 }
 
-.toc-list a:hover:before {
-    transform: translateX(4px);
+.toc-list a:focus-visible {
+    color: var(--accent-color);
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 /* Mobile TOC (collapsible dropdown) */
