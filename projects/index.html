@@ -66,11 +66,7 @@
             position: relative;
         }
 
-        /* Sections are split by the Plooka ticks, not a line; the next
-           section starts a little closer so the ticks belong to it */
-        .projects-section + .sketch-ticks + .projects-section {
-            padding-top: var(--space-4);
-        }
+        /* Design tools sits on the band (.sketch-band), which also splits it from Games */
 
         .section-label h2 {
             font-size: var(--text-lg);
@@ -438,7 +434,7 @@
                 <p>Things I make outside of work, from design tools to games.</p>
             </header>
 
-            <section class="projects-section" aria-labelledby="design-tools">
+            <section class="projects-section sketch-band" aria-labelledby="design-tools">
                 <div class="section-label">
                     <h2 id="design-tools">Design tools</h2>
                     <p>Help for designing products with AI.</p>
@@ -474,8 +470,6 @@
                     </div>
                 </div>
             </section>
-
-            <div class="sketch-ticks" aria-hidden="true"></div>
 
             <section class="projects-section" aria-labelledby="games">
                 <div class="section-label">
