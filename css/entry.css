@@ -565,44 +565,44 @@ blockquote p.source::before {
 }
 
 .toc-toggle {
-    background: transparent;
-    border: none;
+    list-style: none;
     cursor: pointer;
     padding: 1rem 1.25rem;
-    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    min-height: 44px;
     font-family: var(--font-secondary);
     font-size: 1rem;
     font-weight: 700;
     color: var(--text-color);
-    transition: all 0.2s ease;
+}
+
+.toc-toggle::-webkit-details-marker {
+    display: none;
 }
 
 .toc-toggle:hover {
     color: var(--accent-color);
 }
 
-.toc-toggle-icon {
-    transition: transform 0.3s ease;
-    font-size: 0.8rem;
-    margin-right: 0.5rem;
+.toc-toggle:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+    border-radius: 8px;
 }
 
-.table-of-contents.collapsed .toc-toggle-icon {
+.toc-toggle-icon {
+    transition: transform 0.2s ease;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
     transform: rotate(-90deg);
 }
 
-.toc-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-    padding: 0 1.25rem;
+.table-of-contents[open] .toc-toggle-icon {
+    transform: none;
 }
 
-.table-of-contents:not(.collapsed) .toc-content {
-    max-height: 500px;
+.table-of-contents nav {
     padding: 0 1.25rem 1.25rem;
 }
 
@@ -653,83 +653,7 @@ blockquote p.source::before {
     outline-offset: 2px;
 }
 
-/* Mobile TOC (collapsible dropdown) */
-.toc-mobile {
-    display: none;
-}
-
-.toc-mobile-toggle {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 1rem 1.25rem;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    font-family: var(--font-secondary);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-color);
-    transition: all 0.2s ease;
-}
-
-.toc-mobile-toggle:hover {
-    color: var(--accent-color);
-}
-
-.toc-mobile-toggle-icon {
-    transition: transform 0.3s ease;
-    font-size: 0.8rem;
-    margin-right: 0.5rem;
-}
-
-.toc-mobile.collapsed .toc-mobile-toggle-icon {
-    transform: rotate(-90deg);
-}
-
-.toc-mobile-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-    padding: 0 1.25rem;
-}
-
-.toc-mobile:not(.collapsed) .toc-mobile-content {
-    max-height: 300px;
-    padding: 0 1.25rem 1.25rem;
-}
-
-.toc-select {
-    width: 100%;
-    padding: 1rem 2.5rem 1rem 1.25rem;
-    font-size: 1rem;
-    font-family: var(--font-primary);
-    color: var(--text-color);
-    background: var(--bg-color);
-    border: 2px solid var(--accent-color);
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23FF6B6B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 12px;
-}
-
-.toc-select:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
-}
-
-.toc-select option {
-    padding: 0.75rem;
-}
-
-/* Responsive: Show dropdown on mobile/tablet at top of content */
+/* Phones and tablets: the jump list sits in the flow above the text */
 @media (max-width: 1024px) {
     .table-of-contents {
         position: relative;
@@ -740,13 +664,6 @@ blockquote p.source::before {
         right: auto;
     }
 
-    .toc-desktop {
-        display: none;
-    }
-
-    .toc-mobile {
-        display: block;
-    }
 }
 
 /* Responsive scaling for entry title */

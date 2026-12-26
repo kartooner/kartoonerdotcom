@@ -248,43 +248,12 @@
     <script src="/js/footer-loader.js"></script>
     <script src="/js/app.js"></script>
     <script>
-        // Table of Contents toggle (desktop)
-        const tocToggle = document.querySelector('.toc-toggle');
+        // On a phone the jump list sits above the text, so close it after a jump
         const toc = document.getElementById('toc');
-        if (tocToggle && toc) {
-            tocToggle.addEventListener('click', function() {
-                const isCollapsed = toc.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents mobile toggle
-        const tocMobileToggle = document.querySelector('.toc-mobile-toggle');
-        const tocMobile = document.querySelector('.toc-mobile');
-        if (tocMobileToggle && tocMobile) {
-            // Start collapsed on mobile
-            tocMobile.classList.add('collapsed');
-
-            tocMobileToggle.addEventListener('click', function() {
-                const isCollapsed = tocMobile.classList.toggle('collapsed');
-                this.setAttribute('aria-expanded', !isCollapsed);
-            });
-        }
-
-        // Table of Contents dropdown navigation (mobile)
-        const tocSelect = document.getElementById('toc-select');
-        if (tocSelect) {
-            tocSelect.addEventListener('change', function() {
-                const targetId = this.value;
-                if (targetId) {
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        // Reset the select after navigation
-                        setTimeout(() => {
-                            this.selectedIndex = 0;
-                        }, 300);
-                    }
+        if (toc) {
+            toc.addEventListener('click', function(event) {
+                if (event.target.closest('.toc-list a') && window.matchMedia('(max-width: 1024px)').matches) {
+                    toc.open = false;
                 }
             });
         }
