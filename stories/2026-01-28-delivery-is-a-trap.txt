@@ -1,41 +1,41 @@
 Title: Delivery is a trap
 Date: 2026-01-28T19:36:00Z
 Tags: writing, ux, design, career, leadership
-Excerpt: How UX slid from strategy to service — and what it might take to climb back out.
+Excerpt: How UX slid from strategy to service, and what it might take to climb back out.
 Images: /assets/images/delivery-is-a-trap-cover.jpg
 Image alt: Looking up from the bottom of a deep cave at a circle of sky, with a metal walkway bolted to the rock edge
-Subtitle: How UX slid from strategy to service — and what it might take to climb back out.
+Subtitle: How UX slid from strategy to service, and what it might take to climb back out.
 ---
 
 We're making drawings.
 
-That thought hit me a few years ago. Credit to a former manager who made it obvious. We were stringing together polished screens into nice-looking workflows, testing them with a handful of people meant to represent everyone, and calling that validation. Somewhere along the way, the drawing became the work. Not the thinking behind it. Not the problem it was meant to solve. The artifact itself.
+That thought hit me a few years ago, and I owe a former manager credit for making it obvious. We were stringing together polished screens into nice-looking workflows, testing them with a handful of people meant to represent everyone, and calling that validation. Somewhere along the way, the drawing itself became the work, instead of the thinking behind it or the problem it was meant to solve.
 
 But the drawings weren't the thing. They were pictures of the thing. And the people we tested with weren't users. They were proxies, doing their best to react to something that didn't exist yet.
 
-The whole ritual assumes that testing a picture is the same as testing reality. That a subset of people in a lab or in a remote usability session can predict how the larger population will receive your work.
+The whole ritual assumes that testing a picture is the same as testing reality, and that a subset of people in a lab or in a remote usability session can predict how the larger population will receive your work.
 
 But what if there's a better way?
 
-What if you built quickly and learned from real feedback instead? Not skipping research, but shifting where the learning happens. Less time perfecting drawings. More time with rough, real things in front of actual people doing actual work.
+What if you built quickly and learned from real feedback instead? I don't mean skipping research. I mean shifting where the learning happens, so you spend less time perfecting drawings and more time putting rough, real things in front of actual people doing actual work.
 
-The polished deliverable isn't just unnecessary. It might be the thing slowing us down from learning what actually matters.
+The polished deliverable might not only be unnecessary; it might be what's slowing us down from learning what actually matters.
 
 So how did we end up here?
 
 ## How we got here
 
-I don't know exactly when things shifted. There wasn't a memo. But somewhere along the way, design went from thinking to making. From shaping what gets built to producing assets after someone else already decided where the winds would blow.
+I don't know exactly when things shifted. There wasn't a memo. But somewhere along the way, design went from thinking to making, from shaping what gets built to producing assets after someone else had already decided which way the wind would blow.
 
-And honestly? We were complicit. The polished end-to-end vision felt like progress. It looked good in the deck. Marketing could use it. Sales could reference it. Leadership could point to something tangible and say "this is where we're going."
+And honestly, we were complicit. The polished end-to-end vision felt like progress. It looked good in the deck. Marketing could use it. Sales could reference it. Leadership could point to something tangible and say "this is where we're going."
 
 That shininess came with a cost. The more complete the vision looked, the harder it became to change. Iteration became inconvenient. The drawing became the destination instead of a waypoint. And we got comfortable there, because a beautiful artifact is easier to defend than a rough idea that might not work.
 
 ## The seat isn't the goal
 
-For years, I would hear through murmurings that the industry talked about getting a seat at the proverbial table, in the room where it happens (to quote Hamilton). And we got it, sort of. Designers are in the room now. But the seat comes with limitations. You're there to represent "the user." To raise concerns. To make sure things look right and feel usable. Important work, but bounded work.
+For years, I would hear through murmurings that the industry talked about getting a seat at the proverbial table, in the room where it happens (to quote Hamilton). And we got it, sort of. Designers are in the room now. But the seat comes with limitations. You're there to represent "the user," raise concerns, and make sure things look right and feel usable. It's important work, but it's bounded.
 
-The seat was never the real goal anyway. Influence was. The ability to shape direction, not just react to it. To be part of the early conversations where the actual decisions happen: what we build, why we build it, what we're willing to bet on.
+The seat was never the real goal anyway. Influence was: the ability to shape direction instead of only reacting to it, and to be part of the early conversations where the actual decisions happen: what we build, why we build it, what we're willing to bet on.
 
 But influence doesn't come from a meeting invite. It comes from trust. And trust comes from being right about things that matter, often enough, that people start asking what you think before they've already decided.
 
@@ -47,7 +47,7 @@ You can't ask for it. You can't petition your way back to influence. Nobody gran
 
 You have to show up differently.
 
-That means arriving early with something rough instead of late with something polished. A sketch. A prototype. A question framed as something people can react to. Not "here's the answer" but "here's a possibility — does this hold?"
+That means arriving early with something rough instead of late with something polished. That could be a sketch, a prototype, or a question framed as something people can react to. It's less "here's the answer" and more "here's a possibility, does this hold?"
 
 The polished deliverable closes conversations. It says "I've thought this through, now approve it." The rough experiment opens them. It invites people to think with you instead of evaluating you.
 
@@ -59,16 +59,16 @@ What if you paid less up front and learned faster on the back end? Built somethi
 
 ## Trust takes time
 
-Here's the thing about influence: you earn it through action, not words.
+Influence is earned through action, not words.
 
-When a team starts inviting you into conversations, that's a good first step. You're there. They want you there. But the seat is just the beginning.
+When a team starts inviting you into conversations, that's a good first step. You're there, and they want you there. But the seat is just the beginning.
 
-What comes next is harder. Everyone has to loosen their grip. And it's not even about control, really. It's about letting people experiment. Build POCs. Try and fail and try again. It's about creating the conditions where learning is more valuable than being right.
+What comes next is harder. Everyone has to loosen their grip, and it isn't even about control, really. It's about letting people experiment, build POCs, try and fail and try again, and creating the conditions where learning is worth more than being right.
 
-That takes time. This isn't an overnight change. Trust builds slowly, through small moments where you show up differently and deliver something useful. Where you're wrong and recover well. Where you help the team see something they couldn't see before.
+That takes time, because this isn't an overnight change. Trust builds slowly, through small moments where you show up differently and deliver something useful, where you're wrong and recover well, and where you help the team see something they couldn't see before.
 
-It also takes leadership willing to take the risk. Leaders who value the relationship-building, not just the end result. Who can see the throughline between messy experimentation now and better outcomes later. Who understand that trust isn't a distraction from the work — it's what makes the work possible.
+It also takes leaders who are willing to take the risk: leaders who value the relationship-building and not only the end result, who can see the throughline between messy experimentation now and better outcomes later, and who understand that trust is what makes the work possible.
 
-There's no shortcut. Just the work, repeated, until people start asking what you think before they've already decided.
+There's no shortcut, just the work, repeated, until people start asking what you think before they've already decided.
 
-And when they do? You're not making drawings anymore. You're making decisions.
+And when they do, you're not making drawings anymore. You're making decisions.
