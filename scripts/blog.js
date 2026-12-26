@@ -37,21 +37,15 @@ class BlogBuilder {
             console.log('🖼️ Ensuring proper image sizing in journal entries...');
             this.ensureImageSizing();
 
-            // Step 3: Generate RSS feeds if generate-rss.js exists
-            if (fs.existsSync('js/generate-rss.js')) {
-                console.log('📡 Generating RSS feeds...');
-                execSync('node js/generate-rss.js', { stdio: 'pipe' });
-            }
-
-            // Step 4: Bake nav, theme toggle and footer into every page
+            // Step 3: Bake nav, theme toggle and footer into every page
             console.log('🧩 Baking partials into pages...');
             this.bakePartials();
 
-            // Step 5: WebP versions + <picture>/width/height markup for images
+            // Step 4: WebP versions + <picture>/width/height markup for images
             console.log('🖼️ Optimizing images...');
             this.buildImages();
 
-            // Step 6: Cache the latest Medium article for the About page
+            // Step 5: Cache the latest Medium article for the About page
             console.log('📰 Caching latest Medium article...');
             this.fetchMedium();
 
@@ -90,11 +84,11 @@ class BlogBuilder {
             });
         }
 
-        // Also watch content.json for RSS regeneration
+        // Also watch content.json (the About page reads it)
         if (fs.existsSync(CONTENT_FILE)) {
             fs.watchFile(CONTENT_FILE, { interval: 1000 }, (curr, prev) => {
                 if (curr.mtime !== prev.mtime) {
-                    console.log('📝 Content.json changed, regenerating RSS...');
+                    console.log('📝 Content.json changed, rebuilding...');
                     this.debouncedBuild();
                 }
             });
